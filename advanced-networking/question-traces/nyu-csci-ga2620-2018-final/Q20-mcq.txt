@@ -1,0 +1,50 @@
+Original question Q20; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=7
+Existing answer Q20.txt
+
+Feedback is information returning to the traffic controller. A congested data queue can delay that information, creating stale control decisions. The historical Saturator design used a separate lightly loaded phone for feedback while measuring the other phone's uplink and downlink. A separate path reduces self-induced feedback queueing but does not guarantee instantaneous delivery.
+
+Alpha. Which control claim is invalid when feedback shares a saturated queue?
+A. Feedback still needs delivery.
+B. Feedback necessarily reflects the present service state without delay.
+C. Delayed information can become stale.
+D. A lightly loaded path can reduce that delay.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q20-mcq-alpha.svg
+
+Beta. Why separate the feedback path?
+A. Avoid the measured data queues delaying the controller's observations.
+B. Double the capacity of the measured radio automatically.
+C. Eliminate all propagation delay.
+D. Make feedback unnecessary.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q20-mcq-beta.svg
+
+Gamma. Which conclusion overstates the second phone's role?
+A. Separate traffic can reduce self-queueing.
+B. The controller still reacts to observations.
+C. The experiment needs a measurement model.
+D. Separate feedback proves the measured channel's capacity is constant.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q20-mcq-gamma.svg
+
+Delta. Toy feedback base20ms, shared queues add1000ms each in two directions. Total?
+A. 2000ms
+B. 20ms
+C. 2020ms.
+D. 1020ms
+Choice: ____
+Reason or calculation: ____
+Diagram: Q20-mcq-delta.svg
+
+Epsilon. Separate-path fixture feedback20ms instead of2020ms. Delay ratio old/new?
+A. 0.0099
+B. 101.
+C. 100
+D. 2020
+Choice: ____
+Reason or calculation: ____
+Diagram: Q20-mcq-epsilon.svg
+

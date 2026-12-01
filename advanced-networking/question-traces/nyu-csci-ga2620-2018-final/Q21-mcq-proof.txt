@@ -1,0 +1,36 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: It is temporary and scoped.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. D
+A distractor: False.
+B distractor: Unmatched cases exist.
+C distractor: False.
+D correct option: Assignments compete for endpoints.
+
+Gamma. C
+A distractor: Model.
+B distractor: Correct.
+C correct option: It optimizes a stipulated score, not ground truth.
+D distractor: Possible.
+
+Delta. B
+A distractor: Omits B.
+B correct option: 9+1=10.
+C distractor: Reuses X for both.
+D distractor: Other assignment.
+
+Epsilon. A
+A correct option: 8+7=15>10.
+B distractor: Lower score.
+C distractor: Not one-to-one.
+D distractor: Not one-to-one.
+
+Primary references:
+https://www.cs.columbia.edu/~lierranli/publications/lteye-sigcomm2014.pdf section 5 figure 4
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

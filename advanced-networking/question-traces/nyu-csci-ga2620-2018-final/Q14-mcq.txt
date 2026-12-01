@@ -1,0 +1,50 @@
+Original question Q14; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=5
+Existing answer Q14.txt
+
+A buffer has a known accessible extent. An untrusted claimed length is not evidence of that extent. Heartbleed was an OpenSSL heartbeat bounds-check failure that permitted disclosure of unrelated process memory. A local toy parser illustrates the invariant without reproducing the vulnerable protocol.
+
+Alpha. Which invariant must hold before copying from a validated input region?
+A. The claimed length is nonzero.
+B. The channel is encrypted.
+C. The destination was allocated.
+D. The copy length does not exceed the available region.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q14-mcq-alpha.svg
+
+Beta. What made the historical disclosure possible?
+A. A weak password.
+B. A routing loop.
+C. Missing validation connecting the claimed length to actual input availability.
+D. A TCP checksum mismatch.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q14-mcq-beta.svg
+
+Gamma. Why does encryption not repair a parser over-read?
+A. The NIC knows object boundaries.
+B. The endpoint may encrypt bytes that it should never have selected.
+C. Encryption validates every source pointer.
+D. Authenticated peers cannot send malformed data.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q14-mcq-gamma.svg
+
+Delta. Toy local buffer: 16 available bytes, requested copy 20. How many bytes exceed the validated region?
+A. 4.
+B. 0
+C. 16
+D. 20
+Choice: ____
+Reason or calculation: ____
+Diagram: Q14-mcq-delta.svg
+
+Epsilon. Validated input16B; local parser requests12B, destination capacity8B. Safe copy?
+A. Yes; source fits.
+B. Yes; excess0.
+C. No; source is 4B too small.
+D. No; destination is 4B too small.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q14-mcq-epsilon.svg
+

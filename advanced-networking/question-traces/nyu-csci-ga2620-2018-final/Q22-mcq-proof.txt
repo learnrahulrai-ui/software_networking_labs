@@ -1,0 +1,36 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Possible.
+B distractor: Possible.
+C distractor: Possible.
+D correct option: Each receiver has only its own sample.
+
+Beta. C
+A distractor: Not premise.
+B distractor: Cannot design cancellation.
+C correct option: Solve the channel equation before transmission.
+D distractor: Not sufficient.
+
+Gamma. B
+A distractor: Correct.
+B correct option: Rank, noise, estimation and power matter.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. A
+A correct option: 1+4=5;3+8=11.
+B distractor: Adds row coefficients only.
+C distractor: Second row wrong.
+D distractor: Wrong products.
+
+Epsilon. D
+A distractor: Desired not transmit.
+B distractor: Gives(5,15).
+C distractor: Gives(5,11).
+D correct option: x+2y=10;3x+4y=20;2y=10,y=5,x=0.
+
+Primary references:
+https://people.csail.mit.edu/rahul/papers/megamimo-sigcomm2012.pdf figure 1
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

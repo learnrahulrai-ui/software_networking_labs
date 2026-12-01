@@ -1,0 +1,36 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Correct.
+B correct option: Clipping is many-to-one and loses information.
+C distractor: Correct.
+D distractor: Conditional.
+
+Beta. A
+A correct option: Post-conversion cancellation cannot undo all saturation loss.
+B distractor: Wrong order.
+C distractor: Not necessary.
+D distractor: False.
+
+Gamma. D
+A distractor: Correct.
+B distractor: Conditional.
+C distractor: Correct.
+D correct option: Stage order and pre-ADC residual matter.
+
+Delta. C
+A distractor: Ignores initial power.
+B distractor: Includes later digital stage.
+C correct option: 20−60=-40.
+D distractor: Adds attenuation.
+
+Epsilon. B
+A distractor: Final residual unchanged incorrectly.
+B correct option: -40−50=-90;60+50=110. Not proof ADC was safe.
+C distractor: Wrong stage arithmetic.
+D distractor: Omits analog in total.
+
+Primary references:
+https://www.cs.cmu.edu/~15-821/assets/READINGS/PAPERS/bharadia2013.pdf section 3.1 figure 3 (prior visual access unavailable)
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

@@ -1,0 +1,36 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Under model.
+B distractor: Correct.
+C correct option: RTT can have other causes.
+D distractor: Correct.
+
+Beta. B
+A distractor: False.
+B correct option: Avoids undersupplying service opportunities.
+C distractor: Not implied.
+D distractor: False.
+
+Gamma. A
+A correct option: The experiment needs controlled backlog, not unlimited backlog.
+B distractor: False.
+C distractor: Not generally.
+D distractor: False.
+
+Delta. D
+A distractor: Adds baseline.
+B distractor: Base only.
+C distractor: Does not subtract baseline.
+D correct option: 1000−40=960.
+
+Epsilon. C
+A distractor: Uses whole second.
+B distractor: Factor ten.
+C correct option: 10e6×.96/8=1200000.
+D distractor: Bits not bytes.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/sprout.pdf section 4.1
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

@@ -1,0 +1,36 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Correct.
+B correct option: It can wait behind queued traffic.
+C distractor: Correct.
+D distractor: Conditional.
+
+Beta. A
+A correct option: Reduces coupling between load and feedback delay.
+B distractor: Not implied.
+C distractor: False.
+D distractor: False.
+
+Gamma. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: Capacity can vary even if feedback is fast.
+
+Delta. C
+A distractor: Omits base.
+B distractor: Ignores queues.
+C correct option: 20+1000+1000=2020.
+D distractor: Omits one queue.
+
+Epsilon. B
+A distractor: Inverse ratio.
+B correct option: 2020/20=101.
+C distractor: Excludes baseline in numerator.
+D distractor: No division.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/sprout.pdf section 4.1
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

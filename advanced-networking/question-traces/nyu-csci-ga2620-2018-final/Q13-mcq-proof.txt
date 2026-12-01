@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Encryption protects a channel, not all endpoint memory.
+B distractor: This is confidentiality.
+C distractor: Compatible with confidentiality.
+D distractor: Compatible with the channel model.
+
+Beta. D
+A distractor: Confidentiality does not imply integrity.
+B distractor: Peer validation is a separate mechanism.
+C distractor: Ordering is not cryptographic integrity.
+D correct option: A modification invalidates the authentication check under the security assumption.
+
+Gamma. C
+A distractor: Client authentication depends on handshake configuration.
+B distractor: Packet lengths and timing may remain visible.
+C correct option: This does not assert that all server software is safe.
+D distractor: Endpoint exposure is outside TLS.
+
+Delta. B
+A distractor: These are the rejected records.
+B correct option: 103 received minus 3 invalid equals 100.
+C distractor: Reception is not authentication.
+D distractor: The 100 count already excludes invalid records.
+
+Epsilon. A
+A correct option: The record fails authentication as a whole.
+B distractor: Bytes do not pass independently.
+C distractor: The changed record is rejected.
+D distractor: Payload size is not a record count.
+
+Primary references:
+https://www.rfc-editor.org/rfc/rfc5246
+https://www.rfc-editor.org/rfc/rfc8446
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

@@ -1,0 +1,50 @@
+Original question Q18; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=7
+Existing answer Q18.txt
+
+Nagle suppression can defer a small TCP segment when prior data is unacknowledged. TCP_NODELAY disables that suppression; congestion window, pacing and downstream queues still constrain transmission. The historical experiment used a TCP stream, so UDP changes the mechanism rather than merely removing delay.
+
+Alpha. Which conclusion is invalid after enabling TCP_NODELAY?
+A. Nagle suppression is disabled.
+B. A write can still be queued.
+C. Transport remains TCP.
+D. Every small write immediately appears on the wire.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q18-mcq-alpha.svg
+
+Beta. What creates the Nagle-related measurement distortion?
+A. UDP is identical to TCP except delay.
+B. Receiver certificates delay every packet.
+C. A small segment can be held while earlier data awaits acknowledgment.
+D. TCP_NODELAY disables all ACKs.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q18-mcq-beta.svg
+
+Gamma. Why does substituting UDP not isolate the same effect?
+A. UDP makes all queues empty.
+B. It removes TCP stream behavior as well as the Nagle mechanism.
+C. UDP guarantees delivery order.
+D. UDP has Nagle by definition.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q18-mcq-gamma.svg
+
+Delta. Source fixture: partial=true, packets_out=1, minshall=true, nonagle=0. tcp_nagle_check returns?
+A. true; suppress.
+B. false
+C. 1 byte
+D. EAGAIN
+Choice: ____
+Reason or calculation: ____
+Diagram: Q18-mcq-delta.svg
+
+Epsilon. Same fixture with NAGLE_OFF, no CORK. Nagle suppression result and guaranteed wire transmissions?
+A. true;0
+B. false;1 guaranteed
+C. true;1
+D. false; no guaranteed count.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q18-mcq-epsilon.svg
+

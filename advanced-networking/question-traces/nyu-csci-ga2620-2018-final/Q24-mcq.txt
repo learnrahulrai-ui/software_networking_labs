@@ -1,0 +1,50 @@
+Original question Q24; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=9
+Existing answer Q24.txt
+
+Self-interference is a radio's own transmit signal entering its receiver. Analog cancellation acts before digitization and can prevent ADC saturation. Digital cancellation estimates residual interference after conversion. ADC clipping discards information; a later subtraction cannot generally reconstruct clipped desired samples. dB attenuations subtract from power levels in dBm.
+
+Alpha. Which claim is impossible to guarantee after ADC clipping?
+A. Cancellation stages can be combined.
+B. Exact recovery of every original weak desired sample by residual subtraction alone.
+C. Analog suppression can reduce clipping risk.
+D. Digital processing can remove modeled residual.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q24-mcq-alpha.svg
+
+Beta. Why must substantial cancellation occur before ADC?
+A. The converter must receive a signal within its useful dynamic range.
+B. Digital arithmetic acts before ADC.
+C. Analog cancellation guarantees all interference vanishes.
+D. ADC resolution is infinite.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q24-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Pre-ADC attenuation affects dynamic range.
+B. Digital cancellation can model nonlinear residual.
+C. Desired signal level matters.
+D. A large total cancellation number proves the converter was never saturated.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q24-mcq-gamma.svg
+
+Delta. Toy transmit20dBm, analog attenuation60dB. Residual at ADC input?
+A. -60dBm
+B. -90dBm
+C. -40dBm.
+D. 80dBm
+Choice: ____
+Reason or calculation: ____
+Diagram: Q24-mcq-delta.svg
+
+Epsilon. Same fixture, digital residual suppression50dB. Final residual and total suppression?
+A. -40dBm;110dB
+B. -90dBm;110dB.
+C. -30dBm;50dB
+D. -90dBm;50dB
+Choice: ____
+Reason or calculation: ____
+Diagram: Q24-mcq-epsilon.svg
+

@@ -1,0 +1,50 @@
+Original question Q15; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=6
+Existing answer Q15.txt
+
+A patch closes a defect only in processes actually executing the corrected code. A bounds check must precede access, with framing and padding accounted for. Previously disclosed secrets cannot be made secret by repairing code; replacement and invalidation are separate recovery actions.
+
+Alpha. Which remediation is insufficient on its own?
+A. Restart into the corrected build.
+B. Invalidate exposed credentials where appropriate.
+C. Install a fixed library while the service keeps executing the old mapped library.
+D. Validate input before copying.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q15-mcq-alpha.svg
+
+Beta. What prevents the vulnerable copy?
+A. Allocate more unrelated process memory.
+B. Check framing and length against actual accessible input before reading.
+C. Check after copying.
+D. Encrypt the copied bytes.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q15-mcq-beta.svg
+
+Gamma. Which conclusion about historical secrets is invalid?
+A. A patched service proves all previously exposed keys remain secret.
+B. A corrected parser prevents this defect going forward.
+C. A key may need rotation.
+D. Sessions may need invalidation.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q15-mcq-gamma.svg
+
+Delta. Toy parser: validated available16B, requests20B and12B. How many requests pass the source bound?
+A. 2
+B. 0
+C. 8
+D. 1.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q15-mcq-delta.svg
+
+Epsilon. 10 service processes installed the corrected package; 7 restarted into it, 3 still map old code. Number with confirmed effective deployment?
+A. 3
+B. 0
+C. 7.
+D. 10
+Choice: ____
+Reason or calculation: ____
+Diagram: Q15-mcq-epsilon.svg
+

@@ -1,0 +1,50 @@
+Original question Q19; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=7
+Existing answer Q19.txt
+
+A capacity experiment needs backlog so available service opportunities are not missed. Queueing increases measured RTT. Under a constant service rate, extra queue delay multiplied by that rate estimates backlog. The historical Saturator experiment targeted a range of queue delay; this is not a recommendation to overload real public networks.
+
+Alpha. Which inference is invalid from a large measured RTT alone?
+A. Backlog can reduce missed service opportunities.
+B. Capacity and latency objectives differ.
+C. The link is proven fully utilized under every radio scheduling condition.
+D. Queueing can increase RTT.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q19-mcq-alpha.svg
+
+Beta. Why retain backlog in the capacity measurement model?
+A. Backlog guarantees no packet loss.
+B. Available service can immediately find data to send.
+C. Backlog increases the physical radio rate.
+D. Backlog removes propagation.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q19-mcq-beta.svg
+
+Gamma. Why impose an upper delay bound?
+A. Excessive queueing can induce dropping or throttling and distort measurement.
+B. The physical link is infinitely fast.
+C. An empty queue maximizes saturation.
+D. The bound eliminates every variable in radio service.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q19-mcq-gamma.svg
+
+Delta. Model: base RTT40ms; observed RTT1000ms. Excess delay?
+A. 1040ms
+B. 40ms
+C. 1000ms
+D. 960ms.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q19-mcq-delta.svg
+
+Epsilon. Constant10Mb/s service; queue delay0.96s. Estimated backlog in decimal bytes?
+A. 1250000B
+B. 120000B
+C. 1200000B.
+D. 9600000B
+Choice: ____
+Reason or calculation: ____
+Diagram: Q19-mcq-epsilon.svg
+

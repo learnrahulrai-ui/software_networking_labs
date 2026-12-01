@@ -1,0 +1,50 @@
+Original question Q16; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=6
+Existing answer Q16.txt
+
+An application memory region can contain unrelated credentials, requests and private keys. Authorization to receive a message does not authorize access to adjacent memory. A bounds defect can expose such information but does not prove that a specific secret was present.
+
+Alpha. Which statement cannot be inferred from a memory disclosure defect alone?
+A. Exposed credentials may require replacement.
+B. Every server private key was disclosed.
+C. Process memory can contain sensitive information.
+D. Unrelated requests can occupy process memory.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q16-mcq-alpha.svg
+
+Beta. What separates legitimate response data from unrelated bytes?
+A. The validated source region and the response's authorization.
+B. Whether bytes look random.
+C. Whether a client used TLS.
+D. Whether the process has enough RAM.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q16-mcq-beta.svg
+
+Gamma. Why is a secret encrypted into an unauthorized response still disclosed?
+A. The encryption automatically redacts secrets.
+B. The client cannot decrypt its own records.
+C. A checksum removes adjacent data.
+D. The unauthorized recipient can decrypt its own session.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q16-mcq-gamma.svg
+
+Delta. Toy response input region16B, authorized copy12B. How many validated source bytes remain unused?
+A. 16B
+B. 28B
+C. 4B.
+D. 12B
+Choice: ____
+Reason or calculation: ____
+Diagram: Q16-mcq-delta.svg
+
+Epsilon. Toy region contains 16 authorized bytes; 8 adjacent bytes are explicitly outside authorization. Maximum permitted copy under the stated source invariant?
+A. 0B
+B. 16B.
+C. 24B
+D. 8B
+Choice: ____
+Reason or calculation: ____
+Diagram: Q16-mcq-epsilon.svg
+

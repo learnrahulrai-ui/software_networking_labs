@@ -1,0 +1,50 @@
+Original question Q17; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=6
+Existing answer Q17.txt
+
+The historical obfs2 default handshake allowed a passive observer to reconstruct obfuscation keys from public information. Anonymous Diffie–Hellman in obfs3 changed that passive threat model: private ephemeral contributions are needed to derive the shared secret under its assumptions. Anonymous exchange does not authenticate the peer. These protocols are historical, not present-day deployment recommendations.
+
+Alpha. Which property does anonymous key agreement not establish?
+A. Authenticated peer identity.
+B. The endpoints can agree on a secret.
+C. A passive observer sees public messages.
+D. Private contributions need not be transmitted.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q17-mcq-alpha.svg
+
+Beta. Why is the public transcript insufficient for the improved passive model?
+A. Public messages cease to exist.
+B. The protocol guarantees no traffic analysis.
+C. The network hides all addresses.
+D. The shared secret depends on a private contribution under the assumed hard problem.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q17-mcq-beta.svg
+
+Gamma. Which claim overstates the historical change?
+A. Anonymous exchange lacks identity proof.
+B. Security depends on cryptographic assumptions.
+C. Resistance to passive key reconstruction proves resistance to every active attack.
+D. Passive and active observers differ.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q17-mcq-gamma.svg
+
+Delta. Abstract experiment: 2 endpoints each retain one private contribution; observer receives only 2 public values. Private contributions held by endpoints in total?
+A. 1
+B. 2.
+C. 4
+D. 0
+Choice: ____
+Reason or calculation: ____
+Diagram: Q17-mcq-delta.svg
+
+Epsilon. Of 3 claims—shared secret, authenticated identity, hidden timing—only shared secret is established by the stipulated anonymous exchange. Number not established?
+A. 2.
+B. 0
+C. 1
+D. 3
+Choice: ____
+Reason or calculation: ____
+Diagram: Q17-mcq-epsilon.svg
+

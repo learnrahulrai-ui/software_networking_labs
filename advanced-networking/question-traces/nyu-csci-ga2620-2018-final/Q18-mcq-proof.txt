@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Socket option's role.
+B distractor: Other constraints.
+C distractor: Socket semantics unchanged.
+D correct option: Congestion, pacing and queueing constraints remain.
+
+Beta. C
+A distractor: Different transport semantics.
+B distractor: Not the mechanism.
+C correct option: The timing sample includes sender-side coalescing delay.
+D distractor: False.
+
+Gamma. B
+A distractor: False.
+B correct option: The experiment changes the transport.
+C distractor: False.
+D distractor: False.
+
+Delta. A
+A correct option: The partial segment and outstanding-data condition hold under the stipulated state.
+B distractor: Would permit at this gate.
+C distractor: Return is a Boolean.
+D distractor: Not this helper's return contract.
+
+Epsilon. D
+A distractor: NODELAY disables this suppression.
+B distractor: Overstates gate result.
+C distractor: Contradictory.
+D correct option: This gate opens but other transmission gates remain.
+
+Primary references:
+https://www.cl.cam.ac.uk/users/sjm217/papers/oakland05torta.pdf
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_output.c#L1996-L2002
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp.c#L3835-L3837
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

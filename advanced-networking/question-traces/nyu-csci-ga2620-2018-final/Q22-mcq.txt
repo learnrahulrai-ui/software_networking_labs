@@ -1,0 +1,50 @@
+Original question Q22; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=8
+Existing answer Q22.txt
+
+A channel matrix maps transmit antenna signals to receiver samples. Point-to-point MIMO can jointly equalize samples at a common receiver. Multi-user downlink receivers are separate; transmitter-side precoding can arrange desired samples under a known invertible channel model. Neither assumption guarantees performance under noise or power limits.
+
+Alpha. Which operation is unavailable to isolated receivers without additional cooperation?
+A. Decode its own received signal.
+B. Receive a precoded transmission.
+C. Estimate its own channel under suitable training.
+D. Jointly invert a matrix using all receivers' simultaneous samples.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q22-mcq-alpha.svg
+
+Beta. What lets transmitter precoding cancel inter-user interference in the ideal model?
+A. Receivers exchange their payloads automatically.
+B. The matrix is ignored.
+C. The known channel matrix maps a chosen transmit vector to desired samples.
+D. Every antenna sends the same waveform.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q22-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A singular channel may prevent independent outputs.
+B. An algebraic inverse proves every real channel can carry the desired streams at acceptable power.
+C. An invertible ideal matrix has a unique solution.
+D. Separate receiver samples constrain design.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q22-mcq-gamma.svg
+
+Delta. H=[[1,2],[3,4]], transmit(1,2). Receive vector?
+A. (5,11).
+B. (3,7)
+C. (5,10)
+D. (7,10)
+Choice: ____
+Reason or calculation: ____
+Diagram: Q22-mcq-delta.svg
+
+Epsilon. Same H, desired samples(10,20). Solve transmit vector.
+A. (10,20)
+B. (5,0)
+C. (1,2)
+D. (0,5).
+Choice: ____
+Reason or calculation: ____
+Diagram: Q22-mcq-epsilon.svg
+

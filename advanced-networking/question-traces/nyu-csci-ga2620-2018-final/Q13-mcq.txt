@@ -1,0 +1,50 @@
+Original question Q13; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=5
+Existing answer Q13.txt
+
+TLS separates confidentiality, integrity and peer authentication. Encryption hides plaintext under its cryptographic assumptions. Record authentication detects unauthorized changes. Certificate validation binds a peer identity to a key. None of these proves an endpoint is uncompromised.
+
+Alpha. Which claim cannot follow from record confidentiality?
+A. The remote endpoint is uncompromised.
+B. An observer lacks plaintext under the assumed cipher.
+C. Record content is encrypted.
+D. Keys are required to decrypt.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q13-mcq-alpha.svg
+
+Beta. What prevents an altered authenticated record from being accepted?
+A. Encryption alone.
+B. Certificate expiry checking for every byte.
+C. TCP sequencing.
+D. Verification of its authentication value before acceptance.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q13-mcq-beta.svg
+
+Gamma. A valid server certificate proves what, within a correctly validated handshake?
+A. Client identity is necessarily authenticated.
+B. Traffic metadata is hidden.
+C. The authenticated server identity is bound to the handshake key.
+D. All endpoint memory is confidential.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q13-mcq-gamma.svg
+
+Delta. A fixture contains 100 valid authenticated records and 3 invalid records. How many can pass the stipulated record authentication check?
+A. 3
+B. 100.
+C. 103
+D. 97
+Choice: ____
+Reason or calculation: ____
+Diagram: Q13-mcq-delta.svg
+
+Epsilon. A verified record has 100 payload bytes. One byte is changed without updating authentication. Under the ideal authentication assumption, how many changed records may pass?
+A. 0.
+B. 99
+C. 1
+D. 100
+Choice: ____
+Reason or calculation: ____
+Diagram: Q13-mcq-epsilon.svg
+

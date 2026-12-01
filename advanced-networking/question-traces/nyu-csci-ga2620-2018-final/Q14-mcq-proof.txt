@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: A positive claim can exceed available bytes.
+B distractor: Encryption does not establish bounds.
+C distractor: Destination capacity does not establish source capacity.
+D correct option: Every accessed byte must be within the validated extent.
+
+Beta. C
+A distractor: Unrelated to the copy.
+B distractor: Unrelated to parser bounds.
+C correct option: The copy trusted information not established by the record extent.
+D distractor: Not the source-memory boundary defect.
+
+Gamma. B
+A distractor: The NIC does not enforce application object bounds.
+B correct option: Transport protection does not enforce application memory selection.
+C distractor: False layer assumption.
+D distractor: Authentication is not input validity.
+
+Delta. A
+A correct option: 20−16=4.
+B distractor: The request is larger than availability.
+C distractor: This is available size.
+D distractor: This is claimed size.
+
+Epsilon. D
+A distractor: Ignores destination bound.
+B distractor: 12 exceeds8.
+C distractor: Source has16 bytes, not8.
+D correct option: Both source and destination bounds must hold;12−8=4.
+
+Primary references:
+https://www.cve.org/CVERecord?id=CVE-2014-0160
+https://faculty.cc.gatech.edu/~mbailey/publications/imc14-heartbleed.pdf
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

@@ -1,0 +1,36 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Risk response.
+B correct option: The contents of the actual exposed memory are unknown.
+C distractor: Possible.
+D distractor: Possible.
+
+Beta. A
+A correct option: The boundary determines what can be selected.
+B distractor: Appearance is not authorization.
+C distractor: Channel protection is not memory authorization.
+D distractor: Capacity is not authorization.
+
+Gamma. D
+A distractor: No such guarantee.
+B distractor: Contradicts session operation.
+C distractor: Checksums do not select authorized data.
+D correct option: TLS does not prevent the sending endpoint from selecting wrong bytes.
+
+Delta. C
+A distractor: Whole region.
+B distractor: Incorrect addition.
+C correct option: 16−12=4.
+D distractor: Copied bytes.
+
+Epsilon. B
+A distractor: The16 authorized bytes may be copied.
+B correct option: Adjacent storage does not extend the authorized region.
+C distractor: Physical adjacency is not permission.
+D distractor: Unauthorized region length.
+
+Primary references:
+https://faculty.cc.gatech.edu/~mbailey/publications/imc14-heartbleed.pdf
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Loads the corrected code.
+B distractor: Addresses historical exposure.
+C correct option: The vulnerable code remains live until deployment takes effect.
+D distractor: Addresses the code defect.
+
+Beta. B
+A distractor: Does not establish authorization.
+B correct option: The invariant must hold before the operation.
+C distractor: Disclosure can already occur.
+D distractor: Does not establish bounds.
+
+Gamma. A
+A correct option: A patch does not reverse past disclosure.
+B distractor: Subject to effective deployment.
+C distractor: Recovery can require it.
+D distractor: Previously exposed state can persist.
+
+Delta. D
+A distractor: First exceeds bound.
+B distractor: Second fits source bound.
+C distractor: This is not a count of requests.
+D correct option: 20>16 rejects;12≤16 passes. Actual protocol checks are additional.
+
+Epsilon. C
+A distractor: These remain old.
+B distractor: Seven are confirmed.
+C correct option: Only the restarted processes are stipulated to execute fixed code.
+D distractor: Installation alone insufficient.
+
+Primary references:
+https://www.cve.org/CVERecord?id=CVE-2014-0160
+https://faculty.cc.gatech.edu/~mbailey/publications/imc14-heartbleed.pdf
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

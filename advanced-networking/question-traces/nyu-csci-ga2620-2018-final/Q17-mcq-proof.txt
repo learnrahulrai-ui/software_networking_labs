@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: No identity credential binds the peer.
+B distractor: Key-agreement goal.
+C distractor: Threat model.
+D distractor: Mechanism.
+
+Beta. D
+A distractor: They remain observable.
+B distractor: Not implied.
+C distractor: Not a key-agreement property.
+D correct option: The observer lacks that secret input.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: Active authentication and probing are separate threats.
+D distractor: Correct.
+
+Delta. B
+A distractor: Omits an endpoint.
+B correct option: Each retains one; public values are separate.
+C distractor: Counts public values too.
+D distractor: Private inputs are stipulated.
+
+Epsilon. A
+A correct option: Identity and timing remain outside the premise.
+B distractor: Overstates exchange.
+C distractor: Omits one property.
+D distractor: Shared secret established.
+
+Primary references:
+https://research.torproject.org/techreports/dos-censorship-report1-2018-11-19.pdf
+https://doi.org/10.1145/2815675.2815690 (prior access failed; paper not fully verified)
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

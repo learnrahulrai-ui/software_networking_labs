@@ -1,0 +1,36 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Correct.
+B distractor: Conditional.
+C correct option: Their vector sum changes as phase changes.
+D distractor: Correct.
+
+Beta. B
+A distractor: Not implied.
+B correct option: Previously computed coefficients no longer match the channel phase.
+C distractor: Irrelevant.
+D distractor: Not phase.
+
+Gamma. A
+A correct option: Timing and carrier phase are separate constraints.
+B distractor: Mechanism.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Adds magnitudes instead of vectors.
+B distractor: Omits component.
+C distractor: Quarter-turn fixture.
+D correct option: 1−1=0.
+
+Epsilon. C
+A distractor: Magnitude not arithmetic sum.
+B distractor: Ignores quadrature.
+C correct option: sqrt(1²+(-1)²)=sqrt(2).
+D distractor: No longer opposite.
+
+Primary references:
+https://people.csail.mit.edu/rahul/papers/megamimo-sigcomm2012.pdf introduction and figure 1
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

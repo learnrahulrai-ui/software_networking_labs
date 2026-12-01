@@ -1,0 +1,50 @@
+Original question Q21; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=8
+Existing answer Q21.txt
+
+C-RNTI is a temporary cell-scoped radio identifier, not a permanent subscriber identity. Reassignment can break continuity across logs. Historical LTEye research modeled association using similarity scores and maximum-weight bipartite matching with unmatched possibilities. A score is not identity proof; examples below use fictional records only.
+
+Alpha. Which conclusion about C-RNTI is invalid?
+A. The identifier permanently names the same subscriber across cells and sessions.
+B. It participates in radio scheduling.
+C. It can change.
+D. Identical labels alone do not establish continuity.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q21-mcq-alpha.svg
+
+Beta. Why consider a global matching objective?
+A. Similarity scores are always definitive identities.
+B. Every old entry has a guaranteed successor.
+C. Labels can never be reused.
+D. Choosing the best available pair locally can consume a candidate needed by another pair.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q21-mcq-beta.svg
+
+Gamma. Which claim overstates a maximum-score result?
+A. Unmatched records may be permitted.
+B. Ambiguity can remain.
+C. It proves the real-world identity of every matched record.
+D. It can outperform greedy selection.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q21-mcq-gamma.svg
+
+Delta. Fictional score matrix rows A,B columns X,Y: [[9,8],[7,1]]. Greedy A→X then B→Y total?
+A. 9
+B. 10.
+C. 16
+D. 15
+Choice: ____
+Reason or calculation: ____
+Diagram: Q21-mcq-delta.svg
+
+Epsilon. Same matrix; best complete one-to-one assignment?
+A. A→Y,B→X;15.
+B. A→X,B→Y;10
+C. A→X,B→X;16
+D. A→Y,B→Y;9
+Choice: ____
+Reason or calculation: ____
+Diagram: Q21-mcq-epsilon.svg
+

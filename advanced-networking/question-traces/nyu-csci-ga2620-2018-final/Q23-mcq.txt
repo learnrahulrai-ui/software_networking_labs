@@ -1,0 +1,50 @@
+Original question Q23; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=9
+Existing answer Q23.txt
+
+Coherent beamforming depends on controlled relative phase. Independent radio oscillators can have different carrier frequencies, causing relative phase to drift. A single AP may share a coherent reference; distributed APs need phase synchronization or compensation as well as channel estimation. Cancellation requires the actual received components to oppose each other.
+
+Alpha. Which claim violates coherent cancellation?
+A. Independent oscillators can drift.
+B. Compensation can restore relative alignment.
+C. Opposing signals remain perfectly canceling despite arbitrary relative phase drift.
+D. Aligned opposing components can cancel.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q23-mcq-alpha.svg
+
+Beta. What directly causes a distributed precoder to become stale?
+A. A larger queue necessarily changes oscillator phase.
+B. Relative carrier phase changes after the channel estimate.
+C. The antenna names differ.
+D. Packet identifiers change.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q23-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Synchronized packet start times alone guarantee coherent carrier phase.
+B. Relative phase can be corrected.
+C. Channel estimation also matters.
+D. Single and distributed AP architectures differ.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q23-mcq-gamma.svg
+
+Delta. Ideal interference components +1 and -1. Sum magnitude?
+A. 2
+B. 1
+C. sqrt(2)
+D. 0.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q23-mcq-delta.svg
+
+Epsilon. Second component becomes -j. Magnitude of 1-j?
+A. 2
+B. 1
+C. sqrt(2).
+D. 0
+Choice: ____
+Reason or calculation: ____
+Diagram: Q23-mcq-epsilon.svg
+
