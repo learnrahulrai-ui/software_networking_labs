@@ -1,0 +1,43 @@
+Open after attempting the worksheet.
+
+Alpha. B
+A invalid: Integrity policy.
+B valid: Neighbor state maps a local next-hop address to link-layer identity, not domain names.
+C invalid: Its scope.
+D invalid: Its scope.
+
+Beta. A
+A valid: Reuse propagates the stored error until a corrective condition.
+B invalid: Insufficient.
+C invalid: Unrelated.
+D invalid: Not necessary.
+
+Gamma. D
+A invalid: DNS scope.
+B invalid: Link scope.
+C invalid: Prevents propagation.
+D valid: DNS record authentication and link-layer mapping validation protect different relationships.
+
+Delta. C
+A invalid: Confuses update attempt and lookup result.
+B invalid: Invents a successful wrong lookup.
+C valid: Rejected state never enters cache.
+D invalid: Assumes acceptance.
+
+Epsilon. B
+A invalid: Assumes rejection not given.
+B valid: 10 one-second intervals×5=50 under fixture.
+C invalid: Single interval.
+D invalid: Doubles duration/rate.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3
+https://www.rfc-editor.org/rfc/rfc2308.html#section-5
+https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L127-L132
+https://www.rfc-editor.org/rfc/rfc4033.html
+https://www.rfc-editor.org/rfc/rfc826.html
+
+Historical evidence / limits:
+Defensive only. Historical DNS cache failure class in RFC2308 is not itself poisoning. No two exact security defects independently researched here; no attack procedure.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

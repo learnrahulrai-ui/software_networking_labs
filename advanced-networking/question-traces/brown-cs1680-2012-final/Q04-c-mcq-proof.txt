@@ -1,0 +1,42 @@
+Open after attempting the worksheet.
+
+Alpha. C
+A invalid: Address freshness.
+B invalid: Permitted while valid.
+C valid: The alias and address have distinct lifetime metadata.
+D invalid: Independent TTL.
+
+Beta. B
+A invalid: Unrelated scope.
+B valid: Ordinary caching cannot keep serving it as fresh beyond expiry.
+C invalid: Delays refresh.
+D invalid: Unnecessary.
+
+Gamma. A
+A valid: Expiry belongs to each record independently.
+B invalid: Independent freshness.
+C invalid: Expired record.
+D invalid: Separate transport state.
+
+Delta. D
+A invalid: Aliases remain valid.
+B invalid: Address expired.
+C invalid: Ignores independent timers.
+D valid: Subtract elapsed4 from each; address3-4<0.
+
+Epsilon. C
+A invalid: Misses initial or last fetch.
+B invalid: Treats address as long-lived.
+C valid: Fetch at0,3,6,9.
+D invalid: Ignores hits.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3
+https://www.rfc-editor.org/rfc/rfc2308.html#section-5
+https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L127-L132
+https://www.rfc-editor.org/rfc/rfc1035.html#section-3.2.1
+
+Historical evidence / limits:
+Exam gives TTLs, not CDN implementation internals. No exact bug pair established.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

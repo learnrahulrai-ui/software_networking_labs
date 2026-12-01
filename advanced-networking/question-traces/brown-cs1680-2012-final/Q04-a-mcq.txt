@@ -1,0 +1,51 @@
+Original question: Q04-a; PDF page 6.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=6
+Existing proof: Q04-a.txt
+
+A cache stores a prior answer for later reuse. A DNS record has a time-to-live limiting freshness. Repeated queries for the same valid record can be answered without another upstream exchange. Different hostnames may reuse the same authority referral. Cache effectiveness depends on repeated demand before expiry.
+
+Alpha. Which lookup transition violates freshness under the stated ordinary cache policy?
+A. Use an expired record as fresh without revalidation or an explicit stale-serving policy.
+B. Reuse a valid matching record.
+C. Reuse a valid delegation for a different child.
+D. Fetch after expiry.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-a-mcq-alpha.svg
+
+Beta. What directly reduces upstream query count?
+A. An unrelated longer packet header.
+B. A fast processor alone.
+C. A bigger DNS label.
+D. Repeated demand served by applicable unexpired cache entries.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-a-mcq-beta.svg
+
+Gamma. Which claim is invalid?
+A. Authority referrals can be shared.
+B. Expiry can force a refresh.
+C. Different queried hostnames never benefit from the same cached record.
+D. Final address records can differ.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-a-mcq-gamma.svg
+
+Delta. 100 identical queries within one valid TTL, empty initial cache, serial resolution. Count upstream and hits?
+A. 99,1
+B. 1 upstream,99 hits.
+C. 100,0
+D. 0,100
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-a-mcq-delta.svg
+
+Epsilon. 10 distinct hosts, each needs 3 shared referrals and final query. Valid referrals retained. Exchanges?
+A. 13.
+B. 40
+C. 10
+D. 4
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-a-mcq-epsilon.svg
+

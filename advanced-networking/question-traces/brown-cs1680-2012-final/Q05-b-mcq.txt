@@ -1,0 +1,51 @@
+Original question: Q05-b; PDF page 8.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=8
+Existing proof: Q05-b.txt
+
+Modulo hashing selects the remainder after dividing a hash by server count. Changing the divisor can change ownership even when old servers remain. A consistent ring selects a successor independent of the number used as a divisor. Expected migration requires a hash distribution and, for byte traffic, object-size assumptions.
+
+Alpha. Which condition characterizes unchanged modulo ownership after expansion?
+A. The hash itself is unchanged.
+B. The server list contains old servers.
+C. The key size stays unchanged.
+D. The old and new remainders agree for that hash.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q05-b-mcq-alpha.svg
+
+Beta. What causes consistent hashing to reduce movement relative to naive modulo expansion?
+A. Old cache objects become smaller.
+B. Every existing server changes its hash position.
+C. New ownership is limited to intervals acquired by the added server.
+D. The network transmits objects faster.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q05-b-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Unequal sizes require separate byte accounting.
+B. A smaller number of moved objects always implies fewer moved bytes for arbitrary object sizes.
+C. Equal sizes make count proportional to bytes.
+D. Uniform distribution supports an expected share.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q05-b-mcq-gamma.svg
+
+Delta. For hashes0..419, old modulo20,new modulo21; how many stay?
+A. 20.
+B. 400
+C. 21
+D. 0
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q05-b-mcq-delta.svg
+
+Epsilon. 8400 objects uniformly spread over complete periods, each4096B. Naive modulo20→21 versus ideal consistent insertion expected moved bytes?
+A. 1638400 vs32768000
+B. 34406400 vs0
+C. 8000 vs400 B
+D. 32768000 B versus1638400 B.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q05-b-mcq-epsilon.svg
+

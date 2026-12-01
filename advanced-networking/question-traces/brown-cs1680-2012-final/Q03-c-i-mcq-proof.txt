@@ -1,0 +1,41 @@
+Open after attempting the worksheet.
+
+Alpha. A
+A valid: Host absence and authority existence are independent facts.
+B invalid: Valid delegation remains.
+C invalid: Negative cache scope.
+D invalid: The new name requires its own answer.
+
+Beta. D
+A invalid: Similarity does not establish authority.
+B invalid: Absence alone does not identify server.
+C invalid: Connection reuse does not imply cache contents.
+D valid: The resolver already knows where to continue; root referral work is unnecessary.
+
+Gamma. C
+A invalid: Freshness permits reuse.
+B invalid: Negative caching.
+C valid: Negative scope does not include a distinct sibling solely because they share a parent.
+D invalid: Separate tree nodes.
+
+Delta. B
+A invalid: Ignores cache.
+B valid: Directly query mitsukoshi.co.jp authority for www.
+C invalid: No www answer cached.
+D invalid: Confuses stored referrals with queries.
+
+Epsilon. A
+A valid: Ask co.jp for mitsukoshi.co.jp referral, then its authority.
+B invalid: Missing deepest delegation.
+C invalid: Repeats cached earlier referral.
+D invalid: Treats all as expired.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3
+https://www.rfc-editor.org/rfc/rfc2308.html#section-5
+https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L127-L132
+
+Historical evidence / limits:
+RFC2308 section2.1.1 documents name-error responses incorrectly processed as referrals by older resolvers. It distinguishes negative answers from delegations. No second exact upstream defect independently checked in this pass.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

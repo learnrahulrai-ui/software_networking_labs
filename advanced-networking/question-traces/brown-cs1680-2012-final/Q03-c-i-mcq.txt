@@ -1,0 +1,51 @@
+Original question: Q03-c-i; PDF page 5.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=5
+Existing proof: Q03-c-i.txt
+
+A delegation is information identifying the authority for a child zone. A cached delegation may be reused before expiry. An authoritative negative host answer concerns that name, not every sibling. A positive referral learned on the way to a missing host can remain useful.
+
+Alpha. Which cache transition violates the scope of a negative host answer?
+A. Erase a valid parent delegation solely because a child host is absent.
+B. Retain an unexpired referral.
+C. Store the negative answer for its applicable name.
+D. Query the authority for a different sibling.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-c-i-mcq-alpha.svg
+
+Beta. What directly allows the later sibling query to skip the root?
+A. The spelling resembles the failed name.
+B. The old host was missing.
+C. The local TCP connection remains open.
+D. An applicable unexpired cached delegation with reachable authority information.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-c-i-mcq-beta.svg
+
+Gamma. Which inference from a cached missing host is invalid?
+A. A valid referral can be reused.
+B. The missing name may be cached.
+C. Every sibling host must also be absent.
+D. The parent can still exist.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-c-i-mcq-gamma.svg
+
+Delta. After ww.mitsukoshi.co.jp lookup, all 3 delegations cached, www not cached. Upstream count?
+A. 4
+B. 1.
+C. 0
+D. 3
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-c-i-mcq-delta.svg
+
+Epsilon. Only the deepest referral expires; jp and co.jp still valid. Upstream count for www?
+A. 2.
+B. 1
+C. 3
+D. 4
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-c-i-mcq-epsilon.svg
+

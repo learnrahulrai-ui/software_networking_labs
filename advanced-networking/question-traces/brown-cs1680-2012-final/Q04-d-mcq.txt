@@ -1,0 +1,51 @@
+Original question: Q04-d; PDF page 7.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=7
+Existing proof: Q04-d.txt
+
+A name cache associates a DNS name with an answer such as an IP address. A neighbor cache associates a next-hop IP with a link-layer address. Integrity means accepting correct authorized state. A wrong cached mapping can influence later requests until rejected, corrected or expired. DNS authentication and local link validation have different scopes.
+
+Alpha. Which association contradicts correct neighbor-cache semantics?
+A. A rejected invalid update leaves trusted mapping intact.
+B. A neighbor-cache entry is treated as authoritative proof of a remote DNS name.
+C. DNS answer maps a name to address.
+D. Neighbor entry maps a next hop to link address.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-d-mcq-alpha.svg
+
+Beta. What causes a bad cached mapping to affect later requests?
+A. The cache accepts incorrect state and later requests reuse it.
+B. The cache merely exists.
+C. The packet has a long payload.
+D. Every subsequent network path is identical.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-d-mcq-beta.svg
+
+Gamma. Which conclusion is invalid?
+A. Validate DNS data where supported.
+B. Validate local neighbor policy separately.
+C. Reject incorrect cache updates.
+D. Successful DNS authentication automatically authenticates every local neighbor mapping.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-d-mcq-gamma.svg
+
+Delta. Synthetic cache expected192.0.2.10; rejected wrong mapping192.0.2.99. Twenty later lookups reuse trusted record. How many directed to wrong mapping by this update?
+A. 1
+B. 19
+C. 0.
+D. 20
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-d-mcq-delta.svg
+
+Epsilon. Synthetic wrong cache entry valid10s;5 lookup/s for times0..9 inclusive, no correction. Number affected?
+A. 0
+B. 50.
+C. 5
+D. 100
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-d-mcq-epsilon.svg
+

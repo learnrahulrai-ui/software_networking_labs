@@ -1,0 +1,41 @@
+Open after attempting the worksheet.
+
+Alpha. D
+A invalid: Applicable response.
+B invalid: Initial state.
+C invalid: Expected.
+D valid: No positive referral for a different branch was supplied.
+
+Beta. C
+A invalid: Scope leak.
+B invalid: Not a cause.
+C valid: The resolver must obtain those missing referrals to reach authority.
+D invalid: Not established.
+
+Gamma. B
+A invalid: Initial state matters.
+B valid: Distinct suffixes have separate meaning and cache scope.
+C invalid: Negative reuse.
+D invalid: Hierarchy.
+
+Delta. A
+A valid: Root, jp, co.jp, final authority.
+B invalid: Only possible with deepest authority cached.
+C invalid: No correct answer cached.
+D invalid: Missing final lookup or referral.
+
+Epsilon. D
+A invalid: Fails to use jp cache.
+B invalid: Invents co.jp cache.
+C invalid: Invents deepest cache.
+D valid: Query jp, co.jp, final authority. This differs from exam reset premise.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3
+https://www.rfc-editor.org/rfc/rfc2308.html#section-5
+https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L127-L132
+
+Historical evidence / limits:
+RFC2308 section2.1.1 documents name-error responses incorrectly processed as referrals by older resolvers. It distinguishes negative answers from delegations. No second exact upstream defect independently checked in this pass.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

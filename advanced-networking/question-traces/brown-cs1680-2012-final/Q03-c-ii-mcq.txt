@@ -1,0 +1,51 @@
+Original question: Q03-c-ii; PDF page 5.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=5
+Existing proof: Q03-c-ii.txt
+
+DNS labels identify branches of a hierarchy. The root can answer that a suffix is absent. That response does not supply a positive referral for a different suffix. The exam resets caches between query pairs; therefore only records learned during the current pair can save later work.
+
+Alpha. Which cache state cannot follow solely from a root name error for an unrelated suffix?
+A. A negative record for the failed suffix.
+B. Root knowledge remains.
+C. No new valid child authority for the correct branch.
+D. A fresh positive referral for the correct suffix is established.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-c-ii-mcq-alpha.svg
+
+Beta. What causes the correct lookup to require the hierarchy again?
+A. Every negative answer flushes all caches.
+B. The DNS packet format changes.
+C. The failed lookup never discovered the valid branch's delegations.
+D. The correct host is always absent.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-c-ii-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Cache resets affect lookup count.
+B. A negative cache hit for a different suffix is enough to answer the correct host.
+C. A prior error can reduce repeated wrong queries.
+D. The correct suffix needs its own authority information.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-c-ii-mcq-gamma.svg
+
+Delta. Wrong suffix jap answered at root; next www.mitsukoshi.co.jp, all valid delegations absent. Upstream exchanges?
+A. 4.
+B. 1
+C. 0
+D. 3
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-c-ii-mcq-delta.svg
+
+Epsilon. Correct jp delegation was independently cached before the valid query; other referrals absent. How many upstream exchanges?
+A. 4
+B. 2
+C. 1
+D. 3.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-c-ii-mcq-epsilon.svg
+

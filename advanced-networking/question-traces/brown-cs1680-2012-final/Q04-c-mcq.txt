@@ -1,0 +1,51 @@
+Original question: Q04-c; PDF page 6.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=6
+Existing proof: Q04-c.txt
+
+A CNAME record names an alias target; an A record gives an IPv4 address. Different records have independent TTLs. A stable naming relationship can be cached longer than a frequently changing service address. A shorter address TTL creates more refresh opportunities but does not guarantee every client reconnects instantly.
+
+Alpha. Which cache behavior violates independent record expiry?
+A. Refresh an expired address.
+B. Keep a stable alias relationship.
+C. Keep an expired address fresh solely because its alias record remains valid.
+D. Retain a fresh alias.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-c-mcq-alpha.svg
+
+Beta. What directly allows rapid CDN address changes to become discoverable?
+A. Increasing IP forwarding TTL.
+B. Short address TTL permits earlier re-resolution of the address.
+C. A longer address TTL.
+D. Deleting every stable alias.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-c-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. An expired A record necessarily invalidates every CNAME in its chain.
+B. Fresh aliases may remain reusable.
+C. Address must be refreshed under normal cache rules.
+D. Existing connections can continue after DNS expiry.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-c-mcq-gamma.svg
+
+Delta. Exam alias TTLs3552s,5610s; address TTL3s. After4s, what remains fresh?
+A. All expired
+B. All valid
+C. Aliases expire with address
+D. Aliases with3548s and5606s; address expired.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-c-mcq-delta.svg
+
+Epsilon. 12 queries at t=0..11s, address TTL3s, instant refresh, no eviction. How many address fetches?
+A. 3
+B. 1
+C. 4.
+D. 12
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-c-mcq-epsilon.svg
+

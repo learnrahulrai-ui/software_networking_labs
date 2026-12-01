@@ -1,0 +1,41 @@
+Open after attempting the worksheet.
+
+Alpha. A
+A valid: The TTL limits ordinary reuse.
+B invalid: Cache hit.
+C invalid: Shared authority.
+D invalid: Refresh.
+
+Beta. D
+A invalid: No cache effect.
+B invalid: Does not eliminate upstream need.
+C invalid: No repetition implied.
+D valid: A hit replaces an otherwise necessary exchange.
+
+Gamma. C
+A invalid: Zone hierarchy.
+B invalid: Freshness.
+C valid: They can share cached delegation information.
+D invalid: Host-specific mapping.
+
+Delta. B
+A invalid: Reverses hits and misses.
+B valid: Initial miss obtains record; remaining99 reuse.
+C invalid: No cache use.
+D invalid: Invents initial record.
+
+Epsilon. A
+A valid: First obtains3 referrals; each host requires1 final query ->3+10=13.
+B invalid: No shared reuse.
+C invalid: Omits initial referrals.
+D invalid: Assumes final records identical.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3
+https://www.rfc-editor.org/rfc/rfc2308.html#section-5
+https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L127-L132
+
+Historical evidence / limits:
+RFC2308 section2.1.1 documents name-error responses incorrectly processed as referrals by older resolvers. It distinguishes negative answers from delegations. No second exact upstream defect independently checked in this pass.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

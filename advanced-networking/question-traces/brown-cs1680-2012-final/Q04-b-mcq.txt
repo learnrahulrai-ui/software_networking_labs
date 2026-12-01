@@ -1,0 +1,51 @@
+Original question: Q04-b; PDF page 6.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=6
+Existing proof: Q04-b.txt
+
+IPv4 time-to-live is a header field reduced by forwarding; it bounds forwarding lifetime. A router rejects a packet with exhausted hop allowance. Changing an IPv4 header field requires its checksum to remain consistent. DNS time-to-live is elapsed cache freshness time, independent of packet hop count.
+
+Alpha. Which state violates the selected IPv4 forwarding path?
+A. A packet with sufficient allowance is decremented.
+B. An expired packet is dropped.
+C. Header checksum changes after TTL mutation.
+D. A packet with exhausted forwarding TTL proceeds through the ordinary forwarding hook.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-b-mcq-alpha.svg
+
+Beta. What directly necessitates IPv4 checksum adjustment when TTL changes?
+A. The router sends a new TCP acknowledgment.
+B. The destination address must change.
+C. The checksum covers the header field that was modified.
+D. DNS TTL also exists.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-b-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. The fields have different scopes.
+B. A cached DNS record loses its freshness allowance whenever a router forwards a data packet.
+C. DNS TTL can expire without any forwarding.
+D. An IP packet TTL can decrease at a router.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-b-mcq-gamma.svg
+
+Delta. IPv4 header TTL2, protocol6, checksum0xcc84; valid forwarding checks pass. After decrement, what TTL and checksum on wire?
+A. TTL1, checksum0xcd84.
+B. TTL1,0xcc84
+C. TTL0,0xcd84
+D. TTL1,0xcb84
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-b-mcq-delta.svg
+
+Epsilon. DNS record cached at100s, TTL60s. At130s packet has crossed 7 routers. Remaining DNS freshness?
+A. 23s
+B. 53s
+C. 0s
+D. 30s.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q04-b-mcq-epsilon.svg
+

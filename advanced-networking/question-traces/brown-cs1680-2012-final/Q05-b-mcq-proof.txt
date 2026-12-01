@@ -1,0 +1,40 @@
+Open after attempting the worksheet.
+
+Alpha. D
+A invalid: Insufficient because divisor changes.
+B invalid: Insufficient for same remainder.
+C invalid: Does not determine remainder.
+D valid: Server labels correspond to remainders; agreement is necessary and sufficient in this model.
+
+Beta. C
+A invalid: Not necessary.
+B invalid: Would undermine stability.
+C valid: Successor rule does not alter other intervals.
+D invalid: Changes time not moved set.
+
+Gamma. B
+A invalid: Distinct measure.
+B valid: Byte traffic depends on sizes of the actual moved objects.
+C invalid: Same multiplier.
+D invalid: Model assumption.
+
+Delta. A
+A valid: Equal remainder r implies hash-r divisible by both20 and21, hence420. In given period only0..19 stay.
+B invalid: Moved count.
+C invalid: Remainder20 invalid for old divisor.
+D invalid: Hashes0..19 retain.
+
+Epsilon. D
+A invalid: Reversed.
+B invalid: All moves/no moves unsupported.
+C invalid: Object counts not bytes.
+D valid: Modulo stays8400/21=400, moves8000;8000×4096=32768000. Consistent expected400 moves×4096=1638400.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/net/netfilter/ipvs/ip_vs_mh.c#L208-L242
+https://pdos.csail.mit.edu/papers/consistenthash.pdf
+
+Historical evidence / limits:
+IPVS overload-state report https://lists.openwall.net/netdev/2026/07/13/121 is about concurrent destination state, not cached-object migration. No exact bug pair established.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

@@ -1,0 +1,40 @@
+Open after attempting the worksheet.
+
+Alpha. A
+A valid: The first successor is the owner under the rule.
+B invalid: Circular order.
+C invalid: Successor includes equality.
+D invalid: New successor.
+
+Beta. D
+A invalid: That is modulo mapping, not ring rule.
+B invalid: Not necessary.
+C invalid: Contradicts insertion.
+D valid: Other keys retain the same first server in the ordered set.
+
+Gamma. C
+A invalid: Topology update.
+B invalid: Lifetime invariant.
+C valid: Selection and object lifetime are distinct; concurrent deletion requires reference/lifetime protection.
+D invalid: Implementation.
+
+Delta. B
+A invalid: Not a server.
+B valid: Clockwise wrap from95 to0 then first server20.
+C invalid: Previous rather than next.
+D invalid: Not first.
+
+Epsilon. A
+A valid: Old successor60 for21..40; new successor40. Inclusive count40−21+1=20.
+B invalid: Keys41..60 retain60.
+C invalid: Retain20.
+D invalid: Only split interval changes.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/net/netfilter/ipvs/ip_vs_mh.c#L208-L242
+https://pdos.csail.mit.edu/papers/consistenthash.pdf
+
+Historical evidence / limits:
+Related destination-state race: https://lists.openwall.net/netdev/2026/07/13/121 . KCSAN report and patch body describe lost updates when availability and overload flags shared a word; split overload state and use bitops. Reader freshness is not guaranteed; not a bug in abstract ring migration. No second exact defect checked.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

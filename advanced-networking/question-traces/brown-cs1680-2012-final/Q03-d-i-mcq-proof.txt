@@ -1,0 +1,42 @@
+Open after attempting the worksheet.
+
+Alpha. C
+A invalid: Root referral.
+B invalid: Freshness matters.
+C valid: No public authority referral exists for that suffix.
+D invalid: Separate namespace.
+
+Beta. B
+A invalid: Naming does not publish delegation.
+B valid: Root referral gives the resolver a path to service.
+C invalid: No root change.
+D invalid: Scope local.
+
+Gamma. A
+A valid: Private configuration is not globally authoritative.
+B invalid: Observed scope.
+C invalid: Root policy.
+D invalid: Referral alone is insufficient.
+
+Delta. D
+A invalid: Assumes publication not present.
+B invalid: Invents an exceptional resolver.
+C invalid: No basis for exception.
+D valid: No delegation exists in given root.
+
+Epsilon. C
+A invalid: Counts blocked clients.
+B invalid: Ignores publication.
+C valid: 100-20=80; cached negative clients may wait for expiry.
+D invalid: Ignores negative cache.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3
+https://www.rfc-editor.org/rfc/rfc2308.html#section-5
+https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L127-L132
+https://www.iana.org/domains/root
+
+Historical evidence / limits:
+Administrative and protocol question; exact kernel bug pair is not applicable. Current eligibility for the fictional suffix is not established.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

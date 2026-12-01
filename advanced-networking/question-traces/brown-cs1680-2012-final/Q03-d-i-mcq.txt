@@ -1,0 +1,51 @@
+Original question: Q03-d-i; PDF page 5.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=5
+Existing proof: Q03-d-i.txt
+
+A top-level delegation is an entry in a root zone identifying authoritative servers for a suffix. Public recursive resolvers that follow that root obtain the delegation from it. A local configuration affects only clients using that configuration. Global resolvability requires public delegation and operational reachable authoritative service; eligibility and approval are administrative conditions.
+
+Alpha. Which state violates the ordinary public-root resolution model?
+A. Public delegation identifies authoritative service.
+B. Cached negatives temporarily delay visibility.
+C. An undelegated private suffix is globally discoverable through the unchanged public root alone.
+D. A private resolver serves its own suffix.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-d-i-mcq-alpha.svg
+
+Beta. What dependency enables ordinary unchanged clients to discover a new public suffix?
+A. Choosing a suffix string alone.
+B. A published root delegation plus reachable authoritative servers.
+C. Installing a driver on an unrelated host.
+D. A local hosts entry only.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-d-i-mcq-beta.svg
+
+Gamma. Which inference from one successful private lookup is invalid?
+A. Every normal public resolver now knows the suffix.
+B. That private resolver can answer.
+C. Global delegation is a separate requirement.
+D. Authoritative service availability matters.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-d-i-mcq-gamma.svg
+
+Delta. 100 clients use ordinary root-based resolution; fictional suffix absent, no local override. How many obtain it through that root?
+A. 100
+B. 1
+C. 99
+D. 0.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-d-i-mcq-delta.svg
+
+Epsilon. After valid publication, 20 of100 clients retain applicable unexpired negative entries; remaining80 immediately query reachable authority. How many can obtain fresh positive answer now under this model?
+A. 20
+B. 0
+C. 80.
+D. 100
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-d-i-mcq-epsilon.svg
+

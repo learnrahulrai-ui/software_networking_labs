@@ -1,0 +1,41 @@
+Open after attempting the worksheet.
+
+Alpha. B
+A invalid: Independent policy.
+B valid: The private resolver controls local answers, not public delegation.
+C invalid: Within scope.
+D invalid: Different configuration.
+
+Beta. A
+A valid: The private service provides the mapping absent from the normal public path.
+B invalid: Unrelated.
+C invalid: No namespace policy implied.
+D invalid: Not required in private model.
+
+Gamma. D
+A invalid: Local policy.
+B invalid: Distinct namespace.
+C invalid: Lookup is not connection success.
+D valid: Address reachability and name discovery are distinct.
+
+Delta. C
+A invalid: Ignores scope.
+B invalid: Ignores local zone.
+C valid: Only configured group queries local zone.
+D invalid: Unconfigured group.
+
+Epsilon. B
+A invalid: Ignores both constraints.
+B valid: 20-4=16; five others use public resolution.
+C invalid: Ignores reachability.
+D invalid: Subtracts unreachable from all clients.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3
+https://www.rfc-editor.org/rfc/rfc2308.html#section-5
+https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L127-L132
+
+Historical evidence / limits:
+No exact upstream bug pair independently established; this is namespace scope, not a kernel driver algorithm.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

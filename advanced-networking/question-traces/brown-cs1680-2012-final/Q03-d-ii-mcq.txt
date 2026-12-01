@@ -1,0 +1,51 @@
+Original question: Q03-d-ii; PDF page 5.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=5
+Existing proof: Q03-d-ii.txt
+
+A resolver is a service that answers name queries. A private resolver can serve a local zone without modifying the public root. The client's resolver configuration determines whether its ordinary queries use that private service. A private namespace can coexist with public lookups forwarded elsewhere.
+
+Alpha. Which transition violates the scope of a private DNS configuration?
+A. Public names can be forwarded.
+B. Changing a private resolver automatically changes the public root zone.
+C. Configured clients use private answers.
+D. Other clients continue public resolution.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-d-ii-mcq-alpha.svg
+
+Beta. What determines access to the fictional private suffix in the exam?
+A. Using the resolver configured to serve that suffix.
+B. Having a particular TCP window.
+C. Sharing the same physical NIC model.
+D. The public root being modified.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-d-ii-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A configured client can resolve the name.
+B. The public name path can lack the record.
+C. Applications still need network reachability after lookup.
+D. A reachable private IP endpoint guarantees that its private DNS name resolves for everyone.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-d-ii-mcq-gamma.svg
+
+Delta. 10 clients:3 use private resolver,7 normal public resolver; suffix exists only privately. How many receive private mapping?
+A. 10
+B. 0
+C. 3.
+D. 7
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-d-ii-mcq-delta.svg
+
+Epsilon. 25 clients;20 configured; of those,4 cannot reach private resolver and have no cache. Successful private lookups?
+A. 25
+B. 16.
+C. 20
+D. 21
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-d-ii-mcq-epsilon.svg
+

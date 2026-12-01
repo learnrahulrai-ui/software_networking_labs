@@ -1,0 +1,51 @@
+Original question: Q05-a; PDF page 8.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=8
+Existing proof: Q05-a.txt
+
+A consistent-hash ring orders hash positions around a circle. A key belongs to the first server encountered clockwise, with wrap at the end. Inserting a server splits an existing ownership interval. An IPVS Maglev lookup table is a different implementation: destination references are managed separately from ring arithmetic.
+
+Alpha. Which mapping contradicts clockwise successor ownership?
+A. An existing key is assigned to a server beyond a nearer clockwise server.
+B. A key may wrap around the end.
+C. A key can map to a server at its own position.
+D. Inserting a server can split an interval.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q05-a-mcq-alpha.svg
+
+Beta. Why does inserting a ring server leave unrelated intervals unchanged?
+A. All hashes are recomputed using server count.
+B. All keys are copied before selecting an owner.
+C. The new server cannot accept keys.
+D. Only keys whose clockwise first successor changes need a new owner.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q05-a-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Ownership can change after rebuild.
+B. A reader must not use freed destination storage.
+C. Correct destination selection alone guarantees the destination object remains alive.
+D. A table can contain destination references.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q05-a-mcq-gamma.svg
+
+Delta. Ring positions0..99; servers20,60,90. Key95 maps where?
+A. 95
+B. 20.
+C. 90
+D. 60
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q05-a-mcq-delta.svg
+
+Epsilon. Add server40 to same ring. Integer key positions that change owner?
+A. 21..40;20 keys.
+B. 40..60;21 keys
+C. 0..20;21 keys
+D. All100
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q05-a-mcq-epsilon.svg
+

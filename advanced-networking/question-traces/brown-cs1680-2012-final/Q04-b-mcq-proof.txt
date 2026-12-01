@@ -1,0 +1,44 @@
+Open after attempting the worksheet.
+
+Alpha. D
+A invalid: Forwarding mutation.
+B invalid: Expiry branch.
+C invalid: Protects modified header.
+D valid: The expiry branch executes before the decrement and forwarding hook.
+
+Beta. C
+A invalid: Not required.
+B invalid: TTL mutation suffices.
+C valid: Changing a covered word changes the one's-complement sum.
+D invalid: Separate protocol field.
+
+Gamma. B
+A invalid: Record versus packet.
+B valid: DNS expiry depends on elapsed cache time, not IP forwarding.
+C invalid: Elapsed time.
+D invalid: Header operation.
+
+Delta. A
+A valid: Covered TTL/protocol word drops0x0100; complement adjusts +0x0100 ->0xcd84. ip.h:420–426.
+B invalid: Checksum not adjusted.
+C invalid: Decrements twice.
+D invalid: Wrong checksum sign.
+
+Epsilon. D
+A invalid: Subtracts hops incorrectly.
+B invalid: Uses hop count alone.
+C invalid: Not expired yet.
+D valid: Expiry160;160-130=30. Router count irrelevant.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc791.html#section-3.1
+https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3
+https://www.rfc-editor.org/rfc/rfc2308.html#section-5
+https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L127-L132
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_forward.c#L118-L180
+https://github.com/torvalds/linux/blob/v6.14/include/net/ip.h#L420-L426
+
+Historical evidence / limits:
+RFC791 establishes header checksum dependency. Two independent exact TTL implementation bugs not checked in this pass.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.
