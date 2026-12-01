@@ -1,0 +1,50 @@
+Original question Q05-d; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=2
+Existing answer Q05-d.txt
+
+A token is transferable authority to access the shared medium. A holder owns authority; an in-transit token belongs to no active sender after handoff. A cooperative node sends only under the protocol. Round-robin order defines the next member in a fixed cyclic list. Safety means no simultaneous authorized transmitters; liveness means continued opportunities. These are separate properties. A transfer commits old authority to in-transit state before successor accepts it. Sender finishes data before handoff; successor accepts only complete valid token and medium-clear condition. A bounded propagation interval permits a conservative local guard without synchronized clocks.
+
+Alpha. Which state violates collision-free handoff?
+A. Successor waits for complete valid token.
+B. Authority may temporarily be in transit.
+C. Old holder retains permission to start data after the successor has accepted authority.
+D. Old holder relinquishes authority at handoff.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-d-mcq-alpha.svg
+
+Beta. What maintains the safety invariant at each handoff?
+A. Assume data queues never empty.
+B. Transfer authority without duplication and wait for medium clearance before successor transmission.
+C. Only increase frame length.
+D. All nodes start transmitting on an identical clock phase.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-d-mcq-beta.svg
+
+Gamma. Which conclusion is invalid?
+A. A protocol with no current authorized transmitter has necessarily failed collision safety.
+B. Loss can stop progress.
+C. Duplication breaks invariant.
+D. A token in transit temporarily authorizes nobody.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-d-mcq-gamma.svg
+
+Delta. Token100bits,rate1Mb/s, propagation≤0.1ms, guard0.2ms. Conservative handoff duration bound?
+A. 0.1ms
+B. 0.2ms
+C. 4ms
+D. 0.4ms.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-d-mcq-delta.svg
+
+Epsilon. Trace authority counts held/in-transit: before (1,0); old commits; successor accepts. Correct transitions?
+A. (1,0)→(0,0)→(0,0)
+B. (1,0)→(1,0)→(2,0)
+C. (1,0)→(0,1)→(1,0).
+D. (1,0)→(1,1)→(2,0)
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-d-mcq-epsilon.svg
+

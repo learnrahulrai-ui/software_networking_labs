@@ -1,0 +1,50 @@
+Original question Q04-c; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=2
+Existing answer Q04-c.txt
+
+A hidden terminal cannot hear the original sender but can interfere at its receiver. A network allocation vector represents decoded reservation duration at a listener. A control frame may fail to decode when overlapped by a data frame. Failure to hear a reservation can leave the listener without information needed to defer. This is an offline interference model, not a radio-disruption experiment.
+
+Alpha. Which implication is invalid in the stated interference model?
+A. A decoded reservation can prevent a later attempt.
+B. Hidden senders may conflict at a shared receiver.
+C. No collision between control frames implies all control frames were decoded everywhere.
+D. A listener may miss a control frame.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-c-mcq-alpha.svg
+
+Beta. What directly breaks the reservation information at the hidden listener?
+A. The hidden listener hears all transmitters.
+B. The listener fails to decode a relevant control frame because another signal overlaps it.
+C. The destination globally clears every timer.
+D. The original sender necessarily loses its own CTS.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-c-mcq-beta.svg
+
+Gamma. Which claim is invalid?
+A. Successful CTS reception by the intended sender proves every nearby hidden node received the CTS.
+B. A control frame can be received at its intended destination.
+C. Another listener may miss it.
+D. Carrier sensing is local.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-c-mcq-gamma.svg
+
+Delta. Offline fixture: CTS from N2 during [1,2), other DATA heard at N3 during [-2,8). Overlap duration at N3?
+A. 0
+B. 8
+C. 10
+D. 1 time unit.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-c-mcq-delta.svg
+
+Epsilon. Same fixture: desired DATA at N2 during[2,12), interfering RTS at N2 during[9,10). Intersection duration?
+A. 3
+B. 10
+C. 1 time unit.
+D. 0
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-c-mcq-epsilon.svg
+

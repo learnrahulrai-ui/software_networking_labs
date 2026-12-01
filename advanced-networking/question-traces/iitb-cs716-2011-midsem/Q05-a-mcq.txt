@@ -1,0 +1,50 @@
+Original question Q05-a; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=2
+Existing answer Q05-a.txt
+
+A token is transferable authority to access the shared medium. A holder owns authority; an in-transit token belongs to no active sender after handoff. A cooperative node sends only under the protocol. Round-robin order defines the next member in a fixed cyclic list. Safety means no simultaneous authorized transmitters; liveness means continued opportunities. These are separate properties. A bounded turn quota and bounded frame length bound service duration. Reliable token delivery and absence of uncoordinated recovery are explicit assumptions for the base protocol.
+
+Alpha. Which state violates the unique-authority assumption?
+A. A holder finishes its bounded turn.
+B. Independent valid token holders coexist in the same collision domain.
+C. A token is in transit.
+D. An idle holder forwards the token.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-a-mcq-alpha.svg
+
+Beta. What is necessary for bounded access opportunities in the base model?
+A. Every holder completes a bounded turn and transfers authority reliably.
+B. Equal payload sizes at all stations.
+C. Perfect global clock synchronization.
+D. Every station always has data.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-a-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Duplicate authority threatens safety.
+B. A bounded quota limits monopolization.
+C. A lost token can threaten liveness.
+D. Collision freedom alone proves the network will keep making progress.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-a-mcq-gamma.svg
+
+Delta. 4 nodes, quota1 frame per turn, payload limit1000bits, token100bits, rate1Mb/s. Max data serialization per turn?
+A. 4ms
+B. 1.1ms
+C. 1ms.
+D. 0.1ms
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-a-mcq-delta.svg
+
+Epsilon. Model state has2 valid holders and no token in transit. Is unique-authority invariant satisfied?
+A. No because zero authority
+B. No; authority count2 instead of1.
+C. Yes; count2 allowed
+D. Yes if both idle now
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-a-mcq-epsilon.svg
+

@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Overhead.
+B correct option: Many packets can require many turns.
+C distractor: Bounded round.
+D distractor: Turn bound.
+
+Beta. A
+A correct option: Idle turns retain overhead.
+B distractor: Not necessary.
+C distractor: Not implied.
+D distractor: Not required.
+
+Gamma. D
+A distractor: Protocol property.
+B distractor: Liveness risk.
+C distractor: More service per predecessor.
+D correct option: Coordination overhead and workload affect throughput.
+
+Delta. C
+A distractor: Token-only time.
+B distractor: Overhead fraction.
+C correct option: 4×1.4=5.6;4/5.6=.7142857.
+D distractor: Ignores tokens.
+
+Epsilon. B
+A distractor: Charges data to idle nodes.
+B correct option: 1+4×.4=2.6;1/2.6=.384615.
+C distractor: No handoff overhead.
+D distractor: Omits three empty turns.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_output.c#L199-L246
+
+Historical evidence:
+Historical mac80211 queue defects: https://lists.openwall.net/linux-kernel/2021/12/20/762 (upstream db7205af049d230e7e0abf61c1e74c1aab40f390; record pending transmissions during reconfiguration), https://lists.openwall.net/linux-kernel/2014/03/21/56 (upstream 1d147bfa64293b2723c4fec50922168658e613ba; synchronize sleep buffering and wakeup). Both bodies inspected. These are related ownership/queue-state defects, not proof of a defect in the exam MAC or token protocol.
+
+The original source proof remains in the answer file. This is a conditional offline MAC/token model, not a native implementation or measured radio behavior. SVG perspective schematics, not photographs; independent rendering review pending.

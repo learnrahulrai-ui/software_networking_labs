@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Quota.
+B correct option: Exclusive authority is lost.
+C distractor: No active holder is permitted.
+D distractor: Progress.
+
+Beta. A
+A correct option: Without handoff a successor can wait indefinitely.
+B distractor: Not necessary if bounded.
+C distractor: Not required by causal handoff.
+D distractor: Idle turns can pass.
+
+Gamma. D
+A distractor: Exclusive access violation.
+B distractor: Time bound.
+C distractor: No successor authority.
+D correct option: A lost token can leave all nodes silent forever.
+
+Delta. C
+A distractor: Full data part of round.
+B distractor: Adds token not asked.
+C correct option: 1000/1e6=.001s. Token time separate.
+D distractor: Token serialization.
+
+Epsilon. B
+A distractor: Count is2.
+B correct option: Independent holders can both transmit; collision not guaranteed but safety proof fails.
+C distractor: Contradicts unique authority.
+D distractor: Current inactivity does not restore invariant.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_output.c#L199-L246
+
+Historical evidence:
+Historical mac80211 queue defects: https://lists.openwall.net/linux-kernel/2021/12/20/762 (upstream db7205af049d230e7e0abf61c1e74c1aab40f390; record pending transmissions during reconfiguration), https://lists.openwall.net/linux-kernel/2014/03/21/56 (upstream 1d147bfa64293b2723c4fec50922168658e613ba; synchronize sleep buffering and wakeup). Both bodies inspected. These are related ownership/queue-state defects, not proof of a defect in the exam MAC or token protocol.
+
+The original source proof remains in the answer file. This is a conditional offline MAC/token model, not a native implementation or measured radio behavior. SVG perspective schematics, not photographs; independent rendering review pending.

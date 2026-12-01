@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Unique initial authority is required for induction.
+B distractor: Safe initial state.
+C distractor: Permitted initialization.
+D distractor: No independent creation.
+
+Beta. D
+A distractor: Quiet does not prove no delayed token.
+B distractor: Insufficient uniqueness.
+C distractor: Unrelated.
+D correct option: The rule restricts creation, not just later forwarding.
+
+Gamma. C
+A distractor: Prevent duplicates.
+B distractor: Explicit assumption.
+C correct option: Silence is compatible with delayed or blocked authority.
+D distractor: Not itself regeneration proof.
+
+Delta. B
+A distractor: Wrong coordinator.
+B correct option: Only designated creator changes state.
+C distractor: Violates exclusive startup.
+D distractor: Creation omitted.
+
+Epsilon. A
+A correct option: Old in-transit authority plus newly created authority. Epoch label alone is not fencing.
+B distractor: Ignores old authority.
+C distractor: Ignores both.
+D distractor: Epoch identifier is not count.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_output.c#L199-L246
+
+Historical evidence:
+Historical mac80211 queue defects: https://lists.openwall.net/linux-kernel/2021/12/20/762 (upstream db7205af049d230e7e0abf61c1e74c1aab40f390; record pending transmissions during reconfiguration), https://lists.openwall.net/linux-kernel/2014/03/21/56 (upstream 1d147bfa64293b2723c4fec50922168658e613ba; synchronize sleep buffering and wakeup). Both bodies inspected. These are related ownership/queue-state defects, not proof of a defect in the exam MAC or token protocol.
+
+The original source proof remains in the answer file. This is a conditional offline MAC/token model, not a native implementation or measured radio behavior. SVG perspective schematics, not photographs; independent rendering review pending.

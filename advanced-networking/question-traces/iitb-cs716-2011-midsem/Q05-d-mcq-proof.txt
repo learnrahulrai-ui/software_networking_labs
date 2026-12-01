@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Required.
+B distractor: No active holder.
+C correct option: There are overlapping authorized transmitters.
+D distractor: Required.
+
+Beta. B
+A distractor: Unrelated.
+B correct option: Preserves exclusivity and prevents propagation overlap.
+C distractor: No exclusivity.
+D distractor: Conflicts.
+
+Gamma. A
+A correct option: Zero active transmitters is safe at that instant; liveness may fail if authority lost.
+B distractor: Liveness.
+C distractor: Safety risk.
+D distractor: Expected.
+
+Delta. D
+A distractor: Serialization only.
+B distractor: Guard only.
+C distractor: Factor ten.
+D correct option: Serialization.1 + propagation.1 + guard.2=.4ms, ignoring processing.
+
+Epsilon. C
+A distractor: Drops token; no liveness.
+B distractor: Does not relinquish.
+C correct option: Sum stays1; active holder disappears during transfer.
+D distractor: Duplicates authority.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_output.c#L199-L246
+
+Historical evidence:
+Historical mac80211 queue defects: https://lists.openwall.net/linux-kernel/2021/12/20/762 (upstream db7205af049d230e7e0abf61c1e74c1aab40f390; record pending transmissions during reconfiguration), https://lists.openwall.net/linux-kernel/2014/03/21/56 (upstream 1d147bfa64293b2723c4fec50922168658e613ba; synchronize sleep buffering and wakeup). Both bodies inspected. These are related ownership/queue-state defects, not proof of a defect in the exam MAC or token protocol.
+
+The original source proof remains in the answer file. This is a conditional offline MAC/token model, not a native implementation or measured radio behavior. SVG perspective schematics, not photographs; independent rendering review pending.

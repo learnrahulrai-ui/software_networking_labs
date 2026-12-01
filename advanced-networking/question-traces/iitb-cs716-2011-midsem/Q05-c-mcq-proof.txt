@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Wrap.
+B distractor: Turn retained without data.
+C distractor: Allowed.
+D correct option: Fixed successor is the ordering rule.
+
+Beta. C
+A distractor: Not needed.
+B distractor: Not required.
+C correct option: Repeated successor transitions determine ordering.
+D distractor: Not needed for turns.
+
+Gamma. B
+A distractor: Bound.
+B correct option: An empty queue or differing bounded data amounts changes bytes per turn.
+C distractor: Protocol property.
+D distractor: Allowed.
+
+Delta. A
+A correct option: Apply successor including wrap each turn.
+B distractor: Wrong reverse order.
+C distractor: No handoff.
+D distractor: Wrong direction/start.
+
+Epsilon. D
+A distractor: Wrong prefix.
+B distractor: Not cyclic.
+C distractor: Counts all turns for each node.
+D correct option: Two complete rounds plus first two turns.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_output.c#L199-L246
+
+Historical evidence:
+Historical mac80211 queue defects: https://lists.openwall.net/linux-kernel/2021/12/20/762 (upstream db7205af049d230e7e0abf61c1e74c1aab40f390; record pending transmissions during reconfiguration), https://lists.openwall.net/linux-kernel/2014/03/21/56 (upstream 1d147bfa64293b2723c4fec50922168658e613ba; synchronize sleep buffering and wakeup). Both bodies inspected. These are related ownership/queue-state defects, not proof of a defect in the exam MAC or token protocol.
+
+The original source proof remains in the answer file. This is a conditional offline MAC/token model, not a native implementation or measured radio behavior. SVG perspective schematics, not photographs; independent rendering review pending.

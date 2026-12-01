@@ -1,0 +1,50 @@
+Original question Q05-b; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=2
+Existing answer Q05-b.txt
+
+A token is transferable authority to access the shared medium. A holder owns authority; an in-transit token belongs to no active sender after handoff. A cooperative node sends only under the protocol. Round-robin order defines the next member in a fixed cyclic list. Safety means no simultaneous authorized transmitters; liveness means continued opportunities. These are separate properties. Startup initializes all nodes quiet and permits only a designated coordinator to create initial authority. An epoch labels a membership/configuration generation. A new epoch must fence old authority before new creation; elapsed silence alone is insufficient evidence.
+
+Alpha. Which startup transition violates safety?
+A. Separate nodes independently create valid initial tokens.
+B. All start quiet.
+C. A designated coordinator creates authority after old state is quiesced.
+D. Other nodes await token.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-b-mcq-alpha.svg
+
+Beta. What directly prevents duplicate startup authority?
+A. Every node observes a quiet medium.
+B. The token has an address field.
+C. A fixed data size.
+D. An exclusive initialization rule that permits only the designated creator after old authority is fenced.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-b-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Epoch changes require coordination.
+B. Initial quiet state simplifies first startup.
+C. A timeout observing silence is sufficient proof that the old token cannot arrive later.
+D. Timeout can trigger recovery investigation.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-b-mcq-gamma.svg
+
+Delta. Initial states [quiet,quiet,quiet,quiet], coordinator N1 creates token epoch7. Holder count and state?
+A. 1;N4 holds
+B. 1;[holder,quiet,quiet,quiet].
+C. 4; all holders
+D. 0;all quiet
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-b-mcq-delta.svg
+
+Epsilon. Epoch7 token remains valid in transit; coordinator creates epoch8 token without fencing old epoch. How many valid authorities exist under this faulty rule?
+A. 2.
+B. 1
+C. 0
+D. 8
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-b-mcq-epsilon.svg
+

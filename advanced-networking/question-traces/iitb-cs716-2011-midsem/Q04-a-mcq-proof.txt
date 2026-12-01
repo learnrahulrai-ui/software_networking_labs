@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: The shared endpoint cannot participate independently in both half-duplex exchanges.
+B distractor: Allowed.
+C distractor: Required.
+D distractor: Required.
+
+Beta. D
+A distractor: Insufficient.
+B distractor: Not a resource constraint.
+C distractor: Does not remove conflicts.
+D correct option: No pair in that set can overlap reserved time.
+
+Gamma. C
+A distractor: Chain assumption.
+B distractor: Required.
+C correct option: Interference extends beyond endpoint identity to nearby receivers.
+D distractor: Spatial reuse.
+
+Delta. B
+A distractor: Control only.
+B correct option: 1+1+10+1=13.
+C distractor: Data only.
+D distractor: Omits a control frame.
+
+Epsilon. A
+A correct option: Lower bound3×13; feasible groups attain it.
+B distractor: Cannot serve clique of3 in2 intervals.
+C distractor: Serializes all5 unnecessarily.
+D distractor: Omits control overhead.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/mac80211/tx.c#L680-L723
+
+Historical evidence:
+Historical mac80211 queue defects: https://lists.openwall.net/linux-kernel/2021/12/20/762 (upstream db7205af049d230e7e0abf61c1e74c1aab40f390; record pending transmissions during reconfiguration), https://lists.openwall.net/linux-kernel/2014/03/21/56 (upstream 1d147bfa64293b2723c4fec50922168658e613ba; synchronize sleep buffering and wakeup). Both bodies inspected. These are related ownership/queue-state defects, not proof of a defect in the exam MAC or token protocol.
+
+The original source proof remains in the answer file. This is a conditional offline MAC/token model, not a native implementation or measured radio behavior. SVG perspective schematics, not photographs; independent rendering review pending.

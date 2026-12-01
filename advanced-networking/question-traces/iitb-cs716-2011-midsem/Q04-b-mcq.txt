@@ -1,0 +1,50 @@
+Original question Q04-b; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=2
+Existing answer Q04-b.txt
+
+A backoff counter counts eligible idle slots before attempting transmission. In the simplified reservation model it freezes during conflicting busy periods. Simultaneously ready incompatible transfers need distinct eligible start slots for a collision-free schedule. Nonconflicting transfers may share a slot. Physical firmware details are not specified by the paper.
+
+Alpha. Which transition violates the stated frozen-countdown model?
+A. A ready nonconflicting sender can begin independently.
+B. A blocked counter resumes after eligibility returns.
+C. A countdown reaching readiness permits attempt, not guaranteed success.
+D. A conflicting sender decrements its counter during a reservation that blocks it.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-b-mcq-alpha.svg
+
+Beta. What makes distinct countdowns useful among incompatible ready senders?
+A. They ensure every receiver always decodes control frames.
+B. They change the packet payload length.
+C. They produce distinct attempt times when countdown eligibility is shared.
+D. They change link propagation speed.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-b-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Equal start counters may cause a tie.
+B. Elapsed wall time always equals the amount subtracted from a backoff counter.
+C. Frozen counters retain remaining work.
+D. Idle countdown slots consume time.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-b-mcq-gamma.svg
+
+Delta. Initial counters links1..5=[0,1,2,0,1]; first group1/4 occupies t0..13; one eligible idle slot passes. Remaining counters for links2,3,5?
+A. 0,1,0.
+B. 0,0,0
+C. 1,2,1
+D. 1,0,1
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-b-mcq-delta.svg
+
+Epsilon. Under the same schedule, groups1/4 at0..13,2/5 at14..27,3 at28..41. Total time and idle slots on the mutually conflicting chain?
+A. 39;0
+B. 41;13
+C. 65;2
+D. 41 units;2 idle slots.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-b-mcq-epsilon.svg
+

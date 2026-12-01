@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Model allows reuse.
+B distractor: Freeze/resume.
+C distractor: Collision still possible.
+D correct option: Blocked periods are not eligible idle slots.
+
+Beta. C
+A distractor: Not guaranteed.
+B distractor: Unrelated.
+C correct option: Avoids simultaneous conflicting starts in that model.
+D distractor: Unrelated.
+
+Gamma. B
+A distractor: Same eligibility.
+B correct option: Only eligible slots count, so busy periods can pass without decrement.
+C distractor: State.
+D distractor: Model.
+
+Delta. A
+A correct option: (1,2,1)→(0,1,0).
+B distractor: Decrements link3 twice.
+C distractor: No idle decrement.
+D distractor: Reverses positions.
+
+Epsilon. D
+A distractor: Ignores countdown slots.
+B distractor: Wrong idle measure.
+C distractor: Ignores spatial reuse.
+D correct option: 39 reserved units plus slots13..14 and27..28.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/mac80211/tx.c#L680-L723
+
+Historical evidence:
+Historical mac80211 queue defects: https://lists.openwall.net/linux-kernel/2021/12/20/762 (upstream db7205af049d230e7e0abf61c1e74c1aab40f390; record pending transmissions during reconfiguration), https://lists.openwall.net/linux-kernel/2014/03/21/56 (upstream 1d147bfa64293b2723c4fec50922168658e613ba; synchronize sleep buffering and wakeup). Both bodies inspected. These are related ownership/queue-state defects, not proof of a defect in the exam MAC or token protocol.
+
+The original source proof remains in the answer file. This is a conditional offline MAC/token model, not a native implementation or measured radio behavior. SVG perspective schematics, not photographs; independent rendering review pending.

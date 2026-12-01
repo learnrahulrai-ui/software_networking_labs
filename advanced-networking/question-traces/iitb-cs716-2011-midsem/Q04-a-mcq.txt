@@ -1,0 +1,50 @@
+Original question Q04-a; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=2
+Existing answer Q04-a.txt
+
+A node hears its adjacent neighbors in the printed chain. An RTS/CTS transaction reserves a sender-receiver exchange in the simplified scheduling model. A conflict exists between transfers whose simultaneous reservations interfere. Independent transfers can overlap. Each reserved transaction comprises request, clear, data and acknowledgment airtime.
+
+Alpha. Which schedule violates the assumed reservation conflict relation?
+A. Overlapping reserved transfers that share an endpoint.
+B. Disjoint noninterfering transfers overlap.
+C. A transfer completes its acknowledgment before releasing reservation.
+D. A conflicting transfer waits.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-a-mcq-alpha.svg
+
+Beta. What establishes a lower bound on schedule duration?
+A. The number of nodes alone.
+B. The largest node identifier.
+C. The absence of application backoff.
+D. A set of mutually conflicting transfers that must serialize.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-a-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A receiver can hear a nearby sender not addressed to it.
+B. Conflict modeling determines feasible schedules.
+C. Disjoint endpoints alone prove simultaneous Wi-Fi transfers cannot interfere.
+D. Noninterfering exchanges may overlap.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-a-mcq-gamma.svg
+
+Delta. RTS1,CTS1,DATA10,ACK1 units. Transaction duration?
+A. 3
+B. 13.
+C. 10
+D. 12
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-a-mcq-delta.svg
+
+Epsilon. In stated conflict model, links1,2,3 mutually conflict. Nonconflicting groups {1,4},{2,5},{3}; each transaction13. Minimum total?
+A. 39 units.
+B. 26
+C. 65
+D. 30
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-a-mcq-epsilon.svg
+

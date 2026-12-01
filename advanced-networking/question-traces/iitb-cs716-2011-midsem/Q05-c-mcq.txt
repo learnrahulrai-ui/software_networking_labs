@@ -1,0 +1,50 @@
+Original question Q05-c; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=2
+Existing answer Q05-c.txt
+
+A token is transferable authority to access the shared medium. A holder owns authority; an in-transit token belongs to no active sender after handoff. A cooperative node sends only under the protocol. Round-robin order defines the next member in a fixed cyclic list. Safety means no simultaneous authorized transmitters; liveness means continued opportunities. These are separate properties. The successor rule is next in cyclic membership, including wrap to the first. Empty turns pass authority rather than unilaterally choosing an arbitrary next node. An access opportunity is distinct from a data-bearing transmission.
+
+Alpha. Which handoff violates fixed cyclic order?
+A. The last member hands to the first.
+B. An empty member passes onward.
+C. A holder sends within its quota.
+D. A holder chooses an arbitrary non-successor because that node has queued data.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-c-mcq-alpha.svg
+
+Beta. What directly establishes round-robin access opportunities?
+A. Every station uses same clock phase.
+B. The medium has no propagation delay.
+C. Every valid handoff advances authority to the configured cyclic successor.
+D. All stations transmit equal data.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-c-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Quota limits use of a turn.
+B. Round-robin opportunities guarantee equal payload throughput.
+C. Every member receives ordered opportunities under assumptions.
+D. Empty turns can carry no payload.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-c-mcq-gamma.svg
+
+Delta. Membership1,2,3,4; starts at1; list first10 holders.
+A. 1,2,3,4,1,2,3,4,1,2.
+B. 1,2,3,4,4,3,2,1,1,2
+C. 1 repeated10 times
+D. 4,3,2,1,4,3,2,1,4,3
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-c-mcq-delta.svg
+
+Epsilon. For first10 opportunities above, how many per node?
+A. 2,2,3,3
+B. 4,3,2,1
+C. 10,10,10,10
+D. 3,3,2,2.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-c-mcq-epsilon.svg
+

@@ -1,0 +1,50 @@
+Original question Q05-e; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=2
+Existing answer Q05-e.txt
+
+A token is transferable authority to access the shared medium. A holder owns authority; an in-transit token belongs to no active sender after handoff. A cooperative node sends only under the protocol. Round-robin order defines the next member in a fixed cyclic list. Safety means no simultaneous authorized transmitters; liveness means continued opportunities. These are separate properties. A round is one traversal of membership. A turn consists of optional data service and mandatory handoff. Finite turn duration bounds time between opportunities under reliable operation, not the wait of every packet in an unbounded queue. Overhead and token recovery are costs.
+
+Alpha. Which guarantee is not established by bounded turn duration alone?
+A. Empty nodes may still consume handoff time.
+B. Every packet in an unbounded local queue has a fixed finite delay bound independent of queued work.
+C. Access opportunities recur under reliable handoff.
+D. Quota limits consecutive service.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-e-mcq-alpha.svg
+
+Beta. What directly reduces efficiency when most holders are idle?
+A. Token handoffs still consume service time without payload.
+B. An increased physical line rate necessarily.
+C. All data frames become corrupted.
+D. Round-robin order disappears.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-e-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Deterministic opportunity order is a benefit.
+B. Token loss may stall the network.
+C. A larger quota can increase worst-case waiting.
+D. Collision freedom proves token protocol throughput always exceeds contention-based access.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-e-mcq-gamma.svg
+
+Delta. 4 active nodes, data1ms each turn, handoff.4ms each. Round duration and payload fraction?
+A. 1.6ms;0%
+B. 5.6ms;28.57%
+C. 5.6ms;71.43%.
+D. 4ms;100%
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-e-mcq-delta.svg
+
+Epsilon. Same4 nodes, only one sends1ms payload per round. Round and utilization?
+A. 5.6ms;17.86%
+B. 2.6ms;38.46%.
+C. 1ms;100%
+D. 1.4ms;71.43%
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-e-mcq-epsilon.svg
+

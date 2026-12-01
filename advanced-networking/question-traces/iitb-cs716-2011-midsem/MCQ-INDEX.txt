@@ -1,0 +1,20 @@
+Every CS716 leaf prompt has its worksheet, separate proof and five schematics. Open the worksheet before the proof. Source boundaries and incomplete exact bug/host verification are explicit.
+
+Q01-a.txt -> Q01-a-mcq.txt -> Q01-a-mcq-proof.txt -> five SVGs
+Q01-b.txt -> Q01-b-mcq.txt -> Q01-b-mcq-proof.txt -> five SVGs
+Q01-c.txt -> Q01-c-mcq.txt -> Q01-c-mcq-proof.txt -> five SVGs
+Q01-d.txt -> Q01-d-mcq.txt -> Q01-d-mcq-proof.txt -> five SVGs
+Q01-e.txt -> Q01-e-mcq.txt -> Q01-e-mcq-proof.txt -> five SVGs
+Q01-f.txt -> Q01-f-mcq.txt -> Q01-f-mcq-proof.txt -> five SVGs
+Q02-a.txt -> Q02-a-mcq.txt -> Q02-a-mcq-proof.txt -> five SVGs
+Q02-b.txt -> Q02-b-mcq.txt -> Q02-b-mcq-proof.txt -> five SVGs
+Q03-a.txt -> Q03-a-mcq.txt -> Q03-a-mcq-proof.txt -> five SVGs
+Q03-b.txt -> Q03-b-mcq.txt -> Q03-b-mcq-proof.txt -> five SVGs
+Q04-a.txt -> Q04-a-mcq.txt -> Q04-a-mcq-proof.txt -> five SVGs
+Q04-b.txt -> Q04-b-mcq.txt -> Q04-b-mcq-proof.txt -> five SVGs
+Q04-c.txt -> Q04-c-mcq.txt -> Q04-c-mcq-proof.txt -> five SVGs
+Q05-a.txt -> Q05-a-mcq.txt -> Q05-a-mcq-proof.txt -> five SVGs
+Q05-b.txt -> Q05-b-mcq.txt -> Q05-b-mcq-proof.txt -> five SVGs
+Q05-c.txt -> Q05-c-mcq.txt -> Q05-c-mcq-proof.txt -> five SVGs
+Q05-d.txt -> Q05-d-mcq.txt -> Q05-d-mcq-proof.txt -> five SVGs
+Q05-e.txt -> Q05-e-mcq.txt -> Q05-e-mcq-proof.txt -> five SVGs
