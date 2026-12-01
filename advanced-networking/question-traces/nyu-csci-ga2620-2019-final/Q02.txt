@@ -1,0 +1,15 @@
+NYU CSCI-GA.2620-001 final, May 9 2019 | Q02 | PDF page 2
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=2
+Question restatement: How BBR addresses bufferbloat
+
+Estimate delivery capacity independently of loss and minimum RTT independently of queueing delay. Example 100Mb/s*0.020s/8=250000 B. Pace near bottleneck rate and limit inflight around estimated BDP with algorithm-specific gains. In ideal steady state250000 B occupies propagation pipe; excess1,250,000 B no longer required for detecting capacity. BBR probes rate upward and periodically obtains low-queue RTT samples.
+
+Primary evidence and implementation boundary:
+Linux v6.14 BBR v1 trace: tcp_bbr.c:761 CALL bbr_update_bw(sk,rs), delivered40 packets, interval40000us. 768 validity condition false; 785 floor(40*16777216/40000)=16777 scaled packets/us. Line219 reads windowed maximum; line227 can instead select long-term estimate. Assume maximum remains16777. CALL bbr_bdp at360 with min_rtt_us40000 and gain256 (unity); line375 w=16777*40000=671080000; line380 bdp= floor((671080000+16777215)/16777216)=40 packets; line382 RETURN40. Actual cwnd also includes aggregation and quantization (532–538), and configured gain need not be unity. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L74-L78 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L214-L228 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L360-L383 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L761-L792 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L530-L538.
+
+Native audit (not executed): Use TCP_INFO and compare estimated rate and RTT on own isolated routed link; source config and kernel version must be recorded.
+
+Boundary / counterexample:
+BBR v1 is not a guarantee of zero queue, fairness or zero loss. BBRv2/v3 differ; pacing gain, ACK aggregation, competition and stale estimates matter.
+
+Numerical scenarios are constructed models unless explicitly identified as published observations. Linux source version v6.14; source-level trace only, not runtime measurement. No VM/BPF/Wireshark. No claim of two independently verified historical bugs or full recursive call expansion for this question.

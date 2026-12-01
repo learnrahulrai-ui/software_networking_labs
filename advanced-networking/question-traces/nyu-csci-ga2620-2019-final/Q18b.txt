@@ -1,0 +1,15 @@
+NYU CSCI-GA.2620-001 final, May 9 2019 | Q18b | PDF page 11
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=11
+Question restatement: Sprout competing with CUBIC in FIFO
+
+CUBIC may build standing backlog while Sprout tries to avoid it. Example link100 packets/s and backlog50 means new packet already waits0.5s regardless of how conservatively Sprout sends. Sprout cannot remove someone else's packets, can become overly conservative and lose share. Loss-based flow can maintain queue until loss/marking; actual throughput depends on AQM, RTT, workload and implementations.
+
+Primary evidence and implementation boundary:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/sprout.pdf Section3 discusses external queue delay; Linux analogue: sch_fifo.c:29 CALL pfifo_enqueue(skb,sch,to_free). Model qlen=999, limit=1000; line32 999<1000 true; line33 calls qdisc_enqueue_tail. Assume successful enqueue, qlen=1000. Next arrival line32 1000<1000 false; line35 returns qdisc_drop. No actual device/queue measured. https://github.com/torvalds/linux/blob/v6.14/net/sched/sch_fifo.c#L29-L36. Packet count here is qdisc skb count, not necessarily wire frame count with GSO. CUBIC congestion callback https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cubic.c#L478-L485.
+
+Native audit (not executed): Private simulation comparing two FIFO flows with separate queues; no external network impact.
+
+Boundary / counterexample:
+With per-flow fair scheduling or effective AQM, outcome can be different. Do not assert zero Sprout throughput.
+
+Numerical scenarios are constructed models unless explicitly identified as published observations. Linux source version v6.14; source-level trace only, not runtime measurement. No VM/BPF/Wireshark. No claim of two independently verified historical bugs or full recursive call expansion for this question.

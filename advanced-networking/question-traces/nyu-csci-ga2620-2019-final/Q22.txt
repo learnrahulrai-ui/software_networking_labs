@@ -1,0 +1,15 @@
+NYU CSCI-GA.2620-001 final, May 9 2019 | Q22 | PDF page 14
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=14
+Question restatement: Rank-deficient equal-channel MIMO
+
+H=[[y,y],[y,y]]. Both receiver samples equal y*(s1+s2). To receive10 and20 simultaneously requires same scalar equal both10 and20; contradiction for all y, including0. det=y²-y²=0; rank1 if y≠0, rank0 if y=0. If y=2, s1+s2=5 gives both10; sum10 gives both20. Cannot separate two independent simultaneous samples by linear precoding under given model. Time division or coding across additional dimensions changes problem; if y=0, no transmission through this channel.
+
+Primary evidence and implementation boundary:
+Direct rank proof from Q21 model and Q22 coefficients. No kernel trace applicable.
+
+Native audit (not executed): Test y∈{0,1,2,-1} and verify rows produce identical outputs for any input.
+
+Boundary / counterexample:
+Singular H does not mean no communication for y≠0: common data is possible, independent spatial streams are not.
+
+Numerical scenarios are constructed models unless explicitly identified as published observations. Linux source version v6.14; source-level trace only, not runtime measurement. No VM/BPF/Wireshark. No claim of two independently verified historical bugs or full recursive call expansion for this question.

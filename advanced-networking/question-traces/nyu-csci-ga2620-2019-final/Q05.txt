@@ -1,0 +1,15 @@
+NYU CSCI-GA.2620-001 final, May 9 2019 | Q05 | PDF page 4
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=4
+Question restatement: Interdomain routing instability and Gao-Rexford
+
+Destination0; nodes1,2,3 each have direct route i-0 and prefer the two-hop route via its cyclic next node: 1 prefers 1-2-0, 2 prefers2-3-0, 3 prefers3-1-0. Advertisements allow only these two paths per node. A preferred path exists iff the next node uses its direct path. Let p1,p2,p3 be 1 when indirect chosen. Stability requires p1=1-p2, p2=1-p3,p3=1-p1. Substitution yields p1=1-p1: no Boolean solution. Under commercial routing, require acyclic customer-provider hierarchy, prefer customer-learned over peer/provider-learned, export routes to customers freely but normally export only own/customer routes to peers/providers. These sufficient conditions prevent this sort of persistent policy dispute under the model; not a claim all real BGP networks satisfy them.
+
+Primary evidence and implementation boundary:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/gao_rexford.pdf Section V-A, Guideline A and Theorem 5.1; export examples on last page. BGP policy runs in routing daemon, not Linux FIB lookup.
+
+Native audit (not executed): Enumerate all eight Boolean tuples and test three equations; separately construct a customer-provider DAG.
+
+Boundary / counterexample:
+Changing topology can cause legitimate route changes. Instability here means failure to converge even without external changes.
+
+Numerical scenarios are constructed models unless explicitly identified as published observations. Linux source version v6.14; source-level trace only, not runtime measurement. No VM/BPF/Wireshark. No claim of two independently verified historical bugs or full recursive call expansion for this question.

@@ -1,0 +1,24 @@
+question	pdf_page	paraphrase
+01	1	Loss-based congestion control with deep switch buffers
+02	2	How BBR addresses bufferbloat
+03	2	Reason for max bandwidth and min RTT filters
+04	3	Implement XCP when switch lacks floating point
+05	4	Interdomain routing instability and Gao-Rexford
+06	4	DCTCP obtains congestion magnitude from one-bit signals
+07	5	DCTCP congestion-window decrease rule
+08	5	VL2 flow-level versus packet-level load balancing
+09	6	VL2 application and location addresses
+10	6	OpenFlow shortcomings addressed by P4
+11	7	RMT arithmetic stage allocation
+12	8	Match-action string and regular expression matching
+13	8	Why RMT needs egress and ingress
+14	9	Heartbleed information exposure and cause
+15	9	Why historical Heartbleed scan cannot simply be repeated
+16	10	Tor anonymity and plaintext application data
+17	10	Earliest blocking of public Tor relays
+18a	11	Multiple Sprout flows sharing FIFO
+18b	11	Sprout competing with CUBIC in FIFO
+19	12	LTE control channel visibility and data confidentiality
+20	12	Purpose of LTEye Hungarian matching
+21	13	Two-user MIMO precoding
+22	14	Rank-deficient equal-channel MIMO

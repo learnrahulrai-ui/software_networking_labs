@@ -13,3 +13,5 @@ Statuses: SOURCE-TRACE = selected function with numerical control-flow trace; PA
 [IITB CS744 2017 midterm](iitb-cs744-2017-midsem/README.md) — 33 leaf answers.
 
 [IITB CS716 2011 midterm](iitb-cs716-2011-midsem/README.md) — 18 leaf answers.
+
+[NYU CSCI-GA.2620 2019 final](nyu-csci-ga2620-2019-final/README.md) — 23 leaf answers.

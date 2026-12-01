@@ -1,0 +1,27 @@
+# NYU Networks and Mobile Systems 2019 final
+
+All 22 numbered questions; 23 leaf text files (Q18 split into its two cases). 80 marks. Original 14-page exam read; selected pages visually inspected. Original research papers and relevant Linux v6.14 source used. Text-only addition. Historical bugs, full recursive traces, separate diagrams and hardware execution are not exhaustively verified. No unsafe external tests proposed.
+
+- [Q01](Q01.txt)
+- [Q02](Q02.txt)
+- [Q03](Q03.txt)
+- [Q04](Q04.txt)
+- [Q05](Q05.txt)
+- [Q06](Q06.txt)
+- [Q07](Q07.txt)
+- [Q08](Q08.txt)
+- [Q09](Q09.txt)
+- [Q10](Q10.txt)
+- [Q11](Q11.txt)
+- [Q12](Q12.txt)
+- [Q13](Q13.txt)
+- [Q14](Q14.txt)
+- [Q15](Q15.txt)
+- [Q16](Q16.txt)
+- [Q17](Q17.txt)
+- [Q18a](Q18a.txt)
+- [Q18b](Q18b.txt)
+- [Q19](Q19.txt)
+- [Q20](Q20.txt)
+- [Q21](Q21.txt)
+- [Q22](Q22.txt)

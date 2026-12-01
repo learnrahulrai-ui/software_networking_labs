@@ -1,0 +1,15 @@
+NYU CSCI-GA.2620-001 final, May 9 2019 | Q21 | PDF page 13
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=13
+Question restatement: Two-user MIMO precoding
+
+Define H rows=receivers, columns=transmit antennas. H=[[1,2],[3,4]], desired y=[10,20]. Equations s1+2s2=10,3s1+4s2=20. Multiply first by3:3s1+6s2=30; subtract second:2s2=10 ->s2=5; s1=0. Verify receiver1=0+10=10; receiver2=0+20=20. det H=4-6=-2≠0. If notation h_ij means transmitter i and receiver j instead, H=[[1,3],[2,4]], solution s1=10,s2=0; verify10,20. State convention because wording does not define index orientation.
+
+Primary evidence and implementation boundary:
+Linear algebra derivation; no Linux kernel code can substitute for PHY precoder. Original exam specifies four channel coefficients.
+
+Native audit (not executed): Write native C++ 2x2 solver and multiply result by H; test nonsingular and singular inputs.
+
+Boundary / counterexample:
+Real complex channel values, transmit power and noise constrain zero forcing. This numerical vector is special: one antenna happens to suffice.
+
+Numerical scenarios are constructed models unless explicitly identified as published observations. Linux source version v6.14; source-level trace only, not runtime measurement. No VM/BPF/Wireshark. No claim of two independently verified historical bugs or full recursive call expansion for this question.

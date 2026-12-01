@@ -1,0 +1,16 @@
+NYU CSCI-GA.2620-001 final, May 9 2019 | Q07 | PDF page 5
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=5
+Question restatement: DCTCP congestion-window decrease rule
+
+Classic Reno on congestion: cwnd100→50 (half). DCTCP: cwnd←cwnd*(1-alpha/2). alpha=.2 ->100*(.9)=90; alpha=1 ->50; alpha=0 ->100 in model. Thus decrease responds to observed congestion extent. Linux CALL dctcp_ssthresh:118, cwnd100 and alpha fixed-point205 (~.2002). Line123 records loss_cwnd100;124 100*205=20500;20500>>11=10;max(100-10,2)=90; RETURN90. This is ssthresh callback, not a statement that every ACK immediately rewrites cwnd.
+
+Primary evidence and implementation boundary:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_dctcp.c#L118-L125
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/dctcp.pdf
+
+Native audit (not executed): Test cwnd values2,100 and alpha0,205,1024 in integer model.
+
+Boundary / counterexample:
+DCTCP loss handling and ECN response are not interchangeable; 'standard TCP' here means classic Reno-style decrease, not every modern CCA.
+
+Numerical scenarios are constructed models unless explicitly identified as published observations. Linux source version v6.14; source-level trace only, not runtime measurement. No VM/BPF/Wireshark. No claim of two independently verified historical bugs or full recursive call expansion for this question.

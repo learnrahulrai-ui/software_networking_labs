@@ -1,0 +1,15 @@
+NYU CSCI-GA.2620-001 final, May 9 2019 | Q04 | PDF page 3
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=3
+Question restatement: Implement XCP when switch lacks floating point
+
+Separate per-packet work from per-control-interval work. Aggregate bytes, RTT-related quantities, queue occupancy in counters. Control CPU computes coefficients periodically; data plane uses integer/fixed-point representation, shifts and multiplication or bounded lookup tables. Preserve signed feedback, saturation, quantization and scale. Example coefficient0.125 represented32/256; input800 -> (32*800)>>8=100. coefficient0.1 rounded26/256 gives81 for800 instead of80; quantify error. If hardware lacks even required integer operations, use a programmable processor, suitable approximation, or software router; exact XCP at physical line rate is then not guaranteed.
+
+Primary evidence and implementation boundary:
+XCP draft https://datatracker.ietf.org/doc/html/draft-falk-xcp-spec-00 and implementation study https://web.cs.wpi.edu/~rek/Adv_Nets/Fall2011/Papers/XCP_Study.pdf (search result identifies integer precision issue; not a fully audited implementation). Linux BBR uses fixed-point too but is not XCP: https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L74-L78.
+
+Native audit (not executed): Write a C++ fixed-point reference and sweep signed inputs against double; test overflow and precision.
+
+Boundary / counterexample:
+Moving every packet to a slow control CPU can violate the throughput requirement. Multiplying two 32-bit values may require 64-bit intermediate.
+
+Numerical scenarios are constructed models unless explicitly identified as published observations. Linux source version v6.14; source-level trace only, not runtime measurement. No VM/BPF/Wireshark. No claim of two independently verified historical bugs or full recursive call expansion for this question.

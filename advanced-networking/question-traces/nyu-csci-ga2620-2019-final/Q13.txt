@@ -1,0 +1,15 @@
+NYU CSCI-GA.2620-001 final, May 9 2019 | Q13 | PDF page 8
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=8
+Question restatement: Why RMT needs egress and ingress
+
+Ingress determines output(s), classification and shared processing before buffering. Egress knows actual port/queue outcome and can customize each multicast replica. Example one packet goes to ports2,5: port2 queue80 above threshold64→CE, port5 queue10→unchanged. One buffered payload and two egress metadata instances suffice in an appropriate architecture. Different destination MAC or tunnel encapsulation per output likewise needs per-copy edits.
+
+Primary evidence and implementation boundary:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/rmt.pdf Section4 / Fig3: egress handles output-specific changes after shared buffering; physical resources may be shared.
+
+Native audit (not executed): Simulate one immutable packet descriptor and two per-output metadata copies.
+
+Boundary / counterexample:
+Editing shared packet in place before replication cannot express two different final headers without separate copies or later edits.
+
+Numerical scenarios are constructed models unless explicitly identified as published observations. Linux source version v6.14; source-level trace only, not runtime measurement. No VM/BPF/Wireshark. No claim of two independently verified historical bugs or full recursive call expansion for this question.

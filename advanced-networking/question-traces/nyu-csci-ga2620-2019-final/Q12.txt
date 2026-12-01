@@ -1,0 +1,15 @@
+NYU CSCI-GA.2620-001 final, May 9 2019 | Q12 | PDF page 8
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=8
+Question restatement: Match-action string and regular expression matching
+
+For bounded accessible data, extract bytes into matchable fields. Literal ABC =0x41,0x42,0x43; a 24-bit exact key 0x414243 matches aligned substring. For regex A(B|C)D, finite automaton states0,1,2,accept; table keys(state,byte) transition 0+A→1,1+B/C→2,2+D→accept; chain stages across extracted bytes. Example ACD follows0→1→2→accept. Substring search requires restart transitions or matching all permitted positions. Compile bounded automaton to match-action stages; line-rate only if parser, stage and table resources support bounded workload.
+
+Primary evidence and implementation boundary:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/rmt.pdf Section2 explicitly restricts arbitrary regular expression processing over packet bodies. This is bounded header-field matching in the exam abstraction, not unbounded grep on the real RMT chip.
+
+Native audit (not executed): Build DFA over synthetic strings, enumerate valid/invalid words and compare bounded stage results.
+
+Boundary / counterexample:
+Regex across TCP segments needs reassembly/state; unlimited packet payload cannot be assumed accessible. Backreferences are not general finite-automaton regex.
+
+Numerical scenarios are constructed models unless explicitly identified as published observations. Linux source version v6.14; source-level trace only, not runtime measurement. No VM/BPF/Wireshark. No claim of two independently verified historical bugs or full recursive call expansion for this question.

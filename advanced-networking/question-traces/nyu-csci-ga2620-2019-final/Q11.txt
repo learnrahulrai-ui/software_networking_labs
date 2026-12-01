@@ -1,0 +1,15 @@
+NYU CSCI-GA.2620-001 final, May 9 2019 | Q11 | PDF page 7
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=7
+Question restatement: RMT arithmetic stage allocation
+
+Inputs a=12,b=7,c=10,d=4. Dependency graph: p=a*b=84, q=c-d=6, then e=p/q=14. Under one operation total per stage: stage1 multiply→p, stage2 subtract→q, stage3 divide→e; exactly3 operations and ≥3 stages, achievable in3. If independent action units allowed in same stage: stage1 computes p and q concurrently, stage2 divides; depth2. Exam says a single action unit can perform one operation, so conservative answer3 with parallel alternative explicit.
+
+Primary evidence and implementation boundary:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/rmt.pdf Section2 action restrictions and Section4.3; paper's actual chip supports parallel per-field units but real division/multiplication support is not assumed. Exam simplified model grants both.
+
+Native audit (not executed): Write a stage simulator and compare 3-stage serial to 2-stage parallel schedule.
+
+Boundary / counterexample:
+c=d causes divide-by-zero; specify rejection or defined action. Widen product to prevent overflow before division.
+
+Numerical scenarios are constructed models unless explicitly identified as published observations. Linux source version v6.14; source-level trace only, not runtime measurement. No VM/BPF/Wireshark. No claim of two independently verified historical bugs or full recursive call expansion for this question.

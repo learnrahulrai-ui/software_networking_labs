@@ -1,0 +1,15 @@
+NYU CSCI-GA.2620-001 final, May 9 2019 | Q14 | PDF page 9
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=9
+Question restatement: Heartbleed information exposure and cause
+
+Private TLS key material and application/session credentials can reside in process memory. A missing bounds validation in OpenSSL's heartbeat handling permitted a response to include data beyond the legitimate input, potentially exposing unrelated process memory. Defensive invariant: requested copy length must not exceed validated available payload; reject inconsistent length before reading or copying. Example abstract parser: 16 valid input bytes and requested copy20 -> reject (20>16); never read four adjacent bytes. Patch affected library, rotate compromised keys and credentials where appropriate; patching alone does not undo prior disclosure.
+
+Primary evidence and implementation boundary:
+https://faculty.cc.gatech.edu/~mbailey/publications/imc14-heartbleed.pdf Sections2–3; OpenSSL CVE-2014-0160. Userspace library defect, not a TCP kernel bug.
+
+Native audit (not executed): Write a bounds-checked toy parser over synthetic arrays and assert invalid length returns error. Do not use real credentials or probe remote systems.
+
+Boundary / counterexample:
+TLS protects valid ciphertext in transit; it cannot protect memory mistakenly disclosed by the endpoint itself.
+
+Numerical scenarios are constructed models unless explicitly identified as published observations. Linux source version v6.14; source-level trace only, not runtime measurement. No VM/BPF/Wireshark. No claim of two independently verified historical bugs or full recursive call expansion for this question.
