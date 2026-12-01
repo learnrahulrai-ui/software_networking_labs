@@ -1,0 +1,39 @@
+Separate proof; open only after independent attempt.
+
+Alpha. A
+A correct option: One immutable value cannot simultaneously equal distinct required values. The scope of a shared value is not per-output.
+B distractor: Scope leak: time is not the header value.
+C distractor: No contradictory header requirement.
+D distractor: No conflicting assignment.
+
+Beta. D
+A distractor: Necessity confused with sufficiency: the header lacks later queue state.
+B distractor: Scope leak: sharing alone supplies no queue state.
+C distractor: Illicit inference: equal rates do not imply equal occupancy.
+D correct option: The required mark depends on that queue; processing before selection cannot distinguish its actual later state.
+
+Gamma. C
+A distractor: Architecture.
+B distractor: Ownership may be shared.
+C correct option: Each output can process its own header state using the shared payload.
+D distractor: Causal prerequisite.
+
+Delta. B
+A distractor: Same category error.
+B correct option: The marked and unchanged header fields differ. Shared storage is not a restriction on final output header state.
+C distractor: Conflates shared buffer and final output.
+D distractor: Stage count not values.
+
+Epsilon. A
+A correct option: 1500+48=1548;3000+48=3048; excludes buffer implementation overhead.
+B distractor: Omits descriptors.
+C distractor: Two copies cost more.
+D distractor: Reversed.
+
+Primary evidence:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/rmt.pdf (section 4, Fig. 3, printed p104)
+
+Evidence scope:
+Paper figure and body inspected; exact same-defect bug report not established.
+
+Constructed inputs are not measurements. No full recursive kernel execution, independent visual audit, or exact bug pair claimed unless explicitly established. No original exam solution added to the learner worksheet.

@@ -1,0 +1,39 @@
+Separate proof; open only after independent attempt.
+
+Alpha. D
+A distractor: Definition.
+B distractor: Channel transformation.
+C distractor: Model.
+D correct option: The receiver sum includes that contribution.
+
+Beta. C
+A distractor: Illicit inference: dependent rows possible.
+B distractor: That would limit independence, not ensure it.
+C correct option: The transmitter can select inputs satisfying the coupled output equations.
+D distractor: Necessary but insufficient: channel coefficients determine mixing.
+
+Gamma. B
+A distractor: Correct.
+B correct option: The equations omit those physical constraints.
+C distractor: Required.
+D distractor: Required.
+
+Delta. A
+A correct option: 1×2+2×3=8;3×2+4×3=18. Trial is not original solution.
+B distractor: Different trial.
+C distractor: Transposed matrix.
+D distractor: Ignores channel.
+
+Epsilon. D
+A distractor: Reversed subtraction.
+B distractor: Products unequal.
+C distractor: Adds products.
+D correct option: 1×4−2×3=-2. Nonzero certifies independence; original transmit vector left for learner.
+
+Primary evidence:
+Original exam p13; https://people.csail.mit.edu/rahul/papers/megamimo-sigcomm2012.pdf (related PHY model; not newly inspected in this pass)
+
+Evidence scope:
+Original screenshot confirms coefficients and desired samples. Index orientation not explicit in prompt, declare convention. No kernel source implements this abstract algebra.
+
+Constructed inputs are not measurements. No full recursive kernel execution, independent visual audit, or exact bug pair claimed unless explicitly established. No original exam solution added to the learner worksheet.

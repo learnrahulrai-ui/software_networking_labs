@@ -1,0 +1,50 @@
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=14
+Work on Alpha only until verified. Do not open proof while solving.
+
+A transmit antenna emits a signal. A receiver observes the sum of each transmitted signal multiplied by its corresponding channel coefficient. A channel matrix stores these coefficients with rows as receivers and columns as transmitters. A desired receive vector specifies the target samples. Precoding selects transmitted signals to satisfy these simultaneous equations. Independent rows impose independent linear constraints; proportional rows impose linked constraints. The exam sets all channel coefficients to the same quantity. When rows are equal, both receivers apply the same function to the transmit vector. Equal output functions cannot produce distinct samples from identical input.
+
+Alpha. Which output requirement violates identical channel rows?
+A. No received signal when channel is zero.
+B. Different transmitted signals can contribute to the common output.
+C. Different receiver samples from the same transmitted vector under the stated noiseless linear model.
+D. Matching samples at both receivers.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q22-mcq-alpha.svg (schematic, not a photo)
+
+Beta. What causes the loss of independent spatial outputs?
+A. The channel necessarily has no usable signal.
+B. The receiver equations are dependent because their coefficient rows coincide.
+C. The number of transmit antennas alone.
+D. The desired samples have distinct labels.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q22-mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. A singular nonzero channel cannot transmit any useful data at all.
+B. Independent outputs may be impossible.
+C. Common output can be attainable.
+D. A zero channel is a separate boundary.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q22-mcq-gamma.svg (schematic, not a photo)
+
+Delta. Trial channel [[2,2],[2,2]], transmitted vector (3,4). Received pair?
+A. (6,8)
+B. (7,7)
+C. (14,28)
+D. (14,14).
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q22-mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Compute determinant for the original equal-coefficient matrix as a symbolic expression.
+A. y²
+B. Depends on y being nonzero
+C. y²−y²=0.
+D. 2y²
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q22-mcq-epsilon.svg (schematic, not a photo)
+

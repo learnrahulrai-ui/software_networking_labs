@@ -1,0 +1,40 @@
+Separate proof; open only after independent attempt.
+
+Alpha. D
+A distractor: Allowed.
+B distractor: Preserves invariant.
+C distractor: Preserves invariant.
+D correct option: The source extent bounds each authorized read.
+
+Beta. C
+A distractor: Necessity confused with sufficiency: source remains unchecked.
+B distractor: Illicit inference: identity does not prove well-formed input.
+C correct option: The actual extent and claim are independent inputs until compared.
+D distractor: Scope leak: channel protection does not validate parser memory.
+
+Gamma. B
+A distractor: Required.
+B correct option: Record encryption protects selected data, not the selection's correctness.
+C distractor: Correct scope.
+D distractor: Possible.
+
+Delta. A
+A correct option: 20−16=4; destination capacity cannot repair the source violation.
+B distractor: Checks destination only.
+C distractor: Subtracts source from destination.
+D distractor: Trusts claim.
+
+Epsilon. D
+A distractor: Ignores destination.
+B distractor: Source fits.
+C distractor: Source fits.
+D correct option: 12≤16 but12>8;12−8=4.
+
+Primary evidence:
+https://faculty.cc.gatech.edu/~mbailey/publications/imc14-heartbleed.pdf (sections 2–3)
+https://www.cve.org/CVERecord?id=CVE-2014-0160
+
+Evidence scope:
+Exact historical defect described in paper; no remote reproduction or real secrets. This is not a Linux TCP bug.
+
+Constructed inputs are not measurements. No full recursive kernel execution, independent visual audit, or exact bug pair claimed unless explicitly established. No original exam solution added to the learner worksheet.

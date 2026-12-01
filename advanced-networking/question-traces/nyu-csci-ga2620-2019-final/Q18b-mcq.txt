@@ -1,0 +1,50 @@
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=11
+Work on Alpha only until verified. Do not open proof while solving.
+
+A FIFO queue serves admitted packets in arrival order. Service removes queued packets at the available rate. Arrivals above service accumulate until capacity is reached. Sprout forecasts future service from observed arrivals and aims to constrain self-induced delay. Separate per-user queues isolate queued work; shared FIFO does not. A forecast of available service is not a reservation. CUBIC uses loss or congestion feedback to adapt window. A standing backlog is persistent pending work. A sender changing its own offered traffic cannot directly remove another flow's admitted packets. Actual rate shares depend on scheduling and controller behavior.
+
+Alpha. Which claimed action is outside the conservative sender's control?
+A. Observe added delay.
+B. Wait behind earlier admitted work.
+C. Immediately remove another flow's queued packets by reducing its own send rate.
+D. Reduce its offered traffic.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q18b-mcq-alpha.svg (schematic, not a photo)
+
+Beta. What causes the delay observed by a newly admitted Sprout packet behind competing backlog?
+A. The link rate necessarily decreases.
+B. The earlier queued work must consume service before the packet reaches the head.
+C. Its sender must be the source of every older packet.
+D. Its packet carries a special congestion algorithm.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q18b-mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. The shared-FIFO mechanism proves Sprout always receives no throughput against CUBIC.
+B. Persistent competing backlog can increase delay.
+C. AQM can change queue dynamics.
+D. Fair scheduling changes the model.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q18b-mcq-gamma.svg (schematic, not a photo)
+
+Delta. Offline backlog50 packets ahead, service100 packets/s, constant service, no earlier drops. Waiting before own serialization?
+A. 0
+B. 2s
+C. 50s
+D. .5s.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q18b-mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Offline queue has50 competing packets; Sprout stops new sends, no new arrivals from any source, service100/s. Time to drain earlier backlog?
+A. 1s
+B. Infinite
+C. .5s.
+D. 0
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q18b-mcq-epsilon.svg (schematic, not a photo)
+

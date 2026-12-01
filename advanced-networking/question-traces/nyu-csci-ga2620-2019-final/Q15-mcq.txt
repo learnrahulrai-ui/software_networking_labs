@@ -1,0 +1,50 @@
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=9
+Work on Alpha only until verified. Do not open proof while solving.
+
+A measurement records an observed result at its observation time. A timeout means the test did not finish; it supplies no completed verdict. Immune means a completed applicable test reports nonvulnerability. A false negative labels a vulnerable subject immune. An observation function that maps distinct underlying events to the same label loses the distinction. Repeating a test after systems change measures their later state.
+
+Alpha. Which inference is impossible from the original false label alone?
+A. A timeout may have occurred.
+B. A completed test may have reported immunity.
+C. Distinguish a completed immunity result from a timed-out test with certainty.
+D. The label was false.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q15-mcq-alpha.svg (schematic, not a photo)
+
+Beta. What prevents a later corrected scan from recovering the original population exactly?
+A. The earlier file still exists.
+B. Subjects can change state between measurement times.
+C. The later scanner uses a better result type.
+D. The same address appears again.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q15-mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which claim confuses missing evidence with evidence of absence?
+A. A test with no completed result proves the defect is absent.
+B. A successful negative result can support immunity under the test model.
+C. A timeout should retain uncertainty.
+D. A historical estimate depends on assumptions.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q15-mcq-gamma.svg (schematic, not a photo)
+
+Delta. Paper reports 24% missing page fetch; 44% of that group labelled immune. Compute maximum potentially mislabeled share from those rounded inputs.
+A. 44%
+B. 68%
+C. 24%
+D. 10.56%.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q15-mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Paper reports 6.5% April-immune then May-vulnerable. Given no unpatching and accurate positive results, what lower bound follows?
+A. 10.56%
+B. 93.5%
+C. 6.5% of compared hosts.
+D. 0%
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q15-mcq-epsilon.svg (schematic, not a photo)
+

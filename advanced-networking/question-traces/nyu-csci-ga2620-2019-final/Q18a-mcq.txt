@@ -1,0 +1,50 @@
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=11
+Work on Alpha only until verified. Do not open proof while solving.
+
+A FIFO queue serves admitted packets in arrival order. Service removes queued packets at the available rate. Arrivals above service accumulate until capacity is reached. Sprout forecasts future service from observed arrivals and aims to constrain self-induced delay. Separate per-user queues isolate queued work; shared FIFO does not. A forecast of available service is not a reservation.
+
+Alpha. Which event is impossible in ordinary FIFO without reordering or priority?
+A. An older packet from another flow is served first.
+B. Both senders contribute to shared occupancy.
+C. Service removes packets from the head.
+D. A newly admitted packet bypasses older queued packets because its sender forecast less delay.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q18a-mcq-alpha.svg (schematic, not a photo)
+
+Beta. What makes independent forecasts interact in a shared queue?
+A. Both observe successful packet arrivals.
+B. Their packet payloads differ.
+C. Both senders consume service from the same bottleneck and add work to the same pending backlog.
+D. Both have the same algorithm name.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q18a-mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. Stable multi-flow behavior needs controller analysis.
+B. Conservative individual senders guarantee low queue delay collectively.
+C. One flow can contribute backlog affecting another.
+D. Separate queues change waiting dependencies.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q18a-mcq-gamma.svg (schematic, not a photo)
+
+Delta. Offline fixture from original trace: A80,B80 packets/s, service100 packets/s; queue initially empty; one second, no adaptation/drop, constant fluid rates. Backlog?
+A. 60 packets.
+B. 0
+C. 160
+D. 100
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q18a-mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Linux FIFO fixture qlen999, limit1000, enqueue succeeds then next packet arrives before any dequeue. Admission outcomes?
+A. Both admitted
+B. Both dropped
+C. First dropped, next admitted
+D. First admitted; next dropped.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q18a-mcq-epsilon.svg (schematic, not a photo)
+

@@ -1,0 +1,39 @@
+Separate proof; open only after independent attempt.
+
+Alpha. B
+A distractor: Correct.
+B correct option: Resource allocation is not payload decryption.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. A
+A correct option: Resource location is required for reception under scheduled access.
+B distractor: Scope leak.
+C distractor: Overgeneralization.
+D distractor: Necessity confused with sufficiency.
+
+Gamma. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: Dedicated protected signaling is distinct from common scheduling metadata.
+
+Delta. C
+A distractor: Last index not count.
+B distractor: First index not count.
+C correct option: 8−5+1=4.
+D distractor: Excludes endpoint.
+
+Epsilon. B
+A distractor: No exception stipulated.
+B correct option: Scheduling visibility alone does not decrypt payload.
+C distractor: Conflates metadata and content.
+D distractor: Counts records not decrypted data.
+
+Primary evidence:
+https://www.cs.columbia.edu/~lierranli/publications/lteye-sigcomm2014.pdf (sections 3 and 5, table 2)
+
+Evidence scope:
+Original paper inspected for control metadata and encrypted data distinction. No modem firmware bug established; no live radio monitoring.
+
+Constructed inputs are not measurements. No full recursive kernel execution, independent visual audit, or exact bug pair claimed unless explicitly established. No original exam solution added to the learner worksheet.

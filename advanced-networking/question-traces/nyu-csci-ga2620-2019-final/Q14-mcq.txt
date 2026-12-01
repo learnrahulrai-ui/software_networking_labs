@@ -1,0 +1,50 @@
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=9
+Work on Alpha only until verified. Do not open proof while solving.
+
+A buffer contains a bounded region of accessible data. A copy reads its source region and writes its destination region. A claimed length from outside the program is not evidence of either region's extent. TLS protects application records in transit; an endpoint still selects their plaintext. Heartbleed was a missing input bounds check in a userspace TLS library.
+
+Alpha. Which copy is forbidden under a validated-region invariant?
+A. A copy wholly inside the authorized source and destination.
+B. Rejecting an inconsistent request.
+C. Returning an error before accessing input.
+D. A copy whose source extends outside the validated input.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q14-mcq-alpha.svg (schematic, not a photo)
+
+Beta. What makes the input bounds check necessary before copying?
+A. The destination allocation succeeds.
+B. A client authenticated.
+C. An untrusted claimed length does not establish which source memory is accessible and authorized.
+D. The connection uses encryption.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q14-mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. Validation must precede reading.
+B. A protected TLS channel proves the endpoint selected only authorized plaintext.
+C. Endpoint disclosure can violate confidentiality.
+D. Process memory can contain unrelated credentials.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q14-mcq-gamma.svg (schematic, not a photo)
+
+Delta. Offline buffer 16B, requested20B, destination64B. Excess source extent?
+A. 4B; reject.
+B. 0B; accept
+C. 48B; reject
+D. 20B; accept
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q14-mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Offline source16B, requested12B, destination8B. Which bound fails and by how much?
+A. Neither
+B. Source by4B
+C. Both by4B
+D. Destination by4B.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q14-mcq-epsilon.svg (schematic, not a photo)
+

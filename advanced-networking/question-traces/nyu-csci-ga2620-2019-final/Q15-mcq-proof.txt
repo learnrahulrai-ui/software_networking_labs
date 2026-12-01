@@ -1,0 +1,39 @@
+Separate proof; open only after independent attempt.
+
+Alpha. C
+A distractor: Consistent history.
+B distractor: Consistent history.
+C correct option: Both events map to the same stored label, so the observation has lost that distinction.
+D distractor: Direct observation.
+
+Beta. B
+A distractor: Illicit inference: retained labels cannot restore missing distinctions.
+B correct option: The later observation measures a different state, so the earlier state is not determined.
+C distractor: Necessity confused with sufficiency: a correct later test does not recover past data.
+D distractor: Scope leak: address equality does not fix vulnerability over time.
+
+Gamma. A
+A correct option: A timeout is not a successful negative observation.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Conditional proportion, wrong denominator.
+B distractor: Adds overlapping conditional values.
+C distractor: Includes hosts reported vulnerable.
+D correct option: 0.24×0.44=.1056; paper reports about10.5%, an upper estimate.
+
+Epsilon. C
+A distractor: Different scan upper estimate.
+B distractor: Complement not false-negative lower bound.
+C correct option: These earlier negatives must be wrong under assumptions; immune/immune pairs remain ambiguous.
+D distractor: Ignores observed contradiction.
+
+Primary evidence:
+https://faculty.cc.gatech.edu/~mbailey/publications/imc14-heartbleed.pdf (section 3.2, printed p3; April 24 and May 1 comparisons)
+
+Evidence scope:
+Exact scanner bug directly verified in authors' measurement report: default false was returned when test timed out. Report estimates bounds, not each historical host's state. Historical source patch not located in this pass.
+
+Constructed inputs are not measurements. No full recursive kernel execution, independent visual audit, or exact bug pair claimed unless explicitly established. No original exam solution added to the learner worksheet.

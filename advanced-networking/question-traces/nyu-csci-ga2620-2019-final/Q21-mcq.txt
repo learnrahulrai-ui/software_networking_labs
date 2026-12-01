@@ -1,0 +1,50 @@
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=13
+Work on Alpha only until verified. Do not open proof while solving.
+
+A transmit antenna emits a signal. A receiver observes the sum of each transmitted signal multiplied by its corresponding channel coefficient. A channel matrix stores these coefficients with rows as receivers and columns as transmitters. A desired receive vector specifies the target samples. Precoding selects transmitted signals to satisfy these simultaneous equations. Independent rows impose independent linear constraints; proportional rows impose linked constraints.
+
+Alpha. Which claim contradicts the channel equation?
+A. Several transmit signals can contribute to a receiver.
+B. A desired receive sample can differ from transmitted sample.
+C. Coefficients can couple the streams.
+D. A receiver's sample ignores a transmitting antenna despite a nonzero channel coefficient and nonzero signal contribution.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q21-mcq-alpha.svg (schematic, not a photo)
+
+Beta. What makes transmitter-side precoding necessary for independently desired samples at separated receivers in this ideal model?
+A. More antennas always guarantee invertibility.
+B. Every channel coefficient has the same value.
+C. Cross-channel terms mix transmitted signals at each receiver, and separate receivers cannot jointly undo the entire mixing without cooperation.
+D. The receiver's desired sample is known.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q21-mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. Independent rows permit a unique solution in the square ideal model.
+B. A feasible linear inverse proves the selected transmit vector meets all real RF power and noise constraints.
+C. Declare channel orientation.
+D. Verify by multiplying the original matrix.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q21-mcq-gamma.svg (schematic, not a photo)
+
+Delta. Exam H rows receivers: [[1,2],[3,4]]. For a trial transmitted vector (2,3), compute received vector.
+A. (8,18).
+B. (5,11)
+C. (11,16)
+D. (2,3)
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q21-mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Exam matrix determinant, computed from product of diagonal entries minus product of other diagonal entries?
+A. 2
+B. 0
+C. 10
+D. -2.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q21-mcq-epsilon.svg (schematic, not a photo)
+

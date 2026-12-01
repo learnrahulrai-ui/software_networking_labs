@@ -1,0 +1,50 @@
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=8
+Work on Alpha only until verified. Do not open proof while solving.
+
+A packet's header holds control fields. Ingress processing precedes the shared output buffer. Multicast means delivery of the same incoming packet to multiple outputs. A queue holds pending output work. The output metadata identifies the particular delivery. Egress processing follows scheduling from the shared buffer. RMT permits output-dependent header edits.
+
+Alpha. Which requirement conflicts with an immutable shared header used unchanged at every output?
+A. Different final header values for the same field at different outputs.
+B. Different queue residence times.
+C. The same payload at all outputs.
+D. The same destination field at every output.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q13-mcq-alpha.svg (schematic, not a photo)
+
+Beta. Which information makes output-dependent congestion marking possible after queue selection?
+A. Ingress parsed the IP header.
+B. The payload is shared.
+C. All output links have matching rates.
+D. The selected output's congestion state is available to its own processing path.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q13-mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which claim confuses shared storage with shared processing state?
+A. A shared buffer can store packet data.
+B. A replicated output can reference common data.
+C. Sharing buffered payload forces all output header edits to be identical.
+D. Output-specific edits require an output context.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q13-mcq-gamma.svg (schematic, not a photo)
+
+Delta. Paper Fig. 3: ingress 32 match stages, egress 32 match stages; one packet selected for outputs A and B, output A marked, B unchanged. Number of different final mark values?
+A. 64
+B. 2.
+C. 1
+D. 32
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q13-mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Constructed descriptor fixture: 1500B common packet, two output descriptors of 24B each; compare shared storage total with two full packet copies plus two descriptors.
+A. 1548B versus 3048B.
+B. 1500 versus3000
+C. 1548 versus1500
+D. 3048 versus1548
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q13-mcq-epsilon.svg (schematic, not a photo)
+

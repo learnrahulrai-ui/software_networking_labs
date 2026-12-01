@@ -1,0 +1,50 @@
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=10
+Work on Alpha only until verified. Do not open proof while solving.
+
+A relay forwards communication between network endpoints. Onion routing separates what different relays learn about a circuit. Application content and network addresses are different information. End-to-end encryption protects content between the application endpoints, not necessarily all connection metadata.
+
+Alpha. Which confidentiality guarantee is absent when application plaintext leaves the protected circuit?
+A. The destination need not see the client's original network address.
+B. Protection of that plaintext from the exit that forwards it.
+C. The destination receives application data.
+D. A relay may know its immediate neighbor.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q16-mcq-alpha.svg (schematic, not a photo)
+
+Beta. What can disclose an account identity despite circuit-level address separation?
+A. Application content carries the account identifier to an observer that can read that content.
+B. The exit knows only the previous relay address.
+C. The circuit contains encryption.
+D. The destination's address is public.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q16-mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. End-to-end encryption can protect content from the exit.
+B. Traffic metadata can remain visible.
+C. Recipient can receive application identity.
+D. End-to-end encryption prevents the intended recipient learning an identity sent inside the protected message.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q16-mcq-gamma.svg (schematic, not a photo)
+
+Delta. Offline fixture: 3 plaintext messages with account field; 2 separately end-to-end protected messages. Under the specified ideal encryption model, how many account fields visible to exit?
+A. 2
+B. 0
+C. 3.
+D. 5
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q16-mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Server receives all5 and legitimately decrypts protected group. How many account fields visible to that server?
+A. 0
+B. 5.
+C. 3
+D. 2
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q16-mcq-epsilon.svg (schematic, not a photo)
+

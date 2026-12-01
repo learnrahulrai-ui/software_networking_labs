@@ -1,0 +1,39 @@
+Separate proof; open only after independent attempt.
+
+Alpha. C
+A distractor: Model.
+B distractor: Possible.
+C correct option: Identical row functions produce identical results.
+D distractor: Possible for nonzero coefficient and appropriate input.
+
+Beta. B
+A distractor: Illicit inference: equal nonzero rows can carry common data.
+B correct option: They constrain the same linear combination of signals.
+C distractor: Insufficient: coefficient independence matters.
+D distractor: Scope leak: labels do not change channel.
+
+Gamma. A
+A correct option: It can still transmit within its attainable output subspace.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Ignores cross contributions.
+B distractor: Omits coefficient.
+C distractor: Rows identical.
+D correct option: 2×3+2×4=14 at each receiver.
+
+Epsilon. C
+A distractor: Omits second product.
+B distractor: Identity holds for all y.
+C correct option: Diagonal products coincide for all y, including zero.
+D distractor: Adds products.
+
+Primary evidence:
+Original exam p14 and p13; direct algebra
+
+Evidence scope:
+This is a mathematical impossibility question, not a software defect. Do not reveal original exam solution in worksheet; proof of individual MCQ options is separate.
+
+Constructed inputs are not measurements. No full recursive kernel execution, independent visual audit, or exact bug pair claimed unless explicitly established. No original exam solution added to the learner worksheet.

@@ -1,0 +1,40 @@
+Separate proof; open only after independent attempt.
+
+Alpha. B
+A distractor: Circuit property.
+B correct option: The exit handles unprotected content on the outgoing leg.
+C distractor: Normal delivery.
+D distractor: Topology.
+
+Beta. A
+A correct option: Identity can be conveyed independently of the original network address.
+B distractor: Insufficient: content may identify account.
+C distractor: Scope leak: protection of relay links is not end-to-end content protection.
+D distractor: Illicit inference: that alone is not user identity.
+
+Gamma. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: The recipient decrypts its own messages.
+
+Delta. C
+A distractor: Counts protected group.
+B distractor: Ignores plaintext.
+C correct option: Plaintext group3; protected group2 hidden.
+D distractor: Ignores end-to-end protection.
+
+Epsilon. B
+A distractor: Scope error.
+B correct option: 3+2; recipient is endpoint.
+C distractor: Confuses exit and server.
+D distractor: Omits plaintext.
+
+Primary evidence:
+https://svn-archive.torproject.org/svn/projects/design-paper/blocking.html
+https://www.rfc-editor.org/rfc/rfc8446.html
+
+Evidence scope:
+Historical design rather than exact code defect. No third-party traffic collection.
+
+Constructed inputs are not measurements. No full recursive kernel execution, independent visual audit, or exact bug pair claimed unless explicitly established. No original exam solution added to the learner worksheet.

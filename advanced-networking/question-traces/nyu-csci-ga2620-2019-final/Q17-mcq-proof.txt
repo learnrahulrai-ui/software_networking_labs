@@ -1,0 +1,39 @@
+Separate proof; open only after independent attempt.
+
+Alpha. A
+A correct option: Encryption does not restore reachability.
+B distractor: Allowed.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. D
+A distractor: Not necessary.
+B distractor: Scope leak: different path endpoint.
+C distractor: Not necessary.
+D correct option: The blocking dependency is address visibility, not plaintext decoding.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Possible.
+C correct option: Directory access and existing relay reachability are distinct.
+D distractor: Conditional.
+
+Delta. B
+A distractor: No basis.
+B correct option: All3 excluded under fixture.
+C distractor: Ignores connectivity.
+D distractor: No exception given.
+
+Epsilon. A
+A correct option: Directory failure does not remove stipulated reachable B.
+B distractor: Conflates bootstrap and connectivity.
+C distractor: Other entries absent.
+D distractor: Invented.
+
+Primary evidence:
+https://svn-archive.torproject.org/svn/projects/design-paper/blocking.html
+
+Evidence scope:
+2006 technical report is historical evidence; not evidence of present filtering methods. No live blocking or probing.
+
+Constructed inputs are not measurements. No full recursive kernel execution, independent visual audit, or exact bug pair claimed unless explicitly established. No original exam solution added to the learner worksheet.

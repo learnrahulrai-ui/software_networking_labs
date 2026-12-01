@@ -1,0 +1,50 @@
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=12
+Work on Alpha only until verified. Do not open proof while solving.
+
+A radio grant tells a device which time/frequency resources carry scheduled traffic. Shared physical scheduling control and protected user data are different information. A temporary radio identifier identifies a scheduling context. Encryption protects content under the security context, not every scheduling field. Dedicated control signaling can itself be protected after security setup.
+
+Alpha. Which inference is invalid from a visible scheduling grant?
+A. Protected payload can occupy the allocated resources.
+B. The application's plaintext has thereby been decoded.
+C. The grant identifies scheduled resources.
+D. A temporary identifier may be visible.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q19-mcq-alpha.svg (schematic, not a photo)
+
+Beta. What is the causal role of scheduling control?
+A. It tells the receiver which allocated resources to process.
+B. It reveals the application's encryption key.
+C. It guarantees every signaling message is unencrypted.
+D. It makes end-to-end encryption unnecessary.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q19-mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which statement exceeds the paper's scope?
+A. User-plane encryption can protect data.
+B. Metadata still poses privacy questions.
+C. A temporary identifier is not permanent identity.
+D. Visibility of physical scheduling control proves all higher-layer cellular signaling is plaintext.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q19-mcq-gamma.svg (schematic, not a photo)
+
+Delta. Offline grant gives blocks5 through8 inclusive. Number of allocated blocks?
+A. 8
+B. 5
+C. 4.
+D. 3
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q19-mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Offline log contains 4 grants and 4 encrypted payloads. Observer reads all grants but has no decryption keys. Number of payloads recovered under ideal cipher assumption?
+A. 1
+B. 0.
+C. 4
+D. 8
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q19-mcq-epsilon.svg (schematic, not a photo)
+

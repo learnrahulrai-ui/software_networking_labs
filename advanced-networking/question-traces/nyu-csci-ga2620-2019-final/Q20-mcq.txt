@@ -1,0 +1,50 @@
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=12
+Work on Alpha only until verified. Do not open proof while solving.
+
+A temporary radio identifier can be reassigned between logs. A bipartite graph connects old records to new records by candidate edges. A weight is the stipulated similarity score. A matching selects disjoint candidate edges; its total is the sum of selected weights. LTEye uses maximum-weight matching and allows new and departed entries through dummy nodes. Similarity is not ground-truth identity.
+
+Alpha. Which selection violates disjoint matching?
+A. Reuse a current record as the matched continuation of distinct old records.
+B. Leave a record unmatched when allowed.
+C. Match compatible records.
+D. Compare total weights among feasible selections.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q20-mcq-alpha.svg (schematic, not a photo)
+
+Beta. What makes the locally highest edge insufficient for global optimality?
+A. The weights are stored in a matrix.
+B. Every identifier changes.
+C. The score automatically proves identity.
+D. Selecting it removes its endpoints from other possible assignments.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q20-mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. Ambiguity may remain.
+B. Different assignments can have different sums.
+C. A highest-score matching proves actual identity continuity for all records.
+D. Dummy nodes represent new or departed records.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q20-mcq-gamma.svg (schematic, not a photo)
+
+Delta. Fictional matrix rows old A,B; columns new X,Y: [[9,8],[7,1]]. Score of A→X,B→Y?
+A. 9
+B. 10.
+C. 16
+D. 15
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q20-mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Compare both complete disjoint assignments for that matrix. Best score?
+A. 15.
+B. 16
+C. 10
+D. 17
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q20-mcq-epsilon.svg (schematic, not a photo)
+

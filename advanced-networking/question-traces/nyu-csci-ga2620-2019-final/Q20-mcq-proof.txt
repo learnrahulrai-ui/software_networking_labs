@@ -1,0 +1,39 @@
+Separate proof; open only after independent attempt.
+
+Alpha. A
+A correct option: Selected edges must not share a real endpoint.
+B distractor: Dummy state.
+C distractor: Allowed.
+D distractor: Objective.
+
+Beta. D
+A distractor: Insufficient.
+B distractor: Not necessary.
+C distractor: Scope leak.
+D correct option: Remaining available edges change the total score.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: It optimizes stipulated similarities, not independently verified identity.
+D distractor: Correct.
+
+Delta. B
+A distractor: Omits B.
+B correct option: 9+1=10.
+C distractor: Reuses X.
+D distractor: Other disjoint assignment.
+
+Epsilon. A
+A correct option: A→Y,B→X gives8+7=15>10.
+B distractor: Not disjoint.
+C distractor: Lower feasible score.
+D distractor: Adds conflicting edges.
+
+Primary evidence:
+https://www.cs.columbia.edu/~lierranli/publications/lteye-sigcomm2014.pdf (section 5, figure 4 and footnote 4)
+
+Evidence scope:
+Paper's original figure and matching method directly checked; no exact implementation bug claimed. Fictional scores only, no real identity association.
+
+Constructed inputs are not measurements. No full recursive kernel execution, independent visual audit, or exact bug pair claimed unless explicitly established. No original exam solution added to the learner worksheet.

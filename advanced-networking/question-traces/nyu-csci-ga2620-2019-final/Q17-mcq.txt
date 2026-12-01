@@ -1,0 +1,50 @@
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=10
+Work on Alpha only until verified. Do not open proof while solving.
+
+A relay forwards communication between network endpoints. Onion routing separates what different relays learn about a circuit. Application content and network addresses are different information. End-to-end encryption protects content between the application endpoints, not necessarily all connection metadata. Public directory data describes known relay endpoints. To deliver a packet, a network must use a routable destination address. A connectivity policy can deny reachability independently of whether it can read encrypted contents. Tor's historical blocking-resistance design distinguishes listed and unlisted entry information.
+
+Alpha. Which claim exceeds the protection of payload encryption?
+A. Payload encryption guarantees access to a destination whose network connectivity is denied.
+B. A network can forward encrypted packets.
+C. Destination addresses may be available for routing.
+D. Reachability can fail without reading content.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q17-mcq-alpha.svg (schematic, not a photo)
+
+Beta. What makes public entry information relevant to early blocking?
+A. Every message is decrypted.
+B. The exit sees account identity.
+C. The user sends a particular application payload.
+D. The reachable entry addresses are publicly enumerated and connectivity can be restricted by address.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q17-mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. Entry reachability must be separately tested.
+B. A directory can be unavailable.
+C. Denying directory retrieval proves every already-known entry address is unreachable.
+D. Cached entry information can remain usable.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q17-mcq-gamma.svg (schematic, not a photo)
+
+Delta. Offline set of listed entries {A,B,C}; reachability denied for all. Count of reachable listed entries?
+A. 2
+B. 0.
+C. 3
+D. 1
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q17-mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Directory unavailable; cached entry B reachable. Number of reachable entries in cache {B}?
+A. 1.
+B. 0
+C. 3
+D. 2
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: Q17-mcq-epsilon.svg (schematic, not a photo)
+

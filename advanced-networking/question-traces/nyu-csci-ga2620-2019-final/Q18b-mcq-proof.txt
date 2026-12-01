@@ -1,0 +1,41 @@
+Separate proof; open only after independent attempt.
+
+Alpha. C
+A distractor: Possible.
+B distractor: FIFO.
+C correct option: Already admitted competing work belongs to the queue; the sender controls future own traffic.
+D distractor: Within scope.
+
+Beta. B
+A distractor: Insufficient; occupancy alone can add delay.
+B correct option: FIFO ordering creates waiting independent of its sender's forecast.
+C distractor: Illicit reversal.
+D distractor: Not queue order.
+
+Gamma. A
+A correct option: The mechanism establishes interference, not a unique equilibrium or rate.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Ignores queued work.
+B distractor: Inverts ratio.
+C distractor: Ignores service rate.
+D correct option: 50/100=.5.
+
+Epsilon. C
+A distractor: Wrong rate.
+B distractor: Service continues.
+C correct option: Stopping own sends does not instantly remove earlier work;50/100=.5.
+D distractor: Instant removal false.
+
+Primary evidence:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/sprout.pdf (section 3, p462)
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cubic.c#L478-L485
+https://github.com/torvalds/linux/blob/v6.14/net/sched/sch_fifo.c#L29-L36
+
+Evidence scope:
+Related verified report bodies: https://lists.openwall.net/netdev/2024/12/04/237 and reviewer https://lists.openwall.net/netdev/2024/12/05/216: netem conflated internal FIFO occupancy with aggregate child backlog, eventually rejecting new traffic despite empty queues. The patch separates internal length and aggregate count; reviewer requests further testing. https://lists.openwall.net/netdev/2024/11/25/109: TBF segmentation omitted proper byte backlog updates, causing underflow; reviewer identifies original segmentation commit. These are queue accounting defects, not demonstrated Sprout controller defects. Merge and runtime status not verified.
+
+Constructed inputs are not measurements. No full recursive kernel execution, independent visual audit, or exact bug pair claimed unless explicitly established. No original exam solution added to the learner worksheet.
