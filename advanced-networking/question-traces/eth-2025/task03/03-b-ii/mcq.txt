@@ -1,0 +1,50 @@
+Original question 03-b-ii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=15
+Existing answer answer.txt
+
+A widest-path attribute is the maximum bottleneck width among valid paths to destination. Path extension uses min(edge width, successor attribute). Nonnegative width zero denotes unavailable; infinity is identity for min at the destination. A fixed point satisfies local selected-route equalities and no-better-alternative inequalities. Such equations alone do not guarantee selected pointers form real paths. A selected successor is the next router used by a route. Destination can select itself as a special root convention. A nonroot available router must select a real outgoing edge to another router.
+
+Alpha. Which selected transition violates the nonroot constraint?
+A. Unavailable vertex uses a sentinel under model.
+B. An available nonroot chooses itself as its successor.
+C. Destination uses its root convention.
+D. Nonroot selects a real outgoing neighbor.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What eliminates the artificial self-selected attribute?
+A. Disallow nonroot self selection and require real edges for usable routes.
+B. Bound every width below infinity.
+C. Remove the destination identity.
+D. Use packet TTL as a route metric.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Self loops are forbidden.
+B. A multi-vertex cycle needs another constraint.
+C. Destination remains rooted.
+D. Removing self loops proves absence of every forwarding cycle.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Nonroot A adjacent to t width5; t width∞. A chooses t. Attr(A)?
+A. 0
+B. 10
+C. 5.
+D. ∞
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. A→B,B→A, both nonroot, both real edges. Does self-exclusion alone reject this?
+A. Destination must belong to every pair
+B. No.
+C. Yes
+D. Only if width zero
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

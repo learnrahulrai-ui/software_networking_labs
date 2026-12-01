@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Capacity.
+B distractor: Aging.
+C correct option: Hash collision merges independent histories.
+D distractor: Correct.
+
+Beta. B
+A distractor: After lost update.
+B correct option: Both increments must observe an ordered state transition.
+C distractor: Does not serialize.
+D distractor: Does not protect shared bucket.
+
+Gamma. A
+A correct option: Collision, concurrency and aging remain separate.
+B distractor: Numeric mechanism.
+C distractor: Collision mechanism.
+D distractor: Window mechanism.
+
+Delta. D
+A distractor: Assumes serialized update.
+B distractor: Both writes occurred.
+C distractor: Loses one expected update.
+D correct option: Both compute99+1;second overwrites same100.
+
+Epsilon. C
+A distractor: Eight bytes per tag.
+B distractor: Tags require storage.
+C correct option: 65536×4=262144.
+D distractor: One byte per tag.
+
+Primary references:
+https://github.com/p4lang/p4c/blob/main/p4include/v1model.p4
+https://github.com/p4lang/behavioral-model/blob/main/docs/simple_switch.md
+
+Bug evidence and boundary:
+Exact defects in printed code: bit<16> cannot represent 65536; if narrowed modulo its width the hash range becomes zero. Later forwarding can overwrite the drop port set by mark_to_drop. These are derived defects of the exam program, not independent upstream bug reports. Linux TCP SYN queue handling differs: https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L7201-L7249
+
+No host runtime observation. Numerical fixtures are model inputs. SVG schematics, not photographs; visual audit pending.

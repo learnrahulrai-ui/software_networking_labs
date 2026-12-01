@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: A route path must terminate at destination.
+B distractor: Correct.
+C distractor: Problem.
+D distractor: Bottleneck.
+
+Beta. D
+A distractor: Shortest-path model, not width.
+B distractor: Incorrect.
+C distractor: No.
+D correct option: There is no strict decrease to force termination.
+
+Gamma. C
+A distractor: Necessary.
+B distractor: Observed model.
+C correct option: They do not establish acyclic rooted successors.
+D distractor: Definition.
+
+Delta. B
+A distractor: Reversed.
+B correct option: min(10,8)=8;min(5,∞)=5.
+C distractor: Ignores successor width.
+D distractor: Ignores edge.
+
+Epsilon. A
+A correct option: Upper bound5 from last edge; direct path attains5.
+B distractor: Spurious fixed point.
+C distractor: Internal edge not final.
+D distractor: Only root identity.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+
+Bug evidence and boundary:
+Related control-plane issues: https://github.com/FRRouting/frr/issues/22569 and https://github.com/FRRouting/frr/issues/20447. Neither independently reproduces this special-peer algebra; exact fix audit pending.
+
+No host runtime observation. Numerical fixtures are model inputs. SVG schematics, not photographs; visual audit pending.

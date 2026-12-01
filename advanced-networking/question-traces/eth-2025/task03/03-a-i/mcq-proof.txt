@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Allowed.
+B correct option: The state remembers an R crossing.
+C distractor: Allowed.
+D distractor: Allowed.
+
+Beta. A
+A correct option: The restriction depends on path history.
+B distractor: Wrong layer.
+C distractor: Q can be allowed.
+D distractor: Not policy.
+
+Gamma. D
+A distractor: Definition.
+B distractor: Possible.
+C distractor: Policy.
+D correct option: Export rules can block graph paths.
+
+Delta. C
+A distractor: No P edge.
+B distractor: Only one R crossed.
+C correct option: Q→R→R; Q preserves R history.
+D distractor: Loses R history.
+
+Epsilon. B
+A distractor: Includes origin.
+B correct option: These are valid reached nodes; 4 and5 blocked.
+C distractor: Ignores restrictions.
+D distractor: Ignores valid extensions.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+
+Bug evidence and boundary:
+Related control-plane issues: https://github.com/FRRouting/frr/issues/22569 and https://github.com/FRRouting/frr/issues/20447. Neither independently reproduces this special-peer algebra; exact fix audit pending.
+
+No host runtime observation. Numerical fixtures are model inputs. SVG schematics, not photographs; visual audit pending.

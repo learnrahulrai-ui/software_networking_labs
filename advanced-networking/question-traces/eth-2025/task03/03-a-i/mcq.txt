@@ -1,0 +1,50 @@
+Original question 03-a-i; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=13
+Existing answer answer.txt
+
+A route advertisement crosses commercial relationship links. C denotes customer-learned, P provider-learned, R restrictive peer and Q permissive peer in this exam. The state retains whether an R crossing has occurred; a further R crossing is forbidden. An unavailable route is written •. Extension is the transition induced by receiving a route across another link; unavailable state stays unavailable.
+
+Alpha. Which export is forbidden under the special-peer rule?
+A. A permitted route exports downstream to a customer.
+B. A route already marked R crosses another R link.
+C. A customer route crosses its first R link.
+D. An R-derived route crosses Q and retains R state.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What stops the advertisement from reaching another restrictive peer?
+A. The retained R state makes the next R extension unavailable.
+B. The kernel drops TCP packets automatically.
+C. Every peer link is forbidden.
+D. The receiver's name.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Route reachability differs from physical connectivity.
+B. A route may reach via alternative valid path.
+C. Provider-derived route cannot export to peer here.
+D. Physical graph connectivity implies every reachable AS receives every advertisement.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. AS6→AS1 across Q; AS1→AS0 across R; AS0→AS3 across Q. Final state?
+A. P
+B. •
+C. R.
+D. Q
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Exam AS3 cannot export onward to AS4 across R; AS2 provider-derived cannot export to AS5 peer. Receiver set excluding origin6?
+A. {0,1,2,3,6}
+B. {0,1,2,3}.
+C. {0,1,2,3,4,5}
+D. {1}
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: A different source can already map to it.
+B distractor: Expected.
+C distractor: Collision.
+D distractor: Definition.
+
+Beta. D
+A distractor: Occurs later.
+B distractor: Wrong field.
+C distractor: Not required.
+D correct option: The enclosing conditions gate execution.
+
+Gamma. C
+A distractor: Action behavior.
+B distractor: Parsing.
+C correct option: Later metadata writes can undo the mark.
+D distractor: Control flow.
+
+Delta. B
+A distractor: Invented initial state.
+B correct option: Read0;write1;1>1000 false.
+C distractor: Misses increment.
+D distractor: Wrong threshold.
+
+Epsilon. A
+A correct option: 1000+1=1001;1001>1000.
+B distractor: Assumes source uniqueness.
+C distractor: No increment.
+D distractor: No overflow at this value.
+
+Primary references:
+https://github.com/p4lang/p4c/blob/main/p4include/v1model.p4
+https://github.com/p4lang/behavioral-model/blob/main/docs/simple_switch.md
+
+Bug evidence and boundary:
+Exact defects in printed code: bit<16> cannot represent 65536; if narrowed modulo its width the hash range becomes zero. Later forwarding can overwrite the drop port set by mark_to_drop. These are derived defects of the exam program, not independent upstream bug reports. Linux TCP SYN queue handling differs: https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L7201-L7249
+
+No host runtime observation. Numerical fixtures are model inputs. SVG schematics, not photographs; visual audit pending.

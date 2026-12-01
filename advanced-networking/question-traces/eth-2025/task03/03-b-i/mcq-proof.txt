@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Identity.
+B distractor: Absorption.
+C correct option: The minimum with unavailable remains unavailable.
+D distractor: Min rule.
+
+Beta. B
+A distractor: Not required.
+B correct option: No separate flag is needed in this model.
+C distractor: Not required.
+D distractor: Not required.
+
+Gamma. A
+A correct option: Identity preserves an edge's width; absorption destroys usable width.
+B distractor: Model.
+C distractor: Model.
+D distractor: Model.
+
+Delta. D
+A distractor: Uses maximum.
+B distractor: Wrong identity.
+C distractor: No subtraction.
+D correct option: min(7,0)=0.
+
+Epsilon. C
+A distractor: Ignores bottleneck.
+B distractor: Positive is available.
+C correct option: min(7,∞)=7>0.
+D distractor: Confuses identity and absorption.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+
+Bug evidence and boundary:
+Related control-plane issues: https://github.com/FRRouting/frr/issues/22569 and https://github.com/FRRouting/frr/issues/20447. Neither independently reproduces this special-peer algebra; exact fix audit pending.
+
+No host runtime observation. Numerical fixtures are model inputs. SVG schematics, not photographs; visual audit pending.

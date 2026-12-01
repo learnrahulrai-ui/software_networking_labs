@@ -1,0 +1,50 @@
+Original question 03-b-i; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=15
+Existing answer answer.txt
+
+A widest-path attribute is the maximum bottleneck width among valid paths to destination. Path extension uses min(edge width, successor attribute). Nonnegative width zero denotes unavailable; infinity is identity for min at the destination. A fixed point satisfies local selected-route equalities and no-better-alternative inequalities. Such equations alone do not guarantee selected pointers form real paths.
+
+Alpha. Which transition contradicts the absorbing unavailable attribute?
+A. Destination identity does not reduce edge width.
+B. A zero-width edge blocks the route.
+C. An unusable successor becomes usable just by extension over a positive-width edge.
+D. A usable successor can be limited by an edge.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What lets availability be encoded in the widest attribute itself?
+A. The destination has finite width.
+B. The unavailable element is distinguishable from every usable positive width and is absorbing under extension.
+C. All edges have equal width.
+D. Every path has the same hop count.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. The identity element and the unavailable absorbing element have the same role.
+B. Zero can represent unusability.
+C. Infinity can represent destination identity.
+D. Positive width is available.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Edge7, successor0. Extension result?
+A. 7
+B. ∞
+C. -7
+D. 0.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Edge7, successor∞. Width and availability?
+A. ∞;available
+B. 7;unavailable
+C. 7;available.
+D. 0;unavailable
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

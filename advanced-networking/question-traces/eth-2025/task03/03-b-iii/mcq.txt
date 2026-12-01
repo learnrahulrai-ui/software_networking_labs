@@ -1,0 +1,50 @@
+Original question 03-b-iii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=16
+Existing answer answer.txt
+
+A widest-path attribute is the maximum bottleneck width among valid paths to destination. Path extension uses min(edge width, successor attribute). Nonnegative width zero denotes unavailable; infinity is identity for min at the destination. A fixed point satisfies local selected-route equalities and no-better-alternative inequalities. Such equations alone do not guarantee selected pointers form real paths. In the exam counterexample, the internal router triangle has width10 on its edges, and each router's edge to destination t has width5.
+
+Alpha. Which claim violates the meaning of a realizable route?
+A. A cyclic successor chain that never reaches the destination is a valid destination path.
+B. A finite chain can realize its bottleneck.
+C. Local equations can be satisfied by a cyclic assignment.
+D. A destination edge can limit every path.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. Why can widest-path equations admit false cyclic widths?
+A. Every extension adds positive cost.
+B. The destination identity is zero.
+C. Every internal edge is unavailable.
+D. Min extension can preserve an attribute unchanged around a cycle.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Destination reachability must be checked.
+B. Counterexamples can satisfy local equations.
+C. Local no-better-neighbor inequalities alone prove the chosen width is achievable on a real path.
+D. A valid path gives an achievable width.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Assign each router width8, internal edge10, destination edge5. Chosen cyclic extension and direct alternative?
+A. 5,8
+B. 8,5.
+C. 10,5
+D. 8,∞
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Every real simple path to t ends on a width5 edge; direct width5 exists. True widest width?
+A. 5.
+B. 8
+C. 10
+D. ∞
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

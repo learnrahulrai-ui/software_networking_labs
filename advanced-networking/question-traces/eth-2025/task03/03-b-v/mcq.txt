@@ -1,0 +1,50 @@
+Original question 03-b-v; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=16
+Existing answer answer.txt
+
+A usable extension is strictly inflationary under preference when extending a valid route makes it strictly worse. Thus the selected successor's attribute is strictly preferable to the extending vertex's. A strict preference order is transitive and irreflexive; a cycle would require an attribute to be strictly preferable to itself. Unavailable absorbing states are excluded.
+
+Alpha. Which selected cycle is impossible under strict inflation?
+A. An unavailable absorbing state stays unavailable.
+B. A valid edge worsens a route.
+C. A cycle in which every successor is strictly preferred to its predecessor.
+D. A rooted chain with strict descent.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What excludes cycles without extra hop labels in the strict algebra?
+A. Packet TTL.
+B. Strict worsening under each usable extension supplies an ordering witness.
+C. Equal-rank extension.
+D. Larger graph alone.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Monotone but non-strict extension is enough to exclude every cyclic fixed point.
+B. Strictness is stronger than weak order preservation.
+C. Widest min can leave value unchanged.
+D. Positive shortest costs worsen extension.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Shortest-path cycle edge costs2,3,4. Substitute distance equalities around cycle. Result?
+A. d=d
+B. d=9 universally
+C. d=d+4
+D. d=d+9; impossible.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Widest extension of width8 over edge10. Does it establish strict worsening?
+A. Yes;result10
+B. No;result0
+C. No;min=8.
+D. Yes;10>8
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

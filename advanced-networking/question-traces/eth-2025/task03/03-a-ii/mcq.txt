@@ -1,0 +1,50 @@
+Original question 03-a-ii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=13
+Existing answer answer.txt
+
+A route advertisement crosses commercial relationship links. C denotes customer-learned, P provider-learned, R restrictive peer and Q permissive peer in this exam. The state retains whether an R crossing has occurred; a further R crossing is forbidden. An unavailable route is written •. Extension is the transition induced by receiving a route across another link; unavailable state stays unavailable. Extension rules: C accepts C only; R accepts C or Q; Q accepts C,Q,R and retains R when present; P accepts any valid state.
+
+Alpha. Which extension violates the absorbing unavailable state?
+A. A previously unavailable route becomes usable merely by another link extension.
+B. An unavailable route remains unavailable.
+C. An allowed downstream extension changes class.
+D. A forbidden extension becomes unavailable.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. Why must Q preserve an earlier R state?
+A. Q is always unavailable.
+B. Q is the same physical link as R.
+C. Every route must become P.
+D. A later R restriction depends on retaining that history.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. P extension accepts valid states.
+B. Unavailable state absorbs.
+C. Equal preference of R and Q means their extensions can be treated identically.
+D. An R extension can reject R but accept Q.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Input C; extend R then Q then R. Sequence?
+A. C→•→•→•
+B. C→R→R→•.
+C. C→R→Q→R
+D. C→Q→Q→R
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Table 4 link types×5 states; valid entries in rows C,R,Q,P are1,2,3,4. Invalid entries?
+A. 10.
+B. 20
+C. 4
+D. 9
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

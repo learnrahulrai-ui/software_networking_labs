@@ -1,0 +1,50 @@
+Original question 03-b-iv; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=16
+Existing answer answer.txt
+
+A widest-path attribute is the maximum bottleneck width among valid paths to destination. Path extension uses min(edge width, successor attribute). Nonnegative width zero denotes unavailable; infinity is identity for min at the destination. A fixed point satisfies local selected-route equalities and no-better-alternative inequalities. Such equations alone do not guarantee selected pointers form real paths. Add a finite length label L for every available route. Root length is zero. At a nonroot, L equals successor length plus a unit. These labels enforce termination without replacing width preference.
+
+Alpha. Which state violates the length invariant?
+A. Root has minimal length.
+B. A nonroot points to a shorter label.
+C. Unavailable routes can use sentinel labels.
+D. A positive-route successor cycle has finite labels strictly decreasing at every hop.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. Why does the length constraint make a locally chosen width realizable?
+A. It raises all link bandwidths.
+B. It removes root identity.
+C. Every valid successor chain must terminate at the destination; edge minima then describe that chain.
+D. It changes optimization to shortest path.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Local inequalities compare widths.
+B. The new length label must be used as the primary route preference.
+C. Lengths can be finite integers.
+D. Root label is zero.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Cycle r1→r2→r3→r1. L1=L2+1,L2=L3+1,L3=L1+1. Substitution yields?
+A. L1=L1+3; contradiction.
+B. L1=L1
+C. L1=L1-3
+D. L1=3 uniquely
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Triangle example: each ri chooses direct t width5. L(t)=0. L(ri) and Attr(ri)?
+A. 0,5
+B. 1,8
+C. 3,10
+D. 1,5.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

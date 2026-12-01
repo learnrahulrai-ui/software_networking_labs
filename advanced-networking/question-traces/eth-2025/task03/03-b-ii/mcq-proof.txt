@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Allowed.
+B correct option: Self-selection fails to extend toward a distinct neighbor.
+C distractor: Allowed.
+D distractor: Allowed.
+
+Beta. A
+A correct option: The self identity no longer supports arbitrary width.
+B distractor: Not generally valid.
+C distractor: Breaks base case.
+D distractor: Not equation repair.
+
+Gamma. D
+A distractor: Constraint.
+B distractor: True.
+C distractor: Convention.
+D correct option: Distinct vertices can form a cycle.
+
+Delta. C
+A distractor: Route exists.
+B distractor: No addition.
+C correct option: min(5,∞)=5.
+D distractor: Ignores edge.
+
+Epsilon. B
+A distractor: Not implied.
+B correct option: Each chooses a distinct successor; cycle remains possible.
+C distractor: Confuses cycle with self edge.
+D distractor: Self constraint independent of width.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+
+Bug evidence and boundary:
+Related control-plane issues: https://github.com/FRRouting/frr/issues/22569 and https://github.com/FRRouting/frr/issues/20447. Neither independently reproduces this special-peer algebra; exact fix audit pending.
+
+No host runtime observation. Numerical fixtures are model inputs. SVG schematics, not photographs; visual audit pending.

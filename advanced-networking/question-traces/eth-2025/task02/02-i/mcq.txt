@@ -1,0 +1,50 @@
+Original question 02-i; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=11
+Existing answer answer.txt
+
+A parser marks headers valid when extracted. SYN begins a TCP handshake; an initial SYN has SYN set and ACK clear. A hash maps a source address to a finite bucket index. A register stores persistent state across packets. A counter increment reads, adds and writes. An action changes packet metadata; later actions may change that same metadata. The intended model assumes valid allocated registers, initially empty buckets and a final drop decision.
+
+Alpha. Which inference violates hash-bucket semantics?
+A. An unseen source address necessarily has an empty bucket.
+B. A known source can map to a bucket.
+C. A bucket can contain aggregate history.
+D. Register state persists between packets.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What establishes that the printed increment action is reached?
+A. A route table hit alone.
+B. The destination's history alone.
+C. The hash is collision-free.
+D. Valid parsed headers and the initial SYN flag predicate.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which conclusion is invalid in v1model?
+A. A later table action can write egress_spec.
+B. Header validity gates field use.
+C. Marking a packet to drop necessarily prevents all subsequent actions from restoring a forwarding port.
+D. A final drop branch can prevent forwarding.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Initial valid SYN, bucket0, threshold1000. Count and suspicious flag?
+A. 1001,true
+B. 1,false.
+C. 0,false
+D. 1,true
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Bucket already1000; fresh source collides. After SYN count?
+A. 1001;threshold exceeded.
+B. 1
+C. 1000
+D. 0
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Excluded from usable condition.
+B distractor: Definition.
+C correct option: Transitivity implies self-preference, violating irreflexivity.
+D distractor: Allowed.
+
+Beta. B
+A distractor: Only limits circulation.
+B correct option: Following successors strictly improves preference until root.
+C distractor: Can sustain cycle.
+D distractor: Not condition.
+
+Gamma. A
+A correct option: Equal attributes can sustain a cycle.
+B distractor: Definition.
+C distractor: Counterexample.
+D distractor: Example.
+
+Delta. D
+A distractor: Omits costs.
+B distractor: No solution.
+C distractor: Omits edges.
+D correct option: Positive costs sum9.
+
+Epsilon. C
+A distractor: Uses maximum.
+B distractor: Wrong min.
+C correct option: Attribute unchanged, so no strict witness.
+D distractor: Compares edge not result.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+
+Bug evidence and boundary:
+Related control-plane issues: https://github.com/FRRouting/frr/issues/22569 and https://github.com/FRRouting/frr/issues/20447. Neither independently reproduces this special-peer algebra; exact fix audit pending.
+
+No host runtime observation. Numerical fixtures are model inputs. SVG schematics, not photographs; visual audit pending.

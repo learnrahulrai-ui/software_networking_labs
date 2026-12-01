@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Allowed.
+B distractor: Allowed.
+C distractor: Weak monotonicity permits.
+D correct option: Both weak order directions were required before extension.
+
+Beta. C
+A distractor: Same extension needed.
+B distractor: Unrelated.
+C correct option: Same rank does not mean same extension.
+D distractor: Given equal.
+
+Gamma. B
+A distractor: Definitions.
+B correct option: Future transitions can distinguish equal-ranked states.
+C distractor: Required.
+D distractor: Logic.
+
+Delta. A
+A correct option: R⊕R=•;R⊕Q=R.
+B distractor: Allows forbidden R.
+C distractor: Reversed.
+D distractor: Incorrectly rejects Q.
+
+Epsilon. D
+A distractor: Tie requires preservation both ways.
+B distractor: Both directions required.
+C distractor: Counterexample sufficient.
+D correct option: False comparison breaks universal property.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+
+Bug evidence and boundary:
+Related control-plane issues: https://github.com/FRRouting/frr/issues/22569 and https://github.com/FRRouting/frr/issues/20447. Neither independently reproduces this special-peer algebra; exact fix audit pending.
+
+No host runtime observation. Numerical fixtures are model inputs. SVG schematics, not photographs; visual audit pending.

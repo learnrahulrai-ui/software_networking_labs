@@ -1,0 +1,50 @@
+Original question 02-ii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=11
+Existing answer answer.txt
+
+A parser marks headers valid when extracted. SYN begins a TCP handshake; an initial SYN has SYN set and ACK clear. A hash maps a source address to a finite bucket index. A register stores persistent state across packets. A counter increment reads, adds and writes. An action changes packet metadata; later actions may change that same metadata. The intended model assumes valid allocated registers, initially empty buckets and a final drop decision. In the proposed defensive model, S counts initial SYNs and O counts other valid TCP traffic during a bounded interval. Their comparison is a heuristic, not evidence that a connection completed. Arithmetic must be widened before multiplication.
+
+Alpha. Which interpretation is invalid?
+A. Traffic counts can support a heuristic.
+B. Actual connection state can improve precision.
+C. A window limits historical accumulation.
+D. Other TCP traffic proves each counted SYN completed a distinct handshake.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What prevents a high SYN count alone from determining the proposed flag?
+A. The source's textual representation.
+B. A widened integer alone.
+C. The flag requires both the count threshold and a relative traffic test.
+D. An unrelated route lookup.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which conclusion violates final drop handling?
+A. Expire old observations.
+B. A decision to block is sufficient even when a later forwarding action can overwrite its metadata.
+C. Use separate blocked and forwarding branches.
+D. Classify after updating relevant counters.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. S1200,O400; flag S>1000 and 4O<S. Result?
+A. False.
+B. True
+C. Unknown
+D. Overflow
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. S1200,O100 with same rule. Result?
+A. False
+B. True only at equality
+C. Unknown because no ACK state
+D. True.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

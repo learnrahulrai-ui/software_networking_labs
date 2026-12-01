@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Base.
+B distractor: Required.
+C distractor: Model.
+D correct option: A finite strict order cannot return to its start.
+
+Beta. C
+A distractor: No.
+B distractor: No.
+C correct option: Strict finite descent removes cyclic self-support.
+D distractor: No.
+
+Gamma. B
+A distractor: Objective.
+B correct option: It can be a feasibility constraint only, preserving widest objective.
+C distractor: Premise.
+D distractor: Base.
+
+Delta. A
+A correct option: Substitute successively;0=3 impossible.
+B distractor: Drops increments.
+C distractor: Wrong sign, also contradictory.
+D distractor: No finite solution.
+
+Epsilon. D
+A distractor: Nonroot length wrong.
+B distractor: Spurious width.
+C distractor: No direct path computation.
+D correct option: Length one hop;min(5,∞)=5.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+
+Bug evidence and boundary:
+Related control-plane issues: https://github.com/FRRouting/frr/issues/22569 and https://github.com/FRRouting/frr/issues/20447. Neither independently reproduces this special-peer algebra; exact fix audit pending.
+
+No host runtime observation. Numerical fixtures are model inputs. SVG schematics, not photographs; visual audit pending.

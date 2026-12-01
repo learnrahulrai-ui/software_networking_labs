@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: No existing route is available to extend.
+B distractor: Absorption.
+C distractor: Policy.
+D distractor: Policy.
+
+Beta. D
+A distractor: False.
+B distractor: No.
+C distractor: Not extension table.
+D correct option: Discarding R would incorrectly allow another crossing.
+
+Gamma. C
+A distractor: Rule.
+B distractor: Rule.
+C correct option: Preference and transition semantics differ.
+D distractor: Rule.
+
+Delta. B
+A distractor: First R valid.
+B correct option: First R accepted;Q retains R;second R rejects.
+C distractor: Forgets history.
+D distractor: Wrong first extension.
+
+Epsilon. A
+A correct option: 20-(1+2+3+4)=10.
+B distractor: Counts all.
+C distractor: Counts rows.
+D distractor: Wrong sum.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+
+Bug evidence and boundary:
+Related control-plane issues: https://github.com/FRRouting/frr/issues/22569 and https://github.com/FRRouting/frr/issues/20447. Neither independently reproduces this special-peer algebra; exact fix audit pending.
+
+No host runtime observation. Numerical fixtures are model inputs. SVG schematics, not photographs; visual audit pending.

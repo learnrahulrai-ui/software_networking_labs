@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Definition.
+B distractor: More evidence.
+C distractor: Aging.
+D correct option: Aggregate counters do not establish correspondence.
+
+Beta. C
+A distractor: No.
+B distractor: Avoids arithmetic defect, not logic.
+C correct option: Conjunction requires both predicates.
+D distractor: Not classifier input.
+
+Gamma. B
+A distractor: Bounds window.
+B correct option: Final control flow must preserve the decision.
+C distractor: Preserves decision.
+D distractor: Current sample.
+
+Delta. A
+A correct option: 1200>1000 true;1600<1200 false.
+B distractor: Ignores second condition.
+C distractor: Inputs sufficient.
+D distractor: Widened product1600 valid.
+
+Epsilon. D
+A distractor: Both true.
+B distractor: Strict inequality satisfied.
+C distractor: Heuristic flag computable, not proof of attack.
+D correct option: 1200>1000 and400<1200.
+
+Primary references:
+https://github.com/p4lang/p4c/blob/main/p4include/v1model.p4
+https://github.com/p4lang/behavioral-model/blob/main/docs/simple_switch.md
+
+Bug evidence and boundary:
+Exact defects in printed code: bit<16> cannot represent 65536; if narrowed modulo its width the hash range becomes zero. Later forwarding can overwrite the drop port set by mark_to_drop. These are derived defects of the exam program, not independent upstream bug reports. Linux TCP SYN queue handling differs: https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L7201-L7249
+
+No host runtime observation. Numerical fixtures are model inputs. SVG schematics, not photographs; visual audit pending.
