@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Possible.
+B distractor: Possible.
+C distractor: Correct.
+D correct option: Remote local preference may dominate.
+
+Beta. C
+A distractor: Wrong direction.
+B distractor: Not premise.
+C correct option: Length breaks that tie.
+D distractor: Not criterion.
+
+Gamma. B
+A distractor: Correct.
+B correct option: Inbound selection occurs remotely.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. A
+A correct option: 2<5.
+B distractor: Longer.
+C distractor: No tie.
+D distractor: Both valid.
+
+Epsilon. D
+A distractor: Wrong order.
+B distractor: Preference differs.
+C distractor: Both available.
+D correct option: Higher LP before path length.
+
+Primary references:
+https://www.rfc-editor.org/rfc/rfc4271.html
+https://www.rfc-editor.org/rfc/rfc6811.html
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/gao_rexford.pdf
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are explicitly model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

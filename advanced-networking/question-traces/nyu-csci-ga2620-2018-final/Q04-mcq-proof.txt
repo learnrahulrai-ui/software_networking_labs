@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Model long-run.
+B correct option: Scheduler enforces allocation.
+C distractor: Work conserving.
+D distractor: Policy.
+
+Beta. A
+A correct option: Control points differ.
+B distractor: False.
+C distractor: No.
+D distractor: No.
+
+Gamma. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: Implementation structures vary.
+
+Delta. C
+A distractor: Wrong ratio.
+B distractor: Exceeds capacity.
+C correct option: Weights sum4;100×1/4,100×3/4.
+D distractor: Ignores weights.
+
+Epsilon. B
+A distractor: Ignores per-flow state.
+B correct option: 8192<10000≤16384; one tag per flow in model.
+C distractor: Reverses.
+D distractor: Rounds down.
+
+Primary references:
+https://datatracker.ietf.org/doc/html/draft-falk-xcp-spec-00
+https://github.com/torvalds/linux/blob/v6.14/net/sched/sch_fq.c
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are explicitly model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

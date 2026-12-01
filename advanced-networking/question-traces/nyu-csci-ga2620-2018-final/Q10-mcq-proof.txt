@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Model.
+B distractor: Model.
+C distractor: Control responsibility.
+D correct option: Authorization must precede permitted forwarding.
+
+Beta. C
+A distractor: False.
+B distractor: Not required.
+C correct option: Forwarding and control responsibilities separate.
+D distractor: No.
+
+Gamma. B
+A distractor: Correct.
+B correct option: Cached rules permit local hits.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. A
+A correct option: Stable installed rule matches all100.
+B distractor: Assumes every packet central.
+C distractor: No new miss given.
+D distractor: Port number.
+
+Epsilon. D
+A distractor: Denial not permit.
+B distractor: Authorized flow installs.
+C distractor: No basis.
+D correct option: One authorized flow.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/p4.pdf
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are explicitly model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

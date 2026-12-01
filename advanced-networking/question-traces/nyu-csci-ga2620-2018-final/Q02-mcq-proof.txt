@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Model.
+B distractor: Units.
+C distractor: Missing input.
+D correct option: MSS enters squared after inversion.
+
+Beta. C
+A distractor: Not premise.
+B distractor: Dimensionless.
+C correct option: Convert bits to bytes or bytes to bits consistently.
+D distractor: False.
+
+Gamma. B
+A distractor: Correct.
+B correct option: Other congestion-control rules, timeouts and limits can dominate.
+C distractor: Premise.
+D distractor: Correct.
+
+Delta. A
+A correct option: 10^9×.01/8=1250000.
+B distractor: Bits/s.
+C distractor: Factor ten.
+D distractor: Full capacity.
+
+Epsilon. D
+A distractor: Percent confused with fraction.
+B distractor: Uses MSS1500.
+C distractor: Omits1.5.
+D correct option: 1.5×(1460/125000)^2=.0002046336.
+
+Primary references:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L455-L520
+https://www.rfc-editor.org/rfc/rfc5681.html
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are explicitly model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

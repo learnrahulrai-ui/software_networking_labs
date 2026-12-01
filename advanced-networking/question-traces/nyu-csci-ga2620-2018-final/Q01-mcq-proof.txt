@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Additive increase uses a fixed absolute increment.
+B distractor: Multiplicative decrease.
+C distractor: Premise.
+D distractor: Time denominator.
+
+Beta. D
+A distractor: Not packet count.
+B distractor: Wrong direction.
+C distractor: Not model.
+D correct option: Their product gives packet count.
+
+Gamma. C
+A distractor: Additional constraints.
+B distractor: Scope.
+C correct option: Their update rules differ; model excludes timeouts and other limits.
+D distractor: Source.
+
+Delta. B
+A distractor: Double rounds.
+B correct option: Midpoint(40+80)/2=60; growth40.
+C distractor: Peak not mean.
+D distractor: Wrong endpoints.
+
+Epsilon. A
+A correct option: 60×1460/.1=876000.
+B distractor: Omits time division.
+C distractor: Wrong units.
+D distractor: Cycle packet count not rate.
+
+Primary references:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L455-L520
+https://www.rfc-editor.org/rfc/rfc5681.html
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are explicitly model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

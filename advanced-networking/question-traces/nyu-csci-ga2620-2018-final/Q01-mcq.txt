@@ -1,0 +1,50 @@
+Original question Q01; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=1
+Existing answer Q01.txt
+
+A congestion window bounds outstanding TCP data; MSS is the maximum segment payload size. RTT is elapsed feedback time. Additive increase grows the window by a segment per round in the simplified Reno model; multiplicative decrease halves it after a loss. With a linear sawtooth and fixed RTT, mean window is the midpoint of its endpoints. A cycle's sent segment count is rounds times mean window. The loss probability is approximated by the reciprocal of this count when one loss occurs per cycle. Goodput is approximately mean payload per RTT; exact retransmissions and discrete endpoint effects are omitted.
+
+Alpha. Which behavior contradicts the stipulated additive-increase model?
+A. A larger current window necessarily increases by a larger absolute amount per feedback round.
+B. A reduction changes the window proportionally.
+C. A linear sawtooth has a midpoint mean under uniform time sampling.
+D. RTT affects rate even with unchanged window.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-mcq-alpha.svg
+
+Beta. Why does packets per loss cycle grow quadratically with peak window in the model?
+A. MSS is squared by every transmission.
+B. Loss probability itself increases window.
+C. Link capacity multiplies every window update.
+D. Both the cycle duration in rounds and the mean window grow proportionally to peak window.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Receiver or application can limit throughput.
+B. Discrete endpoints affect approximation.
+C. The sawtooth equation exactly predicts BBR or CUBIC goodput.
+D. Reno threshold callback implements a half-window rule with a floor.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-mcq-gamma.svg
+
+Delta. Peak80 segments; halve to40, grow1 per RTT. Approximate mean and cycle rounds?
+A. 60,80
+B. 60,40.
+C. 80,40
+D. 40,80
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-mcq-delta.svg
+
+Epsilon. Mean60 segments,MSS1460B,RTT.1s. Approximate throughput?
+A. 876000B/s.
+B. 87600B/s
+C. 7.008B/s
+D. 2400B/s
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-mcq-epsilon.svg
+

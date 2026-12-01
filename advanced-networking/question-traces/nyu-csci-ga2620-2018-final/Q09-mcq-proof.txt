@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Capability must be present before marking.
+B distractor: Allowed.
+C distractor: Allowed.
+D distractor: Protocol.
+
+Beta. D
+A distractor: No.
+B distractor: No.
+C distractor: No.
+D correct option: The switch can mark without a new parser when supported.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Conditional.
+C correct option: Mark communicates congestion while packet can be delivered.
+D distractor: Correct.
+
+Delta. B
+A distractor: Given inputs.
+B correct option: 40<64.
+C distractor: Below threshold.
+D distractor: Not stipulated.
+
+Epsilon. A
+A correct option: 80>64, assumed deterministic supported policy.
+B distractor: Above threshold.
+C distractor: Contradicts premise.
+D distractor: CE not loss.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/dctcp.pdf
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_dctcp.c#L127-L170
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are explicitly model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

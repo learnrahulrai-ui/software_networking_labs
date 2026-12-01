@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: BBR mechanism.
+B distractor: Signal ambiguity.
+C correct option: Random errors or other mechanisms can lose packets.
+D distractor: Service delay.
+
+Beta. B
+A distractor: Not required.
+B correct option: Excess above path flight accumulates in queue.
+C distractor: Can increase delay.
+D distractor: Cannot model path.
+
+Gamma. A
+A correct option: Different algorithms and conditions require measurement.
+B distractor: Conditional.
+C distractor: Model.
+D distractor: Correct.
+
+Delta. D
+A distractor: Factor ten.
+B distractor: Factor hundred.
+C distractor: Factor ten.
+D correct option: 1.25e6×8/100e6=.1s.
+
+Epsilon. C
+A distractor: Extra bit conversion.
+B distractor: Factor ten.
+C correct option: sqrt(1.5)×1460/(.1×sqrt(.001))×8≈4.52e6.
+D distractor: Capacity not model.
+
+Primary references:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L214-L228
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L360-L383
+https://www.rfc-editor.org/rfc/rfc9438.html
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are explicitly model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

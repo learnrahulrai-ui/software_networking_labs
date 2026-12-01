@@ -1,0 +1,50 @@
+Original question Q09; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=4
+Existing answer Q09.txt
+
+ECN-capable transport marks a packet as capable of receiving congestion indications. A congested switch can set CE rather than requiring loss for that indication. DCTCP estimates the fraction of marked traffic. Commodity switches may expose RED/WRED thresholds and marking probability; deterministic low-threshold behavior depends on hardware support. Non-ECT packets cannot be CE-marked as ECN-capable.
+
+Alpha. Which marking action contradicts ECN semantics?
+A. Treat a non-ECT packet as ECN-capable merely by setting CE.
+B. Mark an ECT packet when threshold policy triggers.
+C. Drop non-ECT under applicable congestion policy.
+D. Receiver reports congestion indication.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-alpha.svg
+
+Beta. What lets a fixed-function switch approximate the required DCTCP mark rule?
+A. Every packet requires software controller intervention.
+B. The sender changes switch hardware.
+C. ECN replaces queue service capacity.
+D. Existing configurable queue marking thresholds and probability.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Hardware marking support varies.
+B. A threshold can be configured.
+C. A CE mark establishes a packet was dropped.
+D. Marked fraction informs sender.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-gamma.svg
+
+Delta. Threshold64 packets, ECT packet arrives at occupancy40. Mark?
+A. Cannot decide despite rule
+B. No, under threshold rule.
+C. Yes
+D. Drop always
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-delta.svg
+
+Epsilon. Same threshold,occupancy80, ECT. Mark?
+A. Yes.
+B. No
+C. Treat as non-ECT
+D. Guaranteed packet loss
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-epsilon.svg
+

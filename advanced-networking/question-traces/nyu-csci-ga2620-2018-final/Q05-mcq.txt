@@ -1,0 +1,50 @@
+Original question Q05; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=3
+Existing answer Q05.txt
+
+BGP exchanges reachable prefixes and path attributes. A receiver applies its own route validation and selection policy. A false announcement can attract traffic only if accepted and selected. Origin validation checks authorization of the originating AS; it does not establish the entire advertised path. Forwarding consumes installed routes. Use fictional isolated topology for reasoning.
+
+Alpha. Which inference is invalid?
+A. Receipt of a BGP advertisement proves its claims are authentic and selected.
+B. False information can alter selected routes.
+C. Traffic follows installed forwarding.
+D. Origin checks reduce risk.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-mcq-alpha.svg
+
+Beta. What is necessary for a false announcement to redirect traffic in this model?
+A. The announcement merely exists.
+B. Every AS must accept it.
+C. The traffic must be encrypted.
+D. A receiving network accepts and selects the false route and installs forwarding accordingly.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-mcq-beta.svg
+
+Gamma. Which inference exceeds origin validation?
+A. Other path validation may be needed.
+B. Policy may reject even valid-origin routes.
+C. An authorized origin proves every intermediate AS in the path is valid.
+D. Origin authorization can be checked.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-mcq-gamma.svg
+
+Delta. Fictional100 requests split equally across2 ingress paths; wrong selection affects one path. Requests affected?
+A. 0
+B. 50.
+C. 100
+D. 2
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-mcq-delta.svg
+
+Epsilon. If rejected before installation, how many of those50 are redirected by that false route?
+A. 0.
+B. 50
+C. 100
+D. 1
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-mcq-epsilon.svg
+

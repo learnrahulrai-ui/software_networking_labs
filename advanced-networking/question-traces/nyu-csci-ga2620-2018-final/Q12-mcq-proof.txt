@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Correct.
+B correct option: A protocol may exceed parser/action resources.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. A
+A correct option: Hardware functionality is reconfigured rather than redesigned.
+B distractor: False.
+C distractor: False.
+D distractor: Contradicts conditional reuse.
+
+Gamma. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: Compiler, testing and other costs remain unknown.
+
+Delta. C
+A distractor: Programmable target still exists.
+B distractor: Fixed redesign given.
+C correct option: Given assumptions; not measured cost.
+D distractor: Reversed.
+
+Epsilon. B
+A distractor: Other2 fit.
+B correct option: 3-1=2 under fixture.
+C distractor: Ignores failure.
+D distractor: Wrong subtraction.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/rmt.pdf
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/p4.pdf
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are explicitly model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

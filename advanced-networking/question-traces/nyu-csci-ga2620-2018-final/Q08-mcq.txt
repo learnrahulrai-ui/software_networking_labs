@@ -1,0 +1,50 @@
+Original question Q08; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=4
+Existing answer Q08.txt
+
+A flow groups packets sharing a flow key. Flow hashing selects a path consistently for that key, avoiding reordering due to deliberate path striping. ECMP uses equal-cost eligible paths. Packet striping can distribute load more finely but different path delays can reorder arrivals. Uniform independent hash choices do not ensure balanced bytes when flow sizes differ.
+
+Alpha. Which claim contradicts flow-level hashing?
+A. Ordering can still change after rerouting.
+B. Packets of one unchanged flow are deliberately alternated among paths by the same stable flow key.
+C. Distinct flows may share a path.
+D. Large flows can cause imbalance.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-alpha.svg
+
+Beta. Why does VL2 use flows rather than packets as load-balancing units?
+A. Stable per-flow path choice avoids striping-induced out-of-order delivery.
+B. It guarantees perfect load balance.
+C. It removes all switch state.
+D. It increases capacity of every link.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Many independent flows can reduce relative imbalance.
+B. Two large flows may collide.
+C. Packet striping may balance more finely.
+D. Uniform hash distribution guarantees equal byte load on all paths for every traffic mix.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-gamma.svg
+
+Delta. 2 independent uniform flows,2 equal paths. Probability both choose same path?
+A. 1
+B. 0
+C. 1/2.
+D. 1/4
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-delta.svg
+
+Epsilon. Both80Mb/s flows collide on100Mb/s path. Offered excess and other path demand?
+A. 160,100
+B. 60Mb/s,0.
+C. 0,80
+D. 80,80
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-epsilon.svg
+

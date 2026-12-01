@@ -1,0 +1,50 @@
+Original question Q12; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=5
+Existing answer Q12.txt
+
+A programmable parser extracts configured header fields. Match-action stages match selected fields and apply supported actions. Logical tables consume finite physical stage, memory, bandwidth and action resources. RMT increases flexibility within those limits; fixed pipeline depth and bounded header processing do not imply general unbounded computation. Operators configure policies; researchers test protocol designs; vendors can build multiple supported forwarding functions on a common programmable target. Reuse is conditional on hardware resources and verification.
+
+Alpha. Which benefit is unsupported?
+A. Vendors can reuse a capable target.
+B. Programmability guarantees every future protocol works without hardware changes.
+C. Operators can change supported policies.
+D. Designers can test supported formats.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q12-mcq-alpha.svg
+
+Beta. What causes reduction in redesign effort for supported features?
+A. Different logical programs can reuse the same configurable forwarding hardware.
+B. Hardware resources become infinite.
+C. Verification becomes unnecessary.
+D. Every feature requires a new chip anyway.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q12-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Feature compatibility can be tested.
+B. Supported use cases can share hardware.
+C. Resources constrain implementation.
+D. Fewer chip designs proves total engineering cost decreases by an exact proportional amount.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q12-mcq-gamma.svg
+
+Delta. 3 supported new header types fit one programmable target; fixed alternative requires3 separate redesigns. Target design count in simplified comparison?
+A. 0 versus3
+B. 1 versus0
+C. 1 versus3.
+D. 3 versus1
+Choice: ____
+Reason or calculation: ____
+Diagram: Q12-mcq-delta.svg
+
+Epsilon. One of those3 features fails supported action set; number supported by unchanged target?
+A. 0
+B. 2.
+C. 3
+D. 1
+Choice: ____
+Reason or calculation: ____
+Diagram: Q12-mcq-epsilon.svg
+

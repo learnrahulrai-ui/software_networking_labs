@@ -1,0 +1,36 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Flexibility.
+B distractor: Flexibility.
+C correct option: No finite resource bound for arbitrary loop.
+D distractor: Flexibility.
+
+Beta. B
+A distractor: Insufficient.
+B correct option: Match requires parsed data and key configuration.
+C distractor: Unrelated.
+D distractor: No.
+
+Gamma. A
+A correct option: Logical allocation remains constrained by physical resources.
+B distractor: Architecture.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: One direction only.
+B distractor: Multiplies.
+C distractor: Header bytes, different quantity.
+D correct option: 32+32=64; not freely interchangeable.
+
+Epsilon. C
+A distractor: Not given.
+B distractor: Wrong difference.
+C correct option: 520-512=8.
+D distractor: Reversed.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/rmt.pdf
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are explicitly model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

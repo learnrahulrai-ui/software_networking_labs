@@ -1,0 +1,50 @@
+Original question Q06; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=3
+Existing answer Q06.txt
+
+BGP exchanges reachable prefixes and path attributes. A receiver applies its own route validation and selection policy. A false announcement can attract traffic only if accepted and selected. Origin validation checks authorization of the originating AS; it does not establish the entire advertised path. Forwarding consumes installed routes. Use fictional isolated topology for reasoning. A primary/backup multihoming design expresses preferred ingress through route policy. AS-path prepending can make a backup's advertised path longer, but remote local preference is evaluated before path length in the stipulated model.
+
+Alpha. Which guarantee is invalid?
+A. Remote policy can choose primary.
+B. Backup can remain reachable.
+C. Withdrawal can remove primary candidate.
+D. A longer backup AS path forces every remote network to select the primary regardless of policy.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-alpha.svg
+
+Beta. What causes the remote router to choose primary when earlier criteria tie?
+A. The local sender's outbound socket.
+B. Backup bandwidth necessarily lower.
+C. Primary has shorter AS path under the stated comparison order.
+D. Provider name alone.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A remote preference can override length.
+B. Controlling one's outbound path directly controls every inbound route.
+C. Provider policy agreements can help.
+D. A backup advertisement can remain available.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-gamma.svg
+
+Delta. Remote LP equal; primary length2,backup5. Selected?
+A. Primary.
+B. Backup
+C. Both mandatory
+D. Neither
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-delta.svg
+
+Epsilon. Backup LP100,primary LP80; lengths unchanged. Selected?
+A. Primary
+B. Both
+C. Neither
+D. Backup.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-epsilon.svg
+

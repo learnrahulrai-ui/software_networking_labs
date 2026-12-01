@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Boundary.
+B correct option: Stable key selects same path absent changes.
+C distractor: Collision.
+D distractor: Correct.
+
+Beta. A
+A correct option: Different path delays otherwise reorder packets.
+B distractor: False.
+C distractor: Not claim.
+D distractor: No.
+
+Gamma. D
+A distractor: Statistical.
+B distractor: Possible.
+C distractor: Conditional.
+D correct option: Flow sizes and finite random choices vary.
+
+Delta. C
+A distractor: Not certain.
+B distractor: Collisions possible.
+C correct option: First arbitrary; second matches with probability1/2.
+D distractor: Only one specific same-path outcome.
+
+Epsilon. B
+A distractor: Demand and capacity confused.
+B correct option: 160-100=60; other unused.
+C distractor: Assumes ideal split.
+D distractor: Ideal striping not collision.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/vl2.pdf
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_semantics.c#L2234-L2239
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are explicitly model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

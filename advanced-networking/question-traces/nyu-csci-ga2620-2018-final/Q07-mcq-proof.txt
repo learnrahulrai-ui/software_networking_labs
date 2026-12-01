@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Constraint.
+B distractor: Constraint.
+C correct option: A prefix lookup cannot distinguish port.
+D distractor: Model.
+
+Beta. B
+A distractor: Not necessary.
+B correct option: Different services can yield different actions.
+C distractor: Not necessary.
+D distractor: Not premise.
+
+Gamma. A
+A correct option: Next-hop validity and loop checks remain.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Ignores fallback.
+B distractor: Ignores web match.
+C distractor: Swapped.
+D correct option: Distinct predicates and fallback.
+
+Epsilon. C
+A distractor: B valid for other class.
+B distractor: Wrong classes.
+C correct option: Only fallback class permitted via B; web fails authorized next hop.
+D distractor: Violates stipulated policy.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/p4.pdf
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are explicitly model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

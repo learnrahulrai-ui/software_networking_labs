@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Trust and policy checks remain.
+B distractor: Conditional.
+C distractor: Data plane.
+D distractor: Defense.
+
+Beta. D
+A distractor: Insufficient.
+B distractor: Not necessary.
+C distractor: Unrelated.
+D correct option: Advertisement alone has no forwarding effect.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: Origin check covers origin, not entire path.
+D distractor: Correct.
+
+Delta. B
+A distractor: One path affected.
+B correct option: 100/2=50 under fixture.
+C distractor: Other path unaffected.
+D distractor: Path count.
+
+Epsilon. A
+A correct option: No forwarding change from rejected route.
+B distractor: Assumes installation.
+C distractor: Overcounts.
+D distractor: No basis.
+
+Primary references:
+https://www.rfc-editor.org/rfc/rfc4271.html
+https://www.rfc-editor.org/rfc/rfc6811.html
+
+Evidence boundary: see original answer for source limitations. Numerical inputs are explicitly model inputs, not host observations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

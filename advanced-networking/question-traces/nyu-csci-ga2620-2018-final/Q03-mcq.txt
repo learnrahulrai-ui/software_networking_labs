@@ -1,0 +1,50 @@
+Original question Q03; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=2
+Existing answer Q03.txt
+
+A bottleneck limits delivery rate. Queued data adds delay equal to backlog divided by service rate under constant service. Loss-based controllers use loss as a congestion signal; BBR estimates bottleneck delivery rate and minimum RTT and controls pacing and inflight using that model. A random noncongestion loss is not necessarily evidence of a full queue. Comparisons depend on controller version, workload and metrics.
+
+Alpha. Which inference is invalid?
+A. Controller can estimate delivery rate.
+B. A loss-based controller can reduce window after noncongestion loss.
+C. Every packet loss proves the bottleneck queue was full.
+D. Queueing can add latency.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-mcq-alpha.svg
+
+Beta. What can reduce standing queue delay in a deep-buffer bottleneck?
+A. Assume packet loss never occurs.
+B. Control flight near modeled path capacity rather than relying solely on overflow.
+C. Increase buffer without changing offered flight.
+D. Ignore service rate.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-mcq-beta.svg
+
+Gamma. Which claim is unsupported by a Reno throughput calculation?
+A. Exact BBR versus CUBIC throughput ranking for every real workload.
+B. Reno model shows loss sensitivity.
+C. Queue delay can be calculated for fixed backlog.
+D. Controller version matters.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-mcq-gamma.svg
+
+Delta. 100Mb/s link, backlog1.25MB (decimal). Added queue delay?
+A. 10ms
+B. 1ms
+C. 1s
+D. 100ms.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-mcq-delta.svg
+
+Epsilon. Reno approximation MSS1460,RTT.1s,p=.001. Throughput near?
+A. 36.16Mb/s
+B. 0.452Mb/s
+C. 4.52Mb/s.
+D. 1Gb/s
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-mcq-epsilon.svg
+

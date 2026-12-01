@@ -1,0 +1,50 @@
+Original question Q04; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=2
+Existing answer Q04.txt
+
+A backlogged flow has queued packets ready for service. Weighted fair queueing allocates service proportional to active weights in an ideal long-run model and isolates queues by flow. A virtual finish tag helps choose service order. XCP instead provides explicit congestion feedback that compliant senders follow; aggregate feedback need not maintain a separate queue/finish tag for each flow. A heap is one software implementation choice, not mandatory hardware.
+
+Alpha. Which state contradicts ideal weighted service with correctly classified backlogged flows?
+A. Packetization can cause short-term deviation.
+B. An unresponsive flow consumes another active flow's guaranteed weighted share indefinitely.
+C. An idle flow may leave unused service.
+D. Different weights yield different shares.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-mcq-alpha.svg
+
+Beta. What distinguishes scheduling enforcement from congestion feedback?
+A. The scheduler chooses service directly; feedback relies on sender response.
+B. Both necessarily hold identical per-flow state.
+C. Feedback eliminates the bottleneck.
+D. Weights change physical line rate.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A reference heap has logarithmic update cost.
+B. Per-flow state costs memory.
+C. Aggregate feedback may avoid that state.
+D. A heap complexity estimate proves every WFQ hardware implementation has that exact operation cost.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-mcq-gamma.svg
+
+Delta. Link100Mb/s, two backlogged flows weights1 and3. Shares?
+A. 33,67
+B. 100,100
+C. 25,75Mb/s.
+D. 50,50
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-mcq-delta.svg
+
+Epsilon. Reference heap manages10000 active flow tags. ceil(log2 10000) and tag count?
+A. 14,1
+B. 14,10000.
+C. 10000,14
+D. 13,10000
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-mcq-epsilon.svg
+

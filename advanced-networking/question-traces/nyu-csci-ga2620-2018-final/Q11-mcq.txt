@@ -1,0 +1,50 @@
+Original question Q11; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=4
+Existing answer Q11.txt
+
+A programmable parser extracts configured header fields. Match-action stages match selected fields and apply supported actions. Logical tables consume finite physical stage, memory, bandwidth and action resources. RMT increases flexibility within those limits; fixed pipeline depth and bounded header processing do not imply general unbounded computation.
+
+Alpha. Which operation contradicts bounded pipeline guarantees?
+A. Tables can be reallocated within resources.
+B. Supported header actions can be configured.
+C. An arbitrary unbounded computation must finish at line rate in a fixed finite pipeline.
+D. A parser can expose supported new fields.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-alpha.svg
+
+Beta. What directly enables matching a newly supported header field?
+A. Install an action without accessible field.
+B. Parser extracts the field into accessible header state and table key includes it.
+C. Only increase physical port count.
+D. Only rename protocol.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Flexible logical table width means unlimited hardware capacity.
+B. Multiple stages can serve a logical table.
+C. Supported actions are configurable.
+D. Compiler must fit resources.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-gamma.svg
+
+Delta. Example target32 ingress and32 egress physical stages. Total stages across both?
+A. 32
+B. 1024
+C. 512
+D. 64.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-delta.svg
+
+Epsilon. Header vector512B; fields require520B without compression or reuse. Fit?
+A. Yes;32 stages remove capacity limit
+B. No; exceeds by520B
+C. No; exceeds by8B.
+D. Yes; spare8B
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-epsilon.svg
+

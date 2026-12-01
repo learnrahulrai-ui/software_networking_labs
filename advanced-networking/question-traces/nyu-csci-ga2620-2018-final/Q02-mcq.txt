@@ -1,0 +1,50 @@
+Original question Q02; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=2
+Existing answer Q02.txt
+
+A congestion window bounds outstanding TCP data; MSS is the maximum segment payload size. RTT is elapsed feedback time. Additive increase grows the window by a segment per round in the simplified Reno model; multiplicative decrease halves it after a loss. With a linear sawtooth and fixed RTT, mean window is the midpoint of its endpoints. A cycle's sent segment count is rounds times mean window. The loss probability is approximated by the reciprocal of this count when one loss occurs per cycle. Goodput is approximately mean payload per RTT; exact retransmissions and discrete endpoint effects are omitted. Solving the approximation for packet loss uses p≈1.5(MSS/(RTT×T))², with T in bytes per second. Target payload size must be supplied; the question does not specify MSS.
+
+Alpha. Which claim contradicts the model with fixed target throughput and RTT?
+A. A larger MSS can support the target at higher loss.
+B. Bit rate must be converted to bytes per time.
+C. No unique numeric result without MSS.
+D. The required loss probability is independent of MSS.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-alpha.svg
+
+Beta. Why is dividing link bit rate by a byte payload invalid without conversion?
+A. All Ethernet frames have the same payload.
+B. Loss probability has byte units.
+C. The quantities use different data units.
+D. RTT is a packet count.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. An approximation can be substituted back for a check.
+B. A loss probability computed from this idealized relation guarantees that throughput on a real host.
+C. The target is a fraction of capacity.
+D. The estimate is conditional on MSS.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-gamma.svg
+
+Delta. Capacity1Gb/s; target1%; convert to B/s.
+A. 1250000.
+B. 10000000
+C. 125000
+D. 125000000
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-delta.svg
+
+Epsilon. MSS1460B,R=.1s,T1250000B/s. Approximate p?
+A.  .02046336
+B.  .000216
+C.  .0001364224
+D. .0002046336.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-epsilon.svg
+

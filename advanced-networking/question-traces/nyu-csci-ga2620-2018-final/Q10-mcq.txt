@@ -1,0 +1,50 @@
+Original question Q10; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=4
+Existing answer Q10.txt
+
+Ethane separates forwarding from central control. A switch matches packets to installed flow rules. A rule miss can send an initial flow request to a controller that checks identity, policy and topology, then installs an authorized action. Later matches execute locally. Central logical control can be replicated; it does not imply every packet traverses controller.
+
+Alpha. Which switch behavior contradicts the stated Ethane rule model?
+A. A miss can ask controller.
+B. A hit can use local forwarding.
+C. A controller can track topology.
+D. Forward a denied new flow as authorized without a permitting rule.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-alpha.svg
+
+Beta. What makes the switch simpler?
+A. Network topology no longer matters.
+B. Every packet goes through controller.
+C. Complex policy decisions are moved to the control plane; the switch executes installed rules.
+D. All packet parsing disappears.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Controller resilience remains important.
+B. Centralized control means every data packet is processed centrally.
+C. Controller handles flow setup.
+D. Switch maintains rule state.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-gamma.svg
+
+Delta. F1 misses; controller installs authorized output3; next100 F1 packets match. How many of those100 need a miss-driven request?
+A. 0.
+B. 100
+C. 1
+D. 3
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-delta.svg
+
+Epsilon. Two new flows, one authorized and one denied; only permitted flow installs a forwarding rule. Permitting rule count?
+A. 2
+B. 0
+C. 3
+D. 1.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-epsilon.svg
+

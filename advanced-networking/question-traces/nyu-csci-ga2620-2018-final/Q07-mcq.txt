@@ -1,0 +1,50 @@
+Original question Q07; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=3
+Existing answer Q07.txt
+
+An Internet exchange connects participating networks. Conventional BGP selection is primarily per destination prefix. A software-defined exchange can implement policy using a match over multiple header fields and an action selecting an authorized egress. Reachability, participant policy and loop freedom still constrain actions.
+
+Alpha. Which claim exceeds destination-prefix-only routing?
+A. Egress must remain reachable.
+B. Policy must remain authorized.
+C. Select different peers solely by transport port for the same prefix using only one ordinary prefix route.
+D. An SDX can match more fields.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-mcq-alpha.svg
+
+Beta. What lets SDX express service-specific forwarding?
+A. All packets traverse controller.
+B. Its match-action policy can distinguish header fields beyond destination prefix.
+C. Every service uses a distinct prefix.
+D. BGP is removed from all reachability.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Expressible match-action policy guarantees a valid end-to-end route.
+B. Classifier can separate traffic classes.
+C. Control policy can constrain egress choices.
+D. A fallback action can handle other traffic.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-mcq-gamma.svg
+
+Delta. Fictional policy sends10 web packets via A,20 other via B. Counts?
+A. 30,0
+B. 0,30
+C. 20,10
+D. 10,20.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-mcq-delta.svg
+
+Epsilon. Same30 packets; A unavailable and policy denies alternate for web, B valid. Forwarded via B and dropped web?
+A. 0,30
+B. 10,20
+C. 20,10.
+D. 30,0
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-mcq-epsilon.svg
+
