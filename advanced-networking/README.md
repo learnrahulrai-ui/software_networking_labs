@@ -70,3 +70,13 @@ Run `python3 advanced-networking/download.py` from the repository root. It downl
 - reference / linux: [Linux Kernel Networking book link from conversation (verify access and rights)](https://github.com/WeitaoZhu/wi-fi_books/blob/master/Linux.Kernel.Networking.Implementation.and.Theory.(Rosen%2C%20Rami).(z-lib.org).pdf) — link
 
 Known gaps: Cornell starter archive is private; no public exact exams were identified for IITB CS695/CS641 or IITK CS614; FLASH, Toasty and AppSteer are research projects, not exams. Stanford oral guide and Virginia Tech qualifier reading list are not written question papers. Prior Princeton access returned 403. Individual URLs and contents are not all reverified; downloader records failures. No actual DOC/DOCX source was identified in the conversation.
+
+## Additional collection (2026-12-02)
+
+- [New direct examination documents and evidence ledger](EVIDENCE-2026-12-02.md)
+- [Hardest question queue, no solutions](HARD-QUESTIONS.md)
+- [Kernel source and regression history](KERNEL-FAILURES.md)
+- [Manifest checker](audit_sources.py)
+- [Exam selection tool](select_exams.py)
+
+The manifest now contains 95 entries; the original count above, if present, is historical. New direct DOCX: Wisconsin spring 2015; web reader could not decode it. Some cached PDFs have failing live links. Run the existing downloader locally, then inspect its inventory. Solution-bearing papers are flagged in the manifest or title; not every archive guarantees answer-free content.
