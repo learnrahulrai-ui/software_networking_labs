@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=14
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+A file descriptor is an index to an open file description. That description contains the current read position. A positive read return reports actual bytes read; zero indicates end-of-file for the regular-file case. Shared open descriptions share position. Concurrent read/write operations need correct position serialization. Closing a descriptor removes its reference; other references can keep the object alive.
+
+Alpha. Which result violates serialized position updates for successful consecutive reads of disjoint file regions?
+A. A later read starts at the updated position.
+B. A separate open can have a separate position.
+C. A read can return fewer bytes than requested.
+D. Both reads consume the same initial region solely because they share an open description.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What causes overlapping reads in the historical unsynchronized-position model?
+A. The file is large.
+B. The buffer capacity equals requested read size.
+C. Workers obtain the same old position before either publishes its advance.
+D. The workers have different descriptor numbers.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. The return count determines accepted bytes.
+B. Closing a descriptor proves the underlying open file object is destroyed at that moment.
+C. The descriptor index may become reusable.
+D. Independent opens need not share positions.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. File5000B; successful reads4096,904,0. Final position and total read?
+A. 5000,5000.
+B. 8192,5000
+C. 5000,4096
+D. 4096,4096
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Two serialized reads each4096B, shared initial position0. End position and overlap?
+A. 4096B,4096B
+B. 8192B,4096B
+C. 0B,0B
+D. 8192B,0B.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

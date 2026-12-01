@@ -1,0 +1,41 @@
+Separate proof; open only after independent attempt.
+
+Alpha. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: The mapping is conditional on an accepted initial sequence.
+
+Beta. C
+A distractor: Not framing.
+B distractor: Scope leak: application parser responsibility.
+C correct option: A partial read is not necessarily a complete request.
+D distractor: Insufficient.
+
+Gamma. B
+A distractor: Correct.
+B correct option: Prefix and path-normalization policy are distinct.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. A
+A correct option: A shorter target cannot begin with a longer complete prefix.
+B distractor: No complete match.
+C distractor: Both longer.
+D distractor: Character count.
+
+Epsilon. D
+A distractor: Omits last fragment.
+B distractor: Prefix not suffix.
+C distractor: Only first read.
+D correct option: 5+5+4=14;14−10=4.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp.c#L2850-L2867
+https://www.rfc-editor.org/rfc/rfc9112.html
+https://httpd.apache.org/security/vulnerabilities_24#CVE-2021-41773
+
+Evidence scope:
+Apache path-normalization defect cited as related validation boundary, not the exam's exact mismatch. Original parser on p15.
+
+No host runtime trace or independent visual audit claimed. Original exam answers remain separate.

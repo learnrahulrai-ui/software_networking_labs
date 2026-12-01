@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=18
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+The plus operator's meaning depends on operand types. For built-in small integer operands, integer promotion may produce int before addition. Signed int overflow is undefined behavior; conversion to a narrower type is a separate operation. String addition concatenates text. The printed template repeats operands in a left-associated addition expression.
+
+Alpha. Which inference violates type-dependent operator semantics?
+A. The same plus-expression necessarily performs numeric addition for string operands.
+B. Strings can concatenate.
+C. Small integer operands may promote.
+D. The result can be converted to the template return type.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What determines where integer overflow occurs?
+A. The final printed value alone.
+B. The name of the template.
+C. The number of machine-code symbols.
+D. The type and representable range of each actual intermediate operation.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. Signed overflow can occur before conversion.
+B. String concatenation has different semantics.
+C. A narrow return type proves each intermediate arithmetic operation used that same narrow type.
+D. Final conversion is distinct.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Exam expression 1+1+2+2+3+3. Intermediate after first four operands?
+A. 3
+B. 6.
+C. 12
+D. 4
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. C++20,16-bit short,32-bit int; each repeated operand30000, six operands. int intermediate total and conversion to short?
+A. 180000,-16608.
+B. 180000,180000
+C. -16608,-16608
+D. Undefined int overflow
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

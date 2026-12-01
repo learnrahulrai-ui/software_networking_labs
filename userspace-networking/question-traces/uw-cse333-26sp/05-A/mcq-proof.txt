@@ -1,0 +1,40 @@
+Separate proof; open only after independent attempt.
+
+Alpha. B
+A distractor: Correct.
+B correct option: Template arguments identify specialization, not spelling.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. A
+A correct option: Calls with the same type share that specialization.
+B distractor: Insufficient: equal values can have different types.
+C distractor: Not specialization identity.
+D distractor: Not deduction input.
+
+Gamma. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: Optimization and linking can remove separate bodies.
+
+Delta. C
+A distractor: Omits type.
+B distractor: Only repeated types.
+C correct option: Set {int,short,double,string}.
+D distractor: Counts calls.
+
+Epsilon. B
+A distractor: Counts all calls.
+B correct option: Unsigned type new; int existing.
+C distractor: Treats both new.
+D distractor: Omits unsigned.
+
+Primary evidence:
+https://eel.is/c++draft/temp.deduct.call
+https://eel.is/c++draft/temp.inst
+
+Evidence scope:
+No exact compiler defect established; semantic specialization and emitted machine code must remain separate.
+
+No host runtime trace or independent visual audit claimed. Original exam answers remain separate.

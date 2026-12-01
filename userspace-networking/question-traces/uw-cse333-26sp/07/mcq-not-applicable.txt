@@ -1,0 +1,2 @@
+Original exam page 22: subjective bonus naming prompt. The printed criterion accepts any nonblank answer. No unique technical correct option, causal proof or exact engineering bug exists; a fabricated five-MCQ suite would violate the stated evidence standard. Learner action: supply your own nonblank name. No answer supplied.
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=22

@@ -1,0 +1,41 @@
+Separate proof; open only after independent attempt.
+
+Alpha. C
+A distractor: Allowed.
+B distractor: Correct.
+C correct option: Each completed increment must contribute to the serialized counter history.
+D distractor: Allowed.
+
+Beta. B
+A distractor: Lifetime is not synchronization.
+B correct option: Both conflicting accesses require ordering.
+C distractor: No shared exclusion.
+D distractor: Writer not coordinated.
+
+Gamma. A
+A correct option: Object lifetime needs separate coordination.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Reversed.
+B distractor: Assumes ordered reads.
+C distractor: Wrong expected.
+D correct option: Two increments should add2; overlapping writes both store42. Real unsynchronized C++ is UB.
+
+Epsilon. C
+A distractor: Worker count.
+B distractor: Factor ten.
+C correct option: 12×100000=1200000.
+D distractor: Counts one worker.
+
+Primary evidence:
+https://eel.is/c++draft/intro.races
+https://eel.is/c++draft/thread.mutex.requirements
+https://github.com/torvalds/linux/blob/v6.14/kernel/futex/waitwake.c#L687-L703
+
+Evidence scope:
+Exact exam typo: counter.views is not declared by printed class. Existing answer records related proposed counting-race reports; no verified exact bug in submitted user code.
+
+No host runtime trace or independent visual audit claimed. Original exam answers remain separate.

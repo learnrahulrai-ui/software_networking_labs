@@ -1,0 +1,41 @@
+Separate proof; open only after independent attempt.
+
+Alpha. A
+A correct option: The pointee's original storage lifetime ended.
+B distractor: Preserves lifetime.
+C distractor: Allowed.
+D distractor: Allowed.
+
+Beta. D
+A distractor: Insufficient.
+B distractor: Not required.
+C distractor: Not sufficient.
+D correct option: The first failure does not decide all candidates.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: Resolution supplies addresses, not handshake success.
+D distractor: Correct.
+
+Delta. B
+A distractor: Omits fallback.
+B correct option: Both tried; only second succeeds.
+C distractor: Omits failed attempt.
+D distractor: Resolution not success.
+
+Epsilon. A
+A correct option: 20+50+5=75.
+B distractor: Success only.
+C distractor: Omits success.
+D distractor: Longest only.
+
+Primary evidence:
+https://sourceware.org/pipermail/glibc-cvs/2023q3/083096.html
+https://sourceware.org/pipermail/libc-alpha/2016-February/068625.html
+https://github.com/torvalds/linux/blob/v6.14/net/socket.c#L2028-L2065
+
+Evidence scope:
+glibc 2023 fix body inspected: canonical-name pointer referenced scratch storage resized by subsequent lookup; correction retains independently owned name, includes regression tests. 2016 source link from original answer, not rechecked.
+
+No host runtime trace or independent visual audit claimed. Original exam answers remain separate.

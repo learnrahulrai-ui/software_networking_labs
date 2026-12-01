@@ -1,0 +1,41 @@
+Separate proof; open only after independent attempt.
+
+Alpha. D
+A distractor: Allowed.
+B distractor: Allowed.
+C distractor: Allowed.
+D correct option: The next operation uses an invalid result.
+
+Beta. C
+A distractor: Not enough.
+B distractor: Not needed.
+C correct option: Intermediate values are inputs to subsequent operations.
+D distractor: Insufficient: addition itself must work.
+
+Gamma. B
+A distractor: Correct.
+B correct option: Allocation depends on implementation and capacity reuse.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. A
+A correct option: 2×(5+7+6)=36.
+B distractor: Each once.
+C distractor: Omits final6.
+D distractor: Wrong sum.
+
+Epsilon. D
+A distractor: After three.
+B distractor: After five.
+C distractor: After all.
+D correct option: 5+5+7+7=24.
+
+Primary evidence:
+https://eel.is/c++draft/over.oper
+https://eel.is/c++draft/class.temporary
+https://eel.is/c++draft/basic.life
+
+Evidence scope:
+No exact implementation defect asserted. Object lifetime and concatenation contract are the test.
+
+No host runtime trace or independent visual audit claimed. Original exam answers remain separate.

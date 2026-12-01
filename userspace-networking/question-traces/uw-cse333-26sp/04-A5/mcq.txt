@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=14
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+TCP delivers an ordered stream of bytes. An ordinary positive send return reports how many bytes the local socket accepted. It is not a peer acknowledgment or an application success response. A short send accepts a prefix. The caller retains the remaining suffix until accepted. A nonblocking would-block return accepts no bytes for that call. A message boundary belongs to application framing, not the transport write call.
+
+Alpha. Which send-loop transition violates byte-stream ordering and completeness?
+A. Keep data after would-block.
+B. Skip an unaccepted suffix of the current message and send later message data instead.
+C. Retry the remaining suffix after space returns.
+D. Track accepted progress by return value.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What determines the next unsent position after a positive short send?
+A. The actual number of accepted bytes from the current starting position.
+B. The requested byte count.
+C. Peer application response code.
+D. Socket descriptor number.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. Accepted bytes can remain unacknowledged.
+B. A short result requires retaining data.
+C. Would-block can require later retry.
+D. A successful local send proves the remote application consumed the data.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Original trace request8192B; first send accepts4096B. Next offset and remaining?
+A. 0,8192
+B. 4096,8192
+C. 4096,4096.
+D. 8192,0
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Fixture16384B; results4096,2048,EAGAIN,10240. Remaining immediately after EAGAIN?
+A. 6144B
+B. 10240B.
+C. 0B
+D. 12288B
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=16
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+An HTTP request carries a target string. The application parser compares that target against accepted prefixes. A prefix is an initial character sequence. TCP provides ordered bytes but not HTTP request boundaries. The parser must receive the complete applicable request data before interpreting it. A successful prefix check does not prove filesystem confinement.
+
+Alpha. Which decision violates the printed parser's stated prefix contract?
+A. Reject an unsupported target.
+B. Accumulate an incomplete request before parsing.
+C. Map an accepted prefix to the corresponding path format.
+D. Accept a target with neither supported prefix as a valid submission path.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What is needed before comparing the complete request target?
+A. TCP is established.
+B. The kernel already interpreted HTTP.
+C. The application has assembled the target from the received byte stream.
+D. The first read returned positive bytes.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. Read boundaries may split a target.
+B. An accepted initial prefix proves the resulting filesystem path is confined to the intended directory.
+C. Additional validation may be required.
+D. The application can reject a malformed target.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Exam target /ex5.cc length7; accepted prefixes each length10. Number of possible matching prefixes?
+A. 0.
+B. 1
+C. 2
+D. 7
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Target fragments '/exer' 5B,'cise-' 5B,'5.cc' 4B. Total target length and bytes after prefix10?
+A. 10,0
+B. 14,10
+C. 5,0
+D. 14,4.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

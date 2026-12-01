@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=18
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+A function template defines a family of functions. Type deduction determines template arguments from a call. The specialization is identified by its template argument type, not the spelling of a literal with that type. Distinct calls may share a specialization. Optimization can inline or omit separate emitted machine-code symbols.
+
+Alpha. Which claim violates specialization identity?
+A. A compiler can inline calls.
+B. Different literal spellings with the same deduced type require distinct specializations of the same template.
+C. Different deduced types can select different specializations.
+D. Calls can share a specialization.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What determines which specialization is selected in the exam?
+A. The deduced template argument type under the function signature.
+B. The numeric value alone.
+C. The source line number.
+D. The output text.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. Semantic specialization count can be derived.
+B. Inlining can preserve behavior.
+C. Different types can generate different semantics.
+D. The number of semantic specializations proves an equal number of separate final executable symbols.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Exam six call types int,short,int,double,short,string. Distinct type count?
+A. 3
+B. 2
+C. 4.
+D. 6
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Add one unsigned-int call and one further int call. Distinct types after additions?
+A. 8
+B. 5.
+C. 6
+D. 4
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

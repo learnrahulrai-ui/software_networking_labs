@@ -1,0 +1,41 @@
+Separate proof; open only after independent attempt.
+
+Alpha. C
+A distractor: Possible.
+B distractor: Correct.
+C correct option: Pending is not completed success.
+D distractor: Correct.
+
+Beta. B
+A distractor: Scope leak.
+B correct option: Readiness alone does not establish success.
+C distractor: Insufficient: reuse possible.
+D distractor: Not connection completion.
+
+Gamma. A
+A correct option: Descriptor identity includes its current referent and lifetime.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Ignores SO_ERROR.
+B distractor: Completion error available.
+C distractor: Not read semantics.
+D correct option: Pending start followed by concrete error111 on Linux.
+
+Epsilon. C
+A distractor: Counts failures.
+B distractor: Ignores success.
+C correct option: Only successful completion counts.
+D distractor: Counts attempts.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/net/socket.c#L2028-L2071
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/af_inet.c#L624-L750
+https://github.com/libuv/libuv/issues/4323
+
+Evidence scope:
+libuv issue is related stale readiness and descriptor lifetime; not a demonstrated connect syscall defect.
+
+No host runtime trace or independent visual audit claimed. Original exam answers remain separate.

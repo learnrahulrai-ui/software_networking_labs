@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=14
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+A directory contains named entries. A directory stream maintains an iteration position. A directory entry is not the file's contents. Linux getdents64 packs variable-length records into a caller buffer. Each record's length includes its header, name, terminating character and padding. The caller must advance using record length; directory position cookies are opaque.
+
+Alpha. Which parser transition violates variable-length directory records?
+A. Advance by a fixed record size regardless of the current record's declared validated length.
+B. Validate a record before accessing its name.
+C. Advance by the current validated record length.
+D. Stop when buffer is exhausted.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What determines whether the next record fits?
+A. File content size.
+B. Directory cookie magnitude.
+C. The number of file descriptors.
+D. Its aligned record length compared with remaining writable buffer capacity.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. The iterator can resume later.
+B. Cookies are opaque.
+C. A short successful directory read proves end of directory.
+D. Records may have different sizes.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Trace header19B,name4B,NUL1B,align8B. Record extent?
+A. 23B
+B. 24B.
+C. 19B
+D. 32B
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Buffer64B, records24B,32B,24B in order. Bytes returned before next record cannot fit?
+A. 56B.
+B. 64B
+C. 80B
+D. 24B
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

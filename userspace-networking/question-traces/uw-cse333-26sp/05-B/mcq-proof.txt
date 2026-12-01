@@ -1,0 +1,42 @@
+Separate proof; open only after independent attempt.
+
+Alpha. A
+A correct option: Overload semantics depend on the operand types.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. D
+A distractor: Insufficient.
+B distractor: Irrelevant.
+C distractor: Scope leak.
+D correct option: Promotion and association determine that operation type.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: Promotions can widen intermediate operations.
+D distractor: Correct.
+
+Delta. B
+A distractor: Wrong sequence.
+B correct option: 1+1=2;+2=4;+2=6.
+C distractor: Final result.
+D distractor: After three.
+
+Epsilon. A
+A correct option: 6×30000=180000; modulo65536=48928; signed representative48928−65536=-16608.
+B distractor: Not representable in short.
+C distractor: Intermediate int fits.
+D distractor: 180000 fits int.
+
+Primary evidence:
+https://eel.is/c++draft/expr.add
+https://eel.is/c++draft/conv.prom
+https://eel.is/c++draft/conv.integral
+https://eel.is/c++draft/expr.pre
+
+Evidence scope:
+No exact compiler defect established. This is language-defined arithmetic; do not infer wrapping from a signed overflow.
+
+No host runtime trace or independent visual audit claimed. Original exam answers remain separate.

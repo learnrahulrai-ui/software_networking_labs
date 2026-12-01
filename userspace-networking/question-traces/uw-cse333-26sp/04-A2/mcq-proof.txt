@@ -1,0 +1,39 @@
+Separate proof; open only after independent attempt.
+
+Alpha. A
+A correct option: The next record begins after the actual record extent.
+B distractor: Required.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. D
+A distractor: Scope leak.
+B distractor: Not record length.
+C distractor: Unrelated.
+D correct option: Both must describe the same buffer region.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: The next record may simply not fit in the remaining buffer.
+D distractor: Correct.
+
+Delta. B
+A distractor: Omits NUL.
+B correct option: 19+4+1=24, already aligned.
+C distractor: Header only.
+D distractor: Unneeded padding.
+
+Epsilon. A
+A correct option: 64−24−32=8; next24 cannot fit.
+B distractor: Includes unused space.
+C distractor: Exceeds buffer.
+D distractor: Omits second fitting record.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/fs/readdir.c#L345-L417
+
+Evidence scope:
+Existing answer identifies a filesystem-specific resume-position report; second candidate was inaccessible. No exact verified bug pair.
+
+No host runtime trace or independent visual audit claimed. Original exam answers remain separate.

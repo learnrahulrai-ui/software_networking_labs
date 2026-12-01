@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=21
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+A process has a virtual address space. Ordinary fork creates a child with a distinct private memory view initially copied from the parent. Copy-on-write permits initial physical sharing until a private write requires separation. Threads created to share an address space can observe shared objects. A shared mapping may instead expose common storage across processes, but synchronization remains necessary. Only the calling thread survives in the fork child of a multithreaded process.
+
+Alpha. Which state contradicts ordinary private fork memory semantics?
+A. A shared mapping changes the premise.
+B. A child's private counter automatically incorporates later parent-only writes without communication or shared mapping.
+C. The child initially sees copied state.
+D. Physical pages can initially be shared by copy-on-write.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What is necessary for a separate process to contribute updates to a common counter?
+A. An explicit shared state or communication mechanism, with synchronization for conflicting updates.
+B. Matching virtual addresses.
+C. The same executable image.
+D. A successful fork return.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. An inherited lock can be stuck held.
+B. The child can follow restricted pre-exec operations.
+C. Threads and processes have distinct memory semantics.
+D. After fork, every thread that held a lock in the parent still exists in the child to release it.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Parent private views41 at fork. Parent increments twice; child performs no updates. Values parent,child?
+A. 41,43
+B. 42,42
+C. 43,41.
+D. 43,43
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Two children each increment their own snapshot41 once, parent does none. Final parent and child values?
+A. 43,42,42
+B. 41,42,42.
+C. 43,43,43
+D. 41,41,43
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

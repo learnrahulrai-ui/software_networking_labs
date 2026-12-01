@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=21
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+A counter records completed increments. An increment reads a value, computes a successor and writes it. Distinct threads can overlap those actions unless synchronized. A mutex grants exclusive access to protected state; every conflicting read and write needs the same synchronization relationship. A data race on an ordinary C++ object has undefined behavior; a read/write schedule is only an illustrative model. Object lifetime is separate.
+
+Alpha. Which transition violates an atomic increment abstraction?
+A. A thread waits for exclusive access.
+B. The mutex is released at scope exit.
+C. Independent increments overwrite the same prior-value successor and lose completed updates.
+D. A reader observes a snapshot before a later increment.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What must coordinate the reader with the writer?
+A. The counter's address stays unchanged.
+B. The reader and writer participate in the same applicable synchronization protecting the counter.
+C. Only writers use a private lock each.
+D. Only the reader uses a lock.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. Synchronizing counter accesses guarantees the object cannot be destroyed while a worker still accesses it.
+B. A locked read can return a valid snapshot.
+C. Thread completion can establish lifetime safety.
+D. Signed overflow remains a separate boundary.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Illustrative interleaving: initial41, A reads41,B reads41,A writes42,B writes42. Expected serial vs model value?
+A. 42 versus43
+B. 43 versus43
+C. 41 versus42
+D. 43 versus42.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. 12 threads each100000 successful synchronized increments, start0. Expected final value after all join?
+A. 12
+B. 120000
+C. 1200000.
+D. 100000
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

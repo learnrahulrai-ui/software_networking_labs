@@ -1,0 +1,42 @@
+Separate proof; open only after independent attempt.
+
+Alpha. C
+A distractor: Allowed.
+B distractor: Required.
+C correct option: The receiver uses declared extent to locate the next message.
+D distractor: Correct.
+
+Beta. B
+A distractor: Wrong semantics.
+B correct option: The client can adjust its request based on contract.
+C distractor: Unnecessary and out of scope.
+D distractor: Does not describe request failure.
+
+Gamma. A
+A correct option: Status semantics and stream send progress are separate.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Omits newline.
+B distractor: Subtracts.
+C distractor: Adds two bytes.
+D correct option: 24+1=25.
+
+Epsilon. C
+A distractor: Accepted not remaining.
+B distractor: No progress accounted.
+C correct option: 24−10=14.
+D distractor: Assumes full send.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp.c#L2850-L2867
+https://www.rfc-editor.org/rfc/rfc9112.html
+https://httpd.apache.org/security/vulnerabilities_24#CVE-2021-41773
+https://lists.openwall.net/linux-kernel/2017/03/10/773
+
+Evidence scope:
+Historical partial stream-batch defect directly documented. Not the same HTTP error-message issue.
+
+No host runtime trace or independent visual audit claimed. Original exam answers remain separate.

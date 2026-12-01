@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=14
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+Name resolution converts a host/service query into candidate socket addresses. getaddrinfo returns a list; its order depends on resolver policy. A candidate address is not a connected socket. Each connection attempt has its own result. Resolver-owned scratch storage can move during allocation, invalidating borrowed pointers. The name result may come from local configuration without network DNS.
+
+Alpha. Which state violates resolver buffer lifetime?
+A. Use a borrowed pointer into freed scratch storage after the buffer moves.
+B. Copy a result into owned storage before reuse.
+C. Return multiple candidate addresses.
+D. Try another address after failure.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What makes another resolution candidate useful after connection failure?
+A. The list contains a hostname.
+B. The first socket remains open indefinitely.
+C. The candidate has the same address family.
+D. The candidate is a distinct reachable endpoint and its own attempt can succeed.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. Candidates may differ in family.
+B. Result storage has a defined lifetime.
+C. Successful getaddrinfo guarantees a TCP connection to the returned address.
+D. Local hosts data may satisfy resolution.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Fixture first IPv6 candidate refused; second IPv4 candidate succeeds. Attempts and successful connections?
+A. 1,0
+B. 2,1.
+C. 1,1
+D. 2,2
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Serial candidate attempts take20ms,50ms,5ms respectively; last succeeds. Connection attempt time excluding lookup?
+A. 75ms.
+B. 5ms
+C. 70ms
+D. 50ms
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

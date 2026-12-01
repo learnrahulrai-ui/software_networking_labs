@@ -1,0 +1,41 @@
+Separate proof; open only after independent attempt.
+
+Alpha. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Allowed.
+D correct option: Shared position must advance coherently with each completed read.
+
+Beta. C
+A distractor: Not causal.
+B distractor: Unrelated.
+C correct option: The combined position read/update is not serialized.
+D distractor: Not sufficient: descriptors can share object.
+
+Gamma. B
+A distractor: Correct.
+B correct option: Other references may retain it.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. A
+A correct option: 4096+904=5000; EOF advances none.
+B distractor: Advances by requested rather than actual.
+C distractor: Drops short read.
+D distractor: Omits second result.
+
+Epsilon. D
+A distractor: Unsynchronized model.
+B distractor: Overlap conflicts with stipulated ranges.
+C distractor: No updates.
+D correct option: Regions [0,4096),[4096,8192).
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/fs/read_write.c#L697-L718
+https://github.com/torvalds/linux/blob/v6.14/fs/file.c#L671-L687
+https://lkml.rescloud.iu.edu/hypermail/linux/kernel/1403.0/01625.html
+
+Evidence scope:
+2014 VFS patch body: concurrent shared f_pos updates could overlap; introduced position-specific locking. Exact historical cause, not claim of present v6.14 defect.
+
+No host runtime trace or independent visual audit claimed. Original exam answers remain separate.
