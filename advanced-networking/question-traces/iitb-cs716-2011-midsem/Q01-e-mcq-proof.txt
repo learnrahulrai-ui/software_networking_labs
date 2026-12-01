@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: The uniform mean grows with its upper bound.
+B distractor: Allowed.
+C distractor: Allowed.
+D distractor: Random outcomes.
+
+Beta. D
+A distractor: Not the countdown rule.
+B distractor: Not assumed.
+C distractor: Raises mean.
+D correct option: The distribution shifts toward shorter countdowns.
+
+Gamma. C
+A distractor: Fewer choices.
+B distractor: Additional delay.
+C correct option: Individual draws, busy periods and collisions vary.
+D distractor: Statistical effect.
+
+Delta. B
+A distractor: Omits subtract1.
+B correct option: (15+1)/4-1=3.
+C distractor: Video formula.
+D distractor: Best effort value.
+
+Epsilon. A
+A correct option: 3/2×9=13.5;15/2×9=67.5.
+B distractor: Uses maxima.
+C distractor: Ignores window.
+D distractor: Reverses classes.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/mac80211/util.c#L1020-L1064
+https://github.com/torvalds/linux/blob/v6.14/net/mac80211/tx.c#L680-L723
+
+Historical evidence:
+https://lists.openwall.net/linux-kernel/2021/12/20/762 — upstream db7205af049d230e7e0abf61c1e74c1aab40f390 records pending transmit during reconfiguration so queue later wakes. https://lists.openwall.net/linux-kernel/2014/03/21/56 — upstream 1d147bfa64293b2723c4fec50922168658e613ba serializes enqueue with station wake to avoid stranded/out-of-order frames. Related queue ownership bugs, not exact defects in theoretical MAC.
+
+The original source proof remains in the answer file. No host measurement or full recursive kernel execution claimed. Numerical fixtures are model inputs. MAC/ARQ theory is not firmware source. SVG diagrams are perspective vector schematics, not photographs; independent visual review pending.

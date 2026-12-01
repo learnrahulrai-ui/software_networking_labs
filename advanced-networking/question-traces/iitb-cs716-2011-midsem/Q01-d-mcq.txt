@@ -1,0 +1,50 @@
+Original question Q01-d; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Existing answer Q01-d.txt
+
+RTS requests transmission permission; CTS clears a sender to send and can reserve the medium for listeners. Their airtime is overhead. Long data collisions waste more airtime than short data collisions at equal bit rate. An RTS threshold selects which frame lengths trigger protection under the inspected software rate-control path.
+
+Alpha. Which claim contradicts the cost model?
+A. Protection can reduce some collisions.
+B. RTS/CTS consumes no airtime when transmitted.
+C. A short frame can cost more with reservation.
+D. A long failed transmission can waste time.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-d-mcq-alpha.svg
+
+Beta. Why can raising the RTS threshold initially improve throughput?
+A. It removes unnecessary reservation overhead from short successful frames.
+B. It physically increases radio bit rate.
+C. It always eliminates collisions.
+D. It removes every data header.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-d-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Protection has costs.
+B. Collision patterns affect optimum.
+C. Threshold effect can be nonmonotonic.
+D. The largest threshold always maximizes throughput.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-d-mcq-gamma.svg
+
+Delta. mac80211 tx length796B,FCS4B,frag_threshold2346,RTS threshold800. Does strict comparison enable RTS?
+A. Length796
+B. Length2346
+C. No.
+D. Yes at equality
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-d-mcq-delta.svg
+
+Epsilon. Toy short data airtime2,RTS+CTS2,ACK1; no collisions. Payload efficiency protected versus unprotected?
+A. 50% both
+B. 40% versus66.67%.
+C. 66.67% vs40%
+D. 100% both
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-d-mcq-epsilon.svg
+

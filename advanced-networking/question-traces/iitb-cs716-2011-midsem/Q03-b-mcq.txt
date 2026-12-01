@@ -1,0 +1,50 @@
+Original question Q03-b; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Existing answer Q03-b.txt
+
+Fragmentation splits payload among independently forwarded pieces. Each piece carries its own header. A store-and-forward pipeline can send different pieces on different links concurrently. A nonfinal IPv4 fragment payload must permit valid aligned offset and forward progress; abstract examination fragments need not satisfy real IP constraints.
+
+Alpha. Which pipeline transition is impossible under store-and-forward?
+A. Another fragment uses an earlier link.
+B. Each fragment carries a header.
+C. Last fragment arrives after first.
+D. A fragment starts its next hop before that fragment fully arrives.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-b-mcq-alpha.svg
+
+Beta. What directly creates the tradeoff in splitting packets?
+A. All fragments lose their headers.
+B. Propagation becomes negative.
+C. Smaller serialization units permit overlap, while repeated headers increase service work.
+D. Physical rate automatically increases.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-b-mcq-beta.svg
+
+Gamma. Which condition breaks a fragmentation loop's progress invariant?
+A. Invalid geometry is rejected.
+B. A nonfinal iteration emits a fragment but consumes no remaining payload.
+C. A fragment consumes some data.
+D. A final short fragment terminates.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-b-mcq-gamma.svg
+
+Delta. 4 links,3 fragments, payload12000bits, header160 each,1Mb/s. Completion time?
+A. 24.96ms.
+B. 16.64ms
+C. 49.92ms
+D. 24ms
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-b-mcq-delta.svg
+
+Epsilon. IPv4 IHL5 (20B), MTU1500B, payload2960B. Nonfinal payload and second offset in 8B units?
+A. 1500B;187
+B. 1460B;182
+C. 1480B;1480
+D. 1480B;185.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-b-mcq-epsilon.svg
+

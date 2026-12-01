@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Full receipt is the prerequisite.
+B distractor: Allowed.
+C distractor: Different packets.
+D distractor: Packet length.
+
+Beta. D
+A distractor: Negligible by premise.
+B distractor: Not assumed.
+C distractor: Not required.
+D correct option: Dependency serializes hop intervals.
+
+Gamma. C
+A distractor: Equal size/rate.
+B distractor: Different model.
+C correct option: Finite rate still requires serialization.
+D distractor: Covered bits.
+
+Delta. B
+A distractor: Header only.
+B correct option: 12160/1e6=.01216s.
+C distractor: Omits header.
+D distractor: All hops.
+
+Epsilon. A
+A correct option: 4×12.16=48.64ms.
+B distractor: Only3 links.
+C distractor: One link/cut-through assumption.
+D distractor: Omits header overhead.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_output.c#L199-L246
+
+Historical evidence:
+Related fragmentation proposals, not verified merged: https://lists.openwall.net/netdev/2026/08/13/324 — effective MTU below header plus minimum aligned payload gives zero forward progress; guard rejects undersized MTU. https://lists.openwall.net/netdev/2026/10/26/224 — a relocated fragment tail can exceed new fragment capacity, leading to negative copy or unsigned wrap; reject before allocation. Both patch bodies inspected. Do not reproduce on production host.
+
+The original source proof remains in the answer file. No host measurement or full recursive kernel execution claimed. Numerical fixtures are model inputs. MAC/ARQ theory is not firmware source. SVG diagrams are perspective vector schematics, not photographs; independent visual review pending.

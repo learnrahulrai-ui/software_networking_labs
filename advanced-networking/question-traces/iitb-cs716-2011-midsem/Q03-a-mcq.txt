@@ -1,0 +1,50 @@
+Original question Q03-a; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Existing answer Q03-a.txt
+
+Store-and-forward means a router waits for a complete packet before forwarding it. A link serializes bits at its capacity. With negligible other delays and equal link rates, a single packet's successive transmissions do not overlap under that rule. A source packet includes payload and header.
+
+Alpha. Which event contradicts strict store-and-forward?
+A. A router starts forwarding before the full packet has arrived.
+B. A router forwards after full receipt.
+C. Separate packets may later pipeline.
+D. Header bits consume link service.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-a-mcq-alpha.svg
+
+Beta. What directly makes single-packet delay grow with hop count in this model?
+A. Propagation speed changes at every router.
+B. Payload doubles at every hop.
+C. The receiver sends several responses.
+D. Each hop repeats full packet serialization after the prior hop finishes.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-a-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Equal rates give equal per-hop serialization.
+B. Cut-through would change the dependency.
+C. Negligible propagation means negligible end-to-end transmission time.
+D. Header contributes service time.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-a-mcq-gamma.svg
+
+Delta. 4 links, payload12000bits, header160bits, rate1Mb/s. Per-hop duration?
+A. 0.16ms
+B. 12.16ms.
+C. 12ms
+D. 48.64ms
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-a-mcq-delta.svg
+
+Epsilon. Same packet and4 store-and-forward links. Completion time?
+A. 48.64ms.
+B. 36.48ms
+C. 12.16ms
+D. 48ms
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-a-mcq-epsilon.svg
+

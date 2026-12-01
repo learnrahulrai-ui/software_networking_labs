@@ -1,0 +1,50 @@
+Original question Q01-c; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Existing answer Q01-c.txt
+
+Carrier sensing checks whether a medium is busy. In slotted p-persistent CSMA, a station sensing idle chooses transmission with probability p or waits a slot; busy sensing waits for idle. Nonpersistent CSMA defers by a random interval before sensing again when busy. Independent random choices can coincide.
+
+Alpha. Which transition contradicts nonpersistent sensing policy?
+A. Random delay may leave idle time unused.
+B. Independent contenders may still collide.
+C. A station seeing a busy medium must transmit immediately.
+D. A station sensing idle may transmit.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-c-mcq-alpha.svg
+
+Beta. What directly reduces synchronized attempts in randomized access?
+A. A guaranteed common clock phase.
+B. Independent choices of defer/transmit or later sensing time.
+C. Merely sharing a medium.
+D. A larger payload.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-c-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Carrier sensing guarantees collision freedom.
+B. A busy observation can delay sending.
+C. An idle observation may be local.
+D. Randomization reduces some conflicts.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-c-mcq-gamma.svg
+
+Delta. p=.25, two independent ready stations, idle slot. Exactly one transmits probability?
+A. .0625
+B. .5625
+C. .5
+D. .375.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-c-mcq-delta.svg
+
+Epsilon. p=.25 and medium always idle. Expected number of deferred slots before first attempt?
+A. 1
+B. 0.75
+C. 3.
+D. 4
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-c-mcq-epsilon.svg
+

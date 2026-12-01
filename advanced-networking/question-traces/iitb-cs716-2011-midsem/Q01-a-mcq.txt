@@ -1,0 +1,50 @@
+Original question Q01-a; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Existing answer Q01-a.txt
+
+A protocol layer exposes an interface to adjacent layers. A header carries control information required by a layer. Implementations below an unchanged interface can vary without forcing all upper code to change. Every extra field consumes transmission capacity; separation can also hide information useful to joint optimization.
+
+Alpha. Which claim violates the interface abstraction?
+A. An unchanged upper interface requires the same internal link implementation forever.
+B. The lower layer may change internally.
+C. Header processing may add cost.
+D. Upper code can depend on the interface.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-a-mcq-alpha.svg
+
+Beta. What directly enables a lower-layer replacement without upper-code changes?
+A. Identical physical media.
+B. Identical packet headers across all layers.
+C. No processing overhead.
+D. Preservation of the contract used by the upper layer.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-a-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Layers may hide internal state.
+B. Layering can create overhead.
+C. Every protocol layer necessarily copies the entire payload.
+D. Layers may add headers.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-a-mcq-gamma.svg
+
+Delta. 1000B payload, TCP20B, IPv4 20B, Ethernet14B. Frame bytes before FCS?
+A. 1058B
+B. 1054B.
+C. 1040B
+D. 1014B
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-a-mcq-delta.svg
+
+Epsilon. For the same fixture, header fraction of total bytes?
+A. 54/1054≈5.12%.
+B. 54/1000=5.4%
+C. 14/1054
+D. 0%
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-a-mcq-epsilon.svg
+

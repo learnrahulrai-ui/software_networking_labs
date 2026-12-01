@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Independent link service.
+B distractor: Exam requirement.
+C distractor: Ordered pipeline.
+D correct option: Concurrency is between distinct fragments, not violation of receipt dependency.
+
+Beta. C
+A distractor: Contradicts premise.
+B distractor: Impossible.
+C correct option: These are competing effects of fragment count.
+D distractor: False.
+
+Gamma. B
+A distractor: Safe termination.
+B correct option: The remaining-data measure must decrease or terminate with error.
+C distractor: Progress.
+D distractor: Allowed.
+
+Delta. A
+A correct option: Fragment4160bits→4.16ms; slots4+3-1=6;6×4.16=24.96.
+B distractor: First fragment only.
+C distractor: Serializes all fragments across all links.
+D distractor: Omits headers.
+
+Epsilon. D
+A distractor: Includes header and misaligns.
+B distractor: Confuses TCP MSS and IP fragments.
+C distractor: Offset is in eight-byte units.
+D correct option: 1500−20=1480;1480/8=185; two fragments fit.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_output.c#L755-L790
+https://www.rfc-editor.org/rfc/rfc791.html#section-3.2
+
+Historical evidence:
+Related fragmentation proposals, not verified merged: https://lists.openwall.net/netdev/2026/08/13/324 — effective MTU below header plus minimum aligned payload gives zero forward progress; guard rejects undersized MTU. https://lists.openwall.net/netdev/2026/10/26/224 — a relocated fragment tail can exceed new fragment capacity, leading to negative copy or unsigned wrap; reject before allocation. Both patch bodies inspected. Do not reproduce on production host.
+
+The original source proof remains in the answer file. No host measurement or full recursive kernel execution claimed. Numerical fixtures are model inputs. MAC/ARQ theory is not firmware source. SVG diagrams are perspective vector schematics, not photographs; independent visual review pending.

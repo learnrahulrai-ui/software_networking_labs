@@ -1,0 +1,50 @@
+Original question Q02-a; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Existing answer Q02-a.txt
+
+In stop-and-wait, transmission of a data frame precedes its arrival at the receiver. The receiver sends an acknowledgment after full receipt in the model. The sender cannot transmit the next data frame until the acknowledgment returns. Cycle time includes serialization and both propagation intervals.
+
+Alpha. Which transition violates stop-and-wait?
+A. Send after ACK arrival.
+B. Retransmit after applicable timeout.
+C. Send the next new frame while the prior acknowledgment is still pending.
+D. Wait after serialization.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-a-mcq-alpha.svg
+
+Beta. What directly causes idle link time after a data transmission?
+A. The header is always large.
+B. The protocol waits for feedback despite no ongoing serialization.
+C. The sender has no available physical line rate.
+D. Every receiver rejects the frame.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-a-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A lossless path guarantees full stop-and-wait utilization.
+B. No losses removes retransmission cost.
+C. Propagation can dominate cycle.
+D. Utilization is active serialization fraction.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-a-mcq-gamma.svg
+
+Delta. 1000-bit frame at1Mb/s; one-way15ms. ACK arrives at sender when, from t0?
+A. 16ms
+B. 30ms
+C. 1ms
+D. 31ms.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-a-mcq-delta.svg
+
+Epsilon. Same model: throughput and utilization?
+A. 64.516kb/s;6.4516%
+B. 15kb/s;1.5%
+C. 32.258kb/s;3.2258%.
+D. 1Mb/s;100%
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-a-mcq-epsilon.svg
+

@@ -1,0 +1,50 @@
+Original question Q01-b; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Existing answer Q01-b.txt
+
+Serialization time is packet bits divided by link bit rate. Propagation time is travel time independent of packet length in the exam model. Stop-and-wait allows another packet only after the prior acknowledgment. Throughput equals delivered bits divided by total cycle time, not just the transmission rate.
+
+Alpha. Which rate claim violates a finite link's service bound?
+A. A sender waits despite available capacity.
+B. Propagation adds idle time.
+C. A continuous pipeline can fill available service.
+D. Sustained delivered payload exceeds that link's service rate without compression or other paths.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-b-mcq-alpha.svg
+
+Beta. What limits a stop-and-wait sender on a long-delay path?
+A. Packets always collide.
+B. Header count alone determines latency.
+C. The next send depends on acknowledgment return.
+D. The physical link rate must be low.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-b-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Window size affects utilization.
+B. Raising transmission rate always increases application throughput in the same proportion.
+C. A faster link reduces serialization.
+D. Shorter propagation can improve stop-and-wait throughput.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-b-mcq-gamma.svg
+
+Delta. Packet1000 bits,1Mb/s,one-way15ms, negligible ACK serialization. Throughput?
+A. 32258.06b/s.
+B. 1Mb/s
+C. 66666.67b/s
+D. 645161.29b/s
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-b-mcq-delta.svg
+
+Epsilon. Raise link to10Mb/s with same packet and delay. Cycle and rate?
+A. 3.1ms;322580.6b/s
+B. 1ms;1Mb/s
+C. 30ms;33333.33b/s
+D. 30.1ms;33222.59b/s.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-b-mcq-epsilon.svg
+

@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Interface contract permits substituting implementations.
+B distractor: Contract remains.
+C distractor: Real work.
+D distractor: Abstraction boundary.
+
+Beta. D
+A distractor: Not necessary.
+B distractor: Confuses encapsulation and API.
+C distractor: Not a condition.
+D correct option: Only observable interface semantics must remain.
+
+Gamma. C
+A distractor: Abstraction.
+B distractor: Possible cost, not universal copy.
+C correct option: A layer can modify metadata or reference shared storage.
+D distractor: Encapsulation.
+
+Delta. B
+A distractor: Includes unrequested FCS.
+B correct option: 1000+20+20+14=1054.
+C distractor: Omits Ethernet.
+D distractor: Omits transport and IP.
+
+Epsilon. A
+A correct option: Sum headers54; denominator1054.
+B distractor: Overhead relative to payload, not total.
+C distractor: Only link header.
+D distractor: Headers are present.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_output.c#L199-L246
+https://www.rfc-editor.org/rfc/rfc1122.html
+
+Historical evidence:
+Related fragmentation proposals, not verified merged: https://lists.openwall.net/netdev/2026/08/13/324 — effective MTU below header plus minimum aligned payload gives zero forward progress; guard rejects undersized MTU. https://lists.openwall.net/netdev/2026/10/26/224 — a relocated fragment tail can exceed new fragment capacity, leading to negative copy or unsigned wrap; reject before allocation. Both patch bodies inspected. Do not reproduce on production host.
+
+The original source proof remains in the answer file. No host measurement or full recursive kernel execution claimed. Numerical fixtures are model inputs. MAC/ARQ theory is not firmware source. SVG diagrams are perspective vector schematics, not photographs; independent visual review pending.

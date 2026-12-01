@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Reservation effect.
+B correct option: Reservation frames require service time.
+C distractor: Overhead.
+D distractor: Data service.
+
+Beta. A
+A correct option: Fewer control transmissions leave more service for data.
+B distractor: No necessary change.
+C distractor: False.
+D distractor: Unrelated.
+
+Gamma. D
+A distractor: Control airtime.
+B distractor: Workload dependent.
+C distractor: Competing costs.
+D correct option: Removing protection can increase expensive collisions.
+
+Delta. C
+A distractor: Omits FCS.
+B distractor: min chooses800.
+C correct option: min(796+4,2346)=800;800>800 false.
+D distractor: Comparison is strict.
+
+Epsilon. B
+A distractor: Incorrect denominator.
+B correct option: 2/(2+2+1)=.4;2/(2+1)=.6667.
+C distractor: Reversed.
+D distractor: Ignores overhead.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/mac80211/tx.c#L680-L723
+
+Historical evidence:
+https://lists.openwall.net/linux-kernel/2021/12/20/762 — upstream db7205af049d230e7e0abf61c1e74c1aab40f390 records pending transmit during reconfiguration so queue later wakes. https://lists.openwall.net/linux-kernel/2014/03/21/56 — upstream 1d147bfa64293b2723c4fec50922168658e613ba serializes enqueue with station wake to avoid stranded/out-of-order frames. Related queue ownership bugs, not exact defects in theoretical MAC.
+
+The original source proof remains in the answer file. No host measurement or full recursive kernel execution claimed. Numerical fixtures are model inputs. MAC/ARQ theory is not firmware source. SVG diagrams are perspective vector schematics, not photographs; independent visual review pending.

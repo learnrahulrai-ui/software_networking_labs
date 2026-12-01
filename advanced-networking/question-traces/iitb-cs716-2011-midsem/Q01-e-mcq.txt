@@ -1,0 +1,50 @@
+Original question Q01-e; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Existing answer Q01-e.txt
+
+A contention window bounds the random countdown drawn before transmission. For uniform integer endpoints from zero to the window, symmetric pairs have the same total, giving mean half the window. Smaller window lowers mean initial countdown under equal conditions, not guaranteed per-packet delay. Simultaneous contenders can draw the same value.
+
+Alpha. Which claim violates the uniform-backoff model?
+A. A larger contention window necessarily gives a smaller mean initial countdown.
+B. A small window can still draw a nonzero value.
+C. A large window can draw the smallest value.
+D. Individual order is not guaranteed.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-e-mcq-alpha.svg
+
+Beta. What gives higher-priority packets a shorter expected initial wait in this policy?
+A. A larger frame size.
+B. An automatic higher physical rate.
+C. A larger random bound.
+D. A smaller contention-window bound.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-e-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A smaller window can increase tie probability.
+B. Actual delivery includes service time.
+C. A smaller contention window guarantees every high-priority packet finishes before every lower-priority packet.
+D. Mean delay can differ.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-e-mcq-gamma.svg
+
+Delta. aCWmin15; default voice formula (aCWmin+1)/4-1. Result?
+A. 4
+B. 3.
+C. 7
+D. 15
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-e-mcq-delta.svg
+
+Epsilon. Uniform CW3 and CW15, slot9us. Mean initial countdown times?
+A. 13.5us and67.5us.
+B. 27us and135us
+C. 9us and9us
+D. 67.5us and13.5us
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-e-mcq-epsilon.svg
+

@@ -1,0 +1,50 @@
+Original question Q01-f; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Existing answer Q01-f.txt
+
+Automatic repeat request retransmits unacknowledged data. The canonical Go-back-N sender has a base identifying its oldest outstanding frame and a timer for that base. Cumulative acknowledgments advance the base. A receiver following the canonical rule discards data arriving beyond its expected frame. TCP's actual recovery is a separate mechanism.
+
+Alpha. Which timer state is impossible in canonical single-timer Go-back-N?
+A. The base timer runs.
+B. A cumulative ACK advances the base.
+C. The sender retransmits its outstanding suffix on base timeout.
+D. A later outstanding frame owns the timer while the older base remains unacknowledged.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-f-mcq-alpha.svg
+
+Beta. What determines the first frame retransmitted after canonical base timeout?
+A. The receiver's buffer capacity alone.
+B. The latest frame length.
+C. The oldest outstanding sequence position.
+D. The highest sequence sent.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-f-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Kernel timer state must be traced separately.
+B. A Linux TCP retransmission callback proves that Linux implements Go-back-N.
+C. Both maintain outstanding data.
+D. Cumulative progress matters.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-f-mcq-gamma.svg
+
+Delta. Outstanding10..15, canonical single timer. Which frame owns timeout?
+A. 10.
+B. 12
+C. 15
+D. No frame
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-f-mcq-delta.svg
+
+Epsilon. Cumulative acknowledgment through11 arrives; then base timeout. Retransmission set?
+A. 10..15
+B. 12 only
+C. 13..15
+D. 12,13,14,15.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-f-mcq-epsilon.svg
+

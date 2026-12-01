@@ -1,0 +1,50 @@
+Original question Q02-b; https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Existing answer Q02-b.txt
+
+A sliding sender window bounds outstanding frames. The sender can transmit fresh frames until that bound is reached; acknowledgments release capacity. At equal serialization durations, feedback can return while later frames are still being sent. Sustained goodput cannot exceed the physical service rate.
+
+Alpha. Which state violates a sliding-window limit?
+A. Transmission can continue while an earlier ACK travels.
+B. A sender injects new frames beyond its full outstanding window without feedback or changing the bound.
+C. ACK advances the base.
+D. Several frames can be in flight.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-b-mcq-alpha.svg
+
+Beta. What directly lets windowing increase throughput versus stop-and-wait?
+A. Overlap of later serialization with earlier feedback delay.
+B. The propagation speed increases.
+C. Frames no longer need acknowledgments.
+D. The receiver always has infinite buffer.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-b-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Larger windows can reduce idle gaps.
+B. Feedback can arrive during sending.
+C. Extra window need not improve throughput.
+D. Increasing window size beyond the full-pipe point must increase sustained goodput beyond line rate.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-b-mcq-gamma.svg
+
+Delta. Exam window20, frame1000bits, cycle31ms. Goodput?
+A. 1000000
+B. 20000
+C. 645161.29b/s.
+D. 32258.06
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-b-mcq-delta.svg
+
+Epsilon. Same 1ms frame serialization, ACK at31ms. Smallest window to keep serial link continuously busy?
+A. 20
+B. 31 frames.
+C. 30
+D. 32
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-b-mcq-epsilon.svg
+

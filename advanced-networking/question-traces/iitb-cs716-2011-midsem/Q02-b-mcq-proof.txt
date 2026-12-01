@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Overlap.
+B correct option: Admission requires available window capacity.
+C distractor: Releases capacity.
+D distractor: Windowed sending.
+
+Beta. A
+A correct option: The link need not idle for every acknowledgment.
+B distractor: No physical change.
+C distractor: False.
+D distractor: Not necessary.
+
+Gamma. D
+A distractor: Before saturation.
+B distractor: Pipeline.
+C distractor: Already saturated.
+D correct option: Serialization imposes a hard service bound.
+
+Delta. C
+A distractor: Window not enough.
+B distractor: Bits per cycle, not rate.
+C correct option: 20×1000/.031=645161.29.
+D distractor: Window1.
+
+Epsilon. B
+A distractor: Leaves11ms gap.
+B correct option: Need coverage of31ms /1ms; frame31 ends when first ACK arrives.
+C distractor: Leaves1ms gap.
+D distractor: Sufficient but not minimum.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_timer.c#L529-L634
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_output.c#L3448-L3477
+
+Historical evidence:
+https://lists.openwall.net/netdev/2017/08/03/128 — no-progress incoming traffic postponed the loss timer; fix rearmed only on sufficient progress and was tested with packetdrill. https://lists.openwall.net/netdev/2024/07/11/11 — merged commit97a9063518f1 accounts for TCP_USER_TIMEOUT in zero-window timer; before fix repeated probes continued after expiry. These are TCP implementation defects, not GBN itself.
+
+The original source proof remains in the answer file. No host measurement or full recursive kernel execution claimed. Numerical fixtures are model inputs. MAC/ARQ theory is not firmware source. SVG diagrams are perspective vector schematics, not photographs; independent visual review pending.

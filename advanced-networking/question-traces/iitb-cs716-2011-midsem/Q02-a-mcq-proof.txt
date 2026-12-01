@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Allowed.
+B distractor: Reliability mechanism.
+C correct option: At most the current frame may be outstanding under the model.
+D distractor: Required.
+
+Beta. B
+A distractor: Unrelated.
+B correct option: The acknowledgment dependency limits offered traffic.
+C distractor: Not necessary.
+D distractor: Not stipulated.
+
+Gamma. A
+A correct option: Feedback wait remains even without loss.
+B distractor: Model premise.
+C distractor: Independent delay.
+D distractor: Derived.
+
+Delta. D
+A distractor: Data arrival, not ACK return.
+B distractor: Omits serialization.
+C distractor: End of serialization only.
+D correct option: Serialize1ms, data travels15ms, ACK travels15ms.
+
+Epsilon. C
+A distractor: Doubles allowed frame count.
+B distractor: Not cycle arithmetic.
+C correct option: 1000/.031=32258.06b/s; divide1e6×100=3.2258%.
+D distractor: No wait.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_timer.c#L529-L634
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_output.c#L3448-L3477
+
+Historical evidence:
+https://lists.openwall.net/netdev/2017/08/03/128 — no-progress incoming traffic postponed the loss timer; fix rearmed only on sufficient progress and was tested with packetdrill. https://lists.openwall.net/netdev/2024/07/11/11 — merged commit97a9063518f1 accounts for TCP_USER_TIMEOUT in zero-window timer; before fix repeated probes continued after expiry. These are TCP implementation defects, not GBN itself.
+
+The original source proof remains in the answer file. No host measurement or full recursive kernel execution claimed. Numerical fixtures are model inputs. MAC/ARQ theory is not firmware source. SVG diagrams are perspective vector schematics, not photographs; independent visual review pending.

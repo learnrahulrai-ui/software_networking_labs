@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Canonical invariant.
+B distractor: Acknowledged prefix removed.
+C distractor: Protocol rule.
+D correct option: The sole timer is tied to the oldest outstanding frame.
+
+Beta. C
+A distractor: Insufficient.
+B distractor: Not sequence identity.
+C correct option: Go-back-N restarts from the base, not an arbitrary later frame.
+D distractor: Not base.
+
+Gamma. B
+A distractor: Implementation boundary.
+B correct option: TCP can use selective loss recovery and other state; both retransmit but rules differ.
+C distractor: Shared abstraction.
+D distractor: Acknowledgment semantics.
+
+Delta. A
+A correct option: Oldest unacknowledged=10. Exam timeout12 contradicts premise.
+B distractor: Not base.
+C distractor: Latest sent.
+D distractor: Outstanding data exists.
+
+Epsilon. D
+A distractor: Resends already acknowledged frames in stated model.
+B distractor: Selective rather than GBN.
+C distractor: Skips base.
+D correct option: Base advances to12; resend outstanding suffix of4.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_timer.c#L529-L634
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_output.c#L3448-L3477
+
+Historical evidence:
+https://lists.openwall.net/netdev/2017/08/03/128 — no-progress incoming traffic postponed the loss timer; fix rearmed only on sufficient progress and was tested with packetdrill. https://lists.openwall.net/netdev/2024/07/11/11 — merged commit97a9063518f1 accounts for TCP_USER_TIMEOUT in zero-window timer; before fix repeated probes continued after expiry. These are TCP implementation defects, not GBN itself.
+
+The original source proof remains in the answer file. No host measurement or full recursive kernel execution claimed. Numerical fixtures are model inputs. MAC/ARQ theory is not firmware source. SVG diagrams are perspective vector schematics, not photographs; independent visual review pending.
