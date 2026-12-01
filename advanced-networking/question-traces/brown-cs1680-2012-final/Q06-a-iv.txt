@@ -1,0 +1,13 @@
+Brown CSCI 1680 final, May 10 2012 | Q06-a-iv | original page 9
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=9
+Question restated: Compute persistent HTTP with pipelining.
+Evidence status: PROTOCOL-BOUNDARY. Original question is linked rather than republished. All numbers not explicitly marked exam data are constructed test vectors, not measured host values. Source tag v6.14, not the installed Ubuntu build. Addresses in drawings are symbolic unless an exact wire offset is derived. No fabricated return addresses, stack layouts or measured timings.
+
+Exam: cached DNS, HTML references10 small objects; ideal RTT40ms; one TCP setup RTT and one request/reply RTT; no TLS or processing. One connection: setup1+HTML1+batch1=3 RTT=120ms. Requests sent together at80ms, complete120ms. Kernel boundary: https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_ipv4.c#L343-L346 CALL tcp_connect(sk), return checked at 345; https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L6573-L6576 CALL tcp_finish_connect(sk,skb) on SYN-ACK path. These are inspected call sites, not expanded handshake internals. HTTP scheduling is application logic, not a TCP or NIC-driver policy.
+
+Harder worked check:
+If 10*1500 bytes on 1Mb/s, serialization=120ms independent of 40ms propagation RTT, violating exam's small-batch assumption. 3 RTT no longer exact.
+
+Native kernel experiment (not run):
+Native observer timestamps transport; controlled private application emits pipelined requests.
+Host only, no VM/BPF/Wireshark. Restrict to dedicated USB NIC or private test net_device; keep primary network untouched. No experimental driver was loaded. Source inspection does not establish a real runtime trace.

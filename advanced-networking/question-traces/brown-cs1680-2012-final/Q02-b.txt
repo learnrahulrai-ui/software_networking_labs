@@ -1,0 +1,15 @@
+Brown CSCI 1680 final, May 10 2012 | Q02-b | original page 3
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=3
+Question restated: Show how the described delay feedback fills unused capacity.
+Evidence status: MODEL+ANALOGUE. Original question is linked rather than republished. All numbers not explicitly marked exam data are constructed test vectors, not measured host values. Source tag v6.14, not the installed Ubuntu build. Addresses in drawings are symbolic unless an exact wire offset is derived. No fabricated return addresses, stack layouts or measured timings.
+
+Exam threshold100ms, synchronized clocks. Send1000/receive1020 ->20ms minimum; send1100/1150 ->50ms, extra30; send1200/1340 ->140ms, extra120. Below100 increase; above100 decrease. At 10Mb/s, baseline RTT40ms -> BDP50000 bytes; queue target100ms ->125000 bytes; total flight175000 under one bottleneck model. Delivered rate cannot exceed10Mb/s; offered rate can overshoot. Stability not guaranteed without controller gain.
+Linux Vegas analogue: V:212 rtt30000us; :220 cwnd40*base20000=800000; :221 /30000=26 rem20000; :227 diff=40*(30000-20000)/20000=20; assume avoidance and beta4; :254 20>4 -> :258 cwnd39; remaining thresholds/cleanup at :259-283 not expanded. Vegas uses RTT rather than µTP one-way delay.
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_vegas.c#L175-L283.
+
+Harder worked check:
+8Mb/s offered versus10 service -> queue drains at2Mb/s; 25000-byte backlog ->100ms drain. 12Mb/s offered -> queue grows at2Mb/s; 100ms target125000 bytes reached from zero in0.5s. No controller gain given to compute exact next rate.
+
+Native kernel experiment (not run):
+Implement a native private test device with fixed service rate and delay-feedback controller; log offered/delivered rates and queue.
+Host only, no VM/BPF/Wireshark. Restrict to dedicated USB NIC or private test net_device; keep primary network untouched. No experimental driver was loaded. Source inspection does not establish a real runtime trace.

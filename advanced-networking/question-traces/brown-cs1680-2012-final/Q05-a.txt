@@ -1,0 +1,14 @@
+Brown CSCI 1680 final, May 10 2012 | Q05-a | original page 8
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=8
+Question restated: Explain consistent hashing and destination lifetime.
+Evidence status: MODEL+SOURCE. Original question is linked rather than republished. All numbers not explicitly marked exam data are constructed test vectors, not measured host values. Source tag v6.14, not the installed Ubuntu build. Addresses in drawings are symbolic unless an exact wire offset is derived. No fabricated return addresses, stack layouts or measured timings.
+
+Ring positions0..99; destinations20,60,90; clockwise rule maps5->20,21->60,88->90,95->20. Add40 -> keys21..40 move60->40,20/100, all other positions unchanged. Kernel IPVS Maglev uses a lookup table, not this ring.
+At https://github.com/torvalds/linux/blob/v6.14/net/netfilter/ipvs/ip_vs_mh.c#L238-L242 assume hash result1003 and illustrative table size251 (not asserted build value); 1003%251=250; lookup[250].dest=0xB000, available -> return pointer. NULL -> return NULL. https://github.com/torvalds/linux/blob/v6.14/net/netfilter/ipvs/ip_vs_mh.c#L208-L217 old!=new -> old put, new hold, pointer publish. Refcount helper internals not inspected.
+
+Harder worked check:
+Remove60 from original ring -> keys21..60 now90,40/100; other60 unaffected. Uneven ring distribution means expected equal share is not guaranteed for a specific placement.
+
+Native kernel experiment (not run):
+Implement native IPVS scheduler on isolated service; log actual destination pointers, refcounts and mapping churn; compare ideal ring, not conflate with Maglev.
+Host only, no VM/BPF/Wireshark. Restrict to dedicated USB NIC or private test net_device; keep primary network untouched. No experimental driver was loaded. Source inspection does not establish a real runtime trace.

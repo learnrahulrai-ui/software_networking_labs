@@ -1,0 +1,13 @@
+Brown CSCI 1680 final, May 10 2012 | Q05-b | original page 8
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=8
+Question restated: Compare migration for 8400 objects when servers increase from 20 to 21.
+Evidence status: MODEL+SOURCE. Original question is linked rather than republished. All numbers not explicitly marked exam data are constructed test vectors, not measured host values. Source tag v6.14, not the installed Ubuntu build. Addresses in drawings are symbolic unless an exact wire offset is derived. No fabricated return addresses, stack layouts or measured timings.
+
+Middle calculation: h=419 ->419%20=19,419%21=20 (moves); h420 ->0,0 stays. Full period lcm(20,21)=420. For 0..419, equal residues exactly at0..19: if common remainder r, h-r divisible by20 and21 -> multiple420; h-r=0. Unchanged=20/420=1/21. 8400/21=400 stay,8000 move with modulo. Consistent hashing expected new-server share1/21 ->400 move under uniform independent equal weights. 4096-byte objects ->1,638,400 vs32,768,000 bytes payload. Ratio20. Kernel IPVS table selection https://github.com/torvalds/linux/blob/v6.14/net/netfilter/ipvs/ip_vs_mh.c#L238-L242 and rebuild https://github.com/torvalds/linux/blob/v6.14/net/netfilter/ipvs/ip_vs_mh.c#L208-L217 schedule flows, not cached object migration.
+
+Harder worked check:
+Increase20->22: lcm220, unchanged residues0..19=20/220=1/11; 8400/11=763.64 expected stay,7636.36 move. Ideal consistent share2/22=1/11 ->763.64 move. With objects varying in size, byte expectation needs size distribution independent of hash.
+
+Native kernel experiment (not run):
+Native IPVS test module logs old/new destination mapping for8400 fixed flow IDs. Validate modulo count and compare actual Maglev churn, not actual cache bytes.
+Host only, no VM/BPF/Wireshark. Restrict to dedicated USB NIC or private test net_device; keep primary network untouched. No experimental driver was loaded. Source inspection does not establish a real runtime trace.

@@ -1,0 +1,13 @@
+Brown CSCI 1680 final, May 10 2012 | Q07-c-iii | original page 10
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=10
+Question restated: Give reasons a server certificate fails browser validation.
+Evidence status: PROTOCOL-BOUNDARY. Original question is linked rather than republished. All numbers not explicitly marked exam data are constructed test vectors, not measured host values. Source tag v6.14, not the installed Ubuntu build. Addresses in drawings are symbolic unless an exact wire offset is derived. No fabricated return addresses, stack layouts or measured timings.
+
+Example expiry at day100, validation day101 ->1 day expired; example requested hostname a.example, certificate only b.example ->0 matching identifiers. Untrusted chain also fails under normal trust policy. Kernel boundary: https://github.com/torvalds/linux/blob/v6.14/net/tls/tls_main.c#L821-L826 chooses TX/RX, locks socket, calls do_tls_setsockopt_conf at 824, resumes at 826 and releases lock. https://github.com/torvalds/linux/blob/v6.14/net/tls/tls_main.c#L613-L617 receives crypto configuration. No certificate-validation or handshake trace is established by this record-layer path. Historical TLS and modern TLS 1.3 differ; primary specification: https://www.rfc-editor.org/rfc/rfc8446.
+
+Harder worked check:
+Valid time range days10..100, current50 -> time pass; chain trusted but hostname mismatch -> overall fail. Current101, hostname matches -> time fail. Both checks must pass along with chain and other policy requirements.
+
+Native kernel experiment (not run):
+Private test certificate fixtures with known validation results; kernel TLS driver cannot prove browser certificate-policy checks.
+Host only, no VM/BPF/Wireshark. Restrict to dedicated USB NIC or private test net_device; keep primary network untouched. No experimental driver was loaded. Source inspection does not establish a real runtime trace.

@@ -1,0 +1,21 @@
+Brown CSCI 1680 final, May 10 2012 | Q01-a-ii | original page 1
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=1
+Question restated: Find per-ACK window growth in congestion avoidance.
+Evidence status: SOURCE-TRACE. Original question is linked rather than republished. All numbers not explicitly marked exam data are constructed test vectors, not measured host values. Source tag v6.14, not the installed Ubuntu build. Addresses in drawings are symbolic unless an exact wire offset is derived. No fabricated return addresses, stack layouts or measured timings.
+
+w=14600 bytes, MSS=1460. 10 segments/round; increase target=1460 bytes/round -> ideal 1460/10=146 bytes/ACK=MSS²/w. Linux integer credits:
+tp=0x1000 -> {cwnd=10,cnt=8,clamp=100}; w=10,acked=3.
+01 CALL C:509 -> C:469; C:472 8>=10 false.
+02 C:477 cnt=8+3=11; C:478 11>=10 true.
+03 C:479 delta=11/10=1 remainder1; C:481 cnt=11-10=1.
+04 C:482 CALL setter T:1334, 10+1=11; T:1336 positive; T:1337 stores11; RESUME C:482.
+05 C:484 min(11,100)=11 -> setter; C:485 return -> C:509 -> C:510.
+Check 8+3=10*1+1; one 1460-byte growth after a batch, not fractional per ACK.
+Sources https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L469-L510 https://github.com/torvalds/linux/blob/v6.14/include/net/tcp.h#L1334-L1338.
+
+Harder worked check:
+cnt=12,w=10,acked=1 -> line472 true; cnt reset0,cwnd10->11; cnt=1, no second increment. Large: cnt998,w1000,acked5 ->1003/1000=1 rem3 -> cwnd1001. Clamp1000 ->1000. w=0 violates helper precondition.
+
+Native kernel experiment (not run):
+Native congestion-control test module records before/after credits on a dedicated socket.
+Host only, no VM/BPF/Wireshark. Restrict to dedicated USB NIC or private test net_device; keep primary network untouched. No experimental driver was loaded. Source inspection does not establish a real runtime trace.

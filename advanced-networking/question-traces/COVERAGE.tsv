@@ -1,0 +1,96 @@
+category	university	title	url	status
+phd	wisconsin	Computer Networks qualifying exams	https://www.cs.wisc.edu/computer-networks-quals/	PENDING_ARCHIVE_ENUMERATION
+phd	wisconsin	Historical qualifying exams	https://research.cs.wisc.edu/includes/quals/net.html	PENDING_ARCHIVE_ENUMERATION
+phd	georgia-tech	PhD past qualifying exams (networking Spring 2011)	https://www.cc.gatech.edu/phd-cs-past-qualifying-exams	PENDING_ARCHIVE_ENUMERATION
+phd	virginia-tech	Systems networking cybersecurity qualifier 2024 (reading list)	https://people.cs.vt.edu/thanghoang/qual24/	PENDING_ARCHIVE_ENUMERATION
+phd	stanford	Systems qualifying oral exam guide	https://cs.stanford.edu/sites/default/files/CS%20Systems%20Qualifying%20Exams.pdf	PENDING_DOCUMENT_INSPECTION
+phd	stanford	Historical comprehensive exam archive (networking sections)	https://carlstrom.com/stanford/comps/archive/	PENDING_ARCHIVE_ENUMERATION
+phd	berkeley	Preliminary examination preparation and samples	https://eecs.berkeley.edu/book/phd/exam-prep/	PENDING_ARCHIVE_ENUMERATION
+exams	eth	Advanced networking exam 2026	https://adv-net.ethz.ch/pdfs/exam_2026.pdf	PENDING_DOCUMENT_INSPECTION
+exams	eth	Advanced networking exam 2025	https://adv-net.ethz.ch/pdfs/exam_2025.pdf	PENDING_DOCUMENT_INSPECTION
+exams	eth	Advanced networking exam 2024	https://adv-net.ethz.ch/pdfs/exam_2024.pdf	PENDING_DOCUMENT_INSPECTION
+exams	eth	Advanced networking exam 2023	https://adv-net.ethz.ch/pdfs/exam_2023.pdf	PENDING_DOCUMENT_INSPECTION
+exams	eth	Advanced networking exam 2022_SS	https://adv-net.ethz.ch/pdfs/exam_2022_SS.pdf	PENDING_DOCUMENT_INSPECTION
+exams	eth	Advanced networking exam 2022_HS	https://adv-net.ethz.ch/pdfs/exam_2022_HS.pdf	PENDING_DOCUMENT_INSPECTION
+exams	eth	Advanced networking exam 2021	https://adv-net.ethz.ch/pdfs/exam_2021.pdf	PENDING_DOCUMENT_INSPECTION
+exams	eth	Advanced Topics in Communication Networks	https://adv-net.ethz.ch/	PENDING_ARCHIVE_ENUMERATION
+exams	cambridge	Computer Networking past questions	https://www.cl.cam.ac.uk/teaching/exams/pastpapers/t-ComputerNetworking.html	PENDING_ARCHIVE_ENUMERATION
+exams	cambridge	Network Performance past exams and problem sets	https://www.cl.cam.ac.uk/~djw1005/Teach/NP/problems.html	PENDING_ARCHIVE_ENUMERATION
+exams	nyu	CSCI-GA 2620 final.pdf	https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf	PENDING_DOCUMENT_INSPECTION
+exams	nyu	CSCI-GA 2620 final2019.pdf	https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf	PENDING_DOCUMENT_INSPECTION
+exams	nyu	CSCI-GA 2620 final_spring_2021.pdf	https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final_spring_2021.pdf	PENDING_DOCUMENT_INSPECTION
+exams	stanford	CS244 midterm 2016 with solutions	https://web.stanford.edu/class/archive/cs/cs244/cs244.1156/exams/midterm-2016-sol.pdf	PENDING_DOCUMENT_INSPECTION
+exams	stanford	CS144 practice midterms finals and answers	https://cs144.github.io/	PENDING_ARCHIVE_ENUMERATION
+exams	stanford	CS244a final 2006	https://web.stanford.edu/class/cs244a/final/final_2006.pdf	PENDING_DOCUMENT_INSPECTION
+exams	tehran	Advanced Computer Networks exams	https://acn2026.hpnl.ir/exams/	PENDING_ARCHIVE_ENUMERATION
+exams	berkeley	CS168 past exams 2024–2025 and solutions	https://sp26.cs168.io/resources/#past-exams	PENDING_ARCHIVE_ENUMERATION
+exams	berkeley	CS168 historical course archive	https://inst.eecs.berkeley.edu/~cs168/archives	PENDING_ARCHIVE_ENUMERATION
+exams	princeton	COS461 exams (previously HTTP 403)	https://www.cs.princeton.edu/courses/archive/spr23/cos461/exams.html	PENDING_ARCHIVE_ENUMERATION
+exams	cmu	15-441 exam archive	https://www.andrew.cmu.edu/course/15-441-f12/applications/exams.html	PENDING_ARCHIVE_ENUMERATION
+exams	epfl	COM208 final 2015	https://documents.epfl.ch/groups/c/co/com208-staff/public/exams/com208final15-blank.pdf	PENDING_DOCUMENT_INSPECTION
+exams	umass	CS453 exam archive	https://www-edlab.cs.umass.edu/cs453/exam_info.html	PENDING_ARCHIVE_ENUMERATION
+exams	michigan	EECS489 final with solutions	https://web.eecs.umich.edu/~zmao/eecs489/Solutions/finalSoln.pdf	PENDING_DOCUMENT_INSPECTION
+exams	birkbeck	Computer science examination archive	https://www.bbk.ac.uk/library/exam-papers/computer-science	PENDING_ARCHIVE_ENUMERATION
+exams	iit-bombay	CS744 midsem 2017	https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf	PENDING_DOCUMENT_INSPECTION
+exams	iit-bombay	CS716 midsem 2011	https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf	PENDING_DOCUMENT_INSPECTION
+practice	iit-bombay	Networking performance practice	https://www.cse.iitb.ac.in/~mythili/os/ps/nwperf/ps-nw-perf.pdf	PENDING_DOCUMENT_INSPECTION
+practice	iit-bombay	CS744 endsem review	https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/references/endsem-review.pdf	PENDING_DOCUMENT_INSPECTION
+practice	iit-bombay	CS744 midsem review	https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/references/midsem-review.pdf	PENDING_DOCUMENT_INSPECTION
+practice	iit-bombay	Computer systems practice problems	https://www.cse.iitb.ac.in/~mythili/decs/practice-problems.pdf	PENDING_DOCUMENT_INSPECTION
+labs	cornell	CS5413 kernel packet sniffer lab 2014	https://www.cs.cornell.edu/courses/cs5413/2014fa/labs/lab3.htm	REFERENCE_NOT_EXAM
+labs	bucharest	Linux Kernel Labs networking	https://linux-kernel-labs.github.io/refs/heads/master/labs/networking.html	REFERENCE_NOT_EXAM
+labs	polimi	Network Computing labs	https://github.com/Polimi-NetClasses/058172-network-computing-labs	REFERENCE_NOT_EXAM
+labs	paderborn	Advanced Networked Systems 2026	https://en.cs.uni-paderborn.de/cn/teaching/ss26/lecture-advanced-networked-systems-1	REFERENCE_NOT_EXAM
+labs	polito	Software Networking syllabus	https://swnet.frisso.net/syllabus	REFERENCE_NOT_EXAM
+labs	iit-bombay	eBPF Inside-Out 2025	https://github.com/cloudarxiv/ebpf-inside-out	REFERENCE_NOT_EXAM
+labs	iit-bombay	CS695 assignment 3 2024	https://www.cse.iitb.ac.in/~puru/courses/spring2023-24/assignments/a3/assignment3.html	REFERENCE_NOT_EXAM
+labs	iit-kanpur	CS614 Linux Kernel Programming	https://cse.iitk.ac.in/users/deba/cs614/schedule.html	REFERENCE_NOT_EXAM
+labs	iit-indore-gandhinagar	NPTEL Advanced Computer Networks	https://onlinecourses.nptel.ac.in/noc26_cs60/preview	REFERENCE_NOT_EXAM
+labs	iiit-delhi	Full-Stack Networking	https://github.com/pnl-iiitd/acm_fsn	REFERENCE_NOT_EXAM
+research	iit-bombay	AppSteer and network systems research	https://www.cse.iitb.ac.in/~mythili/	REFERENCE_NOT_EXAM
+research	iit-bombay	FLASH	https://github.com/networkedsystemsIITB/flash	REFERENCE_NOT_EXAM
+research	iit-bombay	Toasty research code	https://github.com/learnrahulrai-ui/toasty	REFERENCE_NOT_EXAM
+research	iit-delhi	Advanced networking project archive (verify course affiliation)	https://www.cse.iitb.ac.in/~vinayr/courses/CSL724_f15.html	REFERENCE_NOT_EXAM
+research	linux	Netfilter conntrack regression	https://lists.openwall.net/netdev/2024/09/26/82	REFERENCE_NOT_EXAM
+research	linux	Page pool allocator	https://docs.kernel.org/networking/page_pool.html	REFERENCE_NOT_EXAM
+research	linux	TCP BPF congestion control selftests	https://github.com/torvalds/linux/blob/master/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ca.c	REFERENCE_NOT_EXAM
+research	linux	Packetdrill	https://github.com/google/packetdrill	REFERENCE_NOT_EXAM
+research	linux	Netfilter patch series June 2026	https://lists.openwall.net/netdev/2026/06/19/142	REFERENCE_NOT_EXAM
+reference	linux	Linux Kernel Networking book link from conversation (verify access and rights)	https://github.com/WeitaoZhu/wi-fi_books/blob/master/Linux.Kernel.Networking.Implementation.and.Theory.(Rosen%2C%20Rami).(z-lib.org).pdf	REFERENCE_NOT_EXAM
+phd	wisconsin	Fall 2018 qualifier — mobility and wireless systems	https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/net_qual_fall_18.pdf	PENDING_DOCUMENT_INSPECTION
+phd	wisconsin	Spring 2016 qualifier — overlay routing and distributed caches	https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/Networking-qual_Spring-2016.pdf	PENDING_DOCUMENT_INSPECTION
+phd	wisconsin	Spring 2014 qualifier — packet network availability	https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/Networking_Spring-2014.pdf	PENDING_DOCUMENT_INSPECTION
+phd	wisconsin	Fall 2015 qualifier — transport and BGP	https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/Networking-qual_Fall-2015.pdf	PENDING_DOCUMENT_INSPECTION
+phd	wisconsin	Fall 2017 qualifier — routing and protocol layering	https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/Networking-qual_Fall-2017.pdf	PENDING_DOCUMENT_INSPECTION
+phd	wisconsin	Spring 2015 qualifier (DOCX)	https://www.cs.wisc.edu/wp-content/uploads/sites/166/2019/01/Networking-s15.docx	PENDING_DOCUMENT_INSPECTION
+phd	wisconsin	Spring 2017 qualifier — IPv6 mobility	https://www.cs.wisc.edu/wp-content/uploads/sites/166/2019/01/Networking-qual_Spring-2017.pdf	PENDING_DOCUMENT_INSPECTION
+phd	wisconsin	Fall 2016 qualifier — QoS and fair queueing	https://www.cs.wisc.edu/wp-content/uploads/sites/166/2019/01/Networking-qual_Fall-2016.pdf	PENDING_DOCUMENT_INSPECTION
+phd	wisconsin	Fall 2014 qualifier — deterministic vs probabilistic guarantees	https://www.cs.wisc.edu/wp-content/uploads/sites/166/2019/01/Network-f14.pdf	PENDING_DOCUMENT_INSPECTION
+phd	wisconsin	Fall 2008 qualifier — packet conservation	https://ftp.cs.wisc.edu/uw/grad/exams/byexam/net/f08.pdf	PENDING_DOCUMENT_INSPECTION
+phd	georgia-tech	Spring 2011 qualifier Part I — virtual networks	https://prod-cc.cc.gatech.edu/sites/default/files/documents/2021/201102_networking_p1_0.pdf	PENDING_DOCUMENT_INSPECTION
+phd	virginia-tech	2023 written qualifier	https://people.cs.vt.edu/tijay/qual/qual.pdf	PENDING_DOCUMENT_INSPECTION
+phd	virginia-tech	2022 written qualifier — programmable switch limitations and traffic analysis	https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	PENDING_DOCUMENT_INSPECTION
+phd	virginia-tech	2016 qualifier — failure sketching and multicore systems	https://people.cs.vt.edu/~dongyoon/qualifier/2016/SNC-Qualifying-Exam-Spring-2016.pdf	PENDING_DOCUMENT_INSPECTION
+phd	virginia-tech	2017 qualifier — concurrency and failure recovery	https://people.cs.vt.edu/~chjung/qulifier/2017/SNC-Qualifying-Exam-Spring-2017.pdf	PENDING_DOCUMENT_INSPECTION
+phd	virginia-tech	2023 qualifier archive including earlier years	https://people.cs.vt.edu/tijay/qual/	PENDING_ARCHIVE_ENUMERATION
+phd	virginia-tech	2022 qualifier archive	https://people.cs.vt.edu/boji/qual/	PENDING_ARCHIVE_ENUMERATION
+practice	mit	6.829 graduate problem set 1 — historical BGP measurements	https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/b135037a10dda856fcbe4ee7bd12946d_ps1.pdf	PENDING_DOCUMENT_INSPECTION
+practice	mit	6.829 graduate problem set 2 — active queue management	https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/fd18c22dcf2ae51fab69a582b943772d_ps2.pdf	PENDING_DOCUMENT_INSPECTION
+practice	mit	6.829 graduate problem set 3 — overlay scaling	https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/1fd8366062825e8fb1aa7db72307ff5e_ps3.pdf	PENDING_DOCUMENT_INSPECTION
+labs	mit	6.829 assignments and original datasets and simulation scripts	https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/pages/assignments/	REFERENCE_NOT_EXAM
+exams	brown	CSCI 1680 May 2012 final — select Q1b Q2 Q5b	https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf	30_LEAF_FILES_WRITTEN_RUNTIME_UNTESTED
+practice	ucsd	CSE123 sample final — select multicast state problem	https://cseweb.ucsd.edu/~varghese/TEACH/cs123/samplefinal.pdf	PENDING_DOCUMENT_INSPECTION
+practice	toronto	CSC458 fall 2025 sample final — mixed difficulty	https://www.cs.toronto.edu/~yganjali/assets/csc458-fall-2025/H28--CSC458--Sample-Final.pdf	PENDING_DOCUMENT_INSPECTION
+solutions	michigan	EECS489 winter 2007 final with answers — queue starvation	https://www.eecs.umich.edu/courses/eecs489/w07/finalSoln.pdf	PENDING_DOCUMENT_INSPECTION
+research	linux	2016 original conntrack insertion race patch	https://www.mail-archive.com/netdev@vger.kernel.org/msg109896.html	REFERENCE_NOT_EXAM
+research	linux	2025 July 17 conntrack clash regression test	https://lists.openwall.net/netdev/2025/07/17/157	REFERENCE_NOT_EXAM
+research	linux	2025 July 21 v2 conntrack test correction	https://lists.openwall.net/netdev/2025/07/21/246	REFERENCE_NOT_EXAM
+research	linux	2025 July 23 acceptance and commit ID	https://lists.openwall.net/netdev/2025/07/23/15	REFERENCE_NOT_EXAM
+research	linux	2026 January 20 generic protocol clash extension proposal	https://lists.openwall.net/netdev/2026/01/20/253	REFERENCE_NOT_EXAM
+research	linux	TCP connection tracking implementation	https://github.com/torvalds/linux/blob/master/net/netfilter/nf_conntrack_proto_tcp.c	REFERENCE_NOT_EXAM
+research	linux	Packet ring ownership selftest	https://github.com/torvalds/linux/blob/master/tools/testing/selftests/net/psock_tpacket.c	REFERENCE_NOT_EXAM
+research	linux	Socket zero-copy regression selftest	https://github.com/torvalds/linux/blob/master/tools/testing/selftests/net/msg_zerocopy.c	REFERENCE_NOT_EXAM
+reference	linux	Netdev maintainer testing requirements	https://kernel.org/doc/html/latest/process/maintainer-netdev.html	REFERENCE_NOT_EXAM
+reference	linux	AF_XDP rings and buffer ownership	https://docs.kernel.org/networking/af_xdp.html	REFERENCE_NOT_EXAM
+reference	linux	MSG_ZEROCOPY lifetime and completion rules	https://docs.kernel.org/networking/msg_zerocopy.html	REFERENCE_NOT_EXAM
+reference	linux	PACKET_MMAP shared ring documentation	https://docs.kernel.org/networking/packet_mmap.html	REFERENCE_NOT_EXAM

@@ -1,0 +1,23 @@
+Brown CSCI 1680 final, May 10 2012 | Q01-a-i | original page 1
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=1
+Question restated: Find per-ACK window growth in slow start for Tahoe/Reno.
+Evidence status: SOURCE-TRACE. Original question is linked rather than republished. All numbers not explicitly marked exam data are constructed test vectors, not measured host values. Source tag v6.14, not the installed Ubuntu build. Addresses in drawings are symbolic unless an exact wire offset is derived. No fabricated return addresses, stack layouts or measured timings.
+
+Start in the middle: cwnd=8 segments, ssthresh=10, clamp=100, acked=3. MSS=1460 -> 8*1460=11680 bytes.
+stack tp=0x1000 ---> tcp_sock {cwnd=8 | threshold=10 | clamp=100 | cnt=0}; addresses schematic.
+01 CALL tcp_reno_cong_avoid, caller tcp_input.c:3260 -> tcp_cong.c:495, sk points to tp; ack=14380, acked=3.
+02 C:499 CALL tcp_is_cwnd_limited T:1405; input is_cwnd_limited=1; T:1410 true; RESUME C:499.
+03 C:503 CALL tcp_in_slow_start T:1340; T:1329-1332 reads8; T:1342 8<10=true; RESUME C:503.
+04 C:504 CALL tcp_slow_start C:455; C:457 min(8+3,10)=10.
+05 C:459 acked=3-(10-8)=1; C:460 min(10,100)=10; CALL setter T:1334; T:1336 10>0; T:1337 store10; RETURN -> C:460.
+06 C:462 RETURN 1 -> C:504; C:505 !1=false; C:509 CALL tcp_cong_avoid_ai C:469(w=10,acked=1).
+07 C:472 0>=10 false; C:477 cnt=1; C:478 1>=10 false; C:484 min(10,100)=10 -> setter; RETURN C:485 -> C:509 -> C:510 -> I:3261 stamp.
+Exam result: one full newly acknowledged MSS increases cwnd by MSS before threshold/clamp; 8 ACKs at cwnd8, threshold>=16 ->16 segments in ideal round.
+Sources C=https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L455-L510 T=https://github.com/torvalds/linux/blob/v6.14/include/net/tcp.h#L1329-L1343 and https://github.com/torvalds/linux/blob/v6.14/include/net/tcp.h#L1405-L1416 I=https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L3256-L3262.
+
+Harder worked check:
+cwnd=9,threshold=10,acked=4,cnt=9: slow start min(13,10)=10,left=3; additive cnt=9+3=12; 12/10=1 remainder2 -> cwnd11,cnt2. With clamp10 -> cwnd10,cnt2. Credits and actual window increments are not interchangeable.
+
+Native kernel experiment (not run):
+Native TCP congestion-control module: call exported GPL helpers on controlled TCP state; test threshold crossover and clamp, then compare a real private TCP connection. Use kernel-owned state, not raw fabricated pointer dereferences.
+Host only, no VM/BPF/Wireshark. Restrict to dedicated USB NIC or private test net_device; keep primary network untouched. No experimental driver was loaded. Source inspection does not establish a real runtime trace.

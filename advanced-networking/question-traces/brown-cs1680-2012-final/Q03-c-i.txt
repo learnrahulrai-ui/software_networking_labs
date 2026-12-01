@@ -1,0 +1,14 @@
+Brown CSCI 1680 final, May 10 2012 | Q03-c-i | original page 5
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=5
+Question restated: Count subsequent valid-host lookups after ww failure.
+Evidence status: PROTOCOL-BOUNDARY. Original question is linked rather than republished. All numbers not explicitly marked exam data are constructed test vectors, not measured host values. Source tag v6.14, not the installed Ubuntu build. Addresses in drawings are symbolic unless an exact wire offset is derived. No fabricated return addresses, stack layouts or measured timings.
+
+Exam assumes separate server per label, empty caches except root knowledge. Count upstream exchanges excluding client->resolver and assume referral glue, no DNSSEC retries. root -> jp -> co.jp -> mitsukoshi.co.jp.
+Cache after wrong host: jp,co.jp,mitsukoshi.co.jp valid; negative ww is distinct from www. Direct final authority lookup ->1 exchange, no repeat for first3. Kernel source boundary: https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L74-L78 and https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L127-L132. Selected source trace: CALL dns_query(net,type,name,namelen,options,result,expiry,invalidate) at 74; line 127 saves credentials; line 128 calls request_key_net with resolver key type and description; line 129 restores credentials; line 130 frees description; line 131 tests returned key for error. This is a kernel resolver-key request, not the DNS recursive resolver. No numeric key pointer or actual response was observed. RFC 1034: https://www.rfc-editor.org/rfc/rfc1034.
+
+Harder worked check:
+If deepest referral expired but co.jp valid -> lookup co.jp then final authority ->2. If all expired ->4.
+
+Native kernel experiment (not run):
+Native kernel observer counts messages from a controlled cache model; no global resolver changes.
+Host only, no VM/BPF/Wireshark. Restrict to dedicated USB NIC or private test net_device; keep primary network untouched. No experimental driver was loaded. Source inspection does not establish a real runtime trace.

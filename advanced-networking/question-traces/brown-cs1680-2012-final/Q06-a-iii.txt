@@ -1,0 +1,13 @@
+Brown CSCI 1680 final, May 10 2012 | Q06-a-iii | original page 9
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=9
+Question restated: Compute persistent HTTP without pipelining.
+Evidence status: PROTOCOL-BOUNDARY. Original question is linked rather than republished. All numbers not explicitly marked exam data are constructed test vectors, not measured host values. Source tag v6.14, not the installed Ubuntu build. Addresses in drawings are symbolic unless an exact wire offset is derived. No fabricated return addresses, stack layouts or measured timings.
+
+Exam: cached DNS, HTML references10 small objects; ideal RTT40ms; one TCP setup RTT and one request/reply RTT; no TLS or processing. One persistent connection assumed. 1 setup+1 HTML+10 serial object exchanges=12 RTT=480ms. HTML arrives80ms, object1 at120, object10 at480. Kernel boundary: https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_ipv4.c#L343-L346 CALL tcp_connect(sk), return checked at 345; https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L6573-L6576 CALL tcp_finish_connect(sk,skb) on SYN-ACK path. These are inspected call sites, not expanded handshake internals. HTTP scheduling is application logic, not a TCP or NIC-driver policy.
+
+Harder worked check:
+If 3 persistent connections already established after HTML, ceil(10/3)=4 response rounds, total6 RTT; exam's usual single-connection interpretation differs. Explicit assumptions required.
+
+Native kernel experiment (not run):
+Native observer records one established socket and 11 application turns; application model defines boundaries.
+Host only, no VM/BPF/Wireshark. Restrict to dedicated USB NIC or private test net_device; keep primary network untouched. No experimental driver was loaded. Source inspection does not establish a real runtime trace.

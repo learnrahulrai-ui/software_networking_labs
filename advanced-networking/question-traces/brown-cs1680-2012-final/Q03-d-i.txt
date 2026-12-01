@@ -1,0 +1,13 @@
+Brown CSCI 1680 final, May 10 2012 | Q03-d-i | original page 5
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=5
+Question restated: Describe how hypothetical .ri becomes globally resolvable.
+Evidence status: PROTOCOL-BOUNDARY. Original question is linked rather than republished. All numbers not explicitly marked exam data are constructed test vectors, not measured host values. Source tag v6.14, not the installed Ubuntu build. Addresses in drawings are symbolic unless an exact wire offset is derived. No fabricated return addresses, stack layouts or measured timings.
+
+1 globally delegated TLD needs root-zone process, eligibility, nameservers and approved delegation; 1 modified local driver out of100 hosts does not change shared root. Primary administrative source https://www.iana.org/domains/root. No present eligibility claim for .ri. Kernel source boundary: https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L74-L78 and https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L127-L132. Selected source trace: CALL dns_query(net,type,name,namelen,options,result,expiry,invalidate) at 74; line 127 saves credentials; line 128 calls request_key_net with resolver key type and description; line 129 restores credentials; line 130 frees description; line 131 tests returned key for error. This is a kernel resolver-key request, not the DNS recursive resolver. No numeric key pointer or actual response was observed. RFC 1034: https://www.rfc-editor.org/rfc/rfc1034.
+
+Harder worked check:
+100 clients using normal root; before delegation 0 find private .ri by that root; after valid delegation and expiry of cached negative answers, all100 can follow root referral assuming reachability.
+
+Native kernel experiment (not run):
+Private authoritative hierarchy demonstrates delegation; no attempt to modify public root.
+Host only, no VM/BPF/Wireshark. Restrict to dedicated USB NIC or private test net_device; keep primary network untouched. No experimental driver was loaded. Source inspection does not establish a real runtime trace.

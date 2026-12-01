@@ -1,0 +1,20 @@
+Brown CSCI 1680 final, May 10 2012 | Q02-a | original page 2
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=2
+Question restated: Explain why bulk TCP raises VoIP delay at the DSL bottleneck.
+Evidence status: SOURCE-TRACE. Original question is linked rather than republished. All numbers not explicitly marked exam data are constructed test vectors, not measured host values. Source tag v6.14, not the installed Ubuntu build. Addresses in drawings are symbolic unless an exact wire offset is derived. No fabricated return addresses, stack layouts or measured timings.
+
+10 Mb/s FIFO, 100 packets of1500 bytes ahead of 200-byte voice packet; backlog150000; waiting150000*8/10e6=120ms; own serialization0.16ms. No overhead or in-progress transmission assumed.
+head -> [0x1000:1500] -> ... -> [0x8B00:1500] <- tail; incoming=0x9000, qlen100,limit128.
+01 CALL pfifo_enqueue sch_fifo:29; :32 100<128 true.
+02 :33 CALL qdisc_enqueue_tail Q:1001; :1003 CALL __qdisc_enqueue_tail Q:985.
+03 Q:988 last=0x8B00; :990 nonnull; :991 skb.next=NULL; :992 last.next=0x9000; :993 tail=0x9000; :998 qlen101; RETURN Q:999 -> Q:1003.
+04 Q:1004 CALL backlog_inc Q:894; :897 backlog150000+200=150200; RETURN Q:898; Q:1005 SUCCESS -> sch_fifo:33.
+05 qlen128,limit128 -> :32 false -> :35 drop path (not expanded).
+https://github.com/torvalds/linux/blob/v6.14/net/sched/sch_fifo.c#L29-L36; https://github.com/torvalds/linux/blob/v6.14/include/net/sch_generic.h#L985-L1006; https://github.com/torvalds/linux/blob/v6.14/include/net/sch_generic.h#L894-L898.
+
+Harder worked check:
+At 100 Mb/s same backlog=12ms; at 2 Mb/s=600ms. If 1500-byte packet just started transmitting on 10 Mb/s, extra service up to1.2ms; qdisc backlog alone does not measure NIC hardware queues.
+
+Native kernel experiment (not run):
+Native qdisc/test-net_device module timestamps enqueues/dequeues on dedicated dongle and router. Verify queue length, backlog and serialization separately.
+Host only, no VM/BPF/Wireshark. Restrict to dedicated USB NIC or private test net_device; keep primary network untouched. No experimental driver was loaded. Source inspection does not establish a real runtime trace.

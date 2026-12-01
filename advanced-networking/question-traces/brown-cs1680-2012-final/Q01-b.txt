@@ -1,0 +1,15 @@
+Brown CSCI 1680 final, May 10 2012 | Q01-b | original page 1
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=1
+Question restated: Compare two AIMD flows with equal 3/4 reduction versus 1/2 and 3/4.
+Evidence status: MODEL+SOURCE. Original question is linked rather than republished. All numbers not explicitly marked exam data are constructed test vectors, not measured host values. Source tag v6.14, not the installed Ubuntu build. Addresses in drawings are symbolic unless an exact wire offset is derived. No fabricated return addresses, stack layouts or measured timings.
+
+Synchronized losses at combined 120 segments; equal RTT; each gains1/round. Equal reduction: (80,40)->(60,30)->15 rounds->(75,45). Difference40->30. Next (56.25,33.75)+15 each=(71.25,48.75), gap22.5. Each cycle multiplies gap by0.75; tends0; mean total (90+120)/2=105, not constant120.
+Unequal: (60,60)->(30,45)->add22.5 each=(52.5,67.5). Next (26.25,50.625)+21.5625 each=(47.8125,72.1875). Fixed cycle equal gains: A/2=B/4 -> B=2A; A+B=120 -> A40,B80; postloss20,60; gain20 each. Mean rates proportional to mean windows30,70, not peak ratio2:1. Fluid model fractional windows, not actual kernel integers.
+Kernel CALL tcp_reno_ssthresh C:514, C:516 socket->tcp_sock, cwnd41; C:518 max(41>>1,2)=20; RETURN to I:2212. I:2216 separately sets cwnd using flight count. Threshold is not instantaneous cwnd. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L514-L536 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L2206-L2218.
+
+Harder worked check:
+Unequal RTT counterexample: RTT20ms and40ms, both increase 1/RTT, 40ms interval increments2 and1. Equal reduction no longer implies equal rates or windows. With same multiplicative factor and fixed cycle, peaks proportional to increments2:1; rate ratio further depends on RTT.
+
+Native kernel experiment (not run):
+Write two native TCP congestion-control modules with explicit loss callbacks; dedicated router bottleneck; capture cwnd, flight and ssthresh. Compare synchronization assumption to observed losses.
+Host only, no VM/BPF/Wireshark. Restrict to dedicated USB NIC or private test net_device; keep primary network untouched. No experimental driver was loaded. Source inspection does not establish a real runtime trace.

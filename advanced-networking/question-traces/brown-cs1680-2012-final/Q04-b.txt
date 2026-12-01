@@ -1,0 +1,19 @@
+Brown CSCI 1680 final, May 10 2012 | Q04-b | original page 6
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=6
+Question restated: Contrast IP packet TTL with DNS record TTL.
+Evidence status: SOURCE-TRACE. Original question is linked rather than republished. All numbers not explicitly marked exam data are constructed test vectors, not measured host values. Source tag v6.14, not the installed Ubuntu build. Addresses in drawings are symbolic unless an exact wire offset is derived. No fabricated return addresses, stack layouts or measured timings.
+
+Start at ip_decrease_ttl: IPv4 header20 bytes, TTL2, protocol6. Exact wire words 0x4500 0x003c 0x0001 0x0000 0x0206 0x0000 0xc000 0x0201 0xc633 0x6402 with checksum field zero. Sum=0x23379; folded=0x337b; complement=0xcc84. Insert checksum 0xcc84 at offset10.
+Packet base symbolic0xA000: TTL at0xA008, proto0xA009, checksum0xA00A..0xA00B. Verify total folded sum=0xffff.
+01 ip_forward:118 2<=1 false; assume all route/policy checks pass, skb_cow:144 returns0, :146 header address obtained.
+02 :149 CALL ip_decrease_ttl H:420; :422 reads little-endian 0x84cc; :423 htons(0x0100)=0x0001, add ->0x84cd; :424 fold adjustment and truncate; wire checksum now 0xcd84; :425 TTL2->1 RETURN1 -> :149.
+03 :162-164 calls forward hook. Next router :118 1<=1 true -> :173, :175 counter++, :176 ICMP Time Exceeded request, :179 kfree_skb_reason, :180 NET_RX_DROP. Downstream ICMP suppression and hook internals not traced.
+04 DNS TTL60s cached at100s -> expiry160s, at130 remaining30s, at160 expired; no hop decrement.
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_forward.c#L118-L180 https://github.com/torvalds/linux/blob/v6.14/include/net/ip.h#L420-L426 https://github.com/torvalds/linux/blob/v6.14/include/uapi/linux/ip.h#L87-L107. Kernel source boundary: https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L74-L78 and https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L127-L132. Selected source trace: CALL dns_query(net,type,name,namelen,options,result,expiry,invalidate) at 74; line 127 saves credentials; line 128 calls request_key_net with resolver key type and description; line 129 restores credentials; line 130 frees description; line 131 tests returned key for error. This is a kernel resolver-key request, not the DNS recursive resolver. No numeric key pointer or actual response was observed. RFC 1034: https://www.rfc-editor.org/rfc/rfc1034.
+
+Harder worked check:
+Independent checksum recompute after TTL decrement: sum=0x23279, fold=0x327b, complement=0xcd84; verify 0xffff=0xffff. TTL=255 ->254 one hop; TTL=1 drops before mutation.
+
+Native kernel experiment (not run):
+Native Netfilter observer on dedicated routed link captures header before/after, checks exact checksum and TTL1 drop; no modifying default router.
+Host only, no VM/BPF/Wireshark. Restrict to dedicated USB NIC or private test net_device; keep primary network untouched. No experimental driver was loaded. Source inspection does not establish a real runtime trace.

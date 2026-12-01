@@ -1,0 +1,31 @@
+question	page	paraphrase	status
+01-a-i	1	Find per-ACK window growth in slow start for Tahoe/Reno.	SOURCE-TRACE
+01-a-ii	1	Find per-ACK window growth in congestion avoidance.	SOURCE-TRACE
+01-b	1	Compare two AIMD flows with equal 3/4 reduction versus 1/2 and 3/4.	MODEL+SOURCE
+01-c	2	Distinguish Reno's triple duplicate ACK recovery from retransmission timeout.	PARTIAL-SOURCE-TRACE
+02-a	2	Explain why bulk TCP raises VoIP delay at the DSL bottleneck.	SOURCE-TRACE
+02-b	3	Show how the described delay feedback fills unused capacity.	MODEL+ANALOGUE
+02-c	3	Explain why delay-based µTP yields to a loss-based flow.	MODEL+ANALOGUE
+03-a	4	Explain the CDN mapping change when a different DNS resolver is used.	PROTOCOL-BOUNDARY
+03-b-i	4	Count lookups for ww.mitsukoshi.co.jp, absent host under valid delegation.	PROTOCOL-BOUNDARY
+03-b-ii	5	Count lookups for www.mitsukoshi.co.jap, absent TLD.	PROTOCOL-BOUNDARY
+03-c-i	5	Count subsequent valid-host lookups after ww failure.	PROTOCOL-BOUNDARY
+03-c-ii	5	Count subsequent valid-host lookups after wrong TLD.	PROTOCOL-BOUNDARY
+03-d-i	5	Describe how hypothetical .ri becomes globally resolvable.	PROTOCOL-BOUNDARY
+03-d-ii	5	Describe a DNS-settings-only private .ri namespace.	PROTOCOL-BOUNDARY
+04-a	6	Explain why DNS caching is effective.	PROTOCOL-BOUNDARY
+04-b	6	Contrast IP packet TTL with DNS record TTL.	SOURCE-TRACE
+04-c	6	Explain long alias TTLs and short CDN address TTL.	PROTOCOL-BOUNDARY
+04-d	7	Describe two cache-integrity failure classes and their effects.	DEFENSIVE-MODEL
+05-a	8	Explain consistent hashing and destination lifetime.	MODEL+SOURCE
+05-b	8	Compare migration for 8400 objects when servers increase from 20 to 21.	MODEL+SOURCE
+06-a-i	9	Compute sequential HTTP/1.0 retrieval time.	PROTOCOL-BOUNDARY
+06-a-ii	9	Compute nonpersistent HTTP with 5 parallel connections.	PROTOCOL-BOUNDARY
+06-a-iii	9	Compute persistent HTTP without pipelining.	PROTOCOL-BOUNDARY
+06-a-iv	9	Compute persistent HTTP with pipelining.	PROTOCOL-BOUNDARY
+06-b	9	Compare SPDY multiplexing with HTTP pipelining.	PROTOCOL-BOUNDARY
+07-a	10	Explain encrypted traffic in both directions without a client certificate.	PROTOCOL-BOUNDARY
+07-b	10	Explain the implication of absent client certificate.	PROTOCOL-BOUNDARY
+07-c-i	10	Determine whether a connection remains encrypted after certificate warning override.	PROTOCOL-BOUNDARY
+07-c-ii	10	Identify the security property lost by accepting an unverified certificate.	PROTOCOL-BOUNDARY
+07-c-iii	10	Give reasons a server certificate fails browser validation.	PROTOCOL-BOUNDARY

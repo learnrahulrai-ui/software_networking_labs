@@ -1,0 +1,13 @@
+Brown CSCI 1680 final, May 10 2012 | Q02-c | original page 3
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=3
+Question restated: Explain why delay-based µTP yields to a loss-based flow.
+Evidence status: MODEL+ANALOGUE. Original question is linked rather than republished. All numbers not explicitly marked exam data are constructed test vectors, not measured host values. Source tag v6.14, not the installed Ubuntu build. Addresses in drawings are symbolic unless an exact wire offset is derived. No fabricated return addresses, stack layouts or measured timings.
+
+10Mb/s link backlog150000 bytes ->120ms>100ms threshold -> µTP reduces offered load. Loss-based Reno can increase without loss signal; queue capacity250000 ->200ms at full queue. Numeric Vegas analogue diff20,beta4,cwnd40 -> V:254-258 reduces39. Reno C:477-482 cnt39+1=40,w40 -> delta1,cwnd41,cnt0. These are different controller signals, not proof of exact bandwidth allocation. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_vegas.c#L254-L265 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L469-L485.
+
+Harder worked check:
+At 25000-byte queue, delay20ms<100 -> delay controller increases too; if queue never exceeds threshold, yielding is not guaranteed. Link queue policy and competing RTT matter.
+
+Native kernel experiment (not run):
+Two native congestion modules share dedicated router; measure backlog and control events without modifying the host default controller.
+Host only, no VM/BPF/Wireshark. Restrict to dedicated USB NIC or private test net_device; keep primary network untouched. No experimental driver was loaded. Source inspection does not establish a real runtime trace.
