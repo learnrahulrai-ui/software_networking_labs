@@ -1,0 +1,50 @@
+Original question 01-a-ii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=3
+Existing answer answer.txt
+
+A BGP session exchanges routing messages between peers. iBGP exchanges them within an autonomous system. A route reflector can advertise selected routes between clients and other peers under reflection rules; it need not expose every candidate. Local preference ranks policy choices; AS-path length and IGP cost are later comparison criteria when earlier attributes tie. IGP cost is the internal shortest-path distance to an egress. Forwarding uses each router's installed next hop, not a packet's original control-plane choice. Original undirected graph: R1-A6,R1-B2,A-R3 2,R3-R2 4,R2-B1. R1 clients of A and B; R2 client of A; R3 client of B; A-B are nonclient peers.
+
+Alpha. Which state is impossible for a fixed destination and positive shortest-path edge costs?
+A. A router selects a reachable egress.
+B. Multiple routers share an egress.
+C. The egress has zero remaining distance.
+D. A shortest-path forwarding cycle whose remaining distance strictly decreases at each hop.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What allows a client to learn the external route without a direct session to its origin?
+A. IP forwarding installs BGP policy itself.
+B. Shortest link directly determines local preference.
+C. Reflection of the selected route through eligible peers.
+D. Every physical neighbor advertises BGP automatically.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Forwarding uses the selected next hop.
+B. A direct physical link is necessarily the cheapest route to the egress.
+C. Positive costs can be added.
+D. All routers can select the only visible external route.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Only route at A. R2 via R3 cost4+2; via B,R1 cost1+2+6. Selected distance?
+A. 6.
+B. 9
+C. 4
+D. 2
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Only route at A. Distances R1,R2,R3,A,B?
+A. 6,6,2,0,8
+B. 6,9,2,0,7
+C. 2,1,2,0,0
+D. 6,6,2,0,7.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

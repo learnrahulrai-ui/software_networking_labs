@@ -1,0 +1,50 @@
+Original question 01-c-iii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=8
+Existing answer answer.txt
+
+A parent prefix covers a more-specific child prefix. Longest-prefix forwarding uses the more-specific installed route if present. Aggregation can filter a child advertisement under a route-consistency criterion. A routing algebra defines route attributes, preference ordering and extension across a link. Isotonicity means extension by the same link preserves a pre-existing preference order. Route consistency under a particular ordering is not necessarily preservation of another metric. In this shortest-path model, compare installed candidate distances to parent and child; an eligible nonorigin router can filter where the covering route is no worse, subject to onward consistency. Parent origin must retain the more-specific forwarding needed to deliver to child.
+
+Alpha. Which filter would violate delivery at the parent origin?
+A. Filter at an eligible nonorigin router with valid continuation.
+B. Compare shortest-path distances.
+C. Remove the child forwarding route when the covering local parent route cannot deliver traffic to that child.
+D. Retain the child route at parent origin.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What determines distance eligibility in this exercise?
+A. The router has many neighbors.
+B. The covering route's cost is no worse than the child route's cost, subject to origin and consistency constraints.
+C. The parent prefix is longer.
+D. The router's name alphabetically precedes child.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A discrepancy in an intermediate distance necessarily changes the eligibility result.
+B. Recompute from graph edges.
+C. A parent origin needs special handling.
+D. Eligibility is a comparison.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Exam R3→R5 cost7; R5→R8 cost5; R5→R6 cost4,R6→R9 cost1,R9→R8 cost2. Compare routes to R8 via R5 direct vs via R6,R9?
+A. 10 vs12
+B. 7 vs5
+C. 12 vs12
+D. 12 vs14.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. R3 parent distance7, child12; other nonorigin routers have child cheaper. Eligible filter router?
+A. R3 and R5
+B. All routers
+C. R3 only.
+D. R5 only
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

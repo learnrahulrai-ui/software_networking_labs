@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Opposed next hops create a loop.
+B distractor: Possible.
+C distractor: Required.
+D distractor: Policy.
+
+Beta. D
+A distractor: Wrong serial model.
+B distractor: Ignores bottleneck.
+C distractor: Not limiting edge.
+D correct option: Every unit of traffic traverses each edge.
+
+Gamma. C
+A distractor: Safety.
+B distractor: Possible.
+C correct option: Hop tie-break and unresolved equal ties matter.
+D distractor: Exam rule.
+
+Delta. B
+A distractor: Omits second edge.
+B correct option: min(5,6)=5;min(7,2)=2.
+C distractor: Adds widths.
+D distractor: Uses highest edges.
+
+Epsilon. A
+A correct option: min(7,6)=6>min(5,6)=5.
+B distractor: Uses maximum.
+C distractor: Reversed.
+D distractor: First via1 edge5.
+
+Primary references:
+https://www.rfc-editor.org/rfc/rfc5286.html#section-3.1
+https://www.rfc-editor.org/rfc/rfc7490.html
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+
+Related bug reports from original answer: FRR https://github.com/FRRouting/frr/issues/22569 (reflected NEXT_HOP serialization); https://github.com/FRRouting/frr/issues/20447 (path reevaluation). Not exact reproductions of the exam model; fixes not independently verified here. The course algebra is not a Linux kernel BGP algorithm. Numerical cases are graph-model calculations, not measured runtime. SVG schematics, not photographs; visual audit pending.

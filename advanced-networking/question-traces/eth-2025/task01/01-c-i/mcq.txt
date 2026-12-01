@@ -1,0 +1,50 @@
+Original question 01-c-i; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=7
+Existing answer answer.txt
+
+A parent prefix covers a more-specific child prefix. Longest-prefix forwarding uses the more-specific installed route if present. Aggregation can filter a child advertisement under a route-consistency criterion. A routing algebra defines route attributes, preference ordering and extension across a link. Isotonicity means extension by the same link preserves a pre-existing preference order. Route consistency under a particular ordering is not necessarily preservation of another metric. Commercial preference ranks customer, peer and provider routes by relationship class.
+
+Alpha. Which inference violates the distinction between commercial class and path length?
+A. Equal commercial class guarantees equal AS-path length.
+B. Different paths can have same class.
+C. Aggregation can change advertised path.
+D. A path can preserve class while changing length.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What allows filtering to preserve commercial preference while not preserving hop count?
+A. Every class has a fixed length.
+B. Prefix coverage forces identical origin.
+C. The kernel enforces BGP class itself.
+D. The filtering criterion compares class without requiring equal length.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which conclusion is invalid?
+A. Class may be unchanged.
+B. A longer path can preserve class.
+C. Route consistency under a commercial criterion automatically proves end-to-end latency preservation.
+D. Reachability still requires actual onward forwarding.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. At A, child q via customer C length1; parent p via B,D customer length2. Class relation and length difference?
+A. Parent shorter by1
+B. Same class;parent longer by1.
+C. Different class;equal length
+D. Same class;equal length
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Given class-only filtering and valid onward delivery, advertised route length changes1→2. Is class preserved and length preserved?
+A. Yes;no.
+B. Yes;yes
+C. No;yes
+D. No;no
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

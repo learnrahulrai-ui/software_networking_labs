@@ -1,0 +1,50 @@
+Original question 01-c-iv; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=8
+Existing answer answer.txt
+
+A parent prefix covers a more-specific child prefix. Longest-prefix forwarding uses the more-specific installed route if present. Aggregation can filter a child advertisement under a route-consistency criterion. A routing algebra defines route attributes, preference ordering and extension across a link. Isotonicity means extension by the same link preserves a pre-existing preference order. Route consistency under a particular ordering is not necessarily preservation of another metric. Actual packet latency sums the edges traversed by forwarding, which may differ from the advertised covering route's cost.
+
+Alpha. Which forwarding arrangement contradicts delivery without loops?
+A. A's actual path grows longer.
+B. A filters its child route toward the parent, while the parent routes the child back through A.
+C. The parent keeps a direct child route.
+D. A filters toward parent with safe continuation.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. Why can valid aggregation increase actual path latency?
+A. The packet follows the covering route first and then the parent's child continuation.
+B. Link cost must increase physically.
+C. The child destination address changes.
+D. Aggregation always drops packets.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Parent must have a valid continuation.
+B. Actual path cost sums traversed links.
+C. Route count can shrink while latency increases.
+D. A covering route cheaper than the removed child route proves the actual delivery path is cheaper.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Triangle A-B4,A-C5,B-C6. Before filtering, B→C direct vs via A cost?
+A. 10 vs9
+B. 4 vs6
+C. 6 vs9; direct wins.
+D. 6 vs5
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Same triangle, A filters child C toward parent B. Before and after actual path cost?
+A. 5→infinite
+B. 5→10.
+C. 5→4
+D. 5→9
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

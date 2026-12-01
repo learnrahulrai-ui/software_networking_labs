@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Class and length are distinct attributes.
+B distractor: Allowed.
+C distractor: Possible.
+D distractor: Allowed.
+
+Beta. D
+A distractor: False.
+B distractor: False.
+C distractor: Wrong layer.
+D correct option: The ignored metric can change independently.
+
+Gamma. C
+A distractor: Possible.
+B distractor: Possible.
+C correct option: Latency is not the criterion.
+D distractor: Separate.
+
+Delta. B
+A distractor: Reversed.
+B correct option: Both first hops customers;2-1=1.
+C distractor: Contradicts premises.
+D distractor: Wrong length.
+
+Epsilon. A
+A correct option: Same customer class; length changes.
+B distractor: Ignores length.
+C distractor: Reversed.
+D distractor: Class unchanged.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+https://route-aggregation.net/
+https://vanbever.eu/pdfs/vanbever_dragon_conext_2014.pdf
+
+Related bug reports from original answer: FRR https://github.com/FRRouting/frr/issues/22569 (reflected NEXT_HOP serialization); https://github.com/FRRouting/frr/issues/20447 (path reevaluation). Not exact reproductions of the exam model; fixes not independently verified here. The course algebra is not a Linux kernel BGP algorithm. Numerical cases are graph-model calculations, not measured runtime. SVG schematics, not photographs; visual audit pending.

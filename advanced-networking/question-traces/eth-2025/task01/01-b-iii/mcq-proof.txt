@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Allowed.
+B distractor: Additional information.
+C correct option: Unknown bypass paths can change its selection.
+D distractor: Bottleneck.
+
+Beta. B
+A distractor: No.
+B correct option: A bypass can more easily exceed that width.
+C distractor: No.
+D distractor: Not implied.
+
+Gamma. A
+A correct option: Probabilistic optimality requires assumptions about unknown topology.
+B distractor: Possible.
+C distractor: Safety.
+D distractor: Heuristic.
+
+Delta. D
+A distractor: Ignores S-D limit.
+B distractor: Adds edges.
+C distractor: Ignores A edge.
+D correct option: min(2,8)=2;min(9,8)=8.
+
+Epsilon. C
+A distractor: A returns.
+B distractor: B bypass wins.
+C correct option: A1<2;B10>8. Counterexample to guarantee.
+D distractor: Reversed.
+
+Primary references:
+https://www.rfc-editor.org/rfc/rfc5286.html#section-3.1
+https://www.rfc-editor.org/rfc/rfc7490.html
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+
+Related bug reports from original answer: FRR https://github.com/FRRouting/frr/issues/22569 (reflected NEXT_HOP serialization); https://github.com/FRRouting/frr/issues/20447 (path reevaluation). Not exact reproductions of the exam model; fixes not independently verified here. The course algebra is not a Linux kernel BGP algorithm. Numerical cases are graph-model calculations, not measured runtime. SVG schematics, not photographs; visual audit pending.

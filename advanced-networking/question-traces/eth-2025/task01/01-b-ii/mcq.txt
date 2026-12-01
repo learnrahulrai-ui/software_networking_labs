@@ -1,0 +1,50 @@
+Original question 01-b-ii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=6
+Existing answer answer.txt
+
+A loop-free alternate is a precomputed next hop that can carry traffic while other routers retain old forwarding state after failure. A widest path ranks paths by the minimum edge bandwidth, then by fewer hops in this exam. A shortest path instead minimizes sum of positive edge costs. An alternate must not return traffic into the failed forwarding path. Original graph:1-2=6,1-4=5,2-3=1,3-4=2,2-5=2,4-5=7,5-6=10. A remote alternate tunnels traffic to an endpoint beyond the immediate neighbor. Tunnel delivery and onward forwarding must both be safe.
+
+Alpha. Which remote-repair arrangement is unsafe?
+A. The endpoint has a safe route to destination.
+B. The tunnel avoids failed link.
+C. The endpoint forwards using its own state.
+D. The tunnel reaches its endpoint, but the endpoint's unchanged route leads back through the failure.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What must be established besides tunnel reachability?
+A. Endpoint has a physical link somewhere.
+B. The packet's TTL is large.
+C. Safe continuation from the endpoint without relying on failed forwarding.
+D. The tunnel identifier is unique.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Failure can invalidate an old continuation.
+B. A remote endpoint is safe simply because it has a direct link to destination.
+C. Route metric determines selected path.
+D. An endpoint can prefer a longer hop sequence for greater width.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. R5→R2 direct width2; R5→R4→R1→R2 edges7,5,6. Selected width?
+A. 5 via R4,R1.
+B. 2 direct
+C. 18
+D. 7
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Failure1-2; R1 tunnels to R5; R5 still sends to R4, then R1. Safe?
+A. Yes; tunnel reached R5
+B. Yes; direct link2 exists
+C. Yes if TTL high
+D. No; continuation returns to repairing R1.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

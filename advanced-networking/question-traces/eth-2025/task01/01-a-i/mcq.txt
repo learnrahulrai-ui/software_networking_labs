@@ -1,0 +1,50 @@
+Original question 01-a-i; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=3
+Existing answer answer.txt
+
+A BGP session exchanges routing messages between peers. iBGP exchanges them within an autonomous system. A route reflector can advertise selected routes between clients and other peers under reflection rules; it need not expose every candidate. Local preference ranks policy choices; AS-path length and IGP cost are later comparison criteria when earlier attributes tie. IGP cost is the internal shortest-path distance to an egress. Forwarding uses each router's installed next hop, not a packet's original control-plane choice.
+
+Alpha. Which claim violates full-mesh session semantics?
+A. Opposite directions of the same established peer session must be counted as distinct sessions.
+B. Every unordered peer pair is connected.
+C. Reflection can reduce session count.
+D. Announcements can travel in opposite directions.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. Why does route reflection reduce the full-mesh requirement?
+A. Routers no longer need route information.
+B. TCP becomes unidirectional.
+C. All links disappear.
+D. Selected routes can be redistributed by a reflector rather than requiring direct client sessions for every pair.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Physical paths may remain unchanged.
+B. A reflector can hide alternatives.
+C. A reduction in BGP sessions proves equal reduction in physical links.
+D. Sessions are logical adjacencies.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Exam:5 routers,full mesh. Sessions?
+A. 25
+B. 10.
+C. 20
+D. 5
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Exam reflected configuration has5 sessions. Difference from full mesh?
+A. 5 fewer.
+B. 10 fewer
+C. 15 fewer
+D. 0
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

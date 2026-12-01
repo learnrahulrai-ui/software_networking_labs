@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: The session is bidirectional.
+B distractor: Full mesh.
+C distractor: Selected route redistribution.
+D distractor: Not new sessions.
+
+Beta. D
+A distractor: False.
+B distractor: False.
+C distractor: Physical topology differs.
+D correct option: Reflection changes the connectivity requirement.
+
+Gamma. C
+A distractor: Possible.
+B distractor: Selection.
+C correct option: Logical sessions can traverse multiple physical links.
+D distractor: Definition.
+
+Delta. B
+A distractor: Includes self and duplicates.
+B correct option: 4+3+2+1=10.
+C distractor: Counts each pair twice.
+D distractor: Not full mesh.
+
+Epsilon. A
+A correct option: 10-5=5.
+B distractor: All removed falsely.
+C distractor: Wrong subtraction.
+D distractor: Ignores reduction.
+
+Primary references:
+https://www.rfc-editor.org/rfc/rfc4456.html#section-6
+https://www.rfc-editor.org/rfc/rfc4271.html#section-9.1
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_trie.c#L1439-L1501
+
+Related bug reports from original answer: FRR https://github.com/FRRouting/frr/issues/22569 (reflected NEXT_HOP serialization); https://github.com/FRRouting/frr/issues/20447 (path reevaluation). Not exact reproductions of the exam model; fixes not independently verified here. The course algebra is not a Linux kernel BGP algorithm. Numerical cases are graph-model calculations, not measured runtime. SVG schematics, not photographs; visual audit pending.

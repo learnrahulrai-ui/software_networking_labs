@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Allowed.
+B distractor: Allowed.
+C distractor: Weak order may allow.
+D correct option: Isotonicity prohibits preference reversal.
+
+Beta. C
+A distractor: Same extension required.
+B distractor: Not needed.
+C correct option: The criterion that dominated before no longer separates routes.
+D distractor: Not mechanism.
+
+Gamma. B
+A distractor: Possible.
+B correct option: It invalidates a guarantee relying on this algebra property, not all algorithms.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. A
+A correct option: Customer preferred before length.
+B distractor: Uses length first.
+C distractor: Classes differ.
+D distractor: Both valid by premise.
+
+Epsilon. D
+A distractor: Wrong length.
+B distractor: Reversal violates.
+C distractor: Lengths differ.
+D correct option: Classes tie;2<6 reverses initial preference.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+https://route-aggregation.net/
+https://vanbever.eu/pdfs/vanbever_dragon_conext_2014.pdf
+
+Related bug reports from original answer: FRR https://github.com/FRRouting/frr/issues/22569 (reflected NEXT_HOP serialization); https://github.com/FRRouting/frr/issues/20447 (path reevaluation). Not exact reproductions of the exam model; fixes not independently verified here. The course algebra is not a Linux kernel BGP algorithm. Numerical cases are graph-model calculations, not measured runtime. SVG schematics, not photographs; visual audit pending.

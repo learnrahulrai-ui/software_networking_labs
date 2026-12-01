@@ -1,0 +1,50 @@
+Original question 01-a-iii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=4
+Existing answer answer.txt
+
+A BGP session exchanges routing messages between peers. iBGP exchanges them within an autonomous system. A route reflector can advertise selected routes between clients and other peers under reflection rules; it need not expose every candidate. Local preference ranks policy choices; AS-path length and IGP cost are later comparison criteria when earlier attributes tie. IGP cost is the internal shortest-path distance to an egress. Forwarding uses each router's installed next hop, not a packet's original control-plane choice. Original undirected graph: R1-A6,R1-B2,A-R3 2,R3-R2 4,R2-B1. R1 clients of A and B; R2 client of A; R3 client of B; A-B are nonclient peers.
+
+Alpha. Which route-selection claim violates the stated comparison order?
+A. A route with higher local preference wins before path length.
+B. A shorter AS path can win despite greater internal distance.
+C. A later IGP-cost comparison overrides a strictly better earlier AS-path criterion when local preference ties.
+D. A local external candidate may lose.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. Why does a locally learned external route not necessarily become best?
+A. A local candidate always has worse AS path.
+B. The earlier policy and path criteria may rank a different candidate higher.
+C. Local external routes are always invalid.
+D. Kernel longest prefix ignores all installed routes.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Knowing the best path at the source of an update establishes every remote router's best path without considering visibility.
+B. Local preference precedes path length in model.
+C. A newly added route can lose immediately.
+D. Downstream route selections depend on advertisements.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. R2 candidates r1 LP50,length2; r2 LP50,length5. Selected?
+A. r2 local
+B. Both guaranteed ECMP
+C. Neither
+D. r1.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Same fixture; r2 LP60,length5, r1 LP50,length2. R2 winner?
+A. Both
+B. All remote routers necessarily r2
+C. r2.
+D. r1
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Allowed.
+B distractor: Criterion.
+C correct option: Local ownership of parent does not provide child onward path.
+D distractor: Required.
+
+Beta. B
+A distractor: Not sufficient.
+B correct option: Compare both destinations using the same metric.
+C distractor: Parent is covering.
+D distractor: Not criterion.
+
+Gamma. A
+A correct option: The ordering can remain unchanged even when a value changes.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Definition.
+
+Delta. D
+A distractor: Wrong sums.
+B distractor: Only single edges.
+C distractor: Second route longer.
+D correct option: 7+5=12;7+4+1+2=14.
+
+Epsilon. C
+A distractor: Origin exception.
+B distractor: Distances differ.
+C correct option: 7<12; parent origin excluded; all others fail criterion.
+D distractor: Parent origin needs child route.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+https://route-aggregation.net/
+https://vanbever.eu/pdfs/vanbever_dragon_conext_2014.pdf
+
+Related bug reports from original answer: FRR https://github.com/FRRouting/frr/issues/22569 (reflected NEXT_HOP serialization); https://github.com/FRRouting/frr/issues/20447 (path reevaluation). Not exact reproductions of the exam model; fixes not independently verified here. The course algebra is not a Linux kernel BGP algorithm. Numerical cases are graph-model calculations, not measured runtime. SVG schematics, not photographs; visual audit pending.

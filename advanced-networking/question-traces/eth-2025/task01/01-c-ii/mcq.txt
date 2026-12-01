@@ -1,0 +1,50 @@
+Original question 01-c-ii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=7
+Existing answer answer.txt
+
+A parent prefix covers a more-specific child prefix. Longest-prefix forwarding uses the more-specific installed route if present. Aggregation can filter a child advertisement under a route-consistency criterion. A routing algebra defines route attributes, preference ordering and extension across a link. Isotonicity means extension by the same link preserves a pre-existing preference order. Route consistency under a particular ordering is not necessarily preservation of another metric. Lexicographic ranking compares relationship class before length; smaller ranks and shorter lengths are preferred.
+
+Alpha. Which extension behavior violates isotonicity?
+A. Preference remains strict.
+B. Previously tied routes remain tied under same deterministic extension.
+C. Previously preferred becomes tied.
+D. A previously preferred route becomes worse after both routes receive the same permitted extension.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What causes the lexicographic counterexample?
+A. Different extensions are used.
+B. The routes must have equal initial lengths.
+C. Extension makes relationship classes equal, exposing a previously subordinate length comparison.
+D. Length disappears.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A conservative policy can avoid unsafe filtering.
+B. Failure of isotonicity proves no centralized aggregation algorithm can ever preserve any desired route property.
+C. A local proof relying on isotonicity loses its premise.
+D. A single preference reversal disproves universal isotonicity.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. a=(customer,5),b=(peer,1), before extension. Preferred?
+A. a.
+B. b
+C. tie
+D. neither
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Extend both with provider-class edge: a'=(provider,6),b'=(provider,2). Preferred and property?
+A. a';isotone
+B. b';isotone
+C. tie;isotone
+D. b';not isotone.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

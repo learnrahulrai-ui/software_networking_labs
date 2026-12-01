@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Possible.
+B correct option: Opposite destination-dependent decisions create a cycle.
+C distractor: Safe in stated triangle.
+D distractor: Possible.
+
+Beta. A
+A correct option: The combined detour may exceed the removed direct child path.
+B distractor: No.
+C distractor: No.
+D distractor: False.
+
+Gamma. D
+A distractor: Necessary.
+B distractor: Definition.
+C distractor: Possible.
+D correct option: Covering-route distance excludes onward child cost.
+
+Delta. C
+A distractor: Wrong direct edge.
+B distractor: Wrong endpoints.
+C correct option: 4+5=9>6.
+D distractor: Omits B-A.
+
+Epsilon. B
+A distractor: B direct prevents loop.
+B correct option: Direct5; detour4+6=10; no loop because B direct.
+C distractor: Stops at parent.
+D distractor: Wrong sum.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+https://route-aggregation.net/
+https://vanbever.eu/pdfs/vanbever_dragon_conext_2014.pdf
+
+Related bug reports from original answer: FRR https://github.com/FRRouting/frr/issues/22569 (reflected NEXT_HOP serialization); https://github.com/FRRouting/frr/issues/20447 (path reevaluation). Not exact reproductions of the exam model; fixes not independently verified here. The course algebra is not a Linux kernel BGP algorithm. Numerical cases are graph-model calculations, not measured runtime. SVG schematics, not photographs; visual audit pending.

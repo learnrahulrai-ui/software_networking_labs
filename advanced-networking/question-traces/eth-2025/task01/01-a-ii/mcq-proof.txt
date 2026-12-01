@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Allowed.
+B distractor: Allowed.
+C distractor: Definition.
+D correct option: A strictly decreasing distance cannot return to its starting value.
+
+Beta. C
+A distractor: Wrong layer.
+B distractor: Wrong criterion.
+C correct option: Route redistribution supplies visibility.
+D distractor: Not implied.
+
+Gamma. B
+A distractor: Implementation.
+B correct option: Other multi-edge paths can have smaller total cost.
+C distractor: Definition.
+D distractor: Premise.
+
+Delta. A
+A correct option: min(6,9)=6.
+B distractor: Longer route.
+C distractor: Omits edge to A.
+D distractor: Only last edge.
+
+Epsilon. D
+A distractor: B not shortest.
+B distractor: R2 not shortest.
+C distractor: Confuses neighbor weights and egress.
+D correct option: B via R2,R3,A=1+4+2=7 vs8 via R1; others computed from graph.
+
+Primary references:
+https://www.rfc-editor.org/rfc/rfc4456.html#section-6
+https://www.rfc-editor.org/rfc/rfc4271.html#section-9.1
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_trie.c#L1439-L1501
+
+Related bug reports from original answer: FRR https://github.com/FRRouting/frr/issues/22569 (reflected NEXT_HOP serialization); https://github.com/FRRouting/frr/issues/20447 (path reevaluation). Not exact reproductions of the exam model; fixes not independently verified here. The course algebra is not a Linux kernel BGP algorithm. Numerical cases are graph-model calculations, not measured runtime. SVG schematics, not photographs; visual audit pending.

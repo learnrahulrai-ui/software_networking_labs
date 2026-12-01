@@ -1,0 +1,50 @@
+Original question 01-b-i; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=5
+Existing answer answer.txt
+
+A loop-free alternate is a precomputed next hop that can carry traffic while other routers retain old forwarding state after failure. A widest path ranks paths by the minimum edge bandwidth, then by fewer hops in this exam. A shortest path instead minimizes sum of positive edge costs. An alternate must not return traffic into the failed forwarding path. Original graph:1-2=6,1-4=5,2-3=1,3-4=2,2-5=2,4-5=7,5-6=10.
+
+Alpha. Which proposed backup violates the loop-free condition?
+A. Forward to a neighbor whose unchanged route returns to the repairing router.
+B. Use a neighbor whose selected path avoids failed edge.
+C. Check the neighbor's pre-failure forwarding state.
+D. Prefer a verified safe alternate.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. Why does the widest-path calculation use a minimum edge value?
+A. Add all bandwidths.
+B. Use only first edge.
+C. Use highest edge.
+D. The narrowest edge limits the path's bandwidth.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A backup must avoid return.
+B. A local link can remain up while downstream path fails.
+C. An equal-width alternate necessarily wins the neighbor's path selection.
+D. A strictly wider path wins before hop count.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. R4→R1→R2 width vs R4→R5→R2 width?
+A. 5 vs7
+B. 5 vs2.
+C. 11 vs9
+D. 6 vs7
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Set edge2-5 from2 to6. R4 candidate width via5 vs via1?
+A. 6 vs5; via5 wins.
+B. 7 vs6
+C. 5 vs6
+D. 6 vs6
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

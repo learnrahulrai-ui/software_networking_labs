@@ -1,0 +1,50 @@
+Original question 01-a-iv; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=4
+Existing answer answer.txt
+
+A BGP session exchanges routing messages between peers. iBGP exchanges them within an autonomous system. A route reflector can advertise selected routes between clients and other peers under reflection rules; it need not expose every candidate. Local preference ranks policy choices; AS-path length and IGP cost are later comparison criteria when earlier attributes tie. IGP cost is the internal shortest-path distance to an egress. Forwarding uses each router's installed next hop, not a packet's original control-plane choice. Original undirected graph: R1-A6,R1-B2,A-R3 2,R3-R2 4,R2-B1. R1 clients of A and B; R2 client of A; R3 client of B; A-B are nonclient peers. IP TTL is a forwarding lifetime bound; routers decrement it or drop expired packets.
+
+Alpha. Which inference is invalid for reflected routes?
+A. TTL bounds repeated forwarding.
+B. Each router selecting its locally shortest visible egress guarantees globally loop-free forwarding.
+C. Candidate sets may differ.
+D. A router can use another router as next hop.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What directly causes the forwarding loop in this topology?
+A. The installed next hops point back toward each other for the same destination.
+B. Equal AS path alone.
+C. TCP session count.
+D. Packet payload contents.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which claim violates TTL semantics?
+A. TTL can limit packet circulation.
+B. Control plane must change the offending routes to repair.
+C. Different packets can encounter same loop.
+D. Dropping a TTL-expired packet proves the underlying forwarding loop was repaired.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. R2 selects A via R3; R3 selects R1 via R2. Packet TTL3 at R2. Trace?
+A. R2→R3→A
+B. TTL stays3
+C. R2→R3 TTL2;R3→R2 TTL1;drop at R2.
+D. R2→A directly
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. R3 has full visibility of routes at A and R1 with tied earlier criteria. Costs2 and7. Egress?
+A. Unknown despite given complete candidates
+B. A.
+C. R1
+D. Both mandatory
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

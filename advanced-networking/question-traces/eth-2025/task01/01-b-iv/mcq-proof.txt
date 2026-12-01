@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Possible.
+B correct option: The total is a sum of positive costs.
+C distractor: Possible.
+D distractor: Definition.
+
+Beta. A
+A correct option: An independent bypass may then win.
+B distractor: Distinct metrics.
+C distractor: No.
+D distractor: Wrong direction.
+
+Gamma. D
+A distractor: Definition.
+B distractor: Safety.
+C distractor: Proof.
+D correct option: Width maximizes a minimum; cost minimizes a sum.
+
+Delta. C
+A distractor: Wrong edges.
+B distractor: Not given return costs.
+C correct option: 9+3=12;2+3=5.
+D distractor: Uses minimum.
+
+Epsilon. B
+A distractor: B bypass cheaper.
+B correct option: A prefers12<20 via S;B prefers1<5 bypass.
+C distractor: Reverses choice.
+D distractor: A returns.
+
+Primary references:
+https://www.rfc-editor.org/rfc/rfc5286.html#section-3.1
+https://www.rfc-editor.org/rfc/rfc7490.html
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+
+Related bug reports from original answer: FRR https://github.com/FRRouting/frr/issues/22569 (reflected NEXT_HOP serialization); https://github.com/FRRouting/frr/issues/20447 (path reevaluation). Not exact reproductions of the exam model; fixes not independently verified here. The course algebra is not a Linux kernel BGP algorithm. Numerical cases are graph-model calculations, not measured runtime. SVG schematics, not photographs; visual audit pending.

@@ -1,0 +1,50 @@
+Original question 01-b-iv; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=6
+Existing answer answer.txt
+
+A loop-free alternate is a precomputed next hop that can carry traffic while other routers retain old forwarding state after failure. A widest path ranks paths by the minimum edge bandwidth, then by fewer hops in this exam. A shortest path instead minimizes sum of positive edge costs. An alternate must not return traffic into the failed forwarding path. Under additive shortest-path costs, a large local edge increases the cost of a neighbor returning through the repairing router. Remote bypass costs remain unknown under local-only information.
+
+Alpha. Which claim violates the positive additive-cost rule?
+A. Unknown bypass can be cheaper.
+B. Increasing an edge cost decreases the cost of a fixed path containing it.
+C. A different path can become preferred.
+D. Return-path cost includes local edge.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. Why favor a high-cost neighbor under the shortest-path heuristic?
+A. Returning through the repairing router becomes more expensive along that edge.
+B. High cost means high bandwidth necessarily.
+C. Large edge removes all loops.
+D. Shortest path maximizes total cost.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Different metrics induce different comparisons.
+B. Both heuristics need remote checks.
+C. A counterexample can invalidate either guarantee.
+D. The widest-path local-bandwidth heuristic and shortest-path local-cost heuristic must choose the same extremum.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. S-A9,S-B2,S-D3. Return costs A,B?
+A. 9,3
+B. 8,8
+C. 12,5.
+D. 3,2
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Bypass costs A20,B1. Which neighbor avoids S?
+A. Neither
+B. B only.
+C. A only
+D. Both
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Policy.
+B distractor: Ordering.
+C correct option: Later criteria are consulted only after earlier ties.
+D distractor: Possible.
+
+Beta. B
+A distractor: Not necessary.
+B correct option: Locality is not the first unconditional test.
+C distractor: False.
+D distractor: False.
+
+Gamma. A
+A correct option: Reflection and candidate sets affect each comparison.
+B distractor: Premise.
+C distractor: Possible.
+D distractor: Dependency.
+
+Delta. D
+A distractor: Later criterion.
+B distractor: Earlier criterion differs.
+C distractor: Both valid by premise.
+D correct option: LP tie;2<5 before external/local-distance comparison.
+
+Epsilon. C
+A distractor: Different preference.
+B distractor: Visibility and policy not established.
+C correct option: 60>50; do not proceed to length. Other routers need recomputation.
+D distractor: Wrong order.
+
+Primary references:
+https://www.rfc-editor.org/rfc/rfc4456.html#section-6
+https://www.rfc-editor.org/rfc/rfc4271.html#section-9.1
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_trie.c#L1439-L1501
+
+Related bug reports from original answer: FRR https://github.com/FRRouting/frr/issues/22569 (reflected NEXT_HOP serialization); https://github.com/FRRouting/frr/issues/20447 (path reevaluation). Not exact reproductions of the exam model; fixes not independently verified here. The course algebra is not a Linux kernel BGP algorithm. Numerical cases are graph-model calculations, not measured runtime. SVG schematics, not photographs; visual audit pending.

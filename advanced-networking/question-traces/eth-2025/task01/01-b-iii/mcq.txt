@@ -1,0 +1,50 @@
+Original question 01-b-iii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=6
+Existing answer answer.txt
+
+A loop-free alternate is a precomputed next hop that can carry traffic while other routers retain old forwarding state after failure. A widest path ranks paths by the minimum edge bandwidth, then by fewer hops in this exam. A shortest path instead minimizes sum of positive edge costs. An alternate must not return traffic into the failed forwarding path. With only local bandwidths, the remote bypass widths are unknown. A heuristic is a choice rule without universal guarantee. A counterexample disproves a universal claim by satisfying the premises while violating its conclusion.
+
+Alpha. Which claim is unsupported by local link widths alone?
+A. A heuristic can prioritize a neighbor.
+B. Global topology can validate a backup.
+C. The chosen neighbor is guaranteed to have a loop-free onward route.
+D. Local widths bound a return path's width.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. Why might a low-bandwidth neighbor be a useful heuristic?
+A. It eliminates routing state.
+B. The path returning through the repairing router is bottlenecked by that narrow link.
+C. It makes all remote links wider.
+D. It guarantees fewer hops.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A plausible heuristic is an optimal-probability rule without a topology distribution.
+B. Counterexamples can reverse the ranking.
+C. Actual route selection must be checked.
+D. Local information can guide search.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. S-A2,S-B9,S-D8. Widths for A and B returning through S?
+A. 2,9
+B. 10,17
+C. 8,8
+D. 2,8.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Independent bypass widths A1,B10. Which prefers bypass over old via-S path?
+A. Both
+B. Neither
+C. B only.
+D. A only
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+
