@@ -8,7 +8,7 @@ C: C,•,•,•,•
 R: R,•,R,•,•
 Q: Q,R,Q,•,•
 P: P,P,P,P,•
-C allows customer-learned route toward provider; R accepts C or Q without prior R; Q preserves R if already crossed; P exports any valid route downstream; • absorbs. 20 cells, 9 valid (1+2+3+4=10 valid, actually 10; remainder10 invalid). Trace route C→R→Q→R: C→R→R→•.
+C allows customer-learned route toward provider; R accepts C or Q without prior R; Q preserves R if already crossed; P exports any valid route downstream; • absorbs. 20 cells: 1+2+3+4=10 valid; 20-10=10 invalid. Trace route C→R→Q→R: C→R→R→•.
 
 Source relationship:
 The algebra operates on advertised routes, not packets. See https://adv-net.ethz.ch/transcripts/routing_algebras/ . Kernel installs a chosen forwarding next hop; Linux boundary: BGP selects and installs routes in a userspace daemon; the kernel looks up installed routes, not BGP local preference or AS-path length. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_trie.c#L1439-L1501: CALL fib_table_lookup; 1446 converts destination to host-order key; 1455 fetches first child; 1456-1458 returns -EAGAIN on empty trie; 1467 gets index; 1483 tests mismatch; 1487-1488 selects a leaf; 1498 follows child. Exact compressed trie topology depends on installed routes; no fabricated pointers.
