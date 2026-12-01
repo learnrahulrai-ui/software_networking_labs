@@ -1,0 +1,50 @@
+Original question Q03-c; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=4
+Existing answer Q03-c.txt
+
+CPU demand is time spent executing a request. Waiting time does not consume that request's CPU service. A worker blocked on I/O cannot execute another request in this model. Concurrent workers can overlap waiting with other CPU service. A single CPU supplies at most its elapsed busy time. Stable lossless throughput equals arrival rate; mean active requests equals rate times mean lifetime under Little's law.
+
+Alpha. Which interpretation of active workers is invalid?
+A. Every active worker must simultaneously be executing on the CPU.
+B. Blocked work contributes to active count.
+C. Mean count can differ from instantaneous count.
+D. Stable requests have completed lifetimes.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-c-mcq-alpha.svg
+
+Beta. Why does longer mean lifetime increase mean active count at fixed stable throughput?
+A. It necessarily increases CPU demand.
+B. It always raises arrivals.
+C. It creates more cores.
+D. Each completed request contributes more request-time area.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-c-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Stability is required for the stated average.
+B. Active includes waiting.
+C. Mean active count alone establishes peak concurrency.
+D. Mean lifetime matters.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-c-mcq-gamma.svg
+
+Delta. Stable1000 requests/s; mean lifetime10ms. Mean active requests?
+A. 10000
+B. 10.
+C. 100
+D. 1
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-c-mcq-delta.svg
+
+Epsilon. Half complete in2ms, half18ms; rate1000/s. Mean active?
+A. 10.
+B. 18
+C. 2
+D. 20
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-c-mcq-epsilon.svg
+

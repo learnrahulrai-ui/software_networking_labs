@@ -1,0 +1,50 @@
+Original question Q01-e; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=2
+Existing answer Q01-e.txt
+
+A mutex grants exclusive access to shared bookkeeping. A condition wait releases that mutex while sleeping and reacquires it before returning. A notification requests a wake; it does not grant admission. The reader count records admitted readers. The waiting writer count records writers not yet admitted. The active writer flag records an admitted writer. The invariant forbids an active writer with admitted readers. Writer preference forbids admitting a new reader while a writer waits. Predicates must be checked while holding the bookkeeping mutex.
+
+Alpha. Which release action contradicts the writer-preference policy?
+A. Admit waiting readers while registered writers are still waiting.
+B. Clear active writer under mutex.
+C. Notify a writer when writers wait.
+D. Wake readers when no writers wait.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-e-mcq-alpha.svg
+
+Beta. What makes reader notification appropriate after writer release?
+A. All readers have equal priority.
+B. The prior writer's identity.
+C. The mutex need not be reacquired.
+D. No registered writers remain and the active writer flag is cleared.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-e-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A wake does not force immediate entry.
+B. The releasing writer clears its flag.
+C. Writer preference is a FIFO guarantee among waiting writers.
+D. Readers can starve.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-e-mcq-gamma.svg
+
+Delta. Start(0,2,true); active writer releases. Immediate state?
+A. (1,2,false)
+B. (0,2,false); notify one writer.
+C. (0,1,true)
+D. (0,0,false)
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-e-mcq-delta.svg
+
+Epsilon. Start(0,0,true); writer releases. Next writer registers before woken reader reacquires. Reader action?
+A. Recheck and wait.
+B. Enter because old notification was for readers.
+C. Clear waiting writer count.
+D. Assume writer starvation impossible.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-e-mcq-epsilon.svg
+

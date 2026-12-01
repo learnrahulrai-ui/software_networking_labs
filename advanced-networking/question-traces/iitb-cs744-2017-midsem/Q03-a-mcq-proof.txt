@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Overlap.
+B distractor: No runnable work.
+C correct option: One CPU has one execution timeline.
+D distractor: Wait is not service.
+
+Beta. B
+A distractor: Unrelated.
+B correct option: Each worker becomes available only after its own service and wait.
+C distractor: Insufficient.
+D distractor: Need durations.
+
+Gamma. A
+A correct option: Longer blocking intervals require more overlapping workers.
+B distractor: Assumption.
+C distractor: Service conservation.
+D distractor: Conditional limitation.
+
+Delta. D
+A distractor: Leaves .1ms gap.
+B distractor: Wrong capacity.
+C distractor: Wrong arithmetic.
+D correct option: Cycle5.1/.1=51;1000/.1=10000.
+
+Epsilon. C
+A distractor: First not ready.
+B distractor: Arithmetic.
+C correct option: Batch ends5.0ms; first returns5.1ms.
+D distractor: Not all waits serial.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/kernel/sched/core.c#L6645-L6771
+
+Historical evidence:
+Scheduling model is not a kernel bug reproduction. Related kernel wake defects are documented in Related kernel defects, not defects in the exam pseudocode: https://git.kernel.org/tip/474a57058e84c05665c3ffbe7953fab56c032f0d — robust futex exit can strand a waiter after an intervening acquisition; wake condition repaired. https://git.kernel.org/tip/a3b8d46fe401cba3a5c46dea610e6eb3dc15370e — requeue PI published LOCKED before touching waiter storage that could be freed; redundant wake removed. These demonstrate wakeup and lifetime constraints, not an exact reproduction of this lock.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

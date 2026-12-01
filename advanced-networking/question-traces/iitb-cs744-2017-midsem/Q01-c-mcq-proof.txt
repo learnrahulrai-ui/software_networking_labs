@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Permitted.
+B distractor: Needed.
+C correct option: A writer requires the reader count to be empty.
+D distractor: Required.
+
+Beta. B
+A distractor: Not the condition variable contract.
+B correct option: It removes the remaining reader dependency.
+C distractor: No.
+D distractor: Unrelated.
+
+Gamma. A
+A correct option: The awakened writer must reacquire the mutex and check admission.
+B distractor: Count.
+C distractor: Predicate.
+D distractor: Bookkeeping.
+
+Delta. D
+A distractor: Drops two readers.
+B distractor: Violates exclusion.
+C distractor: No decrement.
+D correct option: Reader count remains positive.
+
+Epsilon. C
+A distractor: No release.
+B distractor: Loses registered writer.
+C correct option: Last reader exits; waiting writer has not yet acquired.
+D distractor: Notification not admission.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/kernel/futex/waitwake.c#L591-L700
+https://github.com/torvalds/linux/blob/v6.14/kernel/futex/waitwake.c#L155-L200
+
+Historical evidence:
+Related kernel defects, not defects in the exam pseudocode: https://git.kernel.org/tip/474a57058e84c05665c3ffbe7953fab56c032f0d — robust futex exit can strand a waiter after an intervening acquisition; wake condition repaired. https://git.kernel.org/tip/a3b8d46fe401cba3a5c46dea610e6eb3dc15370e — requeue PI published LOCKED before touching waiter storage that could be freed; redundant wake removed. These demonstrate wakeup and lifetime constraints, not an exact reproduction of this lock.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

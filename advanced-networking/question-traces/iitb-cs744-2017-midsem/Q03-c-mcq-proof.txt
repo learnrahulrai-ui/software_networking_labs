@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Active lifetime includes blocked and runnable intervals.
+B distractor: Definition.
+C distractor: Time average.
+D distractor: Accounting.
+
+Beta. D
+A distractor: Separate quantity.
+B distractor: Fixed by premise.
+C distractor: Unrelated.
+D correct option: Population time integral sums lifetimes.
+
+Gamma. C
+A distractor: Boundary terms.
+B distractor: Definition.
+C correct option: Different lifetime distributions and arrival timing give different peaks.
+D distractor: Little law.
+
+Delta. B
+A distractor: Milliseconds not converted.
+B correct option: 1000×.01=10.
+C distractor: Factor ten.
+D distractor: Wrong units.
+
+Epsilon. A
+A correct option: Mean(2+18)/2=10ms;1000×.01=10.
+B distractor: Uses maximum.
+C distractor: Uses minimum.
+D distractor: Sum not mean.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/kernel/sched/core.c#L6645-L6771
+
+Historical evidence:
+Scheduling model is not a kernel bug reproduction. Related kernel wake defects are documented in Related kernel defects, not defects in the exam pseudocode: https://git.kernel.org/tip/474a57058e84c05665c3ffbe7953fab56c032f0d — robust futex exit can strand a waiter after an intervening acquisition; wake condition repaired. https://git.kernel.org/tip/a3b8d46fe401cba3a5c46dea610e6eb3dc15370e — requeue PI published LOCKED before touching waiter storage that could be freed; redundant wake removed. These demonstrate wakeup and lifetime constraints, not an exact reproduction of this lock.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

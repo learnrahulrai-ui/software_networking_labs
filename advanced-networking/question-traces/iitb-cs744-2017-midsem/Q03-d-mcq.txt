@@ -1,0 +1,50 @@
+Original question Q03-d; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=4
+Existing answer Q03-d.txt
+
+CPU demand is time spent executing a request. Waiting time does not consume that request's CPU service. A worker blocked on I/O cannot execute another request in this model. Concurrent workers can overlap waiting with other CPU service. A single CPU supplies at most its elapsed busy time. Stable lossless throughput equals arrival rate; mean active requests equals rate times mean lifetime under Little's law.
+
+Alpha. Which statement violates stable lossless conservation?
+A. Throughput equals arrivals in stable lossless state.
+B. CPU can be partly idle.
+C. Active workers can exceed runnable workers.
+D. A finite steady population receives more requests than it completes indefinitely.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-d-mcq-alpha.svg
+
+Beta. What directly determines foreground CPU utilization at a fixed stable rate?
+A. Worker count alone.
+B. Database latency alone.
+C. Completion rate multiplied by CPU service per request.
+D. Mean total response time alone.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-d-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. I/O wait can increase lifetime without increasing CPU service.
+B. A large blocked-worker population means the CPU must be saturated.
+C. A stable request rate can be low.
+D. Increasing CPU demand changes utilization.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-d-mcq-gamma.svg
+
+Delta. 1000/s and0.1ms CPU/request. Throughput and utilization?
+A. 1000/s;10%.
+B. 10000/s;100%
+C. 1000/s;100%
+D. 100/s;1%
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-d-mcq-delta.svg
+
+Epsilon. Offered11000/s, demand0.1ms, single CPU. Can stable lossless state exist?
+A. Yes; utilization110%
+B. Yes; extra workers solve CPU deficit.
+C. Yes; utilization10%
+D. No; demand1.1 CPU-seconds per second.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-d-mcq-epsilon.svg
+

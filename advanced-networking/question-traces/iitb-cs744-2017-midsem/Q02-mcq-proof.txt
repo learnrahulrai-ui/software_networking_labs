@@ -1,0 +1,42 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Allowed.
+B distractor: Allowed.
+C distractor: Required.
+D correct option: The slot has exclusive processing ownership.
+
+Beta. C
+A distractor: No.
+B distractor: Not required.
+C correct option: Slot identity alone cannot distinguish lifetimes.
+D distractor: Not guaranteed.
+
+Gamma. B
+A distractor: State supplies identity.
+B correct option: Only accepted bytes have left application ownership under ordinary copy semantics; suffix remains.
+C distractor: Separate states.
+D distractor: Independent response ownership.
+
+Delta. A
+A correct option: The idle worker can consume pending request without waiting for response delivery.
+B distractor: Violates ownership.
+C distractor: Loses response.
+D distractor: Unnecessary barrier.
+
+Epsilon. D
+A distractor: Loses suffix.
+B distractor: No delivery accepted.
+C distractor: Copying socket buffer ownership does not require app buffer retention until ACK.
+D correct option: Remaining2048 after first;0 after second. Assumes copying send, not zero-copy completion.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/fs/eventfd.c#L214-L280
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp.c#L1288-L1362
+https://github.com/torvalds/linux/blob/v6.14/kernel/futex/waitwake.c#L591-L700
+https://github.com/torvalds/linux/blob/v6.14/kernel/futex/waitwake.c#L155-L200
+
+Historical evidence:
+Related kernel defects, not defects in the exam pseudocode: https://git.kernel.org/tip/474a57058e84c05665c3ffbe7953fab56c032f0d — robust futex exit can strand a waiter after an intervening acquisition; wake condition repaired. https://git.kernel.org/tip/a3b8d46fe401cba3a5c46dea610e6eb3dc15370e — requeue PI published LOCKED before touching waiter storage that could be freed; redundant wake removed. These demonstrate wakeup and lifetime constraints, not an exact reproduction of this lock.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

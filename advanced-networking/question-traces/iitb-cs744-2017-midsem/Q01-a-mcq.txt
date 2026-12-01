@@ -1,0 +1,50 @@
+Original question Q01-a; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=2
+Existing answer Q01-a.txt
+
+A mutex grants exclusive access to shared bookkeeping. A condition wait releases that mutex while sleeping and reacquires it before returning. A notification requests a wake; it does not grant admission. The reader count records admitted readers. The waiting writer count records writers not yet admitted. The active writer flag records an admitted writer. The invariant forbids an active writer with admitted readers. Writer preference forbids admitting a new reader while a writer waits. Predicates must be checked while holding the bookkeeping mutex.
+
+Alpha. Which initial state violates exclusive writer admission?
+A. An active writer and an admitted reader coexist.
+B. Only readers are active.
+C. A writer waits while readers finish.
+D. No operation is active.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-a-mcq-alpha.svg
+
+Beta. What makes reading the admission predicate and changing the reader count a coherent transition?
+A. A condition notification alone.
+B. Separate private mutexes.
+C. An atomic load of the flag alone.
+D. The same mutex protects the check and update.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-a-mcq-beta.svg
+
+Gamma. Which conclusion is invalid?
+A. Waiting writers prevent new reader admission.
+B. Notifications require predicate rechecks.
+C. Writer preference guarantees that every reader eventually enters.
+D. Writer admission excludes readers.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-a-mcq-gamma.svg
+
+Delta. Initialize (readers,waiting writers,writer flag). Which tuple?
+A. (0,0,true)
+B. (0,0,false).
+C. (0,1,false)
+D. (1,0,false)
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-a-mcq-delta.svg
+
+Epsilon. A reader enters, another reader enters, then a writer registers and waits. Tuple?
+A. (2,1,false).
+B. (2,0,true)
+C. (1,1,false)
+D. (0,1,true)
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-a-mcq-epsilon.svg
+

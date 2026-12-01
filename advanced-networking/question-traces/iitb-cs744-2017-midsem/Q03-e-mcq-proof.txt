@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Premise.
+B distractor: Little law.
+C correct option: Stable conservation fixes throughput to arrivals.
+D distractor: Less waiting.
+
+Beta. B
+A distractor: Not given.
+B correct option: Population depends on lifetime; utilization depends on service demand.
+C distractor: No.
+D distractor: No.
+
+Gamma. A
+A correct option: Other waiting components can change.
+B distractor: Model.
+C distractor: Conditional.
+D distractor: Conservation.
+
+Delta. D
+A distractor: Scales CPU by I/O wait.
+B distractor: No derivation.
+C distractor: Not demand.
+D correct option: CPU service remains100ms per second.
+
+Epsilon. C
+A distractor: Ignores reduced lifetime.
+B distractor: Incorrectly uses new database wait alone.
+C correct option: Lifetime6ms;1000×.006=6.
+D distractor: Removed population not remaining.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/kernel/sched/core.c#L6645-L6771
+
+Historical evidence:
+Scheduling model is not a kernel bug reproduction. Related kernel wake defects are documented in Related kernel defects, not defects in the exam pseudocode: https://git.kernel.org/tip/474a57058e84c05665c3ffbe7953fab56c032f0d — robust futex exit can strand a waiter after an intervening acquisition; wake condition repaired. https://git.kernel.org/tip/a3b8d46fe401cba3a5c46dea610e6eb3dc15370e — requeue PI published LOCKED before touching waiter storage that could be freed; redundant wake removed. These demonstrate wakeup and lifetime constraints, not an exact reproduction of this lock.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

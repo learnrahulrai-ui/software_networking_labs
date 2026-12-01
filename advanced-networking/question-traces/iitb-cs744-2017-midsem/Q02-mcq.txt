@@ -1,0 +1,50 @@
+Original question Q02; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=3
+Existing answer Q02.txt
+
+A request slot is shared storage. Ownership grants exactly one worker permission to process its current generation. A generation distinguishes reused slots. A notification communicates possible work or completion; shared state identifies it. A partial send accepts only a prefix; the unsent suffix must survive. A worker crash is outside the no-crash exactly-once model.
+
+Alpha. Which transition breaks exactly-once ownership?
+A. Keep a request ready while all workers are busy.
+B. Return worker to idle after completion.
+C. Retain an unsent response suffix.
+D. Assign the same live request generation to competing workers.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-alpha.svg
+
+Beta. Why must completion identify a generation as well as a slot?
+A. Shared memory prevents stale messages.
+B. A slot address changes at every reuse.
+C. The slot can be reused before a delayed notification is handled.
+D. Every notification is delivered immediately.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Notification count need not identify the request.
+B. A successful partial send makes the entire response slot reusable.
+C. A worker may finish before response delivery.
+D. The master can dispatch more work after worker completion.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-gamma.svg
+
+Delta. Slots0..3; workers own requests101,102,103;104 ready. Worker1 completes102. Next assignment?
+A. 104 to worker1; response102 remains separately tracked.
+B. 104 to busy worker0.
+C. Overwrite response102 with104.
+D. Wait for all workers.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-delta.svg
+
+Epsilon. Response4096B; send accepts2048B; later sends2048B. Reusable when?
+A. After first send.
+B. Before first send.
+C. Only after TCP acknowledgment always.
+D. After second accepted prefix; total4096B.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-epsilon.svg
+

@@ -1,0 +1,50 @@
+Original question Q01-c; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=2
+Existing answer Q01-c.txt
+
+A mutex grants exclusive access to shared bookkeeping. A condition wait releases that mutex while sleeping and reacquires it before returning. A notification requests a wake; it does not grant admission. The reader count records admitted readers. The waiting writer count records writers not yet admitted. The active writer flag records an admitted writer. The invariant forbids an active writer with admitted readers. Writer preference forbids admitting a new reader while a writer waits. Predicates must be checked while holding the bookkeeping mutex.
+
+Alpha. Which action can violate exclusion?
+A. Notify a writer after the last reader releases.
+B. Keep waiting writers registered.
+C. Grant a waiting writer access before the last admitted reader exits.
+D. Decrement count on reader release.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-c-mcq-alpha.svg
+
+Beta. Why notify a writer at the last-reader transition?
+A. Every release must hand over ownership.
+B. That release can make the writer predicate true.
+C. It proves the writer already owns the lock.
+D. It changes the underlying CPU count.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-c-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A writer notification immediately transfers ownership.
+B. Other readers can remain after an earlier release.
+C. A final release can unblock a writer.
+D. Waiting writer count is separate.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-c-mcq-gamma.svg
+
+Delta. Start(2,1,false); reader release. State and notification?
+A. (0,1,false); notify
+B. (1,0,true)
+C. (2,1,false)
+D. (1,1,false); no writer notification required.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-c-mcq-delta.svg
+
+Epsilon. Start(1,1,false); reader release. State?
+A. (1,1,false)
+B. (0,0,false)
+C. (0,1,false); notify a writer.
+D. (0,0,true)
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-c-mcq-epsilon.svg
+

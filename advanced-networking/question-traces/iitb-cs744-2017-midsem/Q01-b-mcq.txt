@@ -1,0 +1,50 @@
+Original question Q01-b; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=2
+Existing answer Q01-b.txt
+
+A mutex grants exclusive access to shared bookkeeping. A condition wait releases that mutex while sleeping and reacquires it before returning. A notification requests a wake; it does not grant admission. The reader count records admitted readers. The waiting writer count records writers not yet admitted. The active writer flag records an admitted writer. The invariant forbids an active writer with admitted readers. Writer preference forbids admitting a new reader while a writer waits. Predicates must be checked while holding the bookkeeping mutex.
+
+Alpha. Which reader transition violates writer preference?
+A. Admit a reader when no writer is active or waiting.
+B. Wait while a writer is active.
+C. Recheck after waking.
+D. Admit a reader while a writer is waiting.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-b-mcq-alpha.svg
+
+Beta. What permits a waiting reader to stop blocking safely?
+A. The reader waited a long time.
+B. Another reader entered earlier.
+C. Reacquire the mutex and observe both writer predicates false.
+D. A notification arrived.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-b-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Admission changes count under lock.
+B. A condition wait returning proves the reader may increment its count.
+C. The mutex is reacquired before return.
+D. A wake can be spurious.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-b-mcq-gamma.svg
+
+Delta. State(1,1,false); a new reader arrives. Result?
+A. (1,1,false); new reader waits.
+B. (2,1,false)
+C. (1,0,true)
+D. (0,1,false)
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-b-mcq-delta.svg
+
+Epsilon. Reader wakes with state(0,0,true). Next action?
+A. Set readers=1.
+B. Clear writer flag.
+C. Decrement waiting writers.
+D. Wait again; no count increase.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-b-mcq-epsilon.svg
+

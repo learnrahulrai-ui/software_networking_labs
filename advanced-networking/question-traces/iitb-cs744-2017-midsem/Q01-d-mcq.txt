@@ -1,0 +1,50 @@
+Original question Q01-d; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=2
+Existing answer Q01-d.txt
+
+A mutex grants exclusive access to shared bookkeeping. A condition wait releases that mutex while sleeping and reacquires it before returning. A notification requests a wake; it does not grant admission. The reader count records admitted readers. The waiting writer count records writers not yet admitted. The active writer flag records an admitted writer. The invariant forbids an active writer with admitted readers. Writer preference forbids admitting a new reader while a writer waits. Predicates must be checked while holding the bookkeeping mutex.
+
+Alpha. Which write admission is forbidden?
+A. Decrement waiting count on admission.
+B. Set active writer while an admitted reader remains.
+C. Register waiting writer before sleeping.
+D. Admit writer after readers finish and no writer active.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-d-mcq-alpha.svg
+
+Beta. Why register a waiting writer before releasing the mutex to wait?
+A. New readers must observe the writer preference predicate.
+B. It increases CPU capacity.
+C. It guarantees FIFO writer order.
+D. It eliminates the need to recheck.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-d-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. An admitted writer is distinct from a waiting writer.
+B. A wait releases the mutex.
+C. Admission consumes a waiting registration.
+D. A notified writer can skip testing whether another writer is active.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-d-mcq-gamma.svg
+
+Delta. Start(1,0,false); writer registers. Tuple while it waits?
+A. (0,1,false)
+B. (1,0,false)
+C. (1,1,false).
+D. (1,0,true)
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-d-mcq-delta.svg
+
+Epsilon. Last reader leaves; waiting writer reacquires at(0,1,false). Final admitted tuple?
+A. (0,0,false)
+B. (0,0,true).
+C. (0,1,true)
+D. (1,0,true)
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-d-mcq-epsilon.svg
+

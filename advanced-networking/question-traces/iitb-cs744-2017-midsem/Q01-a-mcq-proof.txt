@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: The exclusion invariant rejects coexistence.
+B distractor: Allowed.
+C distractor: Allowed.
+D distractor: Valid initial state.
+
+Beta. D
+A distractor: Wake does not serialize.
+B distractor: They do not exclude each other.
+C distractor: Does not protect combined state.
+D correct option: No writer can change state between those actions.
+
+Gamma. C
+A distractor: Policy.
+B distractor: Wake is not permission.
+C correct option: An uninterrupted succession of waiting writers may prevent reader admission.
+D distractor: Invariant.
+
+Delta. B
+A distractor: Invents writer.
+B correct option: No operation admitted or waiting.
+C distractor: Invents waiting writer.
+D distractor: Invents reader.
+
+Epsilon. A
+A correct option: Readers count2; writer wait count1; no active writer.
+B distractor: Violates exclusion.
+C distractor: Loses reader.
+D distractor: Invents admission.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/kernel/futex/waitwake.c#L591-L700
+https://github.com/torvalds/linux/blob/v6.14/kernel/futex/waitwake.c#L155-L200
+
+Historical evidence:
+Related kernel defects, not defects in the exam pseudocode: https://git.kernel.org/tip/474a57058e84c05665c3ffbe7953fab56c032f0d — robust futex exit can strand a waiter after an intervening acquisition; wake condition repaired. https://git.kernel.org/tip/a3b8d46fe401cba3a5c46dea610e6eb3dc15370e — requeue PI published LOCKED before touching waiter storage that could be freed; redundant wake removed. These demonstrate wakeup and lifetime constraints, not an exact reproduction of this lock.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.
