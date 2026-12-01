@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Storage does not increase service.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. D
+A distractor: Independent component.
+B distractor: Not a service constraint.
+C distractor: Insufficient.
+D correct option: Bytes wait for preceding bytes to be served.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: Queue can be large without overflowing.
+D distractor: Possible.
+
+Delta. B
+A distractor: Bytes/s.
+B correct option: 100e6×.020/8.
+C distractor: Factor ten.
+D distractor: Bits.
+
+Epsilon. A
+A correct option: 1.25e6×8/100e6=100ms; +20.
+B distractor: Omits queue.
+C distractor: Omits base.
+D distractor: Wrong arithmetic.
+
+Primary references:
+https://github.com/torvalds/linux/blob/v6.14/net/sched/sch_fifo.c#L29-L36
+https://www.rfc-editor.org/rfc/rfc7567
+
+Evidence boundary: model fixtures, not measurements. Original answer documents source trace limitations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

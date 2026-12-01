@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: Probes, gains and estimation errors remain.
+
+Beta. C
+A distractor: No.
+B distractor: No.
+C correct option: Queueing inflates observed RTT.
+D distractor: Not implied.
+
+Gamma. B
+A distractor: Correct.
+B correct option: Capacity constrains useful flight, not conversely.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. A
+A correct option: 100e6×.020/8.
+B distractor: Includes full queue.
+C distractor: Queue example.
+D distractor: Bits.
+
+Epsilon. D
+A distractor: Wrong rounding.
+B distractor: Wrong fixed-point rate.
+C distractor: BDP rounds up.
+D correct option: floor(40×16777216/40000)=16777;ceil(16777×40000/16777216)=40.
+
+Primary references:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L360-L383
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L761-L792
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L941-L979
+
+Evidence boundary: model fixtures, not measurements. Original answer documents source trace limitations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: An application-limited sender can undersupply.
+D distractor: Correct.
+
+Beta. B
+A distractor: Insufficient.
+B correct option: Low-queue samples better isolate baseline.
+C distractor: Overclaim.
+D distractor: False.
+
+Gamma. A
+A correct option: Path conditions can change; finite windows expire observations.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Mean rate.
+B distractor: Mean RTT.
+C distractor: Minimum rate.
+D correct option: max100,min20;100e6×.020/8.
+
+Epsilon. C
+A distractor: Different estimator.
+B distractor: Baseline only.
+C correct option: 687500−250000.
+D distractor: Total not excess.
+
+Primary references:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L360-L383
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L761-L792
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L941-L979
+
+Evidence boundary: model fixtures, not measurements. Original answer documents source trace limitations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

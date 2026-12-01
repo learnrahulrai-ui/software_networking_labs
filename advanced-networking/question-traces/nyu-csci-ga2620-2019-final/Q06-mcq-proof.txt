@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: The marked fraction varies across a window.
+
+Beta. C
+A distractor: Irrelevant.
+B distractor: Insufficient.
+C correct option: Repeated binary outcomes yield a proportion.
+D distractor: False.
+
+Gamma. B
+A distractor: Correct.
+B correct option: EWMA retains a weighted prior.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. A
+A correct option: F=.2; .5×15/16+.2/16.
+B distractor: No smoothing.
+C distractor: Adds incorrectly.
+D distractor: Wrong weighting.
+
+Epsilon. D
+A distractor: Rounds up instead of floor.
+B distractor: Omits marked term.
+C distractor: Instant fraction approx, not EWMA.
+D correct option: 512−32=480; (20<<6)/100 floor12; sum492.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/dctcp.pdf
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_dctcp.c#L118-L170
+
+Evidence boundary: model fixtures, not measurements. Original answer documents source trace limitations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

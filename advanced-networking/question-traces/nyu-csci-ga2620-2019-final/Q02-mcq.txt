@@ -1,0 +1,50 @@
+Original question Q02; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=2
+Existing answer Q02.txt
+
+BBR estimates bottleneck delivery bandwidth and minimum RTT. Their product estimates propagation flight, not buffer capacity. Pacing controls send rate; window limits flight. Algorithm-specific gains and probing modify the ideal model.
+
+Alpha. Which claim overstates BBR's model?
+A. Rate and RTT form a flight estimate.
+B. Pacing limits injection rate.
+C. Minimum RTT seeks low-queue samples.
+D. Estimated BDP guarantees an empty queue at every instant.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-alpha.svg
+
+Beta. What makes a low-queue RTT useful?
+A. It measures application message size.
+B. It eliminates link loss.
+C. It approximates baseline path delay without persistent waiting.
+D. It proves the receiver has no buffer.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-beta.svg
+
+Gamma. Which inference reverses the model?
+A. BBR version matters.
+B. Increasing estimated flight necessarily increases physical bottleneck capacity.
+C. Bandwidth probes obtain new observations.
+D. Flight limit differs from pacing rate.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-gamma.svg
+
+Delta. 100Mb/s, min RTT20ms. Ideal BDP?
+A. 250000B.
+B. 1500000B
+C. 1250000B
+D. 2000000B
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-delta.svg
+
+Epsilon. BBR v1 fixture delivered40, interval40000us, scale2^24. Rate integer then unity BDP at40000us?
+A. 16778;41
+B. 1000;40
+C. 16777;39
+D. 16777;40 packets.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q02-mcq-epsilon.svg
+

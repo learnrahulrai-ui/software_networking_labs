@@ -1,0 +1,50 @@
+Original question Q04; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=3
+Existing answer Q04.txt
+
+XCP feedback can be computed over control intervals. A constrained data plane can represent coefficients as scaled integers, then apply signed bounded arithmetic. Quantization and saturation are part of correctness; exact line-rate implementation depends on supported operations.
+
+Alpha. Which claim is invalid?
+A. Overflow requires handling.
+B. Fixed-point representation automatically preserves every real coefficient exactly.
+C. Some fractions fit exactly.
+D. Signed feedback matters.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-mcq-alpha.svg
+
+Beta. Why separate interval computation from packet processing?
+A. Expensive coefficient updates need not execute per packet.
+B. It eliminates all data-plane arithmetic.
+C. It makes link capacity infinite.
+D. It removes feedback sign.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A software alternative can exist.
+B. Lookup approximation can introduce error.
+C. Scale must be consistent.
+D. A mathematical algorithm guarantees line-rate execution on any switch.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-mcq-gamma.svg
+
+Delta. Coefficient.125 encoded scale256 as32; input800. Result?
+A. 32
+B. 800
+C. 100.
+D. 25600
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-mcq-delta.svg
+
+Epsilon. Coefficient.1 rounded26/256; input800; floor result and ideal error?
+A. 26;−54
+B. 81; +1.
+C. 80;0
+D. 82;+2
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-mcq-epsilon.svg
+

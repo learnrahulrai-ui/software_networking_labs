@@ -1,0 +1,50 @@
+Original question Q10; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=6
+Existing answer Q10.txt
+
+A fixed parser exposes a predefined set of header fields. A match-action pipeline can only act on accessible fields using supported actions. P4 describes parsing, fields, tables and control; compiling to a target does not create unsupported hardware resources. Control plane fills entries.
+
+Alpha. Which claim exceeds fixed parser semantics?
+A. Existing fields can be matched.
+B. New protocols can require new parser logic.
+C. Supported actions constrain policy.
+D. An inaccessible arbitrary new header field can always be matched directly.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-alpha.svg
+
+Beta. What does P4 change relative to the historical fixed interface?
+A. It removes table entries.
+B. It eliminates all control planes.
+C. It makes packet processing structure programmable within target support.
+D. It makes every program run on every target.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Compiler can reject unsupported program.
+B. Target-independent source guarantees identical resource feasibility on all devices.
+C. Control-plane API may populate entries.
+D. Parser exposes fields.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-gamma.svg
+
+Delta. Custom16-bit label0x1234; table maps that label to port3. Output port on match?
+A. 3.
+B. 0x1234
+C. 16
+D. 0
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-delta.svg
+
+Epsilon. A16-bit label has how many possible values?
+A. 65535
+B. 16
+C. 256
+D. 65536.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-epsilon.svg
+

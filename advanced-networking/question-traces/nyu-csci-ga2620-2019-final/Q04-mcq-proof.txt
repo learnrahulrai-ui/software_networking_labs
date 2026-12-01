@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Correct.
+B correct option: Finite scaling quantizes values.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. A
+A correct option: Fast path applies precomputed values.
+B distractor: False.
+C distractor: False.
+D distractor: Wrong.
+
+Gamma. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: Hardware operations and resource budgets matter.
+
+Delta. C
+A distractor: Coefficient.
+B distractor: No feedback applied.
+C correct option: 32×800/256=100.
+D distractor: Not rescaled.
+
+Epsilon. B
+A distractor: Coefficient not result.
+B correct option: 20800/256=81.25→81;ideal80.
+C distractor: Ignores rounding.
+D distractor: Wrong floor.
+
+Primary references:
+https://datatracker.ietf.org/doc/html/draft-falk-xcp-spec-00
+https://web.cs.wpi.edu/~rek/Adv_Nets/Fall2011/Papers/XCP_Study.pdf (not fully audited)
+
+Evidence boundary: model fixtures, not measurements. Original answer documents source trace limitations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

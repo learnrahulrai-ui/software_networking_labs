@@ -1,0 +1,50 @@
+Original question Q09; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=6
+Existing answer Q09.txt
+
+Application address identifies an endpoint independently of location. A directory maps it to a location address. Encapsulation carries inner application identity through a fabric routed by outer location. Mobility changes mapping, not necessarily endpoint identity.
+
+Alpha. Which claim violates identity/location separation?
+A. Every rack move necessarily changes the application address.
+B. Directory mapping can change.
+C. Fabric routes location addresses.
+D. Inner and outer addresses differ in role.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-alpha.svg
+
+Beta. What lets traffic follow a relocated endpoint?
+A. Replace every application identity.
+B. Ignore directory result.
+C. Change only packet length.
+D. Update the directory mapping and use the new outer destination.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Fabric can aggregate locators.
+B. Host shim resolves identity.
+C. Encapsulation alone guarantees a mapping is current.
+D. Stale mappings can misdirect traffic.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-gamma.svg
+
+Delta. AA192.0.2.7 moves LA198.51.100.10→198.51.100.20. Inner and outer destination after update?
+A. Both old LA
+B. 192.0.2.7;198.51.100.20.
+C. 198.51.100.20;192.0.2.7
+D. Both192.0.2.7
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-delta.svg
+
+Epsilon. 10000 endpoint identities,100 rack locators. Ideal count ratio endpoint/locator?
+A. 100.
+B. 10
+C. 10000
+D. 10100
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-epsilon.svg
+

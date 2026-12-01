@@ -1,0 +1,36 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Location changes can preserve application identity.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. D
+A distractor: Unnecessary.
+B distractor: Would use stale location.
+C distractor: Irrelevant.
+D correct option: Routing follows locator while preserving inner identity.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: Directory freshness remains necessary.
+D distractor: Correct.
+
+Delta. B
+A distractor: Stale and wrong identity.
+B correct option: Inner stable, outer follows location.
+C distractor: Reversed.
+D distractor: No locator.
+
+Epsilon. A
+A correct option: 10000/100; not a measured routing-table guarantee.
+B distractor: Wrong division.
+C distractor: Endpoint count.
+D distractor: Adds.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/vl2.pdf section 4 figure 5
+
+Evidence boundary: model fixtures, not measurements. Original answer documents source trace limitations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

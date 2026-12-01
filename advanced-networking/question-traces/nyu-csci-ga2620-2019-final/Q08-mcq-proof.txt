@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Correct.
+B correct option: A stable key selects a path.
+C distractor: Correct.
+D distractor: Possible.
+
+Beta. A
+A correct option: Preserves path affinity.
+B distractor: False.
+C distractor: False.
+D distractor: False.
+
+Gamma. D
+A distractor: Statistical.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: Finite counts and unequal flow sizes remain.
+
+Delta. C
+A distractor: Collision overloads.
+B distractor: Total demand.
+C correct option: 160−100.
+D distractor: Each flow's demand.
+
+Epsilon. B
+A distractor: Wrong SD.
+B correct option: np=50;sqrt(np(1−p))=5.
+C distractor: Variance not SD.
+D distractor: Wrong mean.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/vl2.pdf
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_semantics.c#L2234-L2239
+
+Evidence boundary: model fixtures, not measurements. Original answer documents source trace limitations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

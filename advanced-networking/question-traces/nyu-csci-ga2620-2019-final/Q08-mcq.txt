@@ -1,0 +1,50 @@
+Original question Q08; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=5
+Existing answer Q08.txt
+
+A flow hash selects one eligible path for a stable key. This avoids deliberate per-packet striping but cannot guarantee balanced byte load. Independent comparable flows reduce typical relative imbalance statistically; large flows can dominate.
+
+Alpha. Which claim contradicts stable per-flow path selection?
+A. Packet striping can distribute finer.
+B. Packets of an unchanged flow must alternate among paths.
+C. Separate flows can collide.
+D. Path changes can reorder packets.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-alpha.svg
+
+Beta. Why prefer flow-level hashing in VL2?
+A. Avoid reordering from deliberate distribution of packets over different paths.
+B. It guarantees equal byte load.
+C. It increases link speed.
+D. It eliminates all losses.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Comparable flows improve typical relative balance.
+B. Elephants can collide.
+C. Equal costs do not force equal traffic.
+D. Uniform random flow hashes prove exact load balance.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-gamma.svg
+
+Delta. Two80Mb/s flows collide on one100Mb/s path. Excess demand?
+A. 0
+B. 160Mb/s
+C. 60Mb/s.
+D. 80Mb/s
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-delta.svg
+
+Epsilon. 100 equal independent flows across2 paths with p=.5. Mean and standard deviation of count on first?
+A. 50;10
+B. 50;5.
+C. 50;25
+D. 100;5
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-epsilon.svg
+

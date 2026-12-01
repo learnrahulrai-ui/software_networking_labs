@@ -1,0 +1,36 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: Consumer depends on both outputs.
+D distractor: Correct.
+
+Beta. B
+A distractor: Unrelated.
+B correct option: Both constraints apply.
+C distractor: Insufficient.
+D distractor: Insufficient.
+
+Gamma. A
+A correct option: Exam abstraction grants an operation; real action set may not.
+B distractor: Conditional.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Swaps.
+B distractor: Adds first operands.
+C distractor: Wrong subtraction.
+D correct option: 12×7=84;10−4=6;84/6=14.
+
+Epsilon. C
+A distractor: Ignores parallel capacity.
+B distractor: Violates dependency.
+C correct option: Three operations serial; producers parallel then consumer.
+D distractor: Consumer depends on producers.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/rmt.pdf sections 2 and 4.3
+
+Evidence boundary: model fixtures, not measurements. Original answer documents source trace limitations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

@@ -1,0 +1,50 @@
+Original question Q12; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=8
+Existing answer Q12.txt
+
+Exact matching compares extracted finite keys. A finite automaton changes state based on current state and next symbol. A bounded sequence can map to stages if extraction, table capacity and stage depth suffice. Arbitrary payload regex is not guaranteed by RMT.
+
+Alpha. Which claim exceeds finite match-action resources?
+A. Target limits constrain compilation.
+B. Any unbounded payload regex must complete at line rate in a fixed bounded pipeline.
+C. Extracted bounded keys can be matched.
+D. State transitions can be table entries.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q12-mcq-alpha.svg
+
+Beta. What makes sequential regex state meaningful?
+A. The next transition depends on prior state and current symbol.
+B. A single destination port encodes arbitrary input.
+C. Every byte matches every state.
+D. A later symbol can always be processed without earlier state.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q12-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. An exact literal key can match.
+B. Automata can model alternatives.
+C. Resource limits matter.
+D. A match for an aligned literal proves arbitrary substring search across all offsets.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q12-mcq-gamma.svg
+
+Delta. ASCII ABC bytes 41,42,43 hexadecimal. Packed big-endian exact key?
+A. 0x4142
+B. 0x123
+C. 0x414243.
+D. 0x434241
+Choice: ____
+Reason or calculation: ____
+Diagram: Q12-mcq-delta.svg
+
+Epsilon. Regex A(B|C)D, states0→1 on A,1→2 on B/C,2→accept on D. Input ACD trace?
+A. Accept after A only
+B. 0→1→2→accept.
+C. 0→1→reject
+D. 0→2→accept
+Choice: ____
+Reason or calculation: ____
+Diagram: Q12-mcq-epsilon.svg
+

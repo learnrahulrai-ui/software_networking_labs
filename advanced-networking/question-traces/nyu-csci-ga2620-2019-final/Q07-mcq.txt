@@ -1,0 +1,50 @@
+Original question Q07; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=5
+Existing answer Q07.txt
+
+DCTCP reduces a congestion window proportionally to alpha, an estimate of marked fraction. Ideal reduction is cwnd×alpha/2, rather than a fixed half for every marked event. Linux dctcp_ssthresh computes a threshold using scaled alpha and integer shifts.
+
+Alpha. Which rule contradicts DCTCP proportional response?
+A. Zero alpha gives zero ideal reduction.
+B. Integer rounding can affect actual threshold.
+C. Every nonzero marked fraction necessarily produces the same half-window cut.
+D. Larger alpha increases ideal reduction.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-mcq-alpha.svg
+
+Beta. What determines the decrease magnitude?
+A. Link MTU alone.
+B. Current window multiplied by the scaled congestion estimate.
+C. Only whether a mark exists.
+D. Receiver IP.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-mcq-beta.svg
+
+Gamma. Which conclusion overstates the callback?
+A. Calling dctcp_ssthresh proves every ACK rewrites cwnd immediately.
+B. Callback returns a threshold.
+C. Loss recovery has other state.
+D. Minimum threshold applies.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-mcq-gamma.svg
+
+Delta. cwnd100, alpha.2 ideal next window?
+A. 50
+B. 80
+C. 100
+D. 90.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-mcq-delta.svg
+
+Epsilon. Linux fixture cwnd100, scaled alpha205; (100×205)>>11; returned threshold?
+A. 50
+B. 10
+C. 90.
+D. 89
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-mcq-epsilon.svg
+

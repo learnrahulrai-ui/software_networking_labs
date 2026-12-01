@@ -1,0 +1,50 @@
+Original question Q05; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=4
+Existing answer Q05.txt
+
+Route choice depends on routes available through neighbors and local preferences. Cyclic dependencies can lack a stable assignment. Gao–Rexford sufficient conditions use an acyclic customer-provider hierarchy, customer preference and constrained export.
+
+Alpha. Which claim is invalid for arbitrary routing policies?
+A. Every finite topology necessarily has a stable preferred-route assignment.
+B. Route availability affects selection.
+C. Export constrains availability.
+D. Commercial conditions can be sufficient.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-mcq-alpha.svg
+
+Beta. What breaks stability in the exam dispute?
+A. A packet header has too few bits.
+B. Physical links are all absent.
+C. Every node prefers direct.
+D. Each preferred indirect route requires the next node to choose direct.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-mcq-beta.svg
+
+Gamma. Which inference overstates the theorem?
+A. Export restrictions matter.
+B. The result concerns routing choices.
+C. All real BGP configurations must satisfy commercial assumptions.
+D. Customer-provider cycles are excluded by condition.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-mcq-gamma.svg
+
+Delta. p1=1−p2,p2=1−p3,p3=1−p1, Boolean. Number stable assignments?
+A. 8
+B. 0.
+C. 1
+D. 2
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-mcq-delta.svg
+
+Epsilon. Candidate(1,0,1). Which equality fails?
+A. p3=1−p1.
+B. First
+C. Second
+D. None
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-mcq-epsilon.svg
+

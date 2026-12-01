@@ -1,0 +1,50 @@
+Original question Q03; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=2
+Existing answer Q03.txt
+
+Delivery samples can be below capacity due to sender limitation or sharing. RTT samples can exceed baseline due to queueing. Windowed maximum bandwidth and minimum RTT estimate different physical quantities; finite aging limits stale evidence.
+
+Alpha. Which inference is invalid?
+A. Old samples eventually age.
+B. Queueing can increase RTT.
+C. Every low delivery sample proves capacity fell.
+D. Maximum filter can retain prior high sample.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-mcq-alpha.svg
+
+Beta. Why use minimum rather than mean RTT for baseline?
+A. Bandwidth is measured by RTT alone.
+B. Queue waiting adds to the path's baseline delay.
+C. Minimum RTT always equals propagation only.
+D. Mean RTT is always zero.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-mcq-beta.svg
+
+Gamma. Which conclusion ignores filter lifetime?
+A. A past maximum remains valid forever.
+B. Filters are estimates.
+C. Old observations can become stale.
+D. Probing matters.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-mcq-gamma.svg
+
+Delta. Rates100,20,60,100Mb/s; RTT20,100,60,40ms. Max/min BDP?
+A. 175000B
+B. 687500B
+C. 50000B
+D. 250000B.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-mcq-delta.svg
+
+Epsilon. Using max100Mb/s and mean RTT55ms, excess estimate over250000B?
+A. 175000B
+B. 250000B
+C. 437500B.
+D. 687500B
+Choice: ____
+Reason or calculation: ____
+Diagram: Q03-mcq-epsilon.svg
+

@@ -1,0 +1,36 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Correct.
+B correct option: No unbounded work guarantee.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. A
+A correct option: The state retains relevant prefix history.
+B distractor: False.
+C distractor: False.
+D distractor: Not in this automaton.
+
+Gamma. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: Other positions require extraction or restart logic.
+
+Delta. C
+A distractor: Missing C.
+B distractor: Not ASCII.
+C correct option: Concatenate in byte order.
+D distractor: Reversed.
+
+Epsilon. B
+A distractor: Prefix incomplete.
+B correct option: A then C then D matches.
+C distractor: C allowed.
+D distractor: Skips state.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/rmt.pdf section 2
+
+Evidence boundary: model fixtures, not measurements. Original answer documents source trace limitations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

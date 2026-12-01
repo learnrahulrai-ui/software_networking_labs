@@ -1,0 +1,50 @@
+Original question Q06; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=4
+Existing answer Q06.txt
+
+ECN CE is a congestion indication on a packet. Receiver feedback reports marks. DCTCP aggregates marked fraction over an observation window and smooths it into alpha. A binary per-packet signal can therefore produce a graded estimate.
+
+Alpha. Which inference is invalid?
+A. A packet can be CE marked.
+B. Feedback conveys information.
+C. Alpha smooths observations.
+D. A binary mark makes all nonzero congestion estimates identical.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-alpha.svg
+
+Beta. What provides magnitude information?
+A. The link IP address.
+B. A timer without marked counts.
+C. The fraction of observed data marked across the window.
+D. A single mark encodes every queue length.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Receiver reports marks.
+B. A new fraction immediately replaces alpha regardless of smoothing gain.
+C. Gain controls response.
+D. Integer implementation quantizes.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-gamma.svg
+
+Delta. 20 marked of100 equal packets, prior alpha.5,g=1/16. New ideal alpha?
+A. 0.48125.
+B. 0.2
+C. 0.7
+D. 0.4875
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-delta.svg
+
+Epsilon. Linux fixture alpha512, shift_g4, delivered100,CE20. Stored scaled alpha?
+A. 493
+B. 480
+C. 205
+D. 492.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-epsilon.svg
+

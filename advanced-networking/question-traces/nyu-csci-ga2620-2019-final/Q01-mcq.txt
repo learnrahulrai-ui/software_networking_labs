@@ -1,0 +1,50 @@
+Original question Q01; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=1
+Existing answer Q01.txt
+
+A bottleneck serves a finite byte rate. Backlog adds waiting time. A loss-driven sender may grow flight until overflow; increasing storage can therefore raise latency without increasing service capacity.
+
+Alpha. Which claim violates a fixed service-rate bound?
+A. Buffer expansion necessarily increases sustainable throughput.
+B. More data can wait.
+C. Overflow may occur later.
+D. Queue delay may increase.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-mcq-alpha.svg
+
+Beta. What directly causes bufferbloat?
+A. Propagation alone.
+B. A larger sequence number.
+C. ACK existence alone.
+D. Persistent backlog at a finite-rate service point.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Deep buffers can hide loss.
+B. Interactive packets can wait behind bulk data.
+C. Absence of packet loss proves absence of congestion delay.
+D. Loss can indicate overflow.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-mcq-gamma.svg
+
+Delta. 100Mb/s, base RTT20ms. BDP bytes?
+A. 12500000
+B. 250000.
+C. 2500000
+D. 2000000
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-mcq-delta.svg
+
+Epsilon. 1.25MB queue at100Mb/s; base RTT20ms. Total model RTT?
+A. 120ms.
+B. 20ms
+C. 100ms
+D. 125ms
+Choice: ____
+Reason or calculation: ____
+Diagram: Q01-mcq-epsilon.svg
+

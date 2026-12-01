@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Cyclic preferences can create contradictions.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. D
+A distractor: Not policy.
+B distractor: Not premise.
+C distractor: Opposite premise.
+D correct option: Cyclic dependency imposes incompatible choices.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: The theorem is conditional.
+D distractor: Correct.
+
+Delta. B
+A distractor: All candidates, not solutions.
+B correct option: Substitute to get p1=1−p1; neither Boolean works.
+C distractor: No solution.
+D distractor: Neither value works.
+
+Epsilon. A
+A correct option: First1=1;second0=0;third1≠0.
+B distractor: Holds.
+C distractor: Holds.
+D distractor: Third fails.
+
+Primary references:
+https://www.rfc-editor.org/rfc/rfc4271.html
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/gao_rexford.pdf
+
+Evidence boundary: model fixtures, not measurements. Original answer documents source trace limitations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

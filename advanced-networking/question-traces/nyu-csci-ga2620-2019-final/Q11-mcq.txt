@@ -1,0 +1,50 @@
+Original question Q11; https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf#page=7
+Existing answer Q11.txt
+
+A dependency edge requires its producing operation to finish before consumption. Stage allocation also obeys action capacity. Independent operations can share a stage only if the model permits enough units. Real target division support must be checked separately.
+
+Alpha. Which schedule is impossible?
+A. Resource budget can serialize independent work.
+B. Consumer follows its inputs.
+C. Divide using intermediate values before either producer executes.
+D. Independent producers may be ordered either way.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-alpha.svg
+
+Beta. What gives the lower bound on stages?
+A. Port count.
+B. Dependency depth together with available operations per stage.
+C. Expression text length alone.
+D. Number of packet bytes alone.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A mathematical division in the exam implies physical RMT hardware supports arbitrary division.
+B. Parallel independent operations may reduce depth.
+C. Resource restrictions matter.
+D. A valid schedule respects dependencies.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-gamma.svg
+
+Delta. a12,b7,c10,d4; p=a*b,q=c-d,e=p/q. Values?
+A. 84,14,6
+B. 19,6,3
+C. 84,−6,−14
+D. 84,6,14.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-delta.svg
+
+Epsilon. One operation total per stage versus enough parallel producer units. Minimum stages?
+A. 3 versus3
+B. 1 versus1
+C. 3 versus2.
+D. 2 versus1
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-epsilon.svg
+

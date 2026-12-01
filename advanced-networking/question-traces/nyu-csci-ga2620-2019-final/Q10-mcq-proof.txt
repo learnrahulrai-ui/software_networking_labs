@@ -1,0 +1,36 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: The key must be exposed.
+
+Beta. C
+A distractor: False.
+B distractor: False.
+C correct option: Parser and match-action behavior are described.
+D distractor: False.
+
+Gamma. B
+A distractor: Correct.
+B correct option: Targets differ.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. A
+A correct option: Given table action.
+B distractor: Match key, not port.
+C distractor: Field width.
+D distractor: Not stipulated.
+
+Epsilon. D
+A distractor: Largest unsigned value.
+B distractor: Bit count.
+C distractor: 8-bit space.
+D correct option: 2^16; table need not store all.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/p4.pdf sections 1–2
+
+Evidence boundary: model fixtures, not measurements. Original answer documents source trace limitations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.

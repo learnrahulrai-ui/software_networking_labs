@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: Reduction depends on alpha.
+D distractor: Correct.
+
+Beta. B
+A distractor: Insufficient.
+B correct option: Alpha weights the reduction.
+C distractor: Insufficient.
+D distractor: Irrelevant.
+
+Gamma. A
+A correct option: Threshold calculation is not an every-ACK assignment.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Half regardless of alpha.
+B distractor: Omits half factor.
+C distractor: Ignores alpha.
+D correct option: 100×(1−.2/2)=90.
+
+Epsilon. C
+A distractor: Reno-style.
+B distractor: Decrease not threshold.
+C correct option: 20500>>11=10;max(100−10,2)=90.
+D distractor: Wrong shift rounding.
+
+Primary references:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/dctcp.pdf
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_dctcp.c#L118-L170
+
+Evidence boundary: model fixtures, not measurements. Original answer documents source trace limitations. No exact historical bug pair or host execution established. SVG schematics, not photographs; independent visual audit pending.
