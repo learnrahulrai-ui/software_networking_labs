@@ -1,0 +1,144 @@
+category	university	title	url	kind
+labs	iit-bombay	CS744 2018 advanced systems	https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2018/index.html	link
+labs	iit-bombay	CS641 2015 course	https://www.cse.iitb.ac.in/~mythili/teaching/cs641_autumn2015/index.html	link
+labs	iit-bombay	CS641 PA1 socket server	https://www.cse.iitb.ac.in/~mythili/teaching/cs641_autumn2015/pa/pa1/index.html	link
+labs	iit-bombay	CS348m 2015 course	https://www.cse.iitb.ac.in/~mythili/teaching/cs348m_spring2015/index.html	link
+labs	iit-bombay	CS348m socket programming PA	https://www.cse.iitb.ac.in/~mythili/teaching/cs348m_spring2015/socketpa/index.html	link
+labs	iit-bombay	CS224m 2017 course	https://www.cse.iitb.ac.in/~mythili/teaching/cs224m_autumn2017/index.html	link
+labs	iit-bombay	DECS application software track	https://www.cse.iitb.ac.in/~mythili/decs/	link
+labs	iit-bombay	Operating systems network I/O	https://www.cse.iitb.ac.in/~mythili/os/	link
+labs	iit-madras	CS3205 Computer Networks	https://cse.iitm.ac.in/~ayon/courses/CS3205/CS3205.html	link
+labs	iit-hyderabad	CS5060 Advanced Computer Networks 2024	https://people.iith.ac.in/tbr/course-acn.html	link
+labs	iit-kanpur	Computer Networking II	https://www.cse.iitk.ac.in/users/e-masters/courses/Computer%20Networking%20II.html	link
+labs	iit-delhi	COL334/672 2024	https://tarunmangla.github.io/teaching/2024-diwali-col334	link
+labs	iit-delhi	COL334 catalog	https://homecse.iitd.ac.in/col334-computer-networks/	link
+labs	hyderabad	University of Hyderabad Unix Network Programming	https://dcis.uohyd.ac.in/~apcs/unp/unp11.html	link
+labs	uchicago	chiTCP userspace TCP implementation	https://chi.cs.uchicago.edu/chitcp/	link
+labs	stanford	CS144 network stack	https://cs144.github.io/	link
+labs	stanford	CS244a MYSOCK/STCP	https://web.stanford.edu/class/cs244a/hw3/hw3.html	link
+labs	stanford	CS244a programming rules	https://web.stanford.edu/class/cs244a/project_guidelines.html	link
+labs	stanford	CS110 2021 course archive	https://web.stanford.edu/class/archive/cs/cs110/cs110.1214/	link
+labs	stanford	CS110 assignments and handouts	https://web.stanford.edu/class/archive/cs/cs110/cs110.1212/slides-handouts.html	link
+labs	cmu	15-441 fall 2015 assignment archive	https://www.cs.cmu.edu/~prs/15-441-F15/assignments.html	link
+labs	cmu	15-441 spring 2008 assignments	https://www.cs.cmu.edu/~dga/15-441/S08/assignments.html	link
+labs	cmu	15-441 fall 2013 assignments	https://www.cs.cmu.edu/~prs/15-441-F13/assignments.html	link
+labs	cmu	15-440 fall 2009 assignments	https://www.cs.cmu.edu/~dga/15-440/F09/assignments.html	link
+labs	cmu	15-213 fall 2025 schedule	https://www.cs.cmu.edu/afs/cs/academic/class/15213-f25/www/schedule.html	link
+labs	washington	CSE333 2026 autumn HW4	https://courses.cs.washington.edu/courses/cse333/26au/hw/hw4/	link
+labs	washington	CSE333 2026 winter HW4	https://courses.cs.washington.edu/courses/cse333/26wi/hw/hw4/	link
+labs	washington	CSE333 2024 summer HW4	https://courses.cs.washington.edu/courses/cse333/24su/hw/hw4/hw4.html	link
+labs	cvut	B4M36ESW asynchronous I/O lab	https://esw.pages.fel.cvut.cz/labs/03-asynchronous-io/	link
+labs	brown	CSCI1680 fall2023 assignments	https://cs.brown.edu/courses/csci1680/f23/assignments/	link
+labs	brown	CSCI1680 IP implementation documentation	https://brown-csci1680.github.io/iptcp-docs/ip/	link
+labs	brown	CSCI1680 course syllabus	https://brown-csci1680.github.io/syllabus/	link
+labs	duke	CPS214 networked systems projects	https://users.cs.duke.edu/~chase/cps214/work.html	link
+labs	northeastern	CS3700 spring2020 reliable transport	https://course.ccs.neu.edu/cs3700sp20/projects/project3.html	link
+labs	northeastern	CS3700 spring2021 reliable transport	https://course.ccs.neu.edu/cs3700sp21/projects/project4.html	link
+labs	cornell	CS519 1998 nonblocking C++ web proxy	https://www.cs.cornell.edu/courses/cs519/1998fa/ass/sockets/	link
+labs	cornell	CS4411 2010 reliable minisockets	https://www.cs.cornell.edu/courses/cs4410/2010fa/CS4411/projects/project4/	link
+labs	cornell	CS4411 2012 reliable minisockets	https://www.cs.cornell.edu/courses/cs4410/2012fa/CS4411/projects/project4/	link
+labs	unsw	COMP3331/9331 2026 NAT implementation	https://cgi.cse.unsw.edu.au/~cs3331/26T1/assign/	link
+labs	aalto	ELEC-E7321 Advanced Networking	https://pasisa.github.io/AdvancedNetworking/	link
+labs	rpi	CSCI4220 fall2025 syllabus	https://www.cs.rpi.edu/academics/courses/fall25/csci4220/syllabus.html	link
+labs	rpi	CSCI4220 fall2025 calendar	https://www.cs.rpi.edu/academics/courses/fall25/csci4220/calendar.html	link
+labs	rpi	CSCI4220 fall2006	https://www.cs.rpi.edu/academics/courses/fall06/netprog/	link
+labs	rpi	CSCI4220 spring2006	https://www.cs.rpi.edu/academics/courses/spring06/netprog/	link
+labs	illinois	CS438 fall2020	https://courses.physics.illinois.edu/cs438/fa2020/	link
+labs	snu	Systems Programming proxy lab	https://compsec.snu.ac.kr/class/systems-programming/programming/proxy	link
+labs	ucsd	CSE124 Networked Services	https://cseweb.ucsd.edu/classes/wi16/cse124-a/syllabus.html	link
+labs	maine	ECE435 Network Engineering 2026	https://web.eece.maine.edu/~vweaver/classes/ece435/	link
+labs	hust	IT4062E Network Programming	https://users.soict.hust.edu.vn/linhtd/courses/NetworkProg/	link
+labs	drexel	ECE-C433 Network Programming	https://faculty.coe.drexel.edu/sethu/ECE-C433/index.html	link
+labs	anu	COMP2310 Networking lab	https://comp.anu.edu.au/courses/comp2310/labs/08-networks/	link
+labs	uic	CS361 network lab	https://www.cs.uic.edu/~ckanich/cs361/s21/labs/lab10/	link
+labs	umass	Kurose/Ross programming labs	https://gaia.cs.umass.edu/kurose_ross/programming.php	link
+labs	harvard	CS61 2026 process exercises	https://cs61.seas.harvard.edu/site/2026/ProcessEx/	link
+assignments	cmu	15-441 fall2015 Project 1 HTTP server	https://www.cs.cmu.edu/~prs/15-441-F15/project1/project1.pdf	document
+assignments	cmu	15-441 fall2015 Project 3 adaptive proxy and DNS load balancing	https://www.cs.cmu.edu/~prs/15-441-F15/project3/project3.pdf	document
+practice	stanford	CS110 practice final 1	https://web.stanford.edu/class/cs110/assessments/practice/cs110-practice-final-1.pdf	document
+practice	stanford	CS110 practice final 2	https://web.stanford.edu/class/cs110/assessments/practice/cs110-practice-final-2.pdf	document
+practice	stanford	CS110 practice final 3	https://web.stanford.edu/class/cs110/assessments/practice/cs110-practice-final-3.pdf	document
+practice	georgia-tech	CS3251 sample midterm	https://sites.cc.gatech.edu/fac/Russell.Clark/Classes/08/3251-fall/sample-midterm.pdf	document
+assignments	iit-goa	CS378 socket programming assignment	https://www.iitgoa.ac.in/~sreejithav/18Jan/networking/socket-Assignment1.pdf	document
+assignments	iit-delhi	CSL374 socket assignment	https://www.cse.iitd.ac.in/~vinay/courses/csl374/hw1.pdf	document
+syllabus	niu	CS631 Network Applications Programming	https://faculty.cs.niu.edu/~winans/CS631/syllabus.pdf	document
+syllabus	brown	CSCI1675 high-performance network systems 2025	https://coursetools.brown.edu/syllabus/CSCI%3A1675%3A2025-Fall%3AS01	document
+exams	washington	CSE333 2026 autumn official exam archive	https://courses.cs.washington.edu/courses/cse333/26au/exams/	archive
+exams	washington	CSE333 historical directory	https://courses.cs.washington.edu/courses/cse333/exams/	archive
+practice	stanford	CS110 2020 final exam practice archive	https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/exams/final/	archive
+practice	stanford	CS110 practice assessment archive	https://web.stanford.edu/class/cs110/assessments/final-assessment.html	archive
+exams	harvard	CS61 2025 final	https://cs61.seas.harvard.edu/site/2026/2025Final/	link
+exams	washington	CSE333 12sp final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-12sp-final.pdf	document
+exams	washington	CSE333 12su final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-12su-final.pdf	document
+exams	washington	CSE333 13sp final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-13sp-final.pdf	document
+exams	washington	CSE333 13su final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-13su-final.pdf	document
+exams	washington	CSE333 14sp final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-14sp-final.pdf	document
+exams	washington	CSE333 14su final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-14su-final.pdf	document
+exams	washington	CSE333 14wi final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-14wi-final.pdf	document
+exams	washington	CSE333 15sp final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-15sp-final.pdf	document
+exams	washington	CSE333 15su final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-15su-final.pdf	document
+exams	washington	CSE333 16sp final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-16sp-final.pdf	document
+exams	washington	CSE333 16su final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-16su-final.pdf	document
+exams	washington	CSE333 16wi final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-16wi-final.pdf	document
+exams	washington	CSE333 17au final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-17au-final.pdf	document
+exams	washington	CSE333 17sp final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-17sp-final.pdf	document
+exams	washington	CSE333 17su final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-17su-final.pdf	document
+exams	washington	CSE333 18au final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-18au-final.pdf	document
+exams	washington	CSE333 18sp final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-18sp-final.pdf	document
+exams	washington	CSE333 18su final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-18su-final.pdf	document
+exams	washington	CSE333 19au final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-19au-final.pdf	document
+exams	washington	CSE333 19sp final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-19sp-final.pdf	document
+exams	washington	CSE333 19su final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-19su-final.pdf	document
+exams	washington	CSE333 19wi final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-19wi-final.pdf	document
+exams	washington	CSE333 22au final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-22au-final.pdf	document
+exams	washington	CSE333 22sp final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-22sp-final.pdf	document
+exams	washington	CSE333 24wi final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-24wi-final.pdf	document
+exams	washington	CSE333 25au final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-25au-final.pdf	document
+exams	washington	CSE333 25sp final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-25sp-final.pdf	document
+exams	washington	CSE333 25wi final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-25wi-final.pdf	document
+exams	washington	CSE333 26sp final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf	document
+exams	washington	CSE333 26wi final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-26wi-final.pdf	document
+exams	washington	CSE333 26su final	https://courses.cs.washington.edu/courses/cse333/exams/cse333-26su-final.pdf	document
+supplementary	washington	CSE333 11sp-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-11sp-midterm.pdf	document
+supplementary	washington	CSE333 12sp-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-12sp-midterm.pdf	document
+supplementary	washington	CSE333 12su-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-12su-midterm.pdf	document
+supplementary	washington	CSE333 13sp-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-13sp-midterm.pdf	document
+supplementary	washington	CSE333 13su-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-13su-midterm.pdf	document
+supplementary	washington	CSE333 14sp-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-14sp-midterm.pdf	document
+supplementary	washington	CSE333 14su-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-14su-midterm.pdf	document
+supplementary	washington	CSE333 14wi-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-14wi-midterm.pdf	document
+supplementary	washington	CSE333 15sp-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-15sp-midterm.pdf	document
+supplementary	washington	CSE333 15su-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-15su-midterm.pdf	document
+supplementary	washington	CSE333 16sp-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-16sp-midterm.pdf	document
+supplementary	washington	CSE333 16su-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-16su-midterm.pdf	document
+supplementary	washington	CSE333 16wi-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-16wi-midterm.pdf	document
+supplementary	washington	CSE333 17au-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-17au-midterm.pdf	document
+supplementary	washington	CSE333 17sp-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-17sp-midterm.pdf	document
+supplementary	washington	CSE333 17su-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-17su-midterm.pdf	document
+supplementary	washington	CSE333 18au-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-18au-midterm.pdf	document
+supplementary	washington	CSE333 18sp-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-18sp-midterm.pdf	document
+supplementary	washington	CSE333 18su-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-18su-midterm.pdf	document
+supplementary	washington	CSE333 19au-midterm-A	https://courses.cs.washington.edu/courses/cse333/exams/cse333-19au-midterm-A.pdf	document
+supplementary	washington	CSE333 19au-midterm-B	https://courses.cs.washington.edu/courses/cse333/exams/cse333-19au-midterm-B.pdf	document
+supplementary	washington	CSE333 19sp-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-19sp-midterm.pdf	document
+supplementary	washington	CSE333 19su-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-19su-midterm.pdf	document
+supplementary	washington	CSE333 19wi-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-19wi-midterm.pdf	document
+supplementary	washington	CSE333 20wi-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-20wi-midterm.pdf	document
+supplementary	washington	CSE333 22au-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-22au-midterm.pdf	document
+supplementary	washington	CSE333 22sp-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-22sp-midterm.pdf	document
+supplementary	washington	CSE333 24wi-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-24wi-midterm.pdf	document
+supplementary	washington	CSE333 25au-midterm-A	https://courses.cs.washington.edu/courses/cse333/exams/cse333-25au-midterm-A.pdf	document
+supplementary	washington	CSE333 25au-midterm-B	https://courses.cs.washington.edu/courses/cse333/exams/cse333-25au-midterm-B.pdf	document
+supplementary	washington	CSE333 25sp-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-25sp-midterm.pdf	document
+supplementary	washington	CSE333 25wi-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-25wi-midterm.pdf	document
+supplementary	washington	CSE333 26sp-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-midterm.pdf	document
+supplementary	washington	CSE333 26wi-midterm	https://courses.cs.washington.edu/courses/cse333/exams/cse333-26wi-midterm.pdf	document
+reference	linux	Socket syscall implementation	https://github.com/torvalds/linux/blob/v6.14/net/socket.c	link
+reference	linux	TCP send, receive and close	https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp.c	link
+reference	linux	epoll implementation	https://github.com/torvalds/linux/blob/v6.14/fs/eventpoll.c	link
+reference	linux	io_uring networking	https://github.com/torvalds/linux/blob/v6.14/io_uring/net.c	link
+reference	linux	io_uring upstream library	https://github.com/axboe/liburing	link
+reference	man7	Linux network programming outline	https://www.man7.org/training/nwp/course_outline.html	link
+reference	research	mTCP userspace stack	https://github.com/mtcp-stack/mtcp	link
+reference	research	libtpa userspace TCP stack	https://github.com/bytedance/libtpa	link
+reference	research	QStack multicore userspace TCP	https://github.com/acs-network/Qstack	link
