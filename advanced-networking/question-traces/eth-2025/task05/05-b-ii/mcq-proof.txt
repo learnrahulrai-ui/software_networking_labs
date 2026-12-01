@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: The rule cannot act on unseen packets.
+D distractor: Correct.
+
+Beta. B
+A distractor: Not enough.
+B correct option: Matching logic cannot inspect absent traffic.
+C distractor: Insufficient.
+D distractor: Not proof of traversal.
+
+Gamma. A
+A correct option: Locally switched frames may bypass forwarding.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Includes benign2.
+B distractor: Subtracts.
+C distractor: Only one group.
+D correct option: 43+55=98.
+
+Epsilon. C
+A distractor: No reason for partial.
+B distractor: Includes unrelated traffic.
+C correct option: No path crosses its hook.
+D distractor: Assumes routed.
+
+Primary references:
+https://www.rfc-editor.org/rfc/rfc7999.html
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_forward.c#L83-L164
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

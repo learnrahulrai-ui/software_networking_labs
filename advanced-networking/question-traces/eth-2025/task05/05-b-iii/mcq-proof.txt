@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Correct.
+B correct option: MAC fields can be forged; trusted port binding or authentication is separate.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. A
+A correct option: Bounds validate memory access.
+B distractor: No.
+C distractor: No.
+D distractor: Match separate from verdict.
+
+Gamma. D
+A distractor: Conditional.
+B distractor: Limitation.
+C distractor: Required.
+D correct option: The predicate cannot distinguish identical source values.
+
+Delta. C
+A distractor: Misses second group.
+B distractor: Misses first.
+C correct option: 20+78=98; benign2 unmatched.
+D distractor: Overbroad.
+
+Epsilon. B
+A distractor: Values sufficient for this check only.
+B correct option: 0x1000+14=0x100e;strict > false.
+C distractor: Hex addition wrong.
+D distractor: Comparison wrong.
+
+Primary references:
+https://github.com/torvalds/linux/blob/v6.14/net/netfilter/xt_mac.c#L25-L39
+https://www.rfc-editor.org/rfc/rfc7999.html
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_forward.c#L83-L164
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Its path result is missing.
+B distractor: Allowed.
+C distractor: Allowed.
+D distractor: Model.
+
+Beta. D
+A distractor: Not end-to-end model.
+B distractor: No.
+C distractor: Roles matter.
+D correct option: A monitor can handle multiple identified paths.
+
+Gamma. C
+A distractor: Possible.
+B distractor: True.
+C correct option: Path incidence can still be rank deficient.
+D distractor: True.
+
+Delta. B
+A distractor: Omits P2 receiver.
+B correct option: Union of starts and ends.
+C distractor: Intermediate2 not endpoint.
+D distractor: Omits source.
+
+Epsilon. A
+A correct option: Endpoints0,4,7 all needed; each reused as applicable.
+B distractor: Missing source or receiver.
+C distractor: Links not monitors.
+D distractor: Router label not count.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/tomography/
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

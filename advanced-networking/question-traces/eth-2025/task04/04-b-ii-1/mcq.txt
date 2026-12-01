@@ -1,0 +1,50 @@
+Original question 04-b-ii-1; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=21
+Existing answer answer.txt
+
+A measured path is a set or sequence of traversed links. The union of paths lists distinct observed links. A path-link incidence matrix marks whether each link occurs in each path. Identifiability means observations distinguish a link's unknown property from alternatives. An unseen edge contributes no observation; identical columns make individual contributions indistinguishable under the additive log model. Target links12–14 and14–13 occur together on every allowed crossing because switch14 has no other permitted endpoint or exit.
+
+Alpha. Which link property cannot be identified from identical incidence columns?
+A. Combined performance may be constrained.
+B. A crossing path contains both links.
+C. Additional separating observations could help.
+D. The individual attribution of an observed combined degradation to either link.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What causes the ambiguity even with all allowed endpoint pairs measured?
+A. The links must have equal true performance.
+B. The switches have identical labels.
+C. Every allowed crossing includes both target links together.
+D. Too few packets necessarily.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Joint behavior can be estimated without decomposition.
+B. Precise combined performance establishes which component is worse.
+C. More independent topology coverage can help.
+D. Degree restriction matters.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. 4 left servers×4 right servers. Allowed crossing pairs?
+A. 16.
+B. 8
+C. 4
+D. 32
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Link success .8,.9 versus .9,.8 under product model. Crossing success?
+A.  .8 vs .9
+B. 1.7 both
+C. .17 both
+D. .72 in both.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

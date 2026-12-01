@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Probability unity.
+B distractor: Allowed.
+C correct option: It implies probability greater than unity.
+D distractor: Allowed.
+
+Beta. B
+A distractor: Not required.
+B correct option: Adding individual logs and subtracting joint log leaves target.
+C distractor: Would remove shared target.
+D distractor: Cannot separate contributions.
+
+Gamma. A
+A correct option: Other assumptions or measurements may fail; contradiction is conditional.
+B distractor: True.
+C distractor: True.
+D distractor: True.
+
+Delta. D
+A distractor: Negative C.
+B distractor: A-B.
+C distractor: No cancellation.
+D correct option: Exclusive terms cancel; shared counted twice minus once.
+
+Epsilon. C
+A distractor: Exclusive term.
+B distractor: Adds.
+C correct option: -.7-.7+1.6=.2>0.
+D distractor: Sign wrong.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/tomography/
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

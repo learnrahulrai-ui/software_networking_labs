@@ -1,0 +1,50 @@
+Original question 04-b-i-3; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=20
+Existing answer answer.txt
+
+A measured path is a set or sequence of traversed links. The union of paths lists distinct observed links. A path-link incidence matrix marks whether each link occurs in each path. Identifiability means observations distinguish a link's unknown property from alternatives. An unseen edge contributes no observation; identical columns make individual contributions indistinguishable under the additive log model. Exam paths P0={01,12,23,34}; P1={02,23,34}; P2={05,53,36,67}. Active monitoring here requires a sender at each path's start and receiver outcome at each end. A monitor can serve multiple paths sharing an endpoint.
+
+Alpha. Which monitoring arrangement cannot measure every stated path end to end?
+A. A required receiver endpoint is omitted with no alternative outcome reporting.
+B. Shared sender monitors multiple paths.
+C. Shared receiver identifies distinct probes.
+D. Intermediate switches need not host monitors.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What makes endpoint reuse reduce the minimum monitor count?
+A. Every intermediate link needs a monitor.
+B. Each packet needs a separate physical monitor.
+C. Probe direction is irrelevant to endpoint roles.
+D. Multiple measured paths share endpoint identities.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Shared interior links may be ambiguous.
+B. Additional independent paths can improve identification.
+C. Monitoring every endpoint uniquely identifies every interior link's performance.
+D. Endpoint coverage permits path observations.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. P0 and P1 start0 end4; P2 starts0 ends7. Unique endpoints?
+A. {0,4}
+B. {0,4,7}.
+C. {0,2,4,7}
+D. {4,7}
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Minimum active monitors under given assumptions?
+A. 3.
+B. 2
+C. 9
+D. 7
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

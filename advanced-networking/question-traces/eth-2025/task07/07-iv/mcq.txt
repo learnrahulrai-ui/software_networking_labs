@@ -1,0 +1,50 @@
+Original question 07-iv; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=30
+Existing answer answer.txt
+
+Efficiency means less resource use per unit of output. Total use equals per-unit use multiplied by quantity. A rebound occurs when demand response offsets some expected savings. Backfire occurs when total use exceeds the baseline despite efficiency gains. A demand response is an empirical behavioral question, not a necessary effect of efficiency.
+
+Alpha. Which implication is invalid?
+A. Backfire is not guaranteed.
+B. Lower per-unit resource use necessarily lowers total resource use regardless of output demand.
+C. Efficiency can reduce per-unit use.
+D. Demand increase can offset savings.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What directly determines whether backfire occurs?
+A. The increase in output more than offsets the reduced resource use per output.
+B. Unit efficiency alone.
+C. Demand alone without unit cost.
+D. Historical correlation alone.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Rebound is a useful mechanism to investigate.
+B. Break-even follows from arithmetic.
+C. Actual demand elasticity needs evidence.
+D. Historical co-occurrence of efficiency gains and rising use proves efficiency alone caused all growth.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Before100 pages×10g; after1200 pages×1g. Totals?
+A. 1000g,120g
+B. 10g,1g
+C. 1000g,1200g.
+D. 100g,1200g
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Baseline1000g; improved1g/page. Break-even output and observed increase at1200 pages?
+A. 1000 pages;200%
+B. 1000 pages;20%.
+C. 100 pages;20%
+D. 1200 pages;0%
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

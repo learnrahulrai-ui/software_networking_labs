@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Policy.
+B distractor: Premise.
+C distractor: Possible.
+D correct option: Requires path-length tie-break as well as export and class.
+
+Beta. C
+A distractor: Wrong order.
+B distractor: Irrelevant.
+C correct option: The later criterion selects new route.
+D distractor: False.
+
+Gamma. B
+A distractor: True.
+B correct option: Some new paths have lower preference or remain unused.
+C distractor: Possible.
+D distractor: Required.
+
+Delta. A
+A correct option: Equal class;2<3.
+B distractor: Longer.
+C distractor: Not tie.
+D distractor: Both valid by premise.
+
+Epsilon. D
+A distractor: AS1 learns via peer2.
+B distractor: No required better customer route.
+C distractor: No proof for others.
+D correct option: Produces shorter customer route for AS1; other candidates need not beat its customer route.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+https://www.rfc-editor.org/rfc/rfc4271.html
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

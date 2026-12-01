@@ -1,0 +1,50 @@
+Original question 07-v; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=30
+Existing answer answer.txt
+
+A lifecycle inventory counts emissions within a defined system boundary. Attributional analysis allocates existing total emissions to a functional unit; consequential or marginal analysis estimates change caused by an extra action. Operational emissions arise from use; embodied emissions arise from producing and retiring equipment. Bottom-up sums components; top-down allocates aggregates. Organizational scope categories depend on the reporting boundary. Let total footprint F include fixed training, inference and hardware. The additional-query footprint is F after adding the query minus F before. Knowing average F divided by query count at one point does not determine this difference. Capacity thresholds can make marginal changes discontinuous.
+
+Alpha. Which inference violates marginal identifiability?
+A. A single average footprint uniquely establishes the next-query increment.
+B. A fixed training allocation can enter average.
+C. A capacity threshold can change increment.
+D. A proportional inference model yields a conditional estimate.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What additional information identifies the marginal footprint?
+A. Average allocation alone.
+B. Number of model parameters alone.
+C. Page conversion factor alone.
+D. The change in total emissions attributable to the extra query under a specified counterfactual.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which conclusion is invalid?
+A. A threshold may trigger additional resources.
+B. Marginal and average may coincide under special linear assumptions.
+C. A per-page scaling factor automatically applies to the marginal effect of an extra query.
+D. Fixed costs may not change for next query.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Model A:1000 queries inference380g proportional; training/hardware fixed. Additional inference increment?
+A. 0
+B. .38g.
+C. 380g
+D. 1.84g
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Model B: same380g pool fixed until threshold; next query below threshold. Increment?
+A. 0g.
+B.  .38g
+C. 380g
+D. 2.2201g
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

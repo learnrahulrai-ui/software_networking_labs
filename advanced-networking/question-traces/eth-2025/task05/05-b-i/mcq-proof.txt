@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: Return traffic uses destination field.
+
+Beta. C
+A distractor: Overbroad.
+B distractor: No classification.
+C correct option: Different header values yield different match results.
+D distractor: Overbroad.
+
+Gamma. B
+A distractor: Correct.
+B correct option: Future headers and volume can differ.
+C distractor: Given data.
+D distractor: Correct.
+
+Delta. A
+A correct option: Return packets have different source.
+B distractor: Counts both directions.
+C distractor: Inbound count.
+D distractor: Given source matches.
+
+Epsilon. D
+A distractor: Ignores source distinction.
+B distractor: Return count.
+C distractor: All benign traffic.
+D correct option: Neither benign outbound packet has target source.
+
+Primary references:
+https://www.rfc-editor.org/rfc/rfc7999.html
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_forward.c#L83-L164
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

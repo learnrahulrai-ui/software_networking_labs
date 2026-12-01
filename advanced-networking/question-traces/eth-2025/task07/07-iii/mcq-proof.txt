@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: Outputs serve different functions.
+D distractor: Correct.
+
+Beta. B
+A distractor: Boundary mismatch.
+B correct option: Numerators then describe corresponding activities.
+C distractor: Cherry-picking.
+D distractor: Different questions.
+
+Gamma. A
+A correct option: Inputs illustrate method; empirical measurement is separate.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Omits embodied.
+B distractor: Omits room and embodied.
+C distractor: Wrong conversion.
+D correct option: .136×400=54.4; +2=56.4.
+
+Epsilon. C
+A distractor: Energy not emissions.
+B distractor: Wrong units.
+C correct option: Sum.0152×400=6.08; +1=7.08.
+D distractor: Omits embodied.
+
+Primary references:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10867074/
+https://doi.org/10.1038/s41598-024-54271-x
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

@@ -1,0 +1,50 @@
+Original question 04-b-i-2; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=20
+Existing answer answer.txt
+
+A measured path is a set or sequence of traversed links. The union of paths lists distinct observed links. A path-link incidence matrix marks whether each link occurs in each path. Identifiability means observations distinguish a link's unknown property from alternatives. An unseen edge contributes no observation; identical columns make individual contributions indistinguishable under the additive log model. Exam paths P0={01,12,23,34}; P1={02,23,34}; P2={05,53,36,67}.
+
+Alpha. Which inference violates identifiability?
+A. Changing an unused edge can leave observed paths unchanged.
+B. Infer a unique performance parameter for an edge absent from every measured path.
+C. Observed edges constrain path measurements.
+D. Unused links can exist.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. Why can a high-cost unseen edge be added without changing shortest measured paths?
+A. Existing measured alternatives can remain strictly cheaper.
+B. All edges must appear on shortest paths.
+C. A new edge always lowers every distance.
+D. Path measurements determine all costs.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Observed union gives a lower bound.
+B. New probes may expose other edges.
+C. A zero column causes nonidentifiability.
+D. No measured traffic on an edge proves the edge does not exist.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Observed union9 links; add unused link1→7. True edge count and observed count?
+A. 9,9
+B. 9,10
+C. 10,9.
+D. 10,10
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. 3 measured paths; new link unused by all. Incidence column?
+A. No column possible
+B. [0,0,0].
+C. [1,1,1]
+D. [1,0,0]
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

@@ -1,0 +1,50 @@
+Original question 07-iii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=30
+Existing answer answer.txt
+
+A lifecycle inventory counts emissions within a defined system boundary. Attributional analysis allocates existing total emissions to a functional unit; consequential or marginal analysis estimates change caused by an extra action. Operational emissions arise from use; embodied emissions arise from producing and retiring equipment. Bottom-up sums components; top-down allocates aggregates. Organizational scope categories depend on the reporting boundary. A functional unit defines comparable accepted output. Both alternatives should include corresponding categories, quality requirements, retries and human editing under consistent allocation. The following quantities are constructed examples, not empirical findings.
+
+Alpha. Which comparison violates matched functional units?
+A. Include relevant retries.
+B. Report uncertainty.
+C. Compare an unreviewed draft with an accepted final output without accounting for quality or editing.
+D. Require equivalent accepted output.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What permits a meaningful attributional comparison?
+A. Exclude embodied cost on only one side without justification.
+B. Use consistent boundaries and allocation rules for both alternatives.
+C. Choose the smallest available number for each.
+D. Mix marginal and average footprints.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A constructed calculator example establishes real-world AI and human emission factors.
+B. Calculations can verify units.
+C. Sensitivity analysis can expose assumptions.
+D. Quality and retries affect inventory.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Human energy .086+.05kWh,grid400g/kWh,embodied2g. Total?
+A. 54.4g
+B. 34.4g
+C. 136g
+D. 56.4g.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. AI energies .001,.004,.0002,.01kWh;400g/kWh;embodied1g. Total?
+A. .0152g
+B. 15.2g
+C. 7.08g.
+D. 6.08g
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

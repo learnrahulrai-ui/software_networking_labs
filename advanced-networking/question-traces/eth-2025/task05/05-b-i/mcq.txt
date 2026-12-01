@@ -1,0 +1,50 @@
+Original question 05-b-i; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=23
+Existing answer answer.txt
+
+A forwarding filter evaluates packets reaching its processing hook. A source match selects the specified source field; a drop verdict discards matching packets under the ruleset. Packet direction matters. A finite capture describes observed traffic, not every future source or route.
+
+Alpha. Which inference violates source-match scope?
+A. An outbound packet can match the source.
+B. A scoped destination test can narrow matching.
+C. Unrelated sources can remain allowed.
+D. Matching a source address necessarily matches all return traffic directed to that address.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What permits preserving unrelated benign traffic in this fixture?
+A. Disable service globally.
+B. Trust all sources.
+C. The selected drop predicate distinguishes observed offending source from benign source.
+D. Drop all forwarding.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which conclusion is invalid?
+A. Return direction must be checked.
+B. A rule's observed block count guarantees the same count for future traffic.
+C. The capture can be counted exactly.
+D. Rule effect requires traversal of hook.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Exam offending source90 outbound,5 inbound. Source-only outbound match count?
+A. 90.
+B. 95
+C. 5
+D. 0
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Benign source2 outbound and3 inbound; different source from blocked one. Benign outbound packets matched by offending-source rule?
+A. 2
+B. 3
+C. 5
+D. 0.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

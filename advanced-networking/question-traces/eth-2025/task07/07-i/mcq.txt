@@ -1,0 +1,50 @@
+Original question 07-i; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=29
+Existing answer answer.txt
+
+A lifecycle inventory counts emissions within a defined system boundary. Attributional analysis allocates existing total emissions to a functional unit; consequential or marginal analysis estimates change caused by an extra action. Operational emissions arise from use; embodied emissions arise from producing and retiring equipment. Bottom-up sums components; top-down allocates aggregates. Organizational scope categories depend on the reporting boundary.
+
+Alpha. Which inference is invalid?
+A. An allocated average footprint is automatically the marginal footprint of another action.
+B. Both may use a functional unit.
+C. Operational and embodied categories differ.
+D. Boundaries affect totals.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What distinguishes bottom-up from top-down estimation?
+A. Bottom-up always yields smaller value.
+B. Top-down excludes all indirect emissions.
+C. Method determines causal effect automatically.
+D. Bottom-up sums selected components; top-down allocates a broader aggregate.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which claim is invalid?
+A. Equipment production may be value-chain emissions.
+B. Inventory method is not kernel telemetry.
+C. Corporate scope categories can be assigned without specifying the reporting entity.
+D. Electricity may be indirect for operator.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Exam component inputs1.84,.38,.0001 g; page factor.6. Result?
+A. .6
+B. 1.33206g/page.
+C. 1.32 exactly
+D. 2.2201
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Given human1426g/page and AI1.33206g/page. Which is the direct arithmetic difference?
+A. 1424.66794g/page.
+B. 1070.52g/page
+C. 1427.33206
+D. 1.32
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

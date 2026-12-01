@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Different total functions can share an average but have different next increments.
+B distractor: Correct.
+C distractor: Possible.
+D distractor: Correct.
+
+Beta. D
+A distractor: Insufficient.
+B distractor: Insufficient.
+C distractor: Not change in total.
+D correct option: Compare totals with and without action.
+
+Gamma. C
+A distractor: Possible.
+B distractor: Correct.
+C correct option: The functional units differ.
+D distractor: Conditional.
+
+Delta. B
+A distractor: Wrong model.
+B correct option: 380/1000=.38 under proportional assumption.
+C distractor: Total.
+D distractor: Training allocation not marginal.
+
+Epsilon. A
+A correct option: Total pool unchanged; same observed average as A, different marginal.
+B distractor: Model A.
+C distractor: Pool not newly incurred.
+D distractor: Attributed average components.
+
+Primary references:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10867074/
+https://doi.org/10.1038/s41598-024-54271-x
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

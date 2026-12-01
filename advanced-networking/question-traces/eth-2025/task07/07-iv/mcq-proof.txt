@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Correct.
+B correct option: Total also depends on quantity.
+C distractor: Definition.
+D distractor: Possible.
+
+Beta. A
+A correct option: Compare products before and after.
+B distractor: Insufficient.
+C distractor: Insufficient.
+D distractor: No causal proof.
+
+Gamma. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: Other causes can contribute.
+
+Delta. C
+A distractor: Wrong after.
+B distractor: Per-unit not totals.
+C correct option: 100×10;1200×1.
+D distractor: Wrong baseline.
+
+Epsilon. B
+A distractor: Wrong percentage.
+B correct option: 1000/1=1000; (1200-1000)/1000=.2.
+C distractor: Wrong break-even.
+D distractor: After exceeds baseline.
+
+Primary references:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10867074/
+https://doi.org/10.1038/s41598-024-54271-x
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

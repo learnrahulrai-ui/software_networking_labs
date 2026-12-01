@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Possible.
+B distractor: Premise.
+C distractor: True.
+D correct option: Swapping contributions preserves observations.
+
+Beta. C
+A distractor: Not implied.
+B distractor: No.
+C correct option: No measurement separates their contributions.
+D distractor: More identical observations do not separate.
+
+Gamma. B
+A distractor: Possible.
+B correct option: Different assignments yield identical product.
+C distractor: Correct.
+D distractor: Premise.
+
+Delta. A
+A correct option: 4×4=16.
+B distractor: Adds.
+C distractor: One side only.
+D distractor: Counts reversed directions too, not stated.
+
+Epsilon. D
+A distractor: Uses one component.
+B distractor: Adds probabilities.
+C distractor: Wrong multiplication.
+D correct option: .8×.9=.72; swap invariant.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/tomography/
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

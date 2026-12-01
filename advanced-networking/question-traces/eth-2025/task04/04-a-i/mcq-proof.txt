@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Once descending, the path cannot ascend.
+B distractor: Allowed.
+C distractor: Allowed.
+D distractor: Allowed.
+
+Beta. D
+A distractor: Not premise.
+B distractor: Identifiers are labels.
+C distractor: No.
+D correct option: The remaining path must satisfy that export policy.
+
+Gamma. C
+A distractor: Possible.
+B distractor: Correct.
+C correct option: Default fills underdetermination; no independent contract evidence.
+D distractor: Correct.
+
+Delta. B
+A distractor: Down before peer.
+B correct option: 6→3 up,3→2 peer,2→5 down.
+C distractor: Produces down then peer/up.
+D distractor: Up after peer.
+
+Epsilon. A
+A correct option: Three consecutive down edges; valid.
+B distractor: Includes edge to9 not traversed.
+C distractor: Omits an edge.
+D distractor: Direction reversed.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/routing_algebras/
+https://www.rfc-editor.org/rfc/rfc4271.html
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

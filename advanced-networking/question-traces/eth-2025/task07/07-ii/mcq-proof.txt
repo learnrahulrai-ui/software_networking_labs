@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Arithmetic.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: Different activities are included.
+
+Beta. C
+A distractor: False.
+B distractor: Insufficient.
+C correct option: Accounting scope differs.
+D distractor: Not given.
+
+Gamma. B
+A distractor: Correct.
+B correct option: Many allocated activities are not caused by writing.
+C distractor: Conditional.
+D distractor: Correct.
+
+Delta. A
+A correct option: .1kW×.86h=.086kWh.
+B distractor: W to kW missed.
+C distractor: Wrong power.
+D distractor: Factor ten.
+
+Epsilon. D
+A distractor: Factor ten.
+B distractor: Different inventory.
+C distractor: Divides incorrectly.
+D correct option: .086×400=34.4; incomplete boundary.
+
+Primary references:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10867074/
+https://doi.org/10.1038/s41598-024-54271-x
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

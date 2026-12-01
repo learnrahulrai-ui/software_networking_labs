@@ -1,0 +1,50 @@
+Original question 07-ii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=29
+Existing answer answer.txt
+
+A lifecycle inventory counts emissions within a defined system boundary. Attributional analysis allocates existing total emissions to a functional unit; consequential or marginal analysis estimates change caused by an extra action. Operational emissions arise from use; embodied emissions arise from producing and retiring equipment. Bottom-up sums components; top-down allocates aggregates. Organizational scope categories depend on the reporting boundary. A fair comparison requires matched boundaries and functionally comparable output. Allocating unrelated resident emissions to writing while counting selected AI task components changes the numerator's meaning.
+
+Alpha. Which inference violates comparable-boundary reasoning?
+A. A ratio can be calculated.
+B. Boundary mismatch can alter result.
+C. Quality and editing may matter.
+D. A ratio of differently scoped inventories establishes causal efficiency.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What causes the mismatch in the exam's critique?
+A. All human emissions arise from writing.
+B. The grid factor alone explains difference.
+C. Broad resident emissions are time-allocated to writing while AI uses selected task-related components.
+D. Both use identical component inventories.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A matched functional unit matters.
+B. An hourly allocated national average proves the extra emissions caused by writing for that hour.
+C. An operational calculator can isolate selected energy.
+D. Embodied costs may need allocation.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Constructed workstation100W for.86h. Energy?
+A. .086kWh.
+B. 86kWh
+C. .86kWh
+D. .0086kWh
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Grid400g/kWh for that .086kWh. Operational emissions?
+A. 344g
+B. 1426g
+C. .215g
+D. 34.4g.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

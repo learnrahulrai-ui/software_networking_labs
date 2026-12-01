@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Receiving policy must act on the tag.
+B distractor: Correct.
+C distractor: Possible.
+D distractor: Correct.
+
+Beta. D
+A distractor: Breaks internal service.
+B distractor: Wrong.
+C distractor: Insufficient.
+D correct option: Scope separates traffic populations.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: Import and installation can fail or differ.
+D distractor: Correct.
+
+Delta. B
+A distractor: Given matches.
+B correct option: 32 prefix bits>24.
+C distractor: Less specific.
+D distractor: Lengths differ.
+
+Epsilon. A
+A correct option: 2^(32-32)=1;2^(32-24)=256.
+B distractor: Prefix lengths not count.
+C distractor: Reversed.
+D distractor: Wrong.
+
+Primary references:
+https://www.rfc-editor.org/rfc/rfc7999.html
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_forward.c#L83-L164
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_semantics.c#L119-L122
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

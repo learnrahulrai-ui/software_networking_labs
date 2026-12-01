@@ -1,0 +1,50 @@
+Original question 05-b-iii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=24
+Existing answer answer.txt
+
+A forwarding filter evaluates packets reaching its processing hook. A source match selects the specified source field; a drop verdict discards matching packets under the ruleset. Packet direction matters. A finite capture describes observed traffic, not every future source or route. An Ethernet source address is a link-layer field distinct from IPv4 source. A MAC comparison is a Boolean match, not itself a drop verdict. Link addresses are not inherently authenticated. Header bounds must be checked before reading fields.
+
+Alpha. Which inference is invalid?
+A. Match result needs a ruleset verdict.
+B. An Ethernet source match proves the sender's real identity with cryptographic certainty.
+C. MAC can distinguish observed fixtures.
+D. IP and MAC fields are different.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. Why check header bounds before comparing Ethernet source bytes?
+A. The field must exist in accessible packet storage before it is read.
+B. It guarantees source authenticity.
+C. It chooses a route.
+D. It automatically drops all matching packets.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which conclusion is invalid?
+A. A distinct observed MAC can distinguish fixtures.
+B. A MAC can be spoofed.
+C. The enforcement hook must see traffic.
+D. Blocking the shared observed IPv4 source preserves every benign packet with that same source.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Observed offending MAC groups20 and78; benign2. Total blocked/preserved in fixture under exact matching?
+A. 20/80
+B. 78/22
+C. 98/2.
+D. 100/0
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Symbolic MAC header0x1000,data0x100e,header size14. Does header end exceed data?
+A. Unknown despite fixture
+B. No;end equals data.
+C. Yes;end0x1014
+D. Yes;equal counts as >
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

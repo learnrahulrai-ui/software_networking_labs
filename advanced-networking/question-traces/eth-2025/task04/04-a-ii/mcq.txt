@@ -1,0 +1,50 @@
+Original question 04-a-ii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=19
+Existing answer answer.txt
+
+Commercial routing distinguishes provider-to-customer (down), customer-to-provider (up) and peer edges. A valley-free path permits upward edges, then optionally a peer edge, then downward edges. Customer routes outrank peer routes, which outrank provider routes in the exam model. Equal class can be resolved by shorter AS path. Observed paths constrain relationships but do not uniquely identify all hidden links.
+
+Alpha. Which hidden-link inference requires more than valley freedom?
+A. Reject a path with a forbidden valley.
+B. Customer routes outrank peer under exam model.
+C. Hidden links can be unused.
+D. Reject a hidden link because its equally preferred route has shorter AS path.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What makes a new customer-derived alternative contradict an observed longer customer route?
+A. Any peer route wins against customer.
+B. An edge increases packet TTL.
+C. Same earlier rank plus strictly shorter AS path under the stipulated decision order.
+D. All new routes must win.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Observed paths alone do not identify every edge.
+B. Every hidden edge creates a contradiction with the observed best paths.
+C. A hidden customer edge can create a better route.
+D. Tie-break assumptions matter.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Observed1-4-7-8 length3 customer route; proposed1→5,5→8 yields length2 customer route. Winner under usual tie-break?
+A. 1-5-8.
+B. 1-4-7-8
+C. Both required
+D. Neither
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Hidden candidates1→5,2→8,3→9. Which contradicts observed1-4-7-8 under given tie-break?
+A. 2→8
+B. 3→9
+C. All three
+D. 1→5.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

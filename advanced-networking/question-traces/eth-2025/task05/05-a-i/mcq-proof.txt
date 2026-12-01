@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Correct.
+B correct option: Packet metadata can be misleading and lacks authentication.
+C distractor: Evidence not certainty.
+D distractor: Capacity.
+
+Beta. A
+A correct option: Capacity imbalance.
+B distractor: Not required.
+C distractor: Not required.
+D distractor: Not link capacity.
+
+Gamma. D
+A distractor: Conditional.
+B distractor: Possible.
+C distractor: Appropriate.
+D correct option: Need measurements of originating requests and responses.
+
+Delta. C
+A distractor: Adds.
+B distractor: Wrong units.
+C correct option: 1000-100=900.
+D distractor: Service only.
+
+Epsilon. B
+A distractor: Bits versus bytes.
+B correct option: 900Mb/s×1s.
+C distractor: Service volume.
+D distractor: Total offered.
+
+Primary references:
+https://www.rfc-editor.org/rfc/rfc7999.html
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_forward.c#L83-L164
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

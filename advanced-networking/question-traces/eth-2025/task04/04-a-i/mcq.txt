@@ -1,0 +1,50 @@
+Original question 04-a-i; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=19
+Existing answer answer.txt
+
+Commercial routing distinguishes provider-to-customer (down), customer-to-provider (up) and peer edges. A valley-free path permits upward edges, then optionally a peer edge, then downward edges. Customer routes outrank peer routes, which outrank provider routes in the exam model. Equal class can be resolved by shorter AS path. Observed paths constrain relationships but do not uniquely identify all hidden links.
+
+Alpha. Which path violates valley freedom?
+A. Downward edge followed by an upward edge.
+B. Up then peer then down.
+C. Only downward edges.
+D. Only upward edges.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. Why does a route advertised across a peer edge constrain its downstream segment?
+A. Peer links always have lowest latency.
+B. Observed AS identifiers determine relationship.
+C. Every physical edge is traversed.
+D. Commercial export permits a customer-derived route to a peer.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Multiple assignments can explain observations.
+B. Preference can add constraints.
+C. The exam's default assignment for an ambiguous link proves the real commercial contract.
+D. A valley-free path constrains possibilities.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Path6-3-2-5; 3 and2 peer, all valley-free. Given customer export after peer, directions of 3-6 and2-5?
+A. 6→3 and2→5
+B. 3→6 and2→5 provider-to-customer.
+C. 6→3 and5→2
+D. 3→6 and5→2
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Given edges1→4→7→8→9 provider-to-customer, path1-4-7-8 has how many descending edges?
+A. 3.
+B. 4
+C. 2
+D. 0
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

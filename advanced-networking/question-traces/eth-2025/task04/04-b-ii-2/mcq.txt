@@ -1,0 +1,50 @@
+Original question 04-b-ii-2; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=21
+Existing answer answer.txt
+
+A measured path is a set or sequence of traversed links. The union of paths lists distinct observed links. A path-link incidence matrix marks whether each link occurs in each path. Identifiability means observations distinguish a link's unknown property from alternatives. An unseen edge contributes no observation; identical columns make individual contributions indistinguishable under the additive log model. Under the lecture's independent neutral-link model, log probabilities add over traversed distinct links; joint success over two paths counts shared link once. Denote shared target C, exclusive path contributions A,B. Observations Y0,Y2,Y02 are log success probabilities. Valid probabilities lie at most unity, so finite logs are nonpositive.
+
+Alpha. Which inferred result violates the probability model?
+A. A zero log probability.
+B. Different exclusive contributions.
+C. A positive log probability for the target link.
+D. A negative log probability.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. Why use paths intersecting only at the target?
+A. The target must have highest loss.
+B. Their joint observation lets exclusive contributions cancel, isolating the shared term.
+C. All paths must be disjoint.
+D. Single path always isolates target.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which conclusion is invalid?
+A. An infeasible inferred log proves the target alone is malicious without checking model assumptions.
+B. Neutral model can be rejected under stated assumptions.
+C. Actual performance data are needed for actual inference.
+D. Equations can be derived before measurements.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Y0=C+A,Y2=C+B,Y02=C+A+B. Expression for C?
+A. Y02-Y0-Y2
+B. Y0-Y2
+C. Y0+Y2+Y02
+D. Y0+Y2-Y02.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Synthetic Y0=-.7,Y2=-.7,Y02=-1.6. C and feasibility?
+A. -.9;feasible
+B. -3;feasible
+C. .2;infeasible.
+D. -.2;feasible
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

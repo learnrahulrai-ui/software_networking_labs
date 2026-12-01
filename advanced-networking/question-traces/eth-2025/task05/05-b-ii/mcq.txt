@@ -1,0 +1,50 @@
+Original question 05-b-ii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=24
+Existing answer answer.txt
+
+A forwarding filter evaluates packets reaching its processing hook. A source match selects the specified source field; a drop verdict discards matching packets under the ruleset. Packet direction matters. A finite capture describes observed traffic, not every future source or route. A layer-two switch can deliver frames locally without an IP router. The router's forwarding hook sees routed packets, not every frame in an attached LAN. Effective defense requires an enforcement point that actually handles the traffic.
+
+Alpha. Which claim violates enforcement visibility?
+A. Host ingress can see delivered frames.
+B. Router can filter routed traffic.
+C. A router forwarding rule drops a frame that never traverses the router.
+D. A switch can forward locally.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What is necessary for a filter to stop a particular traffic path?
+A. The target has an IP address.
+B. The path must cross the filter's enforcement point.
+C. A correct rule name.
+D. The router shares a subnet.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A correct router source predicate guarantees protection against all same-switch traffic.
+B. Port isolation can change local reachability.
+C. Routed matches can still be useful.
+D. Topology determines visibility.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Observed offending packets43 and55 across two source groups. Total?
+A. 100
+B. 12
+C. 55
+D. 98.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. If all98 offending frames are switched locally without router traversal, number this router FORWARD rule sees?
+A. 43
+B. 100
+C. 0.
+D. 98
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

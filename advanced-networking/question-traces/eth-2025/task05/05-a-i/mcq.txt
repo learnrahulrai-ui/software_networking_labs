@@ -1,0 +1,50 @@
+Original question 05-a-i; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=22
+Existing answer answer.txt
+
+A volumetric incident overloads available network capacity. Reflection means traffic arrives through third-party responders rather than necessarily directly from an originator. Packet source fields alone do not authenticate source identity. A service can become unavailable because an upstream link is congested even when its application is functioning. This is defensive classification of the exam's observations.
+
+Alpha. Which inference is invalid from source addresses and ports alone?
+A. Additional telemetry can refine diagnosis.
+B. Identify the real attack origin with certainty.
+C. Observed traffic can support a reflection hypothesis.
+D. Upstream congestion can affect a healthy application.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What directly produces volumetric loss at an overloaded link?
+A. Offered traffic exceeds available service capacity long enough to exhaust buffering.
+B. A DNS parser necessarily fails.
+C. Every source address is authentic.
+D. A particular application response code.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which conclusion is unsupported?
+A. A reflection explanation can be plausible.
+B. A bottleneck can be upstream.
+C. Defensive telemetry should confirm scope.
+D. The observed responder-like sources establish an exact amplification factor.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Synthetic ingress1000Mb/s; service100Mb/s. Excess rate?
+A. 1100Mb/s
+B. 10Mb/s
+C. 900Mb/s.
+D. 100Mb/s
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Same overload lasts1s; no extra buffer or alternative path. Unserviceable incoming volume?
+A. 900MB
+B. 900Mbit.
+C. 100Mbit
+D. 1000Mbit
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

@@ -1,0 +1,50 @@
+Original question 04-b-i-1; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=20
+Existing answer answer.txt
+
+A measured path is a set or sequence of traversed links. The union of paths lists distinct observed links. A path-link incidence matrix marks whether each link occurs in each path. Identifiability means observations distinguish a link's unknown property from alternatives. An unseen edge contributes no observation; identical columns make individual contributions indistinguishable under the additive log model. Exam paths P0={01,12,23,34}; P1={02,23,34}; P2={05,53,36,67}.
+
+Alpha. Which counting rule is invalid?
+A. Count a new distinct edge.
+B. Different paths can share edges.
+C. Treat every occurrence of a shared physical link as a distinct observed link.
+D. Count a shared edge once.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What sets the minimum observed topology edge count?
+A. All graph vertices.
+B. The cardinality of the union of measured path links.
+C. The longest path alone.
+D. The number of paths alone.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A distinct observed-link count necessarily equals the whole physical topology's edge count.
+B. Every observed link must exist in model.
+C. Repeated links reduce union size relative to sum.
+D. Additional paths can reveal more edges.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Path sizes4,3,4; P0 and P1 share23,34; P2 disjoint in link identity. Sum occurrences?
+A. 9
+B. 7
+C. 12
+D. 11.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Same paths; distinct union size?
+A. 7
+B. 8
+C. 9.
+D. 11
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

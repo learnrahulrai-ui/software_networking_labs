@@ -1,0 +1,38 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Allocation and change answer distinct questions.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. D
+A distractor: Not guaranteed.
+B distractor: False.
+C distractor: False.
+D correct option: Different construction methods.
+
+Gamma. C
+A distractor: Conditional.
+B distractor: Correct.
+C correct option: Direct and indirect classification depends on boundary.
+D distractor: Conditional.
+
+Delta. B
+A distractor: Scale factor only.
+B correct option: Sum2.2201×.6=1.33206.
+C distractor: Rounded/inconsistent with given inputs.
+D distractor: Per-query sum before scaling.
+
+Epsilon. A
+A correct option: 1426-1.33206=1424.66794; not causal savings proof.
+B distractor: Approximate ratio not difference.
+C distractor: Adds.
+D distractor: AI approximate only.
+
+Primary references:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10867074/
+https://doi.org/10.1038/s41598-024-54271-x
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

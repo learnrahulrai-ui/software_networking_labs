@@ -1,0 +1,50 @@
+Original question 05-a-ii; https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=22
+Existing answer answer.txt
+
+A route can mark a destination for discard. A BGP community is routing metadata whose operational effect depends on receiving policy. Longest-prefix matching chooses the most specific applicable destination prefix within a table/policy context. The defense in the exam discards external ingress upstream while preserving internal DNS reachability; route export scope and internal forwarding must be checked independently.
+
+Alpha. Which claim is invalid?
+A. Attaching a community automatically guarantees discard on every receiving router.
+B. Scope can be restricted to authorized upstream.
+C. A discard route may affect legitimate traffic too.
+D. Internal forwarding requires separate validation.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-alpha.svg
+
+Beta. What preserves internal service while external ingress is discarded?
+A. Discard all routes to service everywhere.
+B. Remove internal forwarding.
+C. Trust a tag without policy.
+D. Keep the discard policy on the external ingress path and retain valid internal routes.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. More-specific applicable route can outrank covering route.
+B. Export restrictions matter.
+C. A control-plane route advertisement proves a specific forwarding action is installed.
+D. The forwarding table determines packet handling.
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-gamma.svg
+
+Delta. Within same applicable table, covering /24 and discard /32 match one target. Which is more specific?
+A. Neither
+B. /32.
+C. /24
+D. Both equally
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-delta.svg
+
+Epsilon. How many IPv4 addresses are in a /32 versus /24?
+A. 1 versus256.
+B. 32 versus24
+C. 256 versus1
+D. 0 versus24
+Choice: ____
+Reason or calculation: ____
+Diagram: mcq-epsilon.svg
+

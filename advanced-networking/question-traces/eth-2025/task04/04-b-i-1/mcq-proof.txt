@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Union.
+B distractor: Allowed.
+C correct option: Union counts identities, not occurrences.
+D distractor: Union.
+
+Beta. B
+A distractor: Different quantity.
+B correct option: Each observed identity requires an edge.
+C distractor: Omits others.
+D distractor: Not edge count.
+
+Gamma. A
+A correct option: Unused edges may exist.
+B distractor: True.
+C distractor: True.
+D distractor: True.
+
+Delta. D
+A distractor: Union not occurrences.
+B distractor: Omits P2.
+C distractor: Wrong sum.
+D correct option: 4+3+4=11.
+
+Epsilon. C
+A distractor: Subtracts shared links twice.
+B distractor: Wrong overlap.
+C correct option: 11-2 repeated occurrences=9.
+D distractor: Counts duplicates.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/tomography/
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.

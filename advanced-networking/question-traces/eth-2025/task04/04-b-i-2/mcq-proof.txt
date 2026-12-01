@@ -1,0 +1,37 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Possible.
+B correct option: Its incidence column is zero; observations independent of parameter.
+C distractor: True.
+D distractor: Possible.
+
+Beta. A
+A correct option: The edge stays unused.
+B distractor: False.
+C distractor: False.
+D distractor: Not generally.
+
+Gamma. D
+A distractor: Correct.
+B distractor: Possible.
+C distractor: Correct.
+D correct option: Absence of observation differs from physical absence.
+
+Delta. C
+A distractor: Physical edge added.
+B distractor: Reversed.
+C correct option: Add physical edge; measured paths unchanged.
+D distractor: Unseen edge not observed.
+
+Epsilon. B
+A distractor: Can include unobserved link with zero column.
+B correct option: No path contains link.
+C distractor: All would contain it.
+D distractor: One would contain it.
+
+Primary references:
+https://adv-net.ethz.ch/transcripts/tomography/
+
+Boundary and evidence:
+See the original answer.txt for related defect reports, source traces and their verification limitations. No exact independent bug pair is established here. For accounting questions the bug requirement is inapplicable; methodological limitations are not software defects. Numerical fixtures are explicit models; no host execution claimed. SVG schematics, not photographs; visual audit pending.
