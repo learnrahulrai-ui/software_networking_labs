@@ -1,0 +1,51 @@
+Original question: Q01-a-i; PDF page 1.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=1
+Existing proof: Q01-a-i.txt
+
+A congestion window is a sender-side limit on unacknowledged transport data. An acknowledgment reports newly received data. Slow start increases the permitted flight while the window is below its transition threshold. In the Linux helper, acknowledged packet credits can remain after that transition. A clamp is an upper bound on the resulting window.
+
+Alpha. Which state contradicts the Linux slow-start transition?
+A. The helper consumes acknowledgment credit beyond the increase allowed by its transition threshold.
+B. The threshold is reached with credit remaining.
+C. The window stops at its configured clamp.
+D. The congestion-avoidance helper receives the remaining credit.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-a-i-mcq-alpha.svg
+
+Beta. What directly controls the amount of leftover credit?
+A. The receiver address.
+B. The physical link speed alone.
+C. The fact that an acknowledgment arrived.
+D. The difference between acknowledged credit and the growth consumed before the threshold.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-a-i-mcq-beta.svg
+
+Gamma. Which inference from slow start is invalid?
+A. A threshold can change the growth rule.
+B. A clamp can prevent further window increase.
+C. Window growth proves that the new allowance has already been transmitted.
+D. Newly acknowledged data can permit growth.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-a-i-mcq-gamma.svg
+
+Delta. cwnd=8, ssthresh=10, acked=3, clamp=100. What does tcp_slow_start return and store?
+A. Return 2; cwnd=9.
+B. Return 1; cwnd=10.
+C. Return 0; cwnd=11.
+D. Return 3; cwnd=8.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-a-i-mcq-delta.svg
+
+Epsilon. After the preceding call, cwnd=10,cnt=0,remaining acked=1. Additive increase divisor=10, clamp=100. What final state?
+A. cwnd=10,cnt=1.
+B. cwnd=11,cnt=0.
+C. cwnd=10,cnt=0.
+D. cwnd=13,cnt=0.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-a-i-mcq-epsilon.svg
+

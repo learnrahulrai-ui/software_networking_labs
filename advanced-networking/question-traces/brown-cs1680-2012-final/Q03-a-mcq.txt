@@ -1,0 +1,51 @@
+Original question: Q03-a; PDF page 4.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=4
+Existing proof: Q03-a.txt
+
+A DNS resolver queries authoritative name servers for records. A CDN selects a service endpoint using policy and available information. The source of the resolver's query is not necessarily the client's network location. A cached address directs subsequent transport connections to that endpoint. Round-trip time measures path response delay, not identity.
+
+Alpha. Which inference is not guaranteed by seeing a resolver's source address?
+A. Client location may differ.
+B. The end client has the same network location as the resolver.
+C. The resolver issued the query.
+D. A selection policy can use resolver locality.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-a-mcq-alpha.svg
+
+Beta. What can make a resolver change alter subsequent connection latency?
+A. A different DNS-selected endpoint has a different network path.
+B. The resolver encrypts all later application traffic.
+C. The kernel changes the destination without an address change.
+D. The lookup cache guarantees closest server.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-a-mcq-beta.svg
+
+Gamma. Which inference from a faster DNS lookup is invalid?
+A. A lookup can finish sooner.
+B. The address answer can differ.
+C. The content path can be longer.
+D. The selected content server necessarily has lower transport latency.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-a-mcq-gamma.svg
+
+Delta. Exam measured0.3ms versus26ms. Difference?
+A. 26.3 ms
+B. 0.3 ms
+C. 25.7 ms.
+D. 86.67 ms
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-a-mcq-delta.svg
+
+Epsilon. 1000 sequential operations each need one RTT; use exam0.3ms and26ms. Extra time on alternative path?
+A. 300 s
+B. 25.7 s.
+C. 25.7 ms
+D. 26 s
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-a-mcq-epsilon.svg
+

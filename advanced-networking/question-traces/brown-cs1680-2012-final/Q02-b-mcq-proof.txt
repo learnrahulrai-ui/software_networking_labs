@@ -1,0 +1,40 @@
+Open after attempting the worksheet.
+
+Alpha. D
+A invalid: Path delay remains.
+B invalid: Waiting adds time.
+C invalid: Estimator assumption can fail.
+D valid: Propagation and other fixed delays exist even when no queue is occupied.
+
+Beta. C
+A invalid: Baseline alone is not load.
+B invalid: Not the specified cause.
+C valid: The feedback policy admits more data until its delay condition changes.
+D invalid: Confuses allocation and service.
+
+Gamma. B
+A invalid: Update magnitude affects response.
+B valid: A queue can absorb excess offered traffic or drop it while delivery remains bounded.
+C invalid: Physical service bound.
+D invalid: Queue can accumulate.
+
+Delta. A
+A valid: 140-20=120;120>100 -> decrease. Exact rate change unspecified.
+B invalid: Uses baseline as excess.
+C invalid: Subtracts wrong value.
+D invalid: No gain or rate conversion given.
+
+Epsilon. D
+A invalid: Factor ten error.
+B invalid: Bits not bytes.
+C invalid: Baseline BDP from the different40ms value.
+D valid: 10e6 bit/s×.1s/8=125000 B.
+
+Primary source:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_vegas.c#L175-L283
+https://www.rfc-editor.org/rfc/rfc6817.html#section-2
+
+Historical evidence:
+Vegas is an analogue, not the uTP controller in the exam. No independently checked exact uTP bug pair in this pass.
+
+Values are stated test inputs, not laptop measurements. Current source references and existing traces are distinguished from abstract protocol models. The diagrams are editable vector schematics; no real-photo or independent visual audit claim.

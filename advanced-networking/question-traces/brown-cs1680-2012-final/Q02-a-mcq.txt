@@ -1,0 +1,51 @@
+Original question: Q02-a; PDF page 2.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=2
+Existing proof: Q02-a.txt
+
+A bottleneck has a finite service rate. FIFO serves queued items in arrival order. A bulk flow can keep the shared outgoing queue occupied. A later voice packet cannot be served until older queued bytes have drained. Queue length counts items; byte backlog counts their size.
+
+Alpha. Which state contradicts a nonpreemptive FIFO queue?
+A. A newly arrived voice packet overtakes already queued bulk packets without a priority rule.
+B. A later packet waits.
+C. An idle link sends immediately.
+D. A full queue drops arrivals.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-a-mcq-alpha.svg
+
+Beta. What directly causes the extra voice waiting time?
+A. The voice packet's destination.
+B. The mere existence of allocated buffer space.
+C. A receiver acknowledgment alone.
+D. Earlier queued data requiring serialization on the shared link.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-a-mcq-beta.svg
+
+Gamma. Which inference from unchanged link speed is invalid?
+A. A larger backlog can increase waiting.
+B. Priority scheduling changes the model.
+C. Voice delay must remain unchanged.
+D. Physical service rate can stay constant.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-a-mcq-gamma.svg
+
+Delta. FIFO has 100 packets of1500 B ahead of voice; service10 Mb/s. Waiting time ignoring in-progress frame?
+A. 150 ms
+B. 120 ms.
+C. 0.16 ms
+D. 12 ms
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-a-mcq-delta.svg
+
+Epsilon. pfifo qlen=100,limit=128,backlog150000 B; enqueue voice200 B. Final qlen/backlog?
+A. 101 / 150200 B.
+B. 100 / 150200
+C. 101 / 150000
+D. 128 / 150200
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-a-mcq-epsilon.svg
+

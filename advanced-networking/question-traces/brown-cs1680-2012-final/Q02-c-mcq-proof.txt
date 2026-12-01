@@ -1,0 +1,41 @@
+Open after attempting the worksheet.
+
+Alpha. C
+A invalid: Queue accumulates before capacity.
+B invalid: Specified policy.
+C valid: The sender algorithm does not change FIFO service order.
+D invalid: Shared occupancy.
+
+Beta. B
+A invalid: Scope leak across senders.
+B valid: Different feedback thresholds trigger different actions on the same queue.
+C invalid: No exclusive service ownership.
+D invalid: False mechanism.
+
+Gamma. A
+A valid: Scheduling, path RTT, load and controller behavior affect share; no such invariant follows.
+B invalid: Necessary observation.
+C invalid: Different service arrangement.
+D invalid: Delay trigger need not fire.
+
+Delta. D
+A invalid: Wrong backlog/service.
+B invalid: Incorrect arithmetic.
+C invalid: No shared control rule.
+D valid: 150000×8/10e6=.12s=120ms.
+
+Epsilon. C
+A invalid: Reverses controller responses.
+B invalid: Assumes a loss-triggered halving not given.
+C valid: Vegas diff>beta decreases once; Reno cnt40 earns delta1 and cnt0. Different code paths, not proof of actual shares.
+D invalid: Ignores both updates.
+
+Primary source:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_vegas.c#L175-L283
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L455-L520
+https://www.rfc-editor.org/rfc/rfc6817.html
+
+Historical evidence:
+Related congestion credit defects in Reno: 2015 stretch-ACK fix: https://lists.openwall.net/netdev/2015/01/27/248 . The original patch body and diff explain that leftover acknowledgments after crossing the threshold must reach additive increase. 2015 credit accumulation bug: https://lists.openwall.net/netdev/2015/03/10/155 . Credits accumulated with a high divisor caused excessive growth when the divisor fell; the patch resets accumulated credits and applies a single gentle increment before adding current credits. Both code changes are visible in the v6.14 source. Neither implies the tagged kernel retains the historical defect. They do not establish a uTP implementation bug.
+
+Values are stated test inputs, not laptop measurements. Current source references and existing traces are distinguished from abstract protocol models. The diagrams are editable vector schematics; no real-photo or independent visual audit claim.

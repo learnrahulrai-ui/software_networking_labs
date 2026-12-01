@@ -1,0 +1,41 @@
+Open after attempting the worksheet.
+
+Alpha. D
+A invalid: Applicable answer.
+B invalid: Subject to negative TTL.
+C invalid: Different tree branch.
+D valid: A valid negative answer has no corresponding positive delegation to follow.
+
+Beta. C
+A invalid: A timeout is not a name error.
+B invalid: Only after the suffix absence is established.
+C valid: The next step requires a valid delegation; the authoritative negative response precludes it.
+D invalid: No such traversal occurred.
+
+Gamma. B
+A invalid: Cache freshness.
+B valid: Distinct labels select distinct branches; absence scope is not spelling similarity.
+C invalid: Applicable subtree semantics.
+D invalid: Tree structure.
+
+Delta. A
+A valid: Query root; receive name error; stop before delegation.
+B invalid: Assumes valid suffix chain.
+C invalid: Negative answer not cached initially.
+D invalid: Invents referrals.
+
+Epsilon. D
+A invalid: Ignores caching.
+B invalid: Initial query needs result.
+C invalid: Counts cache hits as exchanges.
+D valid: First obtains negative result, next nine reuse it.
+
+Primary source:
+https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3
+https://www.rfc-editor.org/rfc/rfc2308.html#section-5
+https://www.rfc-editor.org/rfc/rfc8020.html
+
+Historical evidence:
+RFC2308 describes incorrect handling of NXDOMAIN; RFC8020 clarifies negative subtree semantics. No second independently matched implementation bug established.
+
+Values are stated test inputs, not laptop measurements. Current source references and existing traces are distinguished from abstract protocol models. The diagrams are editable vector schematics; no real-photo or independent visual audit claim.

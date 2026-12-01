@@ -1,0 +1,40 @@
+Open after attempting the worksheet.
+
+Alpha. D
+A invalid: It has not yet earned growth.
+B invalid: That is the trigger.
+C invalid: A separate upper bound is legitimate.
+D valid: The increase consumes the corresponding credit; retaining it would spend it again.
+
+Beta. C
+A invalid: Outside this calculation.
+B invalid: Would destroy the residual.
+C valid: Division splits accumulated credit into complete groups and residual credit.
+D invalid: Not a cause of the current residual.
+
+Gamma. B
+A invalid: Upper bound.
+B valid: The accumulator can change while integer window stays unchanged.
+C invalid: Incomplete group.
+D invalid: Complete group.
+
+Delta. A
+A valid: 472 false;477 cnt=11;479 delta=11/10=1;481 remainder1;482 cwnd11;484 clamp unchanged.
+B invalid: Omits earned increment.
+C invalid: Loses remainder.
+D invalid: Uses acked rather than earned increment.
+
+Epsilon. D
+A invalid: Retains credit which the guard discarded.
+B invalid: Applies extra growth not earned.
+C invalid: Ignores the guard.
+D valid: 472 true;473 reset0;474 cwnd11;477 cnt1;478 false;484 clamp unchanged.
+
+Primary source:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L455-L520
+https://www.rfc-editor.org/rfc/rfc5681.html#section-3
+
+Historical evidence:
+2015 stretch-ACK fix: https://lists.openwall.net/netdev/2015/01/27/248 . The original patch body and diff explain that leftover acknowledgments after crossing the threshold must reach additive increase. 2015 credit accumulation bug: https://lists.openwall.net/netdev/2015/03/10/155 . Credits accumulated with a high divisor caused excessive growth when the divisor fell; the patch resets accumulated credits and applies a single gentle increment before adding current credits. Both code changes are visible in the v6.14 source. Neither implies the tagged kernel retains the historical defect.
+
+Values are stated test inputs, not laptop measurements. Current source references and existing traces are distinguished from abstract protocol models. The diagrams are editable vector schematics; no real-photo or independent visual audit claim.

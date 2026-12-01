@@ -1,0 +1,41 @@
+Open after attempting the worksheet.
+
+Alpha. B
+A invalid: Distinct network endpoints.
+B valid: A resolver may serve remote clients; the address belongs to the querying resolver.
+C invalid: Source observation under ordinary conditions.
+D invalid: Available input.
+
+Beta. A
+A valid: Resolution provides a destination address; routing to it can have different delay.
+B invalid: DNS does not imply that.
+C invalid: Not required by this mechanism.
+D invalid: Cache freshness is not path optimality.
+
+Gamma. D
+A invalid: Direct measurement.
+B invalid: Policy may select different endpoints.
+C invalid: Independent route.
+D valid: Lookup latency and content-path latency are different measurements.
+
+Delta. C
+A invalid: Adds.
+B invalid: Local sample only.
+C valid: 26−0.3=25.7ms.
+D invalid: Ratio, not difference.
+
+Epsilon. B
+A invalid: Unit conversion error.
+B valid: 1000×25.7ms=25700ms=25.7s; no parallelism or processing.
+C invalid: Single operation.
+D invalid: Alternative total, not extra.
+
+Primary source:
+https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3
+https://www.rfc-editor.org/rfc/rfc2308.html#section-5
+https://www.rfc-editor.org/rfc/rfc7871.html#section-4
+
+Historical evidence:
+No exact historical CDN policy bug verified. The exam observations establish two returned addresses and measured RTTs, not the provider's hidden decision algorithm.
+
+Values are stated test inputs, not laptop measurements. Current source references and existing traces are distinguished from abstract protocol models. The diagrams are editable vector schematics; no real-photo or independent visual audit claim.

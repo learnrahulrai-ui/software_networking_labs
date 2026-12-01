@@ -1,0 +1,40 @@
+Open after attempting the worksheet.
+
+Alpha. C
+A invalid: Common increment cancels.
+B invalid: A fraction below unity contracts the gap.
+C valid: Subtracting the updated windows cancels the common added amount.
+D invalid: Addition permits that.
+
+Beta. B
+A invalid: Common addition cancels.
+B valid: Additive increase preserves the difference; only common fractional contraction reduces it.
+C invalid: Initial equality is not required.
+D invalid: Scope leak beyond equal-round assumptions.
+
+Gamma. A
+A valid: Unequal loss reductions change the gap by unequal amounts; equal additions cannot undo that difference automatically.
+B invalid: This is a premise.
+C invalid: Unequal contraction can bias share.
+D invalid: The equal-round premise is needed.
+
+Delta. D
+A invalid: Would restore unequal prior pair.
+B invalid: Omits additive interval.
+C invalid: Violates equal additions.
+D valid: After decrease (60,30); common addition produces(75,45). Gap40→30.
+
+Epsilon. C
+A invalid: Required additions40 and10 differ.
+B invalid: These are cycle-average windows for correct peak pair.
+C valid: Required replenishment A/2=B/4; hence B=2A; 3A=120; A40,B80.
+D invalid: Required additions30 and15 differ.
+
+Primary source:
+https://www.rfc-editor.org/rfc/rfc5681.html#section-3
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L455-L520
+
+Historical evidence:
+The stretch-credit and decrease-divisor reports above are related to real implementations, not a bug in the fluid-model theorem. 2015 stretch-ACK fix: https://lists.openwall.net/netdev/2015/01/27/248 . The original patch body and diff explain that leftover acknowledgments after crossing the threshold must reach additive increase. 2015 credit accumulation bug: https://lists.openwall.net/netdev/2015/03/10/155 . Credits accumulated with a high divisor caused excessive growth when the divisor fell; the patch resets accumulated credits and applies a single gentle increment before adding current credits. Both code changes are visible in the v6.14 source. Neither implies the tagged kernel retains the historical defect.
+
+Values are stated test inputs, not laptop measurements. Current source references and existing traces are distinguished from abstract protocol models. The diagrams are editable vector schematics; no real-photo or independent visual audit claim.

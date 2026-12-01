@@ -1,0 +1,41 @@
+Open after attempting the worksheet.
+
+Alpha. A
+A valid: FIFO preserves arrival order; new packets wait behind older queued items.
+B invalid: Required by FIFO.
+C invalid: No earlier queued data.
+D invalid: Finite capacity can cause drop.
+
+Beta. D
+A invalid: Unrelated to FIFO position.
+B invalid: Occupancy, not capacity, creates wait.
+C invalid: Does not specify queued bytes.
+D valid: Service must finish earlier data before the voice packet reaches the head.
+
+Gamma. C
+A invalid: Conservation and service order.
+B invalid: FIFO premise would no longer apply.
+C valid: Queue occupancy can vary independently of physical service capacity.
+D invalid: Given.
+
+Delta. B
+A invalid: Wrong units.
+B valid: Backlog150000 B; bits1200000; divide10000000=0.12s.
+C invalid: Own 200-byte serialization.
+D invalid: Would use100 Mb/s.
+
+Epsilon. A
+A valid: sch_fifo.c:32 100<128;33 enqueue; helper increments qlen by1 and backlog by200.
+B invalid: Omits queue item.
+C invalid: Omits byte accounting.
+D invalid: Capacity is not occupancy.
+
+Primary source:
+https://github.com/torvalds/linux/blob/v6.14/net/sched/sch_fifo.c#L29-L36
+https://github.com/torvalds/linux/blob/v6.14/include/net/sch_generic.h#L985-L1006
+https://www.rfc-editor.org/rfc/rfc7567.html
+
+Historical evidence:
+Queue-accounting fixes are listed in earlier ETH files; two independently verified exact bugs for this question are not established in this pass.
+
+Values are stated test inputs, not laptop measurements. Current source references and existing traces are distinguished from abstract protocol models. The diagrams are editable vector schematics; no real-photo or independent visual audit claim.

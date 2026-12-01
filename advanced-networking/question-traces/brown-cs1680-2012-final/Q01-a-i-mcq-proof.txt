@@ -1,0 +1,40 @@
+Open after attempting the worksheet.
+
+Alpha. A
+A valid: The helper limits its intermediate window to the threshold and subtracts only the consumed credits.
+B invalid: That is precisely the rollover case.
+C invalid: Clamping is a separate bound.
+D invalid: The caller forwards the returned remainder.
+
+Beta. D
+A invalid: Scope leak: addressing does not determine growth.
+B invalid: Insufficient: current state and credit determine the calculation.
+C invalid: Necessity is not sufficiency: the credited amount matters.
+D valid: Subtract consumed growth from available credit; the remainder is passed to the next mode.
+
+Gamma. C
+A invalid: The mode selection depends on it.
+B invalid: The clamp bounds growth.
+C valid: The window grants permission; actual transmission requires queued data and other constraints.
+D invalid: This is the modeled feedback.
+
+Delta. B
+A invalid: Stops before permitted growth.
+B valid: 455 call;457 min(8+3,10)=10;459 3-(10-8)=1;460 min(10,100)=10;462 return1.
+C invalid: Exceeds threshold and loses credit.
+D invalid: No growth consumed.
+
+Epsilon. A
+A valid: 469 entry;472 false;477 cnt=1;478 false;484 clamp keeps10.
+B invalid: No complete divisor earned.
+C invalid: Drops remaining credit.
+D invalid: Double counts acknowledged data.
+
+Primary source:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L455-L520
+https://www.rfc-editor.org/rfc/rfc5681.html#section-3
+
+Historical evidence:
+2015 stretch-ACK fix: https://lists.openwall.net/netdev/2015/01/27/248 . The original patch body and diff explain that leftover acknowledgments after crossing the threshold must reach additive increase. 2015 credit accumulation bug: https://lists.openwall.net/netdev/2015/03/10/155 . Credits accumulated with a high divisor caused excessive growth when the divisor fell; the patch resets accumulated credits and applies a single gentle increment before adding current credits. Both code changes are visible in the v6.14 source. Neither implies the tagged kernel retains the historical defect.
+
+Values are stated test inputs, not laptop measurements. Current source references and existing traces are distinguished from abstract protocol models. The diagrams are editable vector schematics; no real-photo or independent visual audit claim.

@@ -1,0 +1,51 @@
+Original question: Q01-b; PDF page 1.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=1
+Existing proof: Q01-b.txt
+
+Additive increase adds equal amounts to windows when equal-rate rounds are assumed. Multiplicative decrease retains a fraction after congestion. The gap between windows is their difference. A common addition leaves the gap unchanged; a common fraction below unity contracts it. The simplified examination model synchronizes loss and uses equal round-trip times.
+
+Alpha. Which transition is impossible under equal additive increases?
+A. The difference remains unchanged.
+B. A later common multiplicative decrease contracts the difference.
+C. The difference between the windows grows solely because the same increment is added to each.
+D. Both windows increase.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-b-mcq-alpha.svg
+
+Beta. Which mechanism drives convergence toward equal windows in the exam model?
+A. Additive increase alone shrinks the gap.
+B. Common fractional reductions repeatedly contract the gap.
+C. The bottleneck creates identical initial windows.
+D. Acknowledgments erase all timing differences automatically.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-b-mcq-beta.svg
+
+Gamma. Which conclusion is invalid when reduction factors differ?
+A. Equal additive increments guarantee equal long-run shares.
+B. The model depends on synchronized losses.
+C. Retaining more data can favor a flow.
+D. Different round-trip times alter growth per elapsed time.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-b-mcq-gamma.svg
+
+Delta. A=80,B=40 at loss; both retain 3/4. Then each adds15. What pair?
+A. 80,40
+B. 60,30
+C. 75,75
+D. 75,45.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-b-mcq-delta.svg
+
+Epsilon. At a fixed repeated loss peak A+B=120, A retains1/2, B3/4, and each grows equally between losses. Which peak pair?
+A. 80,40
+B. 30,70
+C. 40,80.
+D. 60,60
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-b-mcq-epsilon.svg
+

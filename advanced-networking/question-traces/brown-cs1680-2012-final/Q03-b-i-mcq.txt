@@ -1,0 +1,51 @@
+Original question: Q03-b-i; PDF page 4.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=4
+Existing proof: Q03-b-i.txt
+
+DNS names form a tree of labels. A delegation identifies a server for a child zone. An authoritative answer can assert that a requested name does not exist, called NXDOMAIN. A referral is not itself the final existence answer. The exam assumes a distinct authority at every label and root knowledge but no cached delegations.
+
+Alpha. Which transition violates the stated hierarchy lookup model?
+A. Treat a referral to the child authority as proof that the final host exists.
+B. Follow a referral.
+C. Receive a name error from final authority.
+D. Retain a valid delegation.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-b-i-mcq-alpha.svg
+
+Beta. What directly permits the resolver to stop searching the absent host?
+A. The root supplied a referral.
+B. The host label looks unusual.
+C. A successful network send.
+D. An applicable authoritative name-error response.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-b-i-mcq-beta.svg
+
+Gamma. Which inference from a missing host under a delegated domain is invalid?
+A. A sibling host may exist.
+B. The host result can be negatively cached.
+C. The entire delegated parent domain must be nonexistent.
+D. The parent delegation can remain valid.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-b-i-mcq-gamma.svg
+
+Delta. Empty delegation cache; root→jp→co.jp→mitsukoshi.co.jp; query ww absent. How many upstream exchanges under exam assumptions?
+A. 5
+B. 4.
+C. 1
+D. 3
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-b-i-mcq-delta.svg
+
+Epsilon. Same lookup with valid jp and co.jp delegations cached, but no mitsukoshi.co.jp delegation. Upstream count?
+A. 2.
+B. 0
+C. 1
+D. 4
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-b-i-mcq-epsilon.svg
+

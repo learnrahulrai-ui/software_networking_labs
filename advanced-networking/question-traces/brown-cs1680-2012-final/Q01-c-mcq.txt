@@ -1,0 +1,51 @@
+Original question: Q01-c; PDF page 2.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=2
+Existing proof: Q01-c.txt
+
+A duplicate acknowledgment repeats an acknowledged position. A retransmission timeout means the sender has not obtained sufficient progress before its timer expires. Classical Reno uses these observations differently. The congestion threshold and current window are distinct. Modern Linux additionally tracks packets still considered in flight.
+
+Alpha. Which inference from duplicate acknowledgments violates their meaning?
+A. They differ from silence until timeout.
+B. They prove that all unacknowledged data has reached the receiver in order.
+C. Later data may have arrived.
+D. A gap may remain.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-c-mcq-alpha.svg
+
+Beta. What justifies the less severe classical Reno fast-recovery response?
+A. Repeated acknowledgments provide evidence that some data still reaches the receiver.
+B. The receiver guarantees no congestion.
+C. The timer proves the link is permanently broken.
+D. The congestion threshold directly measures receiver memory.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-c-mcq-beta.svg
+
+Gamma. Which claim about modern Linux loss entry is invalid?
+A. The retransmission timer can call loss entry.
+B. The threshold is distinct from the window.
+C. The flight calculation matters.
+D. The classical timeout rule alone determines every Linux congestion-window value.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-c-mcq-gamma.svg
+
+Delta. Classical Reno peak window12 MSS; third duplicate ACK; threshold half. What recovery cwnd after inflation?
+A. 1
+B. 12
+C. 9 MSS.
+D. 6
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-c-mcq-delta.svg
+
+Epsilon. Linux loss entry: packets_out=12,left_out=10,retrans_out=1. tcp_packets_in_flight=packets_out-left_out+retrans_out. What cwnd after line2216?
+A. 3
+B. 4 packets.
+C. 1
+D. 6
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-c-mcq-epsilon.svg
+

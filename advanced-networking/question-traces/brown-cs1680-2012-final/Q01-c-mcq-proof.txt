@@ -1,0 +1,41 @@
+Open after attempting the worksheet.
+
+Alpha. B
+A invalid: The observations are distinct.
+B valid: A repeated cumulative position cannot establish progress beyond that position.
+C invalid: A gap can trigger repeated ACKs.
+D invalid: The cumulative position need not advance.
+
+Beta. A
+A valid: The feedback distinguishes ongoing delivery from a timer expiring without sufficient progress; it is evidence, not certainty.
+B invalid: Insufficient evidence.
+C invalid: Overstates timeout evidence.
+D invalid: Scope leak.
+
+Gamma. D
+A invalid: Observed call site.
+B invalid: Separate fields and assignments.
+C invalid: The implementation reads it.
+D valid: Linux loss entry can use remaining in-flight accounting; the classical model is not the complete implementation.
+
+Delta. C
+A invalid: Classical timeout restart.
+B invalid: Ignores reduction.
+C valid: Threshold6; add3 duplicate-ACK credits ->9 under classical model.
+D invalid: Deflated recovery target, not inflated state.
+
+Epsilon. B
+A invalid: Omits extra unit.
+B valid: Flight=12-10+1=3; cwnd=flight+1=4. This is not always the classical single-segment restart.
+C invalid: Would require zero flight.
+D invalid: Threshold of half a prior window, not this calculation.
+
+Primary source:
+https://www.rfc-editor.org/rfc/rfc5681.html#section-3
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L2196-L2241
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_timer.c#L529-L634
+
+Historical evidence:
+Related timer defects: https://lists.openwall.net/netdev/2017/08/03/128 (ACK without forward progress could keep postponing timer); https://lists.openwall.net/netdev/2024/07/11/11 (zero-window retransmission timeout handling). Previously inspected in repository research; not freshly reopened in this batch.
+
+Values are stated test inputs, not laptop measurements. Current source references and existing traces are distinguished from abstract protocol models. The diagrams are editable vector schematics; no real-photo or independent visual audit claim.

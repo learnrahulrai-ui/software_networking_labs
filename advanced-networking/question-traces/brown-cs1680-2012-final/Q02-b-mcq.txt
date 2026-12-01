@@ -1,0 +1,51 @@
+Original question: Q02-b; PDF page 3.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=3
+Existing proof: Q02-b.txt
+
+One-way delay is receive timestamp minus send timestamp under synchronized clocks. The minimum observed delay estimates a baseline; observed excess estimates queue delay under stable path assumptions. The examination controller increases when estimated excess is below its target and decreases when above it. Offered rate can differ from delivered rate.
+
+Alpha. Which claim violates the distinction between baseline delay and queued delay?
+A. Baseline delay can be nonzero.
+B. Queueing can increase observed delay.
+C. The baseline estimate can become stale after path change.
+D. All measured one-way delay is necessarily queueing delay.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-b-mcq-alpha.svg
+
+Beta. What drives the exam controller toward using spare capacity?
+A. A large minimum delay guarantees spare capacity.
+B. The receiver must advertise a smaller window.
+C. Measured excess below target permits window growth.
+D. Every increase creates physical link capacity.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-b-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. The gain affects control stability.
+B. A bounded delivered rate proves the sender never offered more than capacity.
+C. Service caps delivered rate.
+D. Offered load may temporarily exceed service.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-b-mcq-gamma.svg
+
+Delta. Baseline20 ms; current one-way delay140 ms; target100 ms. What feedback direction?
+A. Decrease; excess120 ms.
+B. Increase; excess20
+C. No change; excess100
+D. Decrease by exactly120 Mb/s
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-b-mcq-delta.svg
+
+Epsilon. Link10 Mb/s; target queue delay100 ms. What queued amount corresponds to target under constant service?
+A. 12500 B
+B. 1000000 B
+C. 50000 B
+D. 125000 B.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-b-mcq-epsilon.svg
+

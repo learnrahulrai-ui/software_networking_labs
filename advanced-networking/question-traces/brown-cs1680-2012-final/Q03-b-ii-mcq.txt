@@ -1,0 +1,51 @@
+Original question: Q03-b-ii; PDF page 5.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=5
+Existing proof: Q03-b-ii.txt
+
+A top-level domain is a child of the DNS root. An authoritative negative response from the root can establish that a requested suffix has no delegation. Negative caching stores a valid absence result for its permitted scope and time. A spelling similarity between distinct labels does not make them equivalent.
+
+Alpha. Which next action contradicts an authoritative root result that the suffix does not exist?
+A. Return a negative result.
+B. Cache the valid absence.
+C. Resolve an unrelated existing suffix separately.
+D. Continue following a referral for that same nonexistent suffix as though it had been provided.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-b-ii-mcq-alpha.svg
+
+Beta. Why does a missing top-level label terminate the hierarchy traversal early?
+A. The transport connection timed out.
+B. The resolver ignores all deeper labels always.
+C. There is no delegated child authority under that label in the stated root view.
+D. The host label was checked at the final server.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-b-ii-mcq-beta.svg
+
+Gamma. Which inference from absence of one top-level suffix is invalid?
+A. Negative caching has time limits.
+B. A similarly spelled existing suffix is also absent.
+C. Names under the absent suffix can be covered by its negative answer.
+D. Other suffixes remain separate.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-b-ii-mcq-gamma.svg
+
+Delta. Exam asks www.mitsukoshi.co.jap; root has no jap, no cache. Upstream exchanges?
+A. 1.
+B. 4
+C. 0
+D. 3
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-b-ii-mcq-delta.svg
+
+Epsilon. Ten identical queries arrive during valid negative TTL; initial cache empty, serial resolver, no eviction. Upstream exchanges?
+A. 10
+B. 0
+C. 9
+D. 1.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q03-b-ii-mcq-epsilon.svg
+

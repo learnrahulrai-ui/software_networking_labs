@@ -1,0 +1,51 @@
+Original question: Q02-c; PDF page 3.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=3
+Existing proof: Q02-c.txt
+
+A delay-based sender reacts to estimated waiting before a queue overflows. A loss-based sender reacts to congestion signals such as loss. Shared FIFO waiting is affected by other flows, not just the observing sender. Yielding is a change in relative load, not a universal exact share.
+
+Alpha. Which state contradicts the shared FIFO model?
+A. Delay rises before overflow.
+B. A delay-sensitive sender reduces offered load.
+C. A packet avoids earlier queued competing-flow data simply because its sender uses delay feedback.
+D. Competing traffic creates delay.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-c-mcq-alpha.svg
+
+Beta. What creates the tendency for delay-based traffic to yield?
+A. A delay estimate forces the other sender to stop.
+B. Queue growth crosses its delay target before the loss-based flow receives a loss indication.
+C. A delay controller owns the bottleneck.
+D. Loss-based traffic cannot observe acknowledgments.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-c-mcq-beta.svg
+
+Gamma. Which conclusion is invalid?
+A. Delay feedback guarantees a fixed bandwidth share under every scheduler.
+B. Yielding is conditional on actual queueing.
+C. Separate queues change interference.
+D. A small queue may stay below the target.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-c-mcq-gamma.svg
+
+Delta. Shared queue150000 B; service10 Mb/s; target100ms. What is delay-based action?
+A. Increase; delay20 ms
+B. No change; exact100 ms
+C. Both flows must decrease identically
+D. Decrease; estimated120 ms exceeds target.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-c-mcq-delta.svg
+
+Epsilon. Vegas analogue cwnd40,diff20,beta4, congestion avoidance branch; Reno cwnd40,cnt39,w40,acked1,clamp100. What window pair?
+A. 41,39
+B. 20,20
+C. 39,41.
+D. 40,40
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q02-c-mcq-epsilon.svg
+

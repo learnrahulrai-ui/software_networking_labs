@@ -1,0 +1,51 @@
+Original question: Q01-a-ii; PDF page 1.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=1
+Existing proof: Q01-a-ii.txt
+
+Additive increase accumulates acknowledgment credit. A divisor is the credit required for a unit of window growth. Integer division yields a whole increment and a remainder. The remainder represents unspent credit; it survives into later calls. Old credit collected under a larger divisor is handled separately when that divisor falls.
+
+Alpha. Which transition breaks credit conservation in the ordinary additive branch?
+A. Keep an incomplete remainder.
+B. Increase after the accumulated credit reaches the divisor.
+C. Apply a clamp to the new window.
+D. Increase the window using earned credit and retain all of that spent credit unchanged.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-a-ii-mcq-alpha.svg
+
+Beta. What directly makes a nonzero remainder survive the helper?
+A. A larger receiver buffer alone.
+B. Zeroing the accumulator unconditionally.
+C. Subtracting the whole earned increments multiplied by the divisor.
+D. Receiving another packet in the future.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-a-ii-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. The clamp can prevent growth.
+B. Every incoming acknowledgment must visibly increase the integer congestion window.
+C. An acknowledgment can increase credit without growing the window.
+D. A batch can earn a whole increment.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-a-ii-mcq-gamma.svg
+
+Delta. w=10,cwnd=10,cnt=8,acked=3,clamp=100. Final state?
+A. cwnd=11,cnt=1.
+B. 10,11
+C. 11,0
+D. 13,0
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-a-ii-mcq-delta.svg
+
+Epsilon. w=10,cwnd=10,cnt=12,acked=1,clamp=100. Which result includes the old-credit guard?
+A. 11,3
+B. 12,1
+C. 10,13
+D. cwnd=11,cnt=1.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q01-a-ii-mcq-epsilon.svg
+

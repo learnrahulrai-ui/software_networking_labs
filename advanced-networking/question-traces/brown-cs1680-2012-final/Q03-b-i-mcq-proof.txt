@@ -1,0 +1,40 @@
+Open after attempting the worksheet.
+
+Alpha. A
+A valid: Delegation identifies where to ask; it does not establish the host record.
+B invalid: Normal resolver progression.
+C invalid: Missing host can be established there.
+D invalid: Cache reuse is permitted.
+
+Beta. D
+A invalid: Insufficient for final name.
+B invalid: Spelling is not authority.
+C invalid: Does not establish response semantics.
+D valid: A referral only narrows authority; a name error resolves the question negatively.
+
+Gamma. C
+A invalid: Different queried name.
+B invalid: With valid negative caching metadata.
+C valid: The queried host and its containing zone are different tree positions.
+D invalid: Independent positive cache entry.
+
+Delta. B
+A invalid: Includes stub exchange or extra unspecified lookup.
+B valid: Root referral, jp referral, co.jp referral, final name error: 3+1=4.
+C invalid: Only final authority, unavailable initially.
+D invalid: Omits final existence query.
+
+Epsilon. A
+A valid: Ask co.jp for child referral, then final authority for name error.
+B invalid: No final answer cached.
+C invalid: Missing child authority address/delegation.
+D invalid: Discards valid cache.
+
+Primary source:
+https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3
+https://www.rfc-editor.org/rfc/rfc2308.html#section-5
+
+Historical evidence:
+RFC2308 section2.1.1 documents resolvers incorrectly treating a name error as referral, leading to needless queries. This is a real implementation failure class, not an independently identified pair of kernel bugs.
+
+Values are stated test inputs, not laptop measurements. Current source references and existing traces are distinguished from abstract protocol models. The diagrams are editable vector schematics; no real-photo or independent visual audit claim.
