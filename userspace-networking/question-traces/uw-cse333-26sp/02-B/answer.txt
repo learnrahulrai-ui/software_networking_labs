@@ -1,0 +1,23 @@
+UW CSE333 Spring 2026 final Q02-B, p7
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=7
+Question paraphrase: Explain get versus release in the exam's move function.
+Answer: Line5 first uses a dangling pointer if get replaces release; undefined behavior, no guaranteed segfault line.
+
+Trace: source lines refer to the explicitly numbered solution or the printed exam lines; kernel lines use v6.14. Values from additional examples are test vectors, not runtime observations. Addresses are symbolic. No compiler or laptop execution performed.
+Printed exam line2 first_toy_it points to slot0, owner of spring at symbolic0x2000. line3 get returns0x2000 and owner remains1. line4 erase move-assigns the next unique_ptr over first slot or destroys erased owner; spring lifetime ends; raw toy still0x2000. line5 *toy attempts access after lifetime; undefined behavior. It may appear to succeed or crash later, including a second deletion after line8.
+Correct release path: line3 returns0x2000, clears owner slot; object remains live, temporarily unowned; line4 erase empty owner and shift feathers; line5 prints live spring; line8 creates unique_ptr and transfers ownership to bedroom. Final bedroom [mouse,spring]; living [feathers].
+Safer implementation: if from empty return; move first unique_ptr into local owner, erase slot, print through owner, push_back(move(owner)). RAII preserves lifetime during exceptions.
+
+Kernel relationship:
+Kernel analogue only: https://github.com/torvalds/linux/blob/v6.14/include/linux/refcount.h#L216-L237 and https://github.com/torvalds/linux/blob/v6.14/include/linux/refcount.h#L305-L326. Increment-not-zero assumes stable memory; last decrement returning true permits destruction after prior accesses. unique_ptr is exclusive ownership, not a refcount implementation.
+
+Harder check:
+If to.push_back allocation fails after raw release and before adoption in a different implementation, unowned object leaks. Keep local unique_ptr. In actual printed line8 the temporary unique_ptr protects against vector push_back throwing; earlier printing is the unowned interval.
+
+Bug evidence:
+Related reported lifetime failure: https://lists.openwall.net/linux-kernel/2026/11/23/199 — LLCP receiver publishes a buffer before acquiring an extra reference; a concurrent consumer can free it first. KASAN report inspected; final fix status not established.
+
+Related ownership bug: https://lists.openwall.net/linux-kernel/2013/12/06/960 — upstream e40526cb20b5ee53419452e1f03d97092f144418. Device removal dropped the last reference while packet send still used the device. Fix uses RCU-protected acquisition of a device reference.
+Exact-match bug evidence is not established for these C++ questions; related reports are analogues, not proof of a flaw in the shown C++ code. Unopened reports are candidates.
+
+Native audit: reproduce the C++ case on host using a private process. No VM, BPF, Wireshark or kernel module insertion required. Do not deliberately reproduce kernel crashes on the host. Full recursive kernel traces are not claimed for userspace-only language operations. SVG diagrams are constructed schematics; not photos or independently rendered.

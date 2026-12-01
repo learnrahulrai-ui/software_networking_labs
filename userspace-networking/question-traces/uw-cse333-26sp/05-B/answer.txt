@@ -1,0 +1,21 @@
+UW CSE333 Spring 2026 final Q05-B, p18
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=18
+Question paraphrase: Compute program output.
+Answer: 12; 12; 12; 12.6; 12; 112233, each on its own line.
+
+Trace: source lines refer to the explicitly numbered solution or the printed exam lines; kernel lines use v6.14. Values from additional examples are test vectors, not runtime observations. Addresses are symbolic. No compiler or laptop execution performed.
+CALL integer expressions left-associative:1+1=2;+2=4;+2=6;+3=9;+3=12. short arguments promote to int for addition and result converted to short12. Hex same values. Double 1.1+1.1=2.2;+2.1=4.3;+2.1=6.4;+3.1=9.5;+3.1=12.6 approximately in binary, default stream displays12.6. Fifth short same. String concatenation: '11' -> '112' -> '1122' -> '11223' -> '112233'.
+
+Kernel relationship:
+Kernel analogue only: https://github.com/torvalds/linux/blob/v6.14/include/linux/overflow.h#L67-L68 and https://github.com/torvalds/linux/blob/v6.14/include/linux/overflow.h#L285-L293. CALL size_add(SIZE_MAX-3,8); line289 checked addition overflows; line290 returns SIZE_MAX. For size_add(19,7), line289 false; line292 returns26. These are unsigned size_t checks, not C++ template arithmetic semantics.
+
+Harder check:
+short values 30000,30000,30000 promote to int; 180000 computed; conversion back to 16-bit short is not representable (C++20 modulo result -16608; pre-C++20 implementation-defined). int values INT_MAX,1,1 overflow at first addition: undefined behavior. Not guaranteed wrapping.
+
+Bug evidence:
+Related arithmetic bug candidate: https://lists.openwall.net/linux-kernel/2026/10/19/2834 — bcm-vk allocation size checked after arithmetic; proposed checked addition before allocation. Search excerpt only.
+
+Related arithmetic bug candidate: https://lists.openwall.net/linux-kernel/2026/09/10/163 — bootconfig truncation and size overflow; search excerpt only.
+Exact-match bug evidence is not established for these C++ questions; related reports are analogues, not proof of a flaw in the shown C++ code. Unopened reports are candidates.
+
+Native audit: reproduce the C++ case on host using a private process. No VM, BPF, Wireshark or kernel module insertion required. Do not deliberately reproduce kernel crashes on the host. Full recursive kernel traces are not claimed for userspace-only language operations. SVG diagrams are constructed schematics; not photos or independently rendered.

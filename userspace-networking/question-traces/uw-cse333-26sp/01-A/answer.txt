@@ -1,0 +1,36 @@
+UW CSE333 Spring 2026 final Q01-A, p3
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=3
+Question paraphrase: Count distinct people per song.
+Answer: Use a fresh per-person seen map; increment a global count only on first encounter for that person.
+
+Trace: source lines refer to the explicitly numbered solution or the printed exam lines; kernel lines use v6.14. Values from additional examples are test vectors, not runtime observations. Addresses are symbolic. No compiler or laptop execution performed.
+Solution:
+1 map<string,int> countPopularity(map<string,vector<string>>& p) {
+2   map<string,int> result;
+3   for (const auto& person : p) {
+4     map<string,bool> seen;
+5     for (const auto& song : person.second)
+6       if (!seen[song]) { seen[song]=true; ++result[song]; }
+7   }
+8   return result;
+9 }
+CALL line1 p.size=4; line2 empty result. Sorted friend order Joe, Jonathan, Kelsey, Naomi.
+Joe: Thriller 0->1; Billie Jean 0->1; Blinding Lights 0->1; Hotel California 0->1.
+Jonathan: Brother Louie 0->1; Forever Young 0->1; Stereo Love 0->1; literal " Thriller" 0->1 (leading space visible in PDF).
+Kelsey: Brother Louie1->2; Stereo Love1->2; Blinding Lights1->2; Cruel Summer0->1; Thriller1->2.
+Naomi: Baby Shark first0->1; next four seen=true, no increments. 18 raw entries -4 duplicates=14 votes. Distinct keys10 (literal leading space preserved); sum counts14. Intended consistent spelling assumption would merge the two Thriller spellings ->9 keys and Thriller3. Both readings documented; no normalization required by problem.
+RETURN line8. Invariant after k friends: result[s] equals sum of membership indicators for first k friends.
+
+Kernel relationship:
+Kernel analogue only: https://github.com/torvalds/linux/blob/v6.14/lib/rbtree.c#L434-L446. rb_insert_color calls __rb_insert; rb_erase calls __rb_erase_augmented and optionally rebalances. No key comparisons or duplicate suppression supplied by this interface. C++ std::map does not call Linux rb_insert_color.
+
+Harder check:
+Two lists [a,a,b],[a,b,b] produce a2,b2, not a3,b3. Fresh seen per friend is essential. 1,000,000 repetitions by one friend contribute 1, not 1,000,000.
+
+Bug evidence:
+Related ownership/counting race: https://lists.openwall.net/linux-kernel/2026/07/07/2853 — RDMA rxe patch v3 discussion. Using a shared socket refcount as a device-user count confused two populations and permitted repeated release. Explicit mutex-protected user count and idempotent teardown proposed; acceptance not checked.
+
+Related race report: https://lists.openwall.net/netdev/2026/08/30/42 — ntb_netdev statistics race, proposed per-CPU statistics conversion; search excerpt only, merge not confirmed.
+Exact-match bug evidence is not established for these C++ questions; related reports are analogues, not proof of a flaw in the shown C++ code. Unopened reports are candidates.
+
+Native audit: reproduce the C++ case on host using a private process. No VM, BPF, Wireshark or kernel module insertion required. Do not deliberately reproduce kernel crashes on the host. Full recursive kernel traces are not claimed for userspace-only language operations. SVG diagrams are constructed schematics; not photos or independently rendered.

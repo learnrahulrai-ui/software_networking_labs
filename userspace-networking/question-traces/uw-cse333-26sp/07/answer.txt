@@ -1,0 +1,19 @@
+UW CSE333 Spring 2026 final Q07, p22
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=22
+Question paraphrase: Supply any nonblank proposed name for C++.
+Answer: C plus plus plus.
+
+Trace: source lines refer to the explicitly numbered solution or the printed exam lines; kernel lines use v6.14. Values from additional examples are test vectors, not runtime observations. Addresses are symbolic. No compiler or laptop execution performed.
+One nonblank answer -> stated 1 bonus point. No program execution or function trace.
+
+Kernel relationship:
+Not applicable: subjective naming question.
+
+Harder check:
+Blank ->0 bonus; nonblank ->1 by printed rule.
+
+Bug evidence:
+No applicable engineering bug: bonus naming question.
+Exact-match bug evidence is not established for these C++ questions; related reports are analogues, not proof of a flaw in the shown C++ code. Unopened reports are candidates.
+
+Native audit: reproduce the C++ case on host using a private process. No VM, BPF, Wireshark or kernel module insertion required. Do not deliberately reproduce kernel crashes on the host. Full recursive kernel traces are not claimed for userspace-only language operations. SVG diagrams are constructed schematics; not photos or independently rendered.

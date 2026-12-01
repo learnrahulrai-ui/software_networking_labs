@@ -1,0 +1,31 @@
+UW CSE333 Spring 2026 final Q06-A, p21
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=21
+Question paraphrase: Make Article counter thread-safe.
+Answer: Correct exam typo counter.views to views; use a std::mutex and lock_guard in both record_view and get_views.
+
+Trace: source lines refer to the explicitly numbered solution or the printed exam lines; kernel lines use v6.14. Values from additional examples are test vectors, not runtime observations. Addresses are symbolic. No compiler or laptop execution performed.
+1 class Article {
+2   int views=0; std::mutex m;
+3 public:
+4   virtual ~Article()=default;
+5   void record_view(){ std::lock_guard<std::mutex> g(m); ++views; }
+6   int get_views(){ std::lock_guard<std::mutex> g(m); return views; }
+7 };
+Printed code references undeclared counter; screenshot p21 confirms. Exam says compiles, but literal expression is not valid without additional declaration. Corrected answer preserves one counter.
+Race model: start views41; worker A reads41; worker B reads41; A writes42; B writes42. Expected43, observed model42, one lost update. Actual C++ data race is undefined behavior; schedule is illustrative.
+Fixed: A lock→41+1=42→unlock; B lock→42+1=43→unlock; reader lock→43→unlock by scope destruction even on return. Reader before B sees42, valid snapshot. Lock protects value, not object lifetime; join workers before destruction.
+Kernel futex boundary: contended pthread mutex can enter futex_wait at https://github.com/torvalds/linux/blob/v6.14/kernel/futex/waitwake.c#L687-L703; line693 timer setup; line696 __futex_wait; line699 return if no timer. Unlock may enter futex_wake https://github.com/torvalds/linux/blob/v6.14/kernel/futex/waitwake.c#L155-L176; bitset nonzero, key lookup, bucket; lower helpers not expanded. Uncontended mutex may not invoke kernel.
+
+Kernel relationship:
+Mutex-protected driver counter analogue is the RDMA/rxe proposed per-socket user counter in the bug discussion below. It is not std::mutex implementation.
+
+Harder check:
+12 threads ×100000 increments=1,200,000 within int range; mutex must protect all accesses. At INT_MAX, next increment undefined; use sufficiently wide unsigned counter or explicit checked policy. No fixed lock acquisition timing assumed.
+
+Bug evidence:
+Related race report: https://lists.openwall.net/netdev/2026/08/30/42 — ntb_netdev statistics race, proposed per-CPU statistics conversion; search excerpt only, merge not confirmed.
+
+Related ownership/counting race: https://lists.openwall.net/linux-kernel/2026/07/07/2853 — RDMA rxe patch v3 discussion. Using a shared socket refcount as a device-user count confused two populations and permitted repeated release. Explicit mutex-protected user count and idempotent teardown proposed; acceptance not checked.
+Exact-match bug evidence is not established for these C++ questions; related reports are analogues, not proof of a flaw in the shown C++ code. Unopened reports are candidates.
+
+Native audit: reproduce the C++ case on host using a private process. No VM, BPF, Wireshark or kernel module insertion required. Do not deliberately reproduce kernel crashes on the host. Full recursive kernel traces are not claimed for userspace-only language operations. SVG diagrams are constructed schematics; not photos or independently rendered.

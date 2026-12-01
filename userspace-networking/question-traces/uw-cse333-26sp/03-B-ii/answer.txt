@@ -1,0 +1,21 @@
+UW CSE333 Spring 2026 final Q03-B-ii, p10
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=10
+Question paraphrase: Evaluate o->f2() for Onion* pointing to Shrek.
+Answer: Compiles; Shrek::f2.
+
+Trace: source lines refer to the explicitly numbered solution or the printed exam lines; kernel lines use v6.14. Values from additional examples are test vectors, not runtime observations. Addresses are symbolic. No compiler or laptop execution performed.
+CALL static lookup Onion::f2; virtual slot1; dynamic class Shrek; overridden slot1 Shrek::f2; prints Shrek::f2; RETURN.
+
+Kernel relationship:
+C analogue https://github.com/torvalds/linux/blob/v6.14/net/socket.c#L2028-L2048; actual target determined by selected ops pointer.
+
+Harder check:
+Ogre object through Onion*: Onion::f2; Shrek object through Onion*: Shrek::f2.
+
+Bug evidence:
+Compiler report candidate: https://gcc.gnu.org/pipermail/gcc-bugs/2026-July/967907.html — PR126408 speculative devirtualization false bounds warning. Not evidence of incorrect dynamic dispatch in this exam; search excerpt only.
+
+Related ownership bug: https://lists.openwall.net/linux-kernel/2013/12/06/960 — upstream e40526cb20b5ee53419452e1f03d97092f144418. Device removal dropped the last reference while packet send still used the device. Fix uses RCU-protected acquisition of a device reference.
+Exact-match bug evidence is not established for these C++ questions; related reports are analogues, not proof of a flaw in the shown C++ code. Unopened reports are candidates.
+
+Native audit: reproduce the C++ case on host using a private process. No VM, BPF, Wireshark or kernel module insertion required. Do not deliberately reproduce kernel crashes on the host. Full recursive kernel traces are not claimed for userspace-only language operations. SVG diagrams are constructed schematics; not photos or independently rendered.

@@ -1,0 +1,23 @@
+UW CSE333 Spring 2026 final Q06-B, p21
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=21
+Question paraphrase: Evaluate fork as a replacement for threads.
+Answer: False: ordinary private memory diverges after fork; parent workers still need synchronization. Shared memory/IPC and correct coordination are needed.
+
+Trace: source lines refer to the explicitly numbered solution or the printed exam lines; kernel lines use v6.14. Values from additional examples are test vectors, not runtime observations. Addresses are symbolic. No compiler or laptop execution performed.
+CALL kernel/fork.c:2897 fork ->2904 kernel_clone. copy_process call chain not fully traced. At copy_mm:1725 initialize child mm NULL; 1744 oldmm=current mm; ordinary fork lacks CLONE_VM; 1748 false; 1752 CALL dup_mm:1684; 1690 allocate mm assumed success; 1694 copy metadata; 1696 mm_init success; 1700 dup_mmap success; return new mm; RESUME 1752; 1757/1758 assign child mm; 1760 return0. Threads with CLONE_VM take 1749 mmget and 1750 reuse oldmm.
+Test: parent views41 at fork; parent increments twice ->43; child still41 in private memory. Parent and child can initially map same COW page; write causes private copy when needed. No guarantee of one page copy for every write. mm/memory.c:3749 do_wp_page and 3425 wp_page_copy are relevant paths; actual PTE/folio branches not expanded.
+Fork in multithreaded program leaves only calling thread in child. Inherited mutex may have been held by vanished thread; POSIX restricts child operations before exec.
+
+Kernel relationship:
+https://github.com/torvalds/linux/blob/v6.14/kernel/fork.c#L1684-L1761 https://github.com/torvalds/linux/blob/v6.14/kernel/fork.c#L2897-L2909 https://github.com/torvalds/linux/blob/v6.14/mm/memory.c#L3425-L3446
+
+Harder check:
+Two fork children each increment snapshot41 to42; parent remains41. Shared mapping with process-shared synchronization instead can reach43. Shared mapping alone does not prevent lost update.
+
+Bug evidence:
+Confirmed glibc fix: https://sourceware.org/pipermail/glibc-cvs/2025q2/088477.html — 33b33e9dd0ff26158b1b83cc4347a39c073e490e. Fork copied popen bookkeeping lock in locked state. Fix coordinates acquisition/reset across fork and adds regression test.
+
+Confirmed glibc fix: https://sourceware.org/pipermail/glibc-cvs/2021q4/075196.html — 83b5323261bb72313bffcf37476c1b8f0847c736, BZ28357. pthread_create and dynamic-loader constructors could wait on each other. New TLS lock avoids holding loader lock around constructors.
+Exact-match bug evidence is not established for these C++ questions; related reports are analogues, not proof of a flaw in the shown C++ code. Unopened reports are candidates.
+
+Native audit: reproduce the C++ case on host using a private process. No VM, BPF, Wireshark or kernel module insertion required. Do not deliberately reproduce kernel crashes on the host. Full recursive kernel traces are not claimed for userspace-only language operations. SVG diagrams are constructed schematics; not photos or independently rendered.

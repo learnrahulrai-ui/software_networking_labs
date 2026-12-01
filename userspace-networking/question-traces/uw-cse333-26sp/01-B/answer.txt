@@ -1,0 +1,32 @@
+UW CSE333 Spring 2026 final Q01-B, p4
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=4
+Question paraphrase: Select songs liked by at least half the friends.
+Answer: Use ceiling threshold n/2+n%2; result contains every key whose vote count reaches threshold.
+
+Trace: source lines refer to the explicitly numbered solution or the printed exam lines; kernel lines use v6.14. Values from additional examples are test vectors, not runtime observations. Addresses are symbolic. No compiler or laptop execution performed.
+Solution:
+1 vector<string> makePlaylist(map<string,vector<string>>& p) {
+2   auto counts=countPopularity(p);
+3   auto threshold=p.size()/2+p.size()%2;
+4   vector<string> result;
+5   for (const auto& kv:counts)
+6     if (static_cast<size_t>(kv.second)>=threshold) result.push_back(kv.first);
+7   return result;
+8 }
+CALL line2 returns Q1A counts. line3 4/2+4%2=2. line4 empty.
+line5-6 literal counts: leading-space Thriller1 reject; Baby Shark1 reject; Billie Jean1 reject; Blinding Lights2 accept; Brother Louie2 accept; Cruel Summer1 reject; Forever Young1 reject; Hotel California1 reject; Stereo Love2 accept; Thriller2 accept. RETURN four titles. Intended normalized Thriller3 still accepted.
+
+Kernel relationship:
+Kernel analogue only: https://github.com/torvalds/linux/blob/v6.14/lib/rbtree.c#L434-L446. rb_insert_color calls __rb_insert; rb_erase calls __rb_erase_augmented and optionally rebalances. No key comparisons or duplicate suppression supplied by this interface. C++ std::map does not call Linux rb_insert_color.
+Kernel analogue only: https://github.com/torvalds/linux/blob/v6.14/include/linux/overflow.h#L67-L68 and https://github.com/torvalds/linux/blob/v6.14/include/linux/overflow.h#L285-L293. CALL size_add(SIZE_MAX-3,8); line289 checked addition overflows; line290 returns SIZE_MAX. For size_add(19,7), line289 false; line292 returns26. These are unsigned size_t checks, not C++ template arithmetic semantics.
+
+Harder check:
+7/2=3 remainder1 ->4. n=0 ->threshold0 but no keys, result empty. n=SIZE_MAX -> n/2+n%2 avoids overflow of (n+1). int vote count assumes n<=INT_MAX; use a wider count for larger data.
+
+Bug evidence:
+Related arithmetic bug candidate: https://lists.openwall.net/linux-kernel/2026/10/19/2834 — bcm-vk allocation size checked after arithmetic; proposed checked addition before allocation. Search excerpt only.
+
+Related ownership/counting race: https://lists.openwall.net/linux-kernel/2026/07/07/2853 — RDMA rxe patch v3 discussion. Using a shared socket refcount as a device-user count confused two populations and permitted repeated release. Explicit mutex-protected user count and idempotent teardown proposed; acceptance not checked.
+Exact-match bug evidence is not established for these C++ questions; related reports are analogues, not proof of a flaw in the shown C++ code. Unopened reports are candidates.
+
+Native audit: reproduce the C++ case on host using a private process. No VM, BPF, Wireshark or kernel module insertion required. Do not deliberately reproduce kernel crashes on the host. Full recursive kernel traces are not claimed for userspace-only language operations. SVG diagrams are constructed schematics; not photos or independently rendered.

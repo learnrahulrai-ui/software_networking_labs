@@ -1,0 +1,21 @@
+UW CSE333 Spring 2026 final Q05-A, p18
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=18
+Question paraphrase: Count template specializations.
+Answer: Four semantic specializations: int, short, double, std::string.
+
+Trace: source lines refer to the explicitly numbered solution or the printed exam lines; kernel lines use v6.14. Values from additional examples are test vectors, not runtime observations. Addresses are symbolic. No compiler or laptop execution performed.
+Six calls in source order: decimal int ->int; explicit short ->short; hex literals 0x1,0x2,0x3 ->int; 1.1,2.1,3.1 ->double; short variables ->short; string arguments ->std::string. Counts 2+2+1+1=6 calls, four distinct types. No guaranteed count of separately emitted machine-code functions due to inlining and optimization.
+
+Kernel relationship:
+No kernel template instantiation. Linux C uses macros such as https://github.com/torvalds/linux/blob/v6.14/include/linux/overflow.h#L67-L68 at compile time.
+
+Harder check:
+Adding get_squishy(1u,2u,3u) introduces unsigned int specialization; adding another int call does not. Mixed int and double arguments fail deduction unless explicit type or conversion supplied.
+
+Bug evidence:
+Compiler report candidate: https://gcc.gnu.org/pipermail/gcc-bugs/2026-July/967907.html — PR126408 speculative devirtualization false bounds warning. Not evidence of incorrect dynamic dispatch in this exam; search excerpt only.
+
+Related arithmetic bug candidate: https://lists.openwall.net/linux-kernel/2026/10/19/2834 — bcm-vk allocation size checked after arithmetic; proposed checked addition before allocation. Search excerpt only.
+Exact-match bug evidence is not established for these C++ questions; related reports are analogues, not proof of a flaw in the shown C++ code. Unopened reports are candidates.
+
+Native audit: reproduce the C++ case on host using a private process. No VM, BPF, Wireshark or kernel module insertion required. Do not deliberately reproduce kernel crashes on the host. Full recursive kernel traces are not claimed for userspace-only language operations. SVG diagrams are constructed schematics; not photos or independently rendered.

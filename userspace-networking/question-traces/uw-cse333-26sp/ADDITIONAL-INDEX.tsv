@@ -1,0 +1,16 @@
+question	page	topic
+01-A	3	Count distinct people per song.
+01-B	4	Select songs liked by at least half the friends.
+02-A	6	Fill iterator and dereference expressions.
+02-B	7	Explain get versus release in the exam's move function.
+03-A	9	Map virtual method slots to implementations.
+03-B-i	10	Evaluate o->f1() for Onion* pointing to Shrek.
+03-B-ii	10	Evaluate o->f2() for Onion* pointing to Shrek.
+03-B-iii	10	Evaluate o->f3() for Onion* pointing to Shrek.
+03-C	11	Fix delete through base pointer without changing movie().
+05-A	18	Count template specializations.
+05-B	18	Compute program output.
+05-C	19	Complete Amoeba to allow the generic addition expression.
+06-A	21	Make Article counter thread-safe.
+06-B	21	Evaluate fork as a replacement for threads.
+07	22	Supply any nonblank proposed name for C++.

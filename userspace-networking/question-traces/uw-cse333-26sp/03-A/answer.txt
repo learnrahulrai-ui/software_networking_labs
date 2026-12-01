@@ -1,0 +1,22 @@
+UW CSE333 Spring 2026 final Q03-A, p9
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=9
+Question paraphrase: Map virtual method slots to implementations.
+Answer: Onion=[Onion::f1,Onion::f2]; Ogre=same; Shrek=[Onion::f1,Shrek::f2,Shrek::f3]. Ogre::f3 is nonvirtual.
+
+Trace: source lines refer to the explicitly numbered solution or the printed exam lines; kernel lines use v6.14. Values from additional examples are test vectors, not runtime observations. Addresses are symbolic. No compiler or laptop execution performed.
+For the teaching ABI model, each function pointer slot is 8 bytes on x86-64: logical slot0 offset0, slot1 offset8, Shrek slot2 offset16. These are offsets relative to virtual function address point, not full ABI table; RTTI and offset-to-top may precede it. Onion f1/f2 declared; Ogre inherits both, adds nonvirtual f3; Shrek overrides virtual f2 even without virtual keyword, introduces virtual f3.
+Defined method bodies: Onion f1/f2, Ogre f3, Shrek f2/f3. Other four named bodies in diagram have no independent definition. Compiler may omit unused bodies or inline/devirtualize; exact emitted executable cannot be inferred without flags and linking.
+
+Kernel relationship:
+No C++ vtable in native kernel C. Comparable explicit operation tables inspected: https://github.com/torvalds/linux/blob/v6.14/net/socket.c#L2028-L2048 line2045 calls sock->ops->connect. For AF_INET stream the selected implementation is inet_stream_connect. This is explicit C dispatch, not inheritance.
+
+Harder check:
+Calling Ogre* pointing to Shrek, f3 selects Ogre::f3; Shrek* f3 selects Shrek::f3. Static type controls name lookup and nonvirtual dispatch.
+
+Bug evidence:
+Compiler report candidate: https://gcc.gnu.org/pipermail/gcc-bugs/2026-July/967907.html — PR126408 speculative devirtualization false bounds warning. Not evidence of incorrect dynamic dispatch in this exam; search excerpt only.
+
+Related ownership bug: https://lists.openwall.net/linux-kernel/2013/12/06/960 — upstream e40526cb20b5ee53419452e1f03d97092f144418. Device removal dropped the last reference while packet send still used the device. Fix uses RCU-protected acquisition of a device reference.
+Exact-match bug evidence is not established for these C++ questions; related reports are analogues, not proof of a flaw in the shown C++ code. Unopened reports are candidates.
+
+Native audit: reproduce the C++ case on host using a private process. No VM, BPF, Wireshark or kernel module insertion required. Do not deliberately reproduce kernel crashes on the host. Full recursive kernel traces are not claimed for userspace-only language operations. SVG diagrams are constructed schematics; not photos or independently rendered.

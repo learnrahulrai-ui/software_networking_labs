@@ -1,0 +1,21 @@
+UW CSE333 Spring 2026 final Q03-C, p11
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=11
+Question paraphrase: Fix delete through base pointer without changing movie().
+Answer: Declare virtual ~Onion() = default; deleting Shrek via Onion* is otherwise undefined behavior, not just a guaranteed leak.
+
+Trace: source lines refer to the explicitly numbered solution or the printed exam lines; kernel lines use v6.14. Values from additional examples are test vectors, not runtime observations. Addresses are symbolic. No compiler or laptop execution performed.
+CALL new Shrek; symbolic object0x1000 owns int0x2000=1. movie calls f1; then delete through nonvirtual base destructor -> undefined behavior. Typical teaching implementation omits Shrek destructor, leaving int allocation. Fixed destructor dispatch: Shrek::~Shrek deletes int; Ogre base destructor; Onion base destructor; storage deallocated. 2 allocations, 2 matching releases after fix. No guaranteed allocation sizes beyond sizeof(int) on chosen ABI.
+
+Kernel relationship:
+Kernel analogue only: https://github.com/torvalds/linux/blob/v6.14/include/linux/refcount.h#L216-L237 and https://github.com/torvalds/linux/blob/v6.14/include/linux/refcount.h#L305-L326. Increment-not-zero assumes stable memory; last decrement returning true permits destruction after prior accesses. unique_ptr is exclusive ownership, not a refcount implementation.
+
+Harder check:
+Copying Shrek with compiler-generated shallow pointer copy creates two owners of one int and a possible double deletion. Delete copy operations or use unique_ptr; independent of virtual destructor.
+
+Bug evidence:
+Related ownership bug: https://lists.openwall.net/linux-kernel/2013/12/06/960 — upstream e40526cb20b5ee53419452e1f03d97092f144418. Device removal dropped the last reference while packet send still used the device. Fix uses RCU-protected acquisition of a device reference.
+
+Related ownership/counting race: https://lists.openwall.net/linux-kernel/2026/07/07/2853 — RDMA rxe patch v3 discussion. Using a shared socket refcount as a device-user count confused two populations and permitted repeated release. Explicit mutex-protected user count and idempotent teardown proposed; acceptance not checked.
+Exact-match bug evidence is not established for these C++ questions; related reports are analogues, not proof of a flaw in the shown C++ code. Unopened reports are candidates.
+
+Native audit: reproduce the C++ case on host using a private process. No VM, BPF, Wireshark or kernel module insertion required. Do not deliberately reproduce kernel crashes on the host. Full recursive kernel traces are not claimed for userspace-only language operations. SVG diagrams are constructed schematics; not photos or independently rendered.
