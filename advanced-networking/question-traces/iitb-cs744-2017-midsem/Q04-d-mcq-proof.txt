@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Required for new block.
+B correct option: Every resident block needs a slot.
+C distractor: Allowed.
+D distractor: Allowed.
+
+Beta. A
+A correct option: Neither must evict the other during current-line reuse.
+B distractor: Not true for this placement.
+C distractor: Different tags.
+D distractor: No.
+
+Gamma. D
+A distractor: Policy.
+B distractor: Cold blocks.
+C distractor: Model.
+D correct option: An extra active block can exceed the way count.
+
+Delta. C
+A distractor: Divides twice.
+B distractor: Way count.
+C correct option: 4194304/64/2=32768.
+D distractor: Counts slots not sets.
+
+Epsilon. B
+A distractor: Wrong averaging.
+B correct option: (145+15)/16=10.
+C distractor: Direct-map conflict.
+D distractor: Cold miss ignored.
+
+Primary evidence:
+https://docs.kernel.org/kernel-hacking/false-sharing.html
+https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
+
+Historical evidence:
+Linux false-sharing documentation records a real mmap_lock layout regression: unrelated frequently accessed fields can share a coherence line, increasing traffic. It is not an exact implementation of this exam's hypothetical cache; hardware replacement and timing are model assumptions.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

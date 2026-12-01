@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Minimal depth.
+B distractor: Byte selection.
+C distractor: Capacity.
+D correct option: Distinct virtual pages require distinguishable paths.
+
+Beta. C
+A distractor: Not geometry.
+B distractor: Does not change fanout.
+C correct option: Each entry occupies its specified space.
+D distractor: Insufficient.
+
+Gamma. B
+A distractor: Discrete levels.
+B correct option: Depth depends on virtual index coverage; physical width affects what an entry can encode.
+C distractor: Constraint.
+D distractor: Coverage.
+
+Delta. A
+A correct option: 4096/8=512=2^9.
+B distractor: Ignores entry width.
+C distractor: Entry bytes.
+D distractor: Wrong division.
+
+Epsilon. D
+A distractor: Covers27.
+B distractor: Not minimal.
+C distractor: One bit per level not premise.
+D correct option: ceil(36/9)=4.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/arch/x86/include/asm/pgtable_64_types.h#L75-L104
+https://github.com/torvalds/linux/blob/v6.14/mm/memory.c#L4842-L4886
+
+Historical evidence:
+Related proposed TLB fixes (not claimed merged or exact exam bugs): https://lists.openwall.net/linux-kernel/2026/11/18/1118 — stale translations around COW; https://lists.openwall.net/linux-kernel/2026/11/18/1119 — stale writable translations around reclaim. Hardware geometry proof is independent of these races.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

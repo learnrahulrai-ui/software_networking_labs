@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Loop index reset does not invalidate cache.
+B distractor: Not in premise.
+C distractor: Cold phase.
+D distractor: Warm phase.
+
+Beta. D
+A distractor: False.
+B distractor: Given nonzero.
+C distractor: No.
+D correct option: No displacement between scans.
+
+Gamma. C
+A distractor: Accounting.
+B distractor: Boundary.
+C correct option: Warm accesses must also enter numerator and denominator.
+D distractor: Residency.
+
+Delta. B
+A distractor: Both warm.
+B correct option: 10485760+1048576=11534336.
+C distractor: First only.
+D distractor: Both cold.
+
+Epsilon. A
+A correct option: 11534336/2097152=5.5.
+B distractor: Cold only.
+C distractor: Warm only.
+D distractor: Sum means.
+
+Primary evidence:
+https://docs.kernel.org/kernel-hacking/false-sharing.html
+https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
+
+Historical evidence:
+Linux false-sharing documentation records a real mmap_lock layout regression: unrelated frequently accessed fields can share a coherence line, increasing traffic. It is not an exact implementation of this exam's hypothetical cache; hardware replacement and timing are model assumptions.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

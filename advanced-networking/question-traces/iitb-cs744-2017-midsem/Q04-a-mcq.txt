@@ -1,0 +1,50 @@
+Original question Q04-a; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=5
+Existing answer Q04-a.txt
+
+A cache line holds a contiguous block of memory. A set is the group of line slots eligible for a given address; a way is a slot in that set. A tag distinguishes different memory blocks assigned to the same set. A hit requires a valid matching tag; otherwise the access misses. Replacement chooses a slot when needed. The exam uses initially empty cache, aligned arrays, one latency per integer access, no unrelated accesses or prefetch, and invalid-first/LRU replacement where relevant.
+
+Alpha. Which claim violates line-based fill?
+A. A compulsory fill of a line leaves every other byte of that line absent under the stated model.
+B. Adjacent integers can hit after a fill.
+C. Accessing a new line can miss.
+D. A hit requires matching valid tag.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-a-mcq-alpha.svg
+
+Beta. What causes hits after the initial sequential miss?
+A. Every element has its own line.
+B. The cache has no tags.
+C. CPU scheduling guarantees it.
+D. Subsequent elements reside in the already filled line.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-a-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Mean includes hits and misses.
+B. Alignment affects boundary location.
+C. A compulsory miss on an integer proves every later integer misses.
+D. First access to a new line misses.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-a-mcq-gamma.svg
+
+Delta. 64B line,4B integers. A[0] cold; then A[1]..A[15]. Hits and misses?
+A. 8 hits;8 misses
+B. 15 hits;1 miss.
+C. 16 misses
+D. 16 hits
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-a-mcq-delta.svg
+
+Epsilon. N=1048576; hit1 cycle,miss145. Sequential mean?
+A. 10 cycles.
+B. 145
+C. 9
+D. 5.5
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-a-mcq-epsilon.svg
+

@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Allowed.
+B distractor: Definition.
+C distractor: Allowed.
+D correct option: Index fixes its sole eligible slot.
+
+Beta. C
+A distractor: Fixed.
+B distractor: Fixed.
+C correct option: More sets require more index combinations.
+D distractor: Opposite for fixed address width.
+
+Gamma. B
+A distractor: Definition.
+B correct option: The set index, not offset alone, determines contention.
+C distractor: Different tags.
+D distractor: Model.
+
+Delta. A
+A correct option: 2^23/2^6=2^17 sets;32-17-6=9.
+B distractor: Eight-way case.
+C distractor: Wrong partition.
+D distractor: Ignores line size.
+
+Epsilon. D
+A distractor: Eight-way.
+B distractor: Wrong mask.
+C distractor: Offset exceeds63.
+D correct option: tag>>23;index=(addr>>6)&0x1ffff;offset&0x3f.
+
+Primary evidence:
+https://docs.kernel.org/kernel-hacking/false-sharing.html
+https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
+
+Historical evidence:
+Linux false-sharing documentation records a real mmap_lock layout regression: unrelated frequently accessed fields can share a coherence line, increasing traffic. It is not an exact implementation of this exam's hypothetical cache; hardware replacement and timing are model assumptions.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

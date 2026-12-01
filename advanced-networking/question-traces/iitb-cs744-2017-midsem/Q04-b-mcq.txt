@@ -1,0 +1,50 @@
+Original question Q04-b; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=5
+Existing answer Q04-b.txt
+
+A cache line holds a contiguous block of memory. A set is the group of line slots eligible for a given address; a way is a slot in that set. A tag distinguishes different memory blocks assigned to the same set. A hit requires a valid matching tag; otherwise the access misses. Replacement chooses a slot when needed. The exam uses initially empty cache, aligned arrays, one latency per integer access, no unrelated accesses or prefetch, and invalid-first/LRU replacement where relevant. Direct mapping means each set has exactly one eligible slot. The two arrays are adjacent in the intended address model; their base difference is the cache capacity.
+
+Alpha. Which simultaneous residency is impossible?
+A. Different sets hold different tags.
+B. A replacement invalidates old residency.
+C. An address hits its current matching tag.
+D. Different valid tags occupying the same direct-mapped slot.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-b-mcq-alpha.svg
+
+Beta. Why does alternating corresponding array elements cause repeated misses?
+A. The cache cannot hold any array.
+B. The CPU cannot execute loads.
+C. Each access replaces the conflicting line needed next.
+D. Elements are always larger than lines.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-b-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. One whole array fits by itself.
+B. Physical adjacency is unnecessary to prove the stated exact conflict from capacity alone.
+C. Equal set indices can have different tags.
+D. Alternation can cause eviction.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-b-mcq-gamma.svg
+
+Delta. Cache4MiB,line64B; adjacent A and B each4MiB. Corresponding block-number difference and set-count?
+A. 65536;65536.
+B. 32768;65536
+C. 65536;32768
+D. 64;65536
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-b-mcq-delta.svg
+
+Epsilon. Access A[0],B[0],A[1],B[1]. Direct mapped same-set conflict; initial empty. A outcomes?
+A. miss,hit
+B. hit,hit
+C. hit,miss
+D. miss,miss.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-b-mcq-epsilon.svg
+

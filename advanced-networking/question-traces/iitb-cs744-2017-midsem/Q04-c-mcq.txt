@@ -1,0 +1,50 @@
+Original question Q04-c; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=5
+Existing answer Q04-c.txt
+
+A cache line holds a contiguous block of memory. A set is the group of line slots eligible for a given address; a way is a slot in that set. A tag distinguishes different memory blocks assigned to the same set. A hit requires a valid matching tag; otherwise the access misses. Replacement chooses a slot when needed. The exam uses initially empty cache, aligned arrays, one latency per integer access, no unrelated accesses or prefetch, and invalid-first/LRU replacement where relevant. Fully associative placement permits any block in any slot; LRU evicts the least recently accessed resident block when full.
+
+Alpha. Which claim violates fully associative placement?
+A. A full cache may evict an old block.
+B. An absent tag misses.
+C. A block must use a particular slot solely because of its address residue.
+D. Different blocks can coexist.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-c-mcq-alpha.svg
+
+Beta. Why can alternating the arrays retain their current lines?
+A. A miss has no cost.
+B. Both active blocks can occupy different eligible slots.
+C. Their tags are equal.
+D. The arrays both fit in full.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-c-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Combined array size exceeding cache capacity implies every access misses.
+B. A streaming scan can evict old lines.
+C. Replacement policy matters.
+D. Cold line fills still miss.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-c-mcq-gamma.svg
+
+Delta. Alternating A[0..15],B[0..15], empty cache, capacity≥2 lines. A hits and misses?
+A. 0 hits;16 misses
+B. 16 hits;0 misses
+C. 8 hits;8 misses
+D. 15 hits;1 miss.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-c-mcq-delta.svg
+
+Epsilon. Full A scan interleaved B, line64B,int4B,hit1,miss145. Mean A access under LRU?
+A. 1
+B. 5.5
+C. 10 cycles.
+D. 145
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-c-mcq-epsilon.svg
+

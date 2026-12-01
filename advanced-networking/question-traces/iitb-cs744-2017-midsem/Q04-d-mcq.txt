@@ -1,0 +1,50 @@
+Original question Q04-d; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=5
+Existing answer Q04-d.txt
+
+A cache line holds a contiguous block of memory. A set is the group of line slots eligible for a given address; a way is a slot in that set. A tag distinguishes different memory blocks assigned to the same set. A hit requires a valid matching tag; otherwise the access misses. Replacement chooses a slot when needed. The exam uses initially empty cache, aligned arrays, one latency per integer access, no unrelated accesses or prefetch, and invalid-first/LRU replacement where relevant. Two-way mapping allows two distinct blocks in the same set. It does not allow an unlimited number of conflicting blocks.
+
+Alpha. Which residency violates the stated associativity?
+A. Replacement occurs when eligible slots fill.
+B. More distinct valid blocks occupy a set than it has ways.
+C. Matching tag in either way can hit.
+D. Different tags can coexist in distinct ways.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-d-mcq-alpha.svg
+
+Beta. Why does the two-array conflict disappear?
+A. The corresponding active blocks fit in the same set's separate ways.
+B. Their set indices become different necessarily.
+C. Their addresses become equal.
+D. The cache becomes infinitely large.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-d-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Replacement remains relevant.
+B. Compulsory misses remain.
+C. Spatial reuse persists for the active pair.
+D. Removing the conflict between an active pair guarantees an additional conflicting stream also hits.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-d-mcq-gamma.svg
+
+Delta. 4MiB cache,64B line,2 ways. Sets?
+A. 16384
+B. 2
+C. 32768.
+D. 65536
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-d-mcq-delta.svg
+
+Epsilon. Corresponding A,B blocks map same set,2 ways; each has16 ints. Cold A miss and15 hits; cost?
+A. 72.5
+B. 10 cycles mean.
+C. 145
+D. 1
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-d-mcq-epsilon.svg
+

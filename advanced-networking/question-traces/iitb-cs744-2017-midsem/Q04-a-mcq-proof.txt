@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: A fill installs the whole line.
+B distractor: Same line.
+C distractor: Initially absent.
+D distractor: Definition.
+
+Beta. D
+A distractor: Wrong granularity.
+B distractor: False.
+C distractor: Unrelated.
+D correct option: Spatial locality.
+
+Gamma. C
+A distractor: Accounting.
+B distractor: Address geometry.
+C correct option: Later addresses can share its filled block.
+D distractor: Initial condition.
+
+Delta. B
+A distractor: No such split.
+B correct option: 64/4=16 elements; first fills line.
+C distractor: Wrong fill unit.
+D distractor: Cold first access.
+
+Epsilon. A
+A correct option: 65536 misses,983040 hits; total10485760/N=10.
+B distractor: Counts all as misses.
+C distractor: Ignores first-hit mix.
+D distractor: Two scans, not one.
+
+Primary evidence:
+https://docs.kernel.org/kernel-hacking/false-sharing.html
+https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
+
+Historical evidence:
+Linux false-sharing documentation records a real mmap_lock layout regression: unrelated frequently accessed fields can share a coherence line, increasing traffic. It is not an exact implementation of this exam's hypothetical cache; hardware replacement and timing are model assumptions.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Ways are eligible choices searched by tag.
+B distractor: Definition.
+C distractor: Definition.
+D distractor: Definition.
+
+Beta. D
+A distractor: False.
+B distractor: Fixed.
+C distractor: Wrong mechanism.
+D correct option: Total slots fixed; grouping more ways reduces set count.
+
+Gamma. C
+A distractor: Byte field.
+B distractor: Definition.
+C correct option: A valid matching tag is also required.
+D distractor: Mapping.
+
+Delta. B
+A distractor: Swapped index/tag.
+B correct option: 2^23/2^6/2^3=2^14 sets;32-14-6=12.
+C distractor: Direct mapped.
+D distractor: Way bits as offset.
+
+Epsilon. A
+A correct option: tag>>20; index=(addr>>6)&0x3fff;offset&0x3f.
+B distractor: Direct map geometry.
+C distractor: Wrong field boundaries.
+D distractor: Drops offset.
+
+Primary evidence:
+https://docs.kernel.org/kernel-hacking/false-sharing.html
+https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
+
+Historical evidence:
+Linux false-sharing documentation records a real mmap_lock layout regression: unrelated frequently accessed fields can share a coherence line, increasing traffic. It is not an exact implementation of this exam's hypothetical cache; hardware replacement and timing are model assumptions.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

@@ -1,0 +1,50 @@
+Original question Q05-a; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=6
+Existing answer Q05-a.txt
+
+A virtual address selects a byte. A page groups adjacent bytes. The low page-offset bits select a byte within a page; the remaining bits identify a virtual page. A page table stores entries. With page-sized tables, the entry count is page bytes divided by entry bytes. Each index consumes the logarithm of that entry count. Minimal depth covers the virtual-page bits; a partially used top level is allowed.
+
+Alpha. Which claim contradicts the page-table coverage model?
+A. The top table may be partially used.
+B. The page offset is not a table index.
+C. Entry width limits entries per table.
+D. A hierarchy distinguishes every virtual page while providing fewer index combinations than virtual pages.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-a-mcq-alpha.svg
+
+Beta. What directly determines index fanout for a page-sized table?
+A. Number of processes.
+B. The current resident page count.
+C. Table byte capacity divided by entry byte size.
+D. Physical address width alone.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-a-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Minimal depth rounds upward.
+B. Increasing physical address width necessarily increases table depth while entry size and virtual address width stay fixed.
+C. Entry representability must be checked separately.
+D. A partially used top level can suffice.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-a-mcq-gamma.svg
+
+Delta. v=48,k=12,e=3; page and entry sizes are powers of two. Fanout and index bits?
+A. 512 entries;9 bits.
+B. 4096;12
+C. 8;3
+D. 1024;10
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-a-mcq-delta.svg
+
+Epsilon. 36 virtual-page bits,9 bits per level. Minimal levels?
+A. 3
+B. 5
+C. 36
+D. 4.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-a-mcq-epsilon.svg
+

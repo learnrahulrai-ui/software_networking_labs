@@ -1,0 +1,50 @@
+Original question Q07-a; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=7
+Existing answer Q07-a.txt
+
+A cache line holds a contiguous block of memory. A set is the group of line slots eligible for a given address; a way is a slot in that set. A tag distinguishes different memory blocks assigned to the same set. A hit requires a valid matching tag; otherwise the access misses. Replacement chooses a slot when needed. The exam uses initially empty cache, aligned arrays, one latency per integer access, no unrelated accesses or prefetch, and invalid-first/LRU replacement where relevant. For power-of-two sizes, the byte offset selects within a line, the index selects a set, and remaining address bits are tag. Cache data capacity excludes metadata for this arithmetic.
+
+Alpha. Which address interpretation violates set-associative geometry?
+A. The way number must be encoded as a fixed selection field in every memory address.
+B. Offset selects a byte.
+C. Index selects a set.
+D. Tag distinguishes blocks sharing a set.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-a-mcq-alpha.svg
+
+Beta. What makes the set-index field narrower as associativity increases at fixed capacity and line size?
+A. Address width shrinks automatically.
+B. Line size grows automatically.
+C. Each way adds physical address bits.
+D. More slots per set mean fewer sets.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-a-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Offset does not select a tag.
+B. Associativity permits multiple eligible slots.
+C. A matching set index proves a cache hit.
+D. Different blocks can share index.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-a-mcq-gamma.svg
+
+Delta. 8MiB,64B line,8 ways,32-bit addresses. Index/offset/tag width?
+A. 12/6/14
+B. 14/6/12 bits.
+C. 17/6/9
+D. 14/3/15
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-a-mcq-delta.svg
+
+Epsilon. Address0x12345678. Given14 index and6 offset bits, tag/index/offset?
+A. 0x123/0x1159/0x38.
+B. 0x24/0xd159/0x38
+C. 0x123/0x456/0x78
+D. 0x123/0x1159/0
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-a-mcq-epsilon.svg
+

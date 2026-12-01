@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Required.
+B distractor: Allowed.
+C correct option: Different pages then collide in path selection.
+D distractor: Allowed.
+
+Beta. B
+A distractor: Not assumed.
+B correct option: Minimal depth may leave a remainder.
+C distractor: No.
+D distractor: Not relevant.
+
+Gamma. A
+A correct option: Meaningful entry count differs from page allocation policy.
+B distractor: Allocation.
+C distractor: Coverage.
+D distractor: Separate.
+
+Delta. D
+A distractor: Full width not remainder.
+B distractor: Depth not index.
+C distractor: Offset.
+D correct option: 40-12-3×9=1.
+
+Epsilon. C
+A distractor: One entry only.
+B distractor: Wrong fanout.
+C correct option: 2^1×8=16; allocated page may be4096B.
+D distractor: Confuses allocation.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/arch/x86/include/asm/pgtable_64_types.h#L75-L104
+https://github.com/torvalds/linux/blob/v6.14/mm/memory.c#L4842-L4886
+
+Historical evidence:
+Related proposed TLB fixes (not claimed merged or exact exam bugs): https://lists.openwall.net/linux-kernel/2026/11/18/1118 — stale translations around COW; https://lists.openwall.net/linux-kernel/2026/11/18/1119 — stale writable translations around reclaim. Hardware geometry proof is independent of these races.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

@@ -1,0 +1,50 @@
+Original question Q04-e; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=5
+Existing answer Q04-e.txt
+
+A cache line holds a contiguous block of memory. A set is the group of line slots eligible for a given address; a way is a slot in that set. A tag distinguishes different memory blocks assigned to the same set. A hit requires a valid matching tag; otherwise the access misses. Replacement chooses a slot when needed. The exam uses initially empty cache, aligned arrays, one latency per integer access, no unrelated accesses or prefetch, and invalid-first/LRU replacement where relevant. A complete scan fills the cache with the array when its blocks fit and placement distributes them within the way count. A second scan reuses those blocks if nothing evicts them.
+
+Alpha. Which claim contradicts the warm-cache premise?
+A. A resident valid matching block must miss solely because the loop restarts.
+B. An intervening eviction could cause a miss.
+C. First scan can fill empty slots.
+D. Second scan can reuse them.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-e-mcq-alpha.svg
+
+Beta. What makes the second scan entirely hits in the exam?
+A. Every address has the same tag.
+B. The hit latency becomes zero.
+C. The array shrinks.
+D. All array blocks fit in their eligible slots and remain resident.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-e-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Equal scan lengths permit averaging their means.
+B. Unrelated traffic would change assumptions.
+C. The mean latency of both scans equals the cold-scan latency.
+D. Cold and warm scans differ.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-e-mcq-gamma.svg
+
+Delta. First scan N=1048576 at mean10 cycles. Second all hits1 cycle. Total cycles?
+A. 2097152
+B. 11534336.
+C. 10485760
+D. 20971520
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-e-mcq-delta.svg
+
+Epsilon. Combined mean over2097152 accesses?
+A. 5.5 cycles.
+B. 10
+C. 1
+D. 11
+Choice: ____
+Reason or calculation: ____
+Diagram: Q04-e-mcq-epsilon.svg
+

@@ -1,0 +1,50 @@
+Original question Q07-b; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=7
+Existing answer Q07-b.txt
+
+A cache line holds a contiguous block of memory. A set is the group of line slots eligible for a given address; a way is a slot in that set. A tag distinguishes different memory blocks assigned to the same set. A hit requires a valid matching tag; otherwise the access misses. Replacement chooses a slot when needed. The exam uses initially empty cache, aligned arrays, one latency per integer access, no unrelated accesses or prefetch, and invalid-first/LRU replacement where relevant. Direct mapping gives one slot per set. The address is partitioned into byte offset, set index and tag.
+
+Alpha. Which claim violates direct mapping?
+A. A different tag can replace old content.
+B. Matching valid tag hits.
+C. Equal offsets can occur in many lines.
+D. A block can choose an arbitrary other set to avoid a conflict.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-b-mcq-alpha.svg
+
+Beta. Why does direct mapping use more set-index bits than a multiway cache of the same capacity?
+A. Line size changes.
+B. Physical address width changes.
+C. Every line slot is its own set.
+D. Tag width is always larger.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-b-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Offset selects within line.
+B. Addresses with equal line offsets necessarily contend for the same slot.
+C. Equal index can conflict.
+D. Equal tag/index identifies the same line.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-b-mcq-gamma.svg
+
+Delta. 8MiB,64B line,direct mapped,32-bit address. index/tag?
+A. 17/9 bits.
+B. 14/12
+C. 6/23
+D. 23/3
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-b-mcq-delta.svg
+
+Epsilon. Address0x12345678, direct-map geometry. Tag/index/offset?
+A. 0x123/0x1159/0x38
+B. 0x24/0x1159/0x38
+C. 0x24/0xd159/0x78
+D. 0x24/0xd159/0x38.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q07-b-mcq-epsilon.svg
+

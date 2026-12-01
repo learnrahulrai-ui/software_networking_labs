@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Replacement.
+B distractor: Definition.
+C correct option: No fixed set restriction beyond the single set.
+D distractor: Capacity permitting.
+
+Beta. B
+A distractor: Given cost.
+B correct option: They are not forced to replace each other.
+C distractor: Different blocks.
+D distractor: Combined size exceeds capacity.
+
+Gamma. A
+A correct option: Only the currently needed lines must survive until reuse.
+B distractor: No future use.
+C distractor: Assumption.
+D distractor: Initial access.
+
+Delta. D
+A distractor: Direct conflict assumption.
+B distractor: Cold miss.
+C distractor: No such split.
+D correct option: A and B current blocks coexist.
+
+Epsilon. C
+A distractor: Ignores compulsory miss.
+B distractor: Second scan not asked.
+C correct option: (145+15×1)/16=10; old inactive pairs may evict.
+D distractor: Assumes pair conflict.
+
+Primary evidence:
+https://docs.kernel.org/kernel-hacking/false-sharing.html
+https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
+
+Historical evidence:
+Linux false-sharing documentation records a real mmap_lock layout regression: unrelated frequently accessed fields can share a coherence line, increasing traffic. It is not an exact implementation of this exam's hypothetical cache; hardware replacement and timing are model assumptions.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

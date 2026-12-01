@@ -1,0 +1,50 @@
+Original question Q06; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=6
+Existing answer Q06.txt
+
+A waiting record represents one unmatched participant and remains alive until matching completes. Opposite queues hold unmatched participants. Under a shared mutex an arrival either removes an opposite record and establishes mutual match state or enqueues its own record. A condition wait releases/reacquires the mutex. A notification is not a match; the matched predicate determines completion. FIFO applies within each waiting queue.
+
+Alpha. Which protected state is impossible after a completed arrival transition?
+A. Both queues empty.
+B. Both opposite unmatched queues remain nonempty.
+C. Only buyers wait.
+D. Only sellers wait.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-alpha.svg
+
+Beta. What prevents an unmatched participant from being paired again?
+A. Remove its record and establish match state under the same mutex.
+B. Notify without removing.
+C. Check queues without lock.
+D. Record only the participant identity.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A record must remain alive until no user needs it.
+B. FIFO determines which opposite record is selected.
+C. Pair assignment should precede notification.
+D. A wake proves that a participant has a partner.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-gamma.svg
+
+Delta. Arrivals B101,B102,S201,S202,S203,B103. FIFO pairs?
+A. 101↔201;101↔202;103↔203
+B. All remain queued
+C. 101↔201;102↔202;103↔203.
+D. 101↔202;102↔201;103↔203
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-delta.svg
+
+Epsilon. 100 buyers,99 sellers, every possible match made. Pairs/completed/waiting?
+A. 1/2/197
+B. 99/198/1.
+C. 100/200/0
+D. 99/99/1
+Choice: ____
+Reason or calculation: ____
+Diagram: Q06-mcq-epsilon.svg
+

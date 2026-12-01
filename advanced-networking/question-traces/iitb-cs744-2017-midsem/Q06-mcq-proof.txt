@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Allowed.
+B correct option: An arrival with an opposite waiter matches rather than enqueues.
+C distractor: Allowed.
+D distractor: Allowed.
+
+Beta. A
+A correct option: The record is no longer eligible for another arrival.
+B distractor: Still eligible.
+C distractor: Racy.
+D distractor: Does not exclude concurrent match.
+
+Gamma. D
+A distractor: Lifetime.
+B distractor: Policy.
+C distractor: State publication.
+D correct option: Condition wake can be spurious; check matched state.
+
+Delta. C
+A distractor: Double match.
+B distractor: Opposite arrivals match.
+C correct option: First two sellers pop buyers; third seller queues; last buyer pops seller.
+D distractor: Violates FIFO.
+
+Epsilon. B
+A distractor: Does not exhaust matching.
+B correct option: Each pair consumes one of each;99×2=198.
+C distractor: Insufficient sellers.
+D distractor: Counts pairs as participants.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/kernel/futex/waitwake.c#L591-L700
+
+Historical evidence:
+Related, not exact application bugs: https://git.kernel.org/tip/474a57058e84c05665c3ffbe7953fab56c032f0d (stranded waiter on robust exit); https://git.kernel.org/tip/a3b8d46fe401cba3a5c46dea610e6eb3dc15370e (waiter lifetime after state publication).
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

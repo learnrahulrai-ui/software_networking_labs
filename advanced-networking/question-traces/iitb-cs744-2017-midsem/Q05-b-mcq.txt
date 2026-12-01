@@ -1,0 +1,50 @@
+Original question Q05-b; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=6
+Existing answer Q05-b.txt
+
+A virtual address selects a byte. A page groups adjacent bytes. The low page-offset bits select a byte within a page; the remaining bits identify a virtual page. A page table stores entries. With page-sized tables, the entry count is page bytes divided by entry bytes. Each index consumes the logarithm of that entry count. Minimal depth covers the virtual-page bits; a partially used top level is allowed. Full lower levels use their full index width. The top index uses only the remaining virtual-page bits. An allocated page can contain unused top entries.
+
+Alpha. Which index allocation violates address coverage?
+A. Offset is kept separate.
+B. Unused entries can remain in a top allocation.
+C. The used index fields together omit part of the virtual page number.
+D. The top index is narrower than lower indices.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-b-mcq-alpha.svg
+
+Beta. Why can the top-level table have fewer meaningful entries?
+A. The leaf entry size changes automatically.
+B. The remaining virtual index width can be smaller than the full fanout width.
+C. The page offset disappears.
+D. Physical memory is always smaller.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-b-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A top level with a narrow used index necessarily has a physically smaller allocation.
+B. Unused entries are possible.
+C. Virtual width determines used bits.
+D. Physical width still constrains entry encoding.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-b-mcq-gamma.svg
+
+Delta. v=40,k=12,e=3; depth4. Top index bits?
+A. 9
+B. 4
+C. 12
+D. 1.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-b-mcq-delta.svg
+
+Epsilon. Top uses1 bit,8B per entry. Meaningful bytes?
+A. 8B
+B. 512B
+C. 16B.
+D. 4096B necessarily meaningful
+Choice: ____
+Reason or calculation: ____
+Diagram: Q05-b-mcq-epsilon.svg
+

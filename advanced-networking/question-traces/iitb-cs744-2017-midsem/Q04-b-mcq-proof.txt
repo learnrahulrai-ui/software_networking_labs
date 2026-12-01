@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Allowed.
+B distractor: Required.
+C distractor: Definition.
+D correct option: A slot cannot store both blocks.
+
+Beta. C
+A distractor: One fits.
+B distractor: False.
+C correct option: Corresponding lines map to same slot with distinct tags.
+D distractor: Not premise.
+
+Gamma. B
+A distractor: Capacity.
+B correct option: Relative address residues determine the conflict; unrelated placement may differ.
+C distractor: Definition.
+D distractor: Conflict.
+
+Delta. A
+A correct option: 4194304/64=65536; modulus set count is65536.
+B distractor: Wrong line difference.
+C distractor: Two-way count.
+D distractor: Wrong units.
+
+Epsilon. D
+A distractor: Ignores eviction.
+B distractor: Cold first.
+C distractor: Cold first.
+D correct option: B[0] replaced A line before A[1].
+
+Primary evidence:
+https://docs.kernel.org/kernel-hacking/false-sharing.html
+https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
+
+Historical evidence:
+Linux false-sharing documentation records a real mmap_lock layout regression: unrelated frequently accessed fields can share a coherence line, increasing traffic. It is not an exact implementation of this exam's hypothetical cache; hardware replacement and timing are model assumptions.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.
