@@ -1,0 +1,38 @@
+Separate proof; open only after independent attempt.
+
+Alpha. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: No override exists to select.
+
+Beta. C
+A distractor: Unrelated.
+B distractor: Scope leak: distinct virtual identity.
+C correct option: Dynamic selection resolves to the inherited body.
+D distractor: Insufficient: a derived override can exist.
+
+Gamma. B
+A distractor: Correct.
+B correct option: Virtual dispatch may choose an inherited base implementation.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. A
+A correct option: Dynamic final target remains inherited.
+B distractor: No independent definition.
+C distractor: Wrong member.
+D distractor: Base declares f1.
+
+Epsilon. D
+A distractor: Counts objects, not body identity.
+B distractor: No override exists.
+C distractor: Calls valid.
+D correct option: All inherit the same implementation.
+
+Primary evidence:
+https://eel.is/c++draft/class.virtual
+https://eel.is/c++draft/expr.call
+https://itanium-cxx-abi.github.io/cxx-abi/abi.html#vtable
+
+Original answer contains source traces and associated bug reports. C++ rules are language semantics, not Linux kernel calls. Related kernel defects are analogues unless exact match established. No runtime measurements or independent visual review claimed. Original answers retained separately.

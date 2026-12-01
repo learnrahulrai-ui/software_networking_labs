@@ -1,0 +1,38 @@
+Separate proof; open only after independent attempt.
+
+Alpha. B
+A distractor: Empty owner has no object to delete.
+B correct option: Ownership must not duplicate the deletion obligation.
+C distractor: Non-owning observation.
+D distractor: Allowed.
+
+Beta. A
+A correct option: The deleting owner ends the object's lifetime; address value can remain unchanged.
+B distractor: Insufficient: erasing an empty owner would not delete the toy.
+C distractor: Not the causal dependency.
+D distractor: Scope leak: destination space does not preserve source lifetime.
+
+Gamma. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: Address equality is not lifetime validity.
+
+Delta. C
+A distractor: Owner deletion itself legitimate.
+B distractor: Earlier use at5.
+C correct option: Line4 ends lifetime; line5 reads through dangling pointer. No guaranteed crash.
+D distractor: get merely observes.
+
+Epsilon. B
+A distractor: Invented.
+B correct option: Local owner retains deletion responsibility until scope cleanup.
+C distractor: Would be raw unowned interval.
+D distractor: Exclusive ownership transferred.
+
+Primary evidence:
+https://eel.is/c++draft/unique.ptr.single.modifiers
+https://eel.is/c++draft/unique.ptr.single.observers
+https://eel.is/c++draft/basic.life
+
+Original answer contains source traces and associated bug reports. C++ rules are language semantics, not Linux kernel calls. Related kernel defects are analogues unless exact match established. No runtime measurements or independent visual review claimed. Original answers retained separately.

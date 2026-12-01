@@ -1,0 +1,38 @@
+Separate proof; open only after independent attempt.
+
+Alpha. D
+A distractor: Allowed.
+B distractor: Allowed.
+C distractor: Allowed.
+D correct option: Success requires an available connection.
+
+Beta. C
+A distractor: Not required.
+B distractor: Scope leak: occurs later.
+C correct option: Preparation and consumption are separate actions.
+D distractor: Not required.
+
+Gamma. B
+A distractor: Correct.
+B correct option: A limit is not current occupancy.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. A
+A correct option: Clamp request to64.
+B distractor: Ignores maximum.
+C distractor: Occupancy not limit.
+D distractor: Adds.
+
+Epsilon. D
+A distractor: Duplicates queue removal.
+B distractor: Ignores initial item.
+C distractor: Omits second call.
+D correct option: First consumes eligible connection; second sees empty queue.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/net/socket.c#L1861-L1892
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/af_inet.c#L199-L245
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/inet_connection_sock.c#L664-L696
+
+Original answer contains source traces and associated bug reports. C++ rules are language semantics, not Linux kernel calls. Related kernel defects are analogues unless exact match established. No runtime measurements or independent visual review claimed. Original answers retained separately.

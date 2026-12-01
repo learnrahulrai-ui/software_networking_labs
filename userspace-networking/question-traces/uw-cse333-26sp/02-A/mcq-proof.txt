@@ -1,0 +1,37 @@
+Separate proof; open only after independent attempt.
+
+Alpha. C
+A distractor: Allowed.
+B distractor: Allowed.
+C correct option: End is a boundary, not an element.
+D distractor: Allowed.
+
+Beta. B
+A distractor: No validity proof.
+B correct option: Both dereferences require valid targets.
+C distractor: Insufficient: vector may be empty.
+D distractor: Capacity is not size or ownership.
+
+Gamma. A
+A correct option: Reallocation invalidates iterators to old storage.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Dereferences end.
+B distractor: Skips first.
+C distractor: Nonempty.
+D correct option: 0 and1 are elements;2 is end.
+
+Epsilon. C
+A distractor: No preserved old iterator.
+B distractor: Counts new elements.
+C correct option: Reallocation invalidates all old element iterators.
+D distractor: Confuses logical elements with storage.
+
+Primary evidence:
+https://eel.is/c++draft/vector.modifiers
+https://eel.is/c++draft/unique.ptr.single.observers
+
+Original answer contains source traces and associated bug reports. C++ rules are language semantics, not Linux kernel calls. Related kernel defects are analogues unless exact match established. No runtime measurements or independent visual review claimed. Original answers retained separately.

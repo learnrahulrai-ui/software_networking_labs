@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=7
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+A unique_ptr owns the object it points to and destroys that object when its owner is destroyed with a nonnull pointer. A raw pointer stores an address but does not own the object by itself. get observes the owned pointer without relinquishing ownership. release returns the pointer and empties the owner. erase removes a vector element. A dangling pointer names storage after the object's lifetime ends.
+
+Alpha. Which state violates exclusive ownership?
+A. An owner is destroyed after releasing its object.
+B. Distinct ordinary unique_ptr owners both claim responsibility for destroying the same live allocation.
+C. A borrowed pointer coexists with its owner.
+D. A moved-from owner is empty.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What causes the raw pointer to become dangling after observing an owner and then erasing it?
+A. Erasure destroys or replaces the owning element while the raw pointer does not extend the object's lifetime.
+B. The vector changes its length.
+C. The raw pointer was obtained from a function.
+D. The next destination has reserved space.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid after an object's lifetime ends?
+A. A dangling pointer can retain its old address bits.
+B. Undefined behavior does not guarantee a crash.
+C. Owner transfer and object lifetime are distinct.
+D. An unchanged pointer value proves dereferencing it remains defined.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Printed lines 3 get,4 erase,5 dereference,8 adopt; symbolic object0x2000 is owned at line3. First invalid object access in that trace?
+A. Line4
+B. Line8 only
+C. Line5.
+D. Line3
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Alternative ownership fixture: local owner holds object after moving out of vector; erase moved-from slot; later output throws before destination insertion. Number of live owners during unwinding before local destructor?
+A. 3
+B. 1.
+C. 0
+D. 2
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

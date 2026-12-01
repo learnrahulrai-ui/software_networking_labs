@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=3
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+A song title is a map key. A person's list may repeat a key. Membership means that the key appears in the person's list, regardless of repetitions. The output counts distinct persons with that membership. Equality is exact string equality unless normalization is specified.
+
+Alpha. Which state violates the count's meaning?
+A. Repeated entries by the same person create additional votes for that song.
+B. Distinct people contribute to the same title.
+C. Different titles are counted separately.
+D. An empty list contributes no membership.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What must distinguish the accumulated count from local repetition?
+A. Whether the title has appeared anywhere before.
+B. Whether a map key exists.
+C. Whether a title occurs near the list beginning.
+D. Whether the current person has already contributed to this title.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which claim is invalid?
+A. A count map can aggregate membership contributions.
+B. Whitespace changes exact string keys.
+C. A global set of titles suffices to count the number of distinct people per title.
+D. A set can suppress repeated titles within a list.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Exam Naomi lists Baby Shark five times. Contribution to its vote count?
+A. 4
+B. 1.
+C. 5
+D. 0
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Original list has 18 entries, including four repeated occurrences from Naomi. Sum of all exact-key counts?
+A. 14.
+B. 18
+C. 10
+D. 13
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

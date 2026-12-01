@@ -1,0 +1,37 @@
+Separate proof; open only after independent attempt.
+
+Alpha. A
+A correct option: The contribution is membership, not occurrences.
+B distractor: Allowed.
+C distractor: Key equality.
+D distractor: Definition.
+
+Beta. D
+A distractor: Scope leak: would suppress distinct people.
+B distractor: Insufficient: key exists for earlier people.
+C distractor: Not membership condition.
+D correct option: Deduplication must be scoped to the person.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: It records existence without the person relationship.
+D distractor: Correct.
+
+Delta. B
+A distractor: Duplicate count not vote.
+B correct option: Same person contributes membership once.
+C distractor: Occurrences not persons.
+D distractor: Membership exists.
+
+Epsilon. A
+A correct option: 18−4=14; leading-space title remains distinct if treated literally.
+B distractor: Counts repetitions.
+C distractor: Distinct title keys, not count sum.
+D distractor: Invents another duplicate.
+
+Primary evidence:
+https://eel.is/c++draft/associative.reqmts
+https://eel.is/c++draft/map.access
+
+Original answer contains source traces and associated bug reports. C++ rules are language semantics, not Linux kernel calls. Related kernel defects are analogues unless exact match established. No runtime measurements or independent visual review claimed. Original answers retained separately.

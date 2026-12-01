@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=4
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+A person counts toward the denominator even with an empty list. A song qualifies when its distinct-person count is at least half the total number of people. Counts are integers. For an odd population the smallest integer reaching half is greater than the truncated integer quotient.
+
+Alpha. Which admission violates the threshold contract?
+A. Admit a title supported by exactly half.
+B. Reject a title with insufficient distinct-person support.
+C. Include all qualifying keys irrespective of order.
+D. Admit a title supported by less than half of the people.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What determines the denominator?
+A. Total number of repeated entries.
+B. Number of friends who like the candidate title.
+C. The total population of friends, including those with empty lists.
+D. Number of distinct songs.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. An empty input has no observed song keys.
+B. Truncating integer division always implements the at-least-half predicate.
+C. A qualifying count is integral.
+D. Threshold depends on population.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Exam 7 friends, votes for title X=3, Y=4. Which qualify?
+A. Y only.
+B. X and Y
+C. X only
+D. Neither
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Unsigned size_t max18446744073709551615. Required ceiling of half?
+A. 9223372036854775807
+B. 0
+C. 18446744073709551615
+D. 9223372036854775808.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

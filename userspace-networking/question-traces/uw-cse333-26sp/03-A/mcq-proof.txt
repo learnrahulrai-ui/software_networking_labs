@@ -1,0 +1,38 @@
+Separate proof; open only after independent attempt.
+
+Alpha. A
+A correct option: The slot is associated with inherited virtual identity; override replaces its target in this model.
+B distractor: Allowed.
+C distractor: Teaching table.
+D distractor: Correct.
+
+Beta. D
+A distractor: Insufficient.
+B distractor: Not dispatch semantics.
+C distractor: Not an override rule.
+D correct option: Name lookup and dynamic override selection are distinct.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: Inlining and elimination can remove standalone emitted bodies.
+D distractor: Correct.
+
+Delta. B
+A distractor: Base lacks extra method.
+B correct option: Override substitutes target; addition introduces entry.
+C distractor: Counts nonvirtual and override as new.
+D distractor: Counts override twice.
+
+Epsilon. A
+A correct option: 0x1000+2×8=0x1010; not an observed address.
+B distractor: Ignores width.
+C distractor: Slot1.
+D distractor: Slot3.
+
+Primary evidence:
+https://eel.is/c++draft/class.virtual
+https://eel.is/c++draft/expr.call
+https://itanium-cxx-abi.github.io/cxx-abi/abi.html#vtable
+
+Original answer contains source traces and associated bug reports. C++ rules are language semantics, not Linux kernel calls. Related kernel defects are analogues unless exact match established. No runtime measurements or independent visual review claimed. Original answers retained separately.

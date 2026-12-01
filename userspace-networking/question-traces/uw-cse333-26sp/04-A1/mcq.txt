@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=13
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+A stream socket can be prepared as a listener. listen establishes listening state and requests a backlog limit. A backlog is the permitted queued connection work, not a promise of clients. accept removes an available completed connection or waits under blocking semantics. A nonblocking empty accept reports would-block. Linux bounds the requested backlog by its configured maximum.
+
+Alpha. Which state violates the meaning of a completed accept?
+A. A listener can exist with empty queue.
+B. A nonblocking accept can report would-block.
+C. An established child can queue before accept.
+D. A successful accept creates a connected client descriptor despite no eligible connection and no arrival.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What makes a successful listen independent of current client arrivals?
+A. The peer already completed data transfer.
+B. The server read a request.
+C. It establishes a receiving state and queue policy rather than retrieving a client connection.
+D. The backlog is always full.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. Readiness can become stale.
+B. The configured backlog guarantees that many completed connections are currently queued.
+C. A limit can be clamped by configuration.
+D. An empty queue may cause nonblocking accept failure.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Linux trace requested backlog128,somaxconn64. Stored maximum?
+A. 64.
+B. 128
+C. 0
+D. 192
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Listener has 1 queued completed connection, workers A,B call nonblocking accept in order, no new arrivals. Success and would-block counts?
+A. 2,0
+B. 0,2
+C. 1,0
+D. 1,1.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

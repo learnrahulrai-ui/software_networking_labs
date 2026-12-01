@@ -1,0 +1,39 @@
+Separate proof; open only after independent attempt.
+
+Alpha. B
+A distractor: Valid lookup.
+B correct option: Member lookup must succeed at compilation.
+C distractor: Valid lookup.
+D distractor: Valid lookup.
+
+Beta. A
+A correct option: No valid call expression exists to dispatch.
+B distractor: Not required; derived may have it.
+C distractor: Different runtime concern.
+D distractor: Lookup fails before layout access.
+
+Gamma. D
+A distractor: Correct.
+B distractor: Correct.
+C distractor: Correct.
+D correct option: Static type controls lookup.
+
+Delta. C
+A distractor: Counts methods.
+B distractor: No runtime dispatch.
+C correct option: It is ill-formed; no executable call in this expression.
+D distractor: Assumes compilation.
+
+Epsilon. B
+A distractor: First two valid.
+B correct option: f1 and f2 declared by Onion; f3 absent.
+C distractor: Dynamic type does not expand lookup.
+D distractor: Both base virtuals exist.
+
+Primary evidence:
+https://eel.is/c++draft/class.virtual
+https://eel.is/c++draft/expr.call
+https://itanium-cxx-abi.github.io/cxx-abi/abi.html#vtable
+https://eel.is/c++draft/class.member.lookup
+
+Original answer contains source traces and associated bug reports. C++ rules are language semantics, not Linux kernel calls. Related kernel defects are analogues unless exact match established. No runtime measurements or independent visual review claimed. Original answers retained separately.

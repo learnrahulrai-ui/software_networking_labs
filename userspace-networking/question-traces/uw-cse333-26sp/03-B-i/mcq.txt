@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=10
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+The static type is the type used for member-name lookup at compilation. The dynamic type is the actual most-derived object type at runtime. A virtual function call uses the final overriding implementation for the actual object after a valid member lookup. A nonvirtual call uses the statically selected implementation. A virtual table is an ABI implementation technique, not a C++ language requirement. In the exam Onion declares virtual methods; Ogre inherits them and introduces a nonvirtual extra method; Shrek overrides a base virtual method and declares its own virtual extra method.
+
+Alpha. Which claim is impossible when the chosen inherited virtual member has no override in the dynamic class?
+A. The inherited implementation can execute.
+B. Lookup uses the static type.
+C. Virtual dispatch is still semantically present.
+D. The call must select a different derived implementation merely because the object is derived.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What preserves the inherited virtual call target in a derived object?
+A. The object was allocated with new.
+B. The class has another overridden member.
+C. No final override replaces that inherited member.
+D. The pointer variable is declared as base type.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. Other members can override independently.
+B. A base implementation running proves the call was nonvirtual.
+C. A derived object can execute inherited virtual code.
+D. Static lookup must succeed.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Exam Onion* o refers to Shrek; inherited virtual f1 not overridden. Which body executes?
+A. Onion::f1.
+B. Shrek::f1
+C. Ogre::f3
+D. Compile error
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Three valid pointers to Onion,Ogre,Shrek objects invoke this inherited f1 once each. Number of distinct selected method bodies?
+A. 3
+B. 2
+C. 0
+D. 1.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

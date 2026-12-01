@@ -1,0 +1,37 @@
+Separate proof; open only after independent attempt.
+
+Alpha. D
+A distractor: Allowed.
+B distractor: Required.
+C distractor: Exam order irrelevant.
+D correct option: The predicate requires at least half.
+
+Beta. C
+A distractor: Wrong population.
+B distractor: Circular denominator.
+C correct option: Threshold is relative to people, not list entries.
+D distractor: Scope leak.
+
+Gamma. B
+A distractor: Correct.
+B correct option: Odd totals produce a fractional half; truncation admits insufficient support.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. A
+A correct option: Half=3.5;3 fails,4 passes.
+B distractor: Rounds threshold down.
+C distractor: Reverses.
+D distractor: 4 meets threshold.
+
+Epsilon. D
+A distractor: Floor.
+B distractor: Overflow from unsafe numerator.
+C distractor: Original total.
+D correct option: Quotient9223372036854775807 remainder1; sum safe; adding1 to original would wrap.
+
+Primary evidence:
+https://eel.is/c++draft/expr.mul
+https://eel.is/c++draft/expr.arith.conv
+
+Original answer contains source traces and associated bug reports. C++ rules are language semantics, not Linux kernel calls. Related kernel defects are analogues unless exact match established. No runtime measurements or independent visual review claimed. Original answers retained separately.

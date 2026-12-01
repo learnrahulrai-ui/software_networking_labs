@@ -1,0 +1,37 @@
+Separate proof; open only after independent attempt.
+
+Alpha. A
+A correct option: The delete expression has undefined behavior under the stipulated conditions.
+B distractor: Undefined behavior permits observations.
+C distractor: Correct.
+D distractor: Correct.
+
+Beta. D
+A distractor: Insufficient: destructor virtuality is separate.
+B distractor: Not sufficient.
+C distractor: Does not fix wrong destruction semantics.
+D correct option: That selects the correct destruction chain.
+
+Gamma. C
+A distractor: Correct.
+B distractor: Correct.
+C correct option: Copy ownership is a distinct invariant.
+D distractor: Correct.
+
+Delta. B
+A distractor: Invented.
+B correct option: 2−2=0.
+C distractor: Omits one release.
+D distractor: No releases assumed.
+
+Epsilon. A
+A correct option: Each object has a copy of the same address, not a separate int.
+B distractor: Pointer copy is not pointee copy.
+C distractor: Two owners claim it.
+D distractor: Reversed.
+
+Primary evidence:
+https://eel.is/c++draft/expr.delete
+https://eel.is/c++draft/class.dtor
+
+Original answer contains source traces and associated bug reports. C++ rules are language semantics, not Linux kernel calls. Related kernel defects are analogues unless exact match established. No runtime measurements or independent visual review claimed. Original answers retained separately.

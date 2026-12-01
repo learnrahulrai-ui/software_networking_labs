@@ -1,0 +1,38 @@
+Separate proof; open only after independent attempt.
+
+Alpha. C
+A distractor: Inherited virtual status.
+B distractor: Correct.
+C correct option: Virtual dispatch selects the final overrider.
+D distractor: Correct.
+
+Beta. B
+A distractor: Unrelated.
+B correct option: Both conditions determine dynamic target.
+C distractor: Not necessary.
+D distractor: Insufficient: signature correspondence matters.
+
+Gamma. A
+A correct option: Overriding an inherited virtual member retains virtual semantics.
+B distractor: Correct.
+C distractor: Correct.
+D distractor: Correct.
+
+Delta. D
+A distractor: Ignores override.
+B distractor: Wrong member.
+C distractor: Base declaration exists.
+D correct option: Final overrider in dynamic class.
+
+Epsilon. C
+A distractor: Both valid.
+B distractor: Only two call targets.
+C correct option: Ogre inherits Onion; Shrek overrides.
+D distractor: Ignores override.
+
+Primary evidence:
+https://eel.is/c++draft/class.virtual
+https://eel.is/c++draft/expr.call
+https://itanium-cxx-abi.github.io/cxx-abi/abi.html#vtable
+
+Original answer contains source traces and associated bug reports. C++ rules are language semantics, not Linux kernel calls. Related kernel defects are analogues unless exact match established. No runtime measurements or independent visual review claimed. Original answers retained separately.

@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=6
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+A vector stores elements in sequence. An iterator denotes a position; the end iterator denotes the boundary after the last element and is not an element. Each element here is a unique_ptr, an exclusive owner of a toy. Dereferencing an iterator selects its element; dereferencing a nonempty owner selects the owned toy. Printing does not transfer ownership.
+
+Alpha. Which access violates the iterator contract?
+A. Advance a valid element iterator to end.
+B. Read the toy through a nonempty owner.
+C. Dereference the end iterator as though it denotes a toy owner.
+D. Compare a valid iterator with end.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What must be true before accessing the toy through the iterator?
+A. The iterator variable has a name.
+B. The iterator denotes a live element and that owner holds a live toy.
+C. The room object exists.
+D. The vector has reserved capacity.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which claim confuses iterator identity and storage lifetime?
+A. A previously valid iterator remains usable after any vector reallocation.
+B. A const iterator can observe elements.
+C. A null owner cannot be dereferenced.
+D. Reading through the owner need not copy it.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Exam living toys [spring,feathers], begin index0,end index2. Which indices are dereferenced?
+A. {0,1,2}
+B. {1}
+C. {}
+D. {0,1}.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Vector of two toy owners; capacity2; append third element causes reallocation. How many previously saved iterators to the two elements remain valid?
+A. 1
+B. 3
+C. 0.
+D. 2
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+

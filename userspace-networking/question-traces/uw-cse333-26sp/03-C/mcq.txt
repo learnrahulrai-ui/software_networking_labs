@@ -1,0 +1,50 @@
+Original: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=11
+Complete Alpha only before moving forward. Do not open proof while solving.
+
+A base pointer may denote a derived object. The destructor ends an object's lifetime and destroys its owned resources. Ordinary single-object delete through a different static base type requires the applicable virtual-destructor rule when the dynamic type differs, absent a destroying delete exception. Undefined behavior means the language does not guarantee a result. The exam's derived object has its own allocation.
+
+Alpha. Which guarantee is invalid for ordinary deletion through a nonvirtual base destructor when the dynamic type differs?
+A. The language guarantees that only a harmless resource leak occurs.
+B. The program may appear to work.
+C. Correct virtual destruction can invoke the derived destructor.
+D. The derived destructor can release its owned resource.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-alpha.svg (schematic, not a photo)
+
+Beta. What is required to preserve ordinary polymorphic deletion semantics in this case?
+A. A virtual ordinary member exists.
+B. The object has a derived constructor.
+C. The caller uses delete only once.
+D. The base destructor must support virtual destruction of the actual derived object.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-beta.svg (schematic, not a photo)
+
+Gamma. Which inference is invalid?
+A. Copying raw ownership can duplicate deletion responsibility.
+B. A resource lifetime must be released by its owner.
+C. Fixing polymorphic destruction also makes compiler-generated shallow copies of raw owning pointers safe.
+D. Virtual destruction can correct base-pointer delete.
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-gamma.svg (schematic, not a photo)
+
+Delta. Teaching fixture: one Shrek object allocation plus one owned int allocation; corrected destructor chain releases both. Outstanding allocations?
+A. 3
+B. 0.
+C. 1
+D. 2
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-delta.svg (schematic, not a photo)
+
+Epsilon. Shallow copy fixture: 2 objects own the same raw int allocation. Number of distinct int allocations versus deletion claims?
+A. 1 versus2.
+B. 2 versus2
+C. 1 versus1
+D. 2 versus1
+Choice: ____
+Causal arrow or manual calculation: ____
+Diagram: mcq-epsilon.svg (schematic, not a photo)
+
