@@ -1,0 +1,50 @@
+Original question Q17; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Existing answer Q17.txt
+
+A virtual memory area describes a mapped address interval. The program break is the boundary of the traditional brk-managed data segment. A memory allocator can request anonymous mappings independently of that break. Heap in the allocator sense includes such storage; heap in the brk-specific sense need not. Page alignment rounds a positive mapping length upward.
+
+Alpha. Which implication is invalid for an anonymous mmap allocation?
+A. The process gains mapped virtual space.
+B. Allocator can use mappings.
+C. The brk-managed interval can remain unchanged.
+D. The program break must advance whenever a new independent mapping is created.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q17-mcq-alpha.svg
+
+Beta. What determines the rounded mapped length in the ordinary page model?
+A. The PID.
+B. CPU core count.
+C. Requested length rounded upward to a page multiple.
+D. Current heap object's name.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q17-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A mapping can fail.
+B. Successful reservation of virtual memory proves every page already has private physical backing.
+C. Mappings can be populated eagerly under policy.
+D. Allocator heap and brk segment differ.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q17-mcq-gamma.svg
+
+Delta. Request5000B, page4096B. Rounded mapping length?
+A. 8192B.
+B. 5000B
+C. 4096B
+D. 12288B
+Choice: ____
+Reason or calculation: ____
+Diagram: Q17-mcq-delta.svg
+
+Epsilon. brk=0x600000; successful independent anonymous mmap at0x900000 length8192B; no brk call. New brk?
+A. 0x902000
+B. 0x602000
+C. 0x900000
+D. 0x600000.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q17-mcq-epsilon.svg
+

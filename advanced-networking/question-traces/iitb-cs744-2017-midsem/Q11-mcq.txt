@@ -1,0 +1,50 @@
+Original question Q11; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Existing answer Q11.txt
+
+A user thread is a software execution context. In the stated mapping model it runs only when assigned to a kernel thread. A running kernel thread occupies an available CPU execution context. Runnable user contexts can outnumber the kernel threads that execute them. The smallest of these capacities bounds simultaneous execution.
+
+Alpha. Which execution arrangement violates the stated mapping model?
+A. User contexts alternate on a kernel thread.
+B. Unmapped user contexts execute simultaneously without an executing kernel thread.
+C. Runnable user threads wait for assignment.
+D. Kernel threads run on available cores.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-alpha.svg
+
+Beta. What bounds simultaneous execution when kernel threads are the scarcest resource?
+A. The number of kernel threads available to execute user contexts.
+B. Total user-thread count alone.
+C. RAM size alone.
+D. The number of blocked user threads alone.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Multiplexing can provide concurrency without parallelism.
+B. Blocking can reduce actual execution below upper bound.
+C. Additional cores cannot help if mapping is unchanged and saturated.
+D. More user threads automatically increase hardware parallelism.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-gamma.svg
+
+Delta. 10 user threads,2 kernel threads,8 cores. Maximum simultaneous execution?
+A. 10
+B. 20
+C. 2.
+D. 8
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-delta.svg
+
+Epsilon. At that maximum, how many of10 user contexts are not executing at that instant?
+A. 6
+B. 8.
+C. 2
+D. 0
+Choice: ____
+Reason or calculation: ____
+Diagram: Q11-mcq-epsilon.svg
+

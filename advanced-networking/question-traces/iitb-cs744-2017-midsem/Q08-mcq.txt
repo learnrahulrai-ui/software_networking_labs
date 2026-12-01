@@ -1,0 +1,50 @@
+Original question Q08; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=7
+Existing answer Q08.txt
+
+A file descriptor is a process-local table index referring to an open file description. After ordinary fork the descriptor tables are separate but their inherited entries reference the same open file description. A listening socket has a queue of established connections available to accept. Successful accept removes an eligible connection and creates a new descriptor for that connection. Readiness can become stale before accept. A nonblocking accept on an empty queue fails with EAGAIN.
+
+Alpha. Which result contradicts removal from a single shared accept queue?
+A. The same queued connection is independently removed by competing accept calls.
+B. Different calls return distinct connections.
+C. A readiness wake is followed by EAGAIN.
+D. A child closes its inherited listener reference.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-alpha.svg
+
+Beta. What permits prefork workers to accept on the same bound listening socket?
+A. Each worker must independently bind the port.
+B. Identical integer descriptors always prove identical objects.
+C. An epoll wake transfers socket ownership.
+D. Inherited descriptor references refer to the same open file description.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Nonblocking accept handles empty queue.
+B. SO_REUSEPORT is a different design.
+C. Readiness notification guarantees that the next nonblocking accept succeeds.
+D. EPOLLEXCLUSIVE can reduce wakeups.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-gamma.svg
+
+Delta. Parent listener fd3; forks 2 children; no closes. How many descriptor references and underlying listener objects?
+A. 2,1
+B. 3 references,1 listener.
+C. 3,3
+D. 1,1
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-delta.svg
+
+Epsilon. Queue contains only C17; W0 removes it; W1 calls nonblocking accept next. W1 result?
+A. -1 with errno EAGAIN or EWOULDBLOCK.
+B. C17 again
+C. 0 as EOF
+D. Automatically blocks
+Choice: ____
+Reason or calculation: ____
+Diagram: Q08-mcq-epsilon.svg
+

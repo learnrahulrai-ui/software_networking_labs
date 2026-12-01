@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Allowed.
+B distractor: Separate wait.
+C distractor: Conservation.
+D correct option: Single timeline bounds service.
+
+Beta. C
+A distractor: Ignores mix.
+B distractor: Insufficient.
+C correct option: Each class contributes its own service area.
+D distractor: Ignores mix.
+
+Gamma. B
+A distractor: Bound.
+B correct option: Per-request demands can differ.
+C distractor: Definition.
+D distractor: At fixed rate.
+
+Delta. A
+A correct option: 10×2+10×10=120.
+B distractor: Applies20 to each.
+C distractor: Easy only.
+D distractor: Hard only.
+
+Epsilon. D
+A distractor: Wrong fraction.
+B distractor: Wrong mean.
+C distractor: Uses hard only.
+D correct option: 120/1000=.12;120/20=6.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/kernel/sched/core.c#L6645-L6771
+
+Historical evidence:
+This is a workload conservation problem, not a specific Linux scheduler defect.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

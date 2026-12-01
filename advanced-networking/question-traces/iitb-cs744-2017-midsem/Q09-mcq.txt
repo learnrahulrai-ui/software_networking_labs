@@ -1,0 +1,50 @@
+Original question Q09; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=7
+Existing answer Q09.txt
+
+CPU utilization is busy execution time divided by elapsed capacity time. Request classes consume different CPU service. In a stable lossless workload the class completion rates equal class arrival rates. Multiply each class rate by its own CPU demand, then add; the total is capacity demand, bounded by one on a single CPU.
+
+Alpha. Which claim violates CPU service accounting?
+A. Different request classes have different demands.
+B. Blocked requests need not occupy CPU.
+C. Mixed demands add.
+D. A CPU can supply indefinitely more execution time than elapsed time on itself.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-alpha.svg
+
+Beta. What determines the combined demand?
+A. The fastest request alone.
+B. Total arrival rate without service costs.
+C. Sum of each class arrival rate multiplied by its CPU time.
+D. The slowest request alone.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Stable utilization cannot exceed capacity.
+B. Equal request counts imply equal CPU time consumed by the classes.
+C. Weighted mean depends on mixture.
+D. Demand changes if composition changes.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-gamma.svg
+
+Delta. 20/s equally split; easy2ms,hard10ms. CPU service per second?
+A. 120ms.
+B. 240ms
+C. 20ms
+D. 100ms
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-delta.svg
+
+Epsilon. Same demand on single CPU. Utilization and mean demand?
+A. 20%;6ms
+B. 12%;12ms
+C. 100%;10ms
+D. 12%;6ms/request.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q09-mcq-epsilon.svg
+

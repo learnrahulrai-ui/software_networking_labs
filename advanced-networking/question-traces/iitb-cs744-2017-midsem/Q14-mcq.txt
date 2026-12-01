@@ -1,0 +1,50 @@
+Original question Q14; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Existing answer Q14.txt
+
+Source code expresses operations in a language. A portable program uses specified language and POSIX interfaces without implementation-specific assumptions. A compiler translates source for a target instruction set. A target library and OS implement the target interfaces. Source portability differs from binary compatibility; an OS API contract does not fix machine instruction encoding.
+
+Alpha. Which statement contradicts the portable-source premise?
+A. Nonportable extensions may require edits.
+B. Library implementations differ.
+C. Source must contain target-specific machine instructions to invoke a portable library interface.
+D. Source may be rebuilt.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q14-mcq-alpha.svg
+
+Beta. What permits the same source to target a different instruction set?
+A. No target library is needed.
+B. Target compiler and compatible interface implementation preserve specified semantics.
+C. Same numeric syscall identifiers are required.
+D. Same binary encoding is required.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q14-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A program using some POSIX calls is necessarily fully portable.
+B. Portable source may compile unchanged.
+C. ISA and OS compatibility differ.
+D. Linux-only interfaces are outside POSIX guarantee.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q14-mcq-gamma.svg
+
+Delta. read(fd,buf,4096) returns2048 on target A and same valid return on B. Bytes accepted by each call?
+A. 4096 each
+B. 0
+C. 8192 each
+D. 2048 each.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q14-mcq-delta.svg
+
+Epsilon. A source file contains one POSIX read call and one Linux-only epoll call. Number of those interfaces guaranteed by POSIX?
+A. 0
+B. Depends solely on ISA
+C. 1.
+D. 2
+Choice: ____
+Reason or calculation: ____
+Diagram: Q14-mcq-epsilon.svg
+

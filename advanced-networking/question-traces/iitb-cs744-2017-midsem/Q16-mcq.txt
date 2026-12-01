@@ -1,0 +1,50 @@
+Original question Q16; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Existing answer Q16.txt
+
+A process can be running, exiting or exited but awaiting collection of its status. A zombie is an exited task retaining status until reaped. An orphan is a child whose parent has exited; its parent relationship changes to an eligible reaper. A running orphan has not exited solely because its parent exited. Linux can select a subreaper or namespace child reaper.
+
+Alpha. Which description is impossible by definition?
+A. A still-executing child is a zombie merely because its parent exited.
+B. A running child becomes orphaned.
+C. An exited child can await reaping.
+D. An eligible reaper can adopt a child.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q16-mcq-alpha.svg
+
+Beta. What directly makes a task a zombie in the stated model?
+A. The parent stops executing.
+B. Its PID changes automatically.
+C. It changes CPU core.
+D. Its own execution ends and its exit status remains awaiting collection.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q16-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Exit state belongs to the exiting task.
+B. Reparenting changes parent relationship.
+C. The child must always be reparented to global PID init regardless of namespace and subreaper state.
+D. Child need not terminate on parent exit.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q16-mcq-gamma.svg
+
+Delta. Parent200 exits; child201 still runs; assume reaper1 and no subreaper. Child PID and new parent?
+A. 1,201
+B. 201,1.
+C. 200,1
+D. 201,200
+Choice: ____
+Reason or calculation: ____
+Diagram: Q16-mcq-delta.svg
+
+Epsilon. Child201 later exits; exit status retained; reaper has not waited. Zombie count among this child?
+A. 1.
+B. 0
+C. 2
+D. Depends on former parent's PID
+Choice: ____
+Reason or calculation: ____
+Diagram: Q16-mcq-epsilon.svg
+

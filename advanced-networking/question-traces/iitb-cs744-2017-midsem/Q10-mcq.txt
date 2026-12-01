@@ -1,0 +1,50 @@
+Original question Q10; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Existing answer Q10.txt
+
+A TLB caches translations and permission information. A valid present translation maps a virtual page to a physical page. A nonresident demand fault requires absence of a present mapping under the exam model. A protection fault instead arises from a disallowed operation on a mapping, even when translation lookup hits. Fault type and access permissions must be distinguished.
+
+Alpha. Which pair is impossible in the demand-only model?
+A. TLB hit followed by successful access.
+B. Missing mapping followed by demand fault.
+C. A hit on a valid present translation and a nonresident demand fault for that same access.
+D. TLB miss followed by successful page-table walk.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-alpha.svg
+
+Beta. What determines whether a present mapping permits an access?
+A. Physical address magnitude.
+B. Its applicable access permissions together with the requested operation.
+C. Page size alone.
+D. Cache hit alone.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-beta.svg
+
+Gamma. Which inference is invalid in a real CPU model?
+A. A TLB hit excludes every type of page fault.
+B. A valid present hit excludes nonresident demand under stated assumptions.
+C. Write protection matters.
+D. Fault probability needs access information.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-gamma.svg
+
+Delta. Uniform access among9 pages,3 resident. Demand-only model. Probability of hit and nonresident fault on same access?
+A. 1/3
+B. 2/3
+C. 1/9
+D. 0.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-delta.svg
+
+Epsilon. All3 resident translations cached; exactly1 of9 pages is resident read-only; uniform writes. Probability of hit plus protection fault from that page?
+A. 1/3
+B. 2/3
+C. 1/9.
+D. 0
+Choice: ____
+Reason or calculation: ____
+Diagram: Q10-mcq-epsilon.svg
+

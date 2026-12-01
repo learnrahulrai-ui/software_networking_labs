@@ -1,0 +1,41 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: On successful map.
+B distractor: Allowed.
+C distractor: Separate.
+D correct option: Mapping and break are separate state.
+
+Beta. C
+A distractor: No.
+B distractor: No.
+C correct option: Mapping covers complete pages.
+D distractor: No.
+
+Gamma. B
+A distractor: Resource constraints.
+B correct option: Fault-time allocation and shared zero pages may defer backing.
+C distractor: Possible.
+D distractor: Definitions.
+
+Delta. A
+A correct option: ceil(5000/4096)=2 pages.
+B distractor: Not rounded.
+C distractor: Too short.
+D distractor: Unnecessary extra page.
+
+Epsilon. D
+A distractor: Mapping end.
+B distractor: Incorrectly adds mapping length.
+C distractor: Mapping start.
+D correct option: Independent mapping does not update break in this fixture.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/mm/mmap.c#L337-L381
+https://github.com/torvalds/linux/blob/v6.14/mm/mmap.c#L399-L423
+https://github.com/torvalds/linux/blob/v6.14/mm/mmap.c#L115-L159
+
+Historical evidence:
+No exact mmap defect claimed. Related stale translation proposals are separate: Related proposed fixes, merge status not established: https://lists.openwall.net/linux-kernel/2026/11/18/1118 and https://lists.openwall.net/linux-kernel/2026/11/18/1119 concern stale TLB translations around page changes. These are related historical races, not exact reproductions of the exam.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

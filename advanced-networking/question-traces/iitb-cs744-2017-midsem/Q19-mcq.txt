@@ -1,0 +1,50 @@
+Original question Q19; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Existing answer Q19.txt
+
+False sharing occurs when distinct objects accessed by different cores occupy the same coherence line and at least one access is a write. Coherence operates on the line, not on C object boundaries. Language-level nonoverlap can prevent a data race yet not prevent coherence traffic. Alignment and padding can separate frequently written objects at memory cost.
+
+Alpha. Which claim contradicts line-granular coherence?
+A. Padding can separate lines.
+B. Independent words in the same coherence line always have independent write ownership.
+C. Separate objects can be race-free.
+D. Writes may move ownership across cores.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q19-mcq-alpha.svg
+
+Beta. What directly removes the stated false-sharing relationship?
+A. Place the independently written objects on separate coherence lines.
+B. Give objects distinct variable names.
+C. Use different source files.
+D. Make the loop faster.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q19-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Line size constrains padding.
+B. Actual transfer count depends on interleaving.
+C. Padding consumes extra memory.
+D. Absence of a language-level data race proves absence of coherence contention.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q19-mcq-gamma.svg
+
+Delta. 64B lines, aligned base0x1000,4B ints. How many adjacent ints share first line?
+A. 64
+B. 1
+C. 16.
+D. 4
+Choice: ____
+Reason or calculation: ____
+Diagram: Q19-mcq-delta.svg
+
+Epsilon. 16 counters,4B packed; pad each to64B aligned slot. Packed and padded footprints?
+A. 16B and64B
+B. 64B and1024B.
+C. 64B and256B
+D. 1024B and64B
+Choice: ____
+Reason or calculation: ____
+Diagram: Q19-mcq-epsilon.svg
+

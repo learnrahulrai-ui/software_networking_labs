@@ -1,0 +1,50 @@
+Original question Q15; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Existing answer Q15.txt
+
+An instruction set defines machine instruction encoding and execution behavior. An executable contains target machine code and ABI-dependent metadata. An ABI defines binary-level conventions including calling and object formats. Native execution requires compatible ISA and ABI. Recompiling available source can produce a target binary; emulation is a separate compatibility mechanism.
+
+Alpha. Which claim contradicts native execution on incompatible ISAs?
+A. ABI compatibility matters too.
+B. Machine code is guaranteed to execute unchanged despite incompatible instruction encodings.
+C. Rebuild from source for target.
+D. Emulation can implement foreign behavior.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q15-mcq-alpha.svg
+
+Beta. What makes source recompilation solve the ISA mismatch?
+A. The target compiler emits instructions for the target ISA.
+B. It renames the binary.
+C. It changes file permissions.
+D. It preserves every old instruction byte necessarily.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q15-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Different ISA can prevent native execution.
+B. Emulation changes assumptions.
+C. Source availability enables rebuild.
+D. Matching ISA alone guarantees binary compatibility across operating systems.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q15-mcq-gamma.svg
+
+Delta. One portable source, two incompatible native targets, no emulator. Minimum target-specific builds to support both?
+A. 0
+B. 3
+C. 2.
+D. 1
+Choice: ____
+Reason or calculation: ____
+Diagram: Q15-mcq-delta.svg
+
+Epsilon. Already have1 build for target A; target B incompatible. Additional build count?
+A. Impossible even with source
+B. 1.
+C. 0
+D. 2
+Choice: ____
+Reason or calculation: ____
+Diagram: Q15-mcq-epsilon.svg
+

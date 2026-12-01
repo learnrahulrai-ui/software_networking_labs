@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. D
+A distractor: Required.
+B distractor: After write.
+C distractor: Coherence.
+D correct option: Modified ownership excludes other valid copies.
+
+Beta. C
+A distractor: Modified exclusivity violated.
+B distractor: Not permission.
+C correct option: Old valid state must disappear.
+D distractor: Violates invariant.
+
+Gamma. B
+A distractor: Invariant.
+B correct option: Validity controls use; stored bits may remain inaccessible as valid data.
+C distractor: Required.
+D distractor: Write permission.
+
+Delta. A
+A correct option: Exclusive write ownership transferred.
+B distractor: Read sharing.
+C distractor: Two dirty owners forbidden.
+D distractor: New writer lacks permission.
+
+Epsilon. D
+A distractor: Stale invalid copy.
+B distractor: Older backing value.
+C distractor: Invented.
+D correct option: Must obtain latest owner's value; cannot use invalid9.
+
+Primary evidence:
+https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
+
+Historical evidence:
+The kernel false-sharing document reports a mmap_lock layout performance regression. It illustrates the coherence granularity, not a proof of exact timings for the exam model.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Possible.
+B distractor: Possible.
+C correct option: Present residency and nonresident demand are contradictory under premise.
+D distractor: Possible.
+
+Beta. B
+A distractor: Not permission.
+B correct option: Address translation alone is insufficient.
+C distractor: Not permission.
+D distractor: Not permission.
+
+Gamma. A
+A correct option: Protection violations can still fault.
+B distractor: Different claim.
+C distractor: Permission.
+D distractor: Model.
+
+Delta. D
+A distractor: Residency fraction not intersection.
+B distractor: Nonresident fraction not intersection.
+C distractor: No matching case.
+D correct option: Events mutually exclusive.
+
+Epsilon. C
+A distractor: Conditional on resident, not total.
+B distractor: Nonresident share.
+C correct option: Exactly one eligible page of nine; model assumption.
+D distractor: Ignores protection.
+
+Primary evidence:
+https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
+https://github.com/torvalds/linux/blob/v6.14/mm/memory.c#L4842-L4886
+
+Historical evidence:
+Related proposed fixes, merge status not established: https://lists.openwall.net/linux-kernel/2026/11/18/1118 and https://lists.openwall.net/linux-kernel/2026/11/18/1119 concern stale TLB translations around page changes. These are related historical races, not exact reproductions of the exam.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

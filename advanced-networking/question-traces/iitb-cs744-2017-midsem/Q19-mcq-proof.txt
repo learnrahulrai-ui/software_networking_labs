@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Layout.
+B correct option: Ownership is tracked for the entire line.
+C distractor: Language-level property.
+D distractor: Coherence.
+
+Beta. A
+A correct option: Different line identities no longer contend for that line's ownership.
+B distractor: Names not addresses.
+C distractor: No layout guarantee.
+D distractor: Not separation.
+
+Gamma. D
+A distractor: Geometry.
+B distractor: Runtime.
+C distractor: Tradeoff.
+D correct option: Distinct addresses can share a line.
+
+Delta. C
+A distractor: Treats int as byte.
+B distractor: Ignores line.
+C correct option: 64/4=16;0x1000..0x103f.
+D distractor: Wrong division.
+
+Epsilon. B
+A distractor: Counts objects incorrectly.
+B correct option: 16×4=64;16×64=1024.
+C distractor: Incorrect padding.
+D distractor: Reversed.
+
+Primary evidence:
+https://docs.kernel.org/kernel-hacking/false-sharing.html
+https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
+
+Historical evidence:
+The kernel false-sharing document reports a mmap_lock layout performance regression. It illustrates the coherence granularity, not a proof of exact timings for the exam model.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

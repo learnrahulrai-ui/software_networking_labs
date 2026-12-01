@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Modified is exclusive; sharing requires downgrade.
+B distractor: Allowed.
+C distractor: Required.
+D distractor: Coherence.
+
+Beta. D
+A distractor: Wrong.
+B distractor: Loses latest value.
+C distractor: Unnecessary for read.
+D correct option: Stale backing memory alone is insufficient.
+
+Gamma. C
+A distractor: MESI.
+B distractor: Scope.
+C correct option: A Modified owner can be newer than memory.
+D distractor: Mechanism.
+
+Delta. B
+A distractor: Coherence specifies result in model.
+B correct option: Latest coherent value comes from dirty owner.
+C distractor: Stale.
+D distractor: Invented.
+
+Epsilon. A
+A correct option: Modified owner downgrades; reader shared; clean coherent state.
+B distractor: Violates exclusivity.
+C distractor: Write-style transfer.
+D distractor: Exclusive cannot coexist.
+
+Primary evidence:
+https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
+
+Historical evidence:
+The kernel false-sharing document reports a mmap_lock layout performance regression. It illustrates the coherence granularity, not a proof of exact timings for the exam model.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

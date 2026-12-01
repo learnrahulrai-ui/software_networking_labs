@@ -1,0 +1,50 @@
+Original question Q13; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Existing answer Q13.txt
+
+A coherent cache line is the unit of the modeled coherence protocol. Invalid means unusable local copy. Modified means exclusive dirty copy, potentially newer than memory. Shared means clean coherent copy that may coexist with other shared copies. Exclusive means clean sole copy. A read must obtain the latest coherent value. A write needs exclusive permission. This is the basic MESI model, not MOESI.
+
+Alpha. Which final state violates MESI after a competing write?
+A. Old cache becomes Invalid.
+B. New cache becomes Modified.
+C. The latest dirty value is obtained as needed.
+D. Old and new caches retain valid copies while the new cache is Modified.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q13-mcq-alpha.svg
+
+Beta. What prevents a later read from returning the stale old copy?
+A. Leave old copy Shared.
+B. Increase cache capacity.
+C. Invalidate other copies before granting exclusive write permission.
+D. Give both writers Modified state.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q13-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Coherence concerns observable latest value.
+B. Coherence invalidation means the old cache contents must be physically erased immediately.
+C. Old state can be Invalid.
+D. New owner can store updated value.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q13-mcq-gamma.svg
+
+Delta. Core0 M value9, core1 I writes10. Final states?
+A. I,M.
+B. S,S
+C. M,M
+D. M,I
+Choice: ____
+Reason or calculation: ____
+Diagram: Q13-mcq-delta.svg
+
+Epsilon. After that write, old core reads same location. Coherent returned value?
+A. 9
+B. 7
+C. 0
+D. 10.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q13-mcq-epsilon.svg
+

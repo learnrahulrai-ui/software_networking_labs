@@ -1,0 +1,41 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Removal is serialized; a removed connection cannot remain eligible.
+B distractor: Allowed.
+C distractor: Queue can drain.
+D distractor: Other references remain.
+
+Beta. D
+A distractor: Not this design.
+B distractor: Integers are local.
+C distractor: No.
+D correct option: The original listener remains shared despite distinct descriptor tables.
+
+Gamma. C
+A distractor: EAGAIN.
+B distractor: Separate listeners.
+C correct option: Another worker can drain the queue first.
+D distractor: Wake policy.
+
+Delta. B
+A distractor: Omits parent.
+B correct option: Parent plus2 children; inherited references shared.
+C distractor: Not separate binds.
+D distractor: Ignores child refs.
+
+Epsilon. A
+A correct option: No connection remains; assume no new arrivals/errors.
+B distractor: Double dequeue.
+C distractor: accept is not read.
+D distractor: Nonblocking.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/kernel/fork.c#L1784-L1812
+https://github.com/torvalds/linux/blob/v6.14/fs/file.c#L363-L430
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/inet_connection_sock.c#L664-L715
+
+Historical evidence:
+Related listening-socket work, not exact proof of a shared-listener defect: https://lists.openwall.net/netdev/2026/04/21/147 and https://lists.openwall.net/netdev/2026/11/06/349 concern reuseport readiness and insertion. No reproduction claimed.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

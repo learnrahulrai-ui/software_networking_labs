@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Outside premise.
+B distractor: Interface abstraction.
+C correct option: The implementation supplies target-specific details.
+D distractor: Allowed.
+
+Beta. B
+A distractor: Not generally.
+B correct option: Machine code is generated for target.
+C distractor: Not API contract.
+D distractor: No.
+
+Gamma. A
+A correct option: Other extensions or assumptions can break portability.
+B distractor: Conditional.
+C distractor: Distinct layers.
+D distractor: Scope.
+
+Delta. D
+A distractor: Ignores return.
+B distractor: Not EOF.
+C distractor: Invented.
+D correct option: POSIX permits short reads; requested count is upper bound.
+
+Epsilon. C
+A distractor: read is POSIX.
+B distractor: API standard independent.
+C correct option: read is POSIX; epoll is Linux-specific.
+D distractor: epoll not POSIX.
+
+Primary evidence:
+https://pubs.opengroup.org/onlinepubs/9799919799/
+https://pubs.opengroup.org/onlinepubs/9799919799/functions/read.html
+
+Historical evidence:
+No exact bug: portability assumptions are the subject of the question.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

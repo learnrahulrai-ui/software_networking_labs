@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Binary conventions.
+B correct option: Native decoder needs compatible encoding.
+C distractor: Normal path.
+D distractor: Separate mechanism.
+
+Beta. A
+A correct option: It translates source semantics into compatible machine code.
+B distractor: No encoding change.
+C distractor: No encoding change.
+D distractor: Contradicts translation.
+
+Gamma. D
+A distractor: Decoder mismatch.
+B distractor: Compatibility mechanism.
+C distractor: Conditional.
+D correct option: ABI, loader and syscall conventions may differ.
+
+Delta. C
+A distractor: No executable.
+B distractor: Unneeded under model.
+C correct option: One build for each incompatible target; source remains one.
+D distractor: Assumes shared binary.
+
+Epsilon. B
+A distractor: Target compiler can translate.
+B correct option: Build B; retain A.
+C distractor: A incompatible.
+D distractor: A already built.
+
+Primary evidence:
+https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
+https://github.com/ARM-software/abi-aa
+
+Historical evidence:
+No exact bug: native compatibility is a specification boundary.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

@@ -1,0 +1,50 @@
+Original question Q18; https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Existing answer Q18.txt
+
+A page-table entry describes a mapping or special nonpresent state. A fault is a hardware exception handled by the OS. Demand paging can defer creation or population until access, but the kernel can also populate mappings before access. A read of fresh anonymous memory may use a shared zero page; a later write may require private backing.
+
+Alpha. Which universal statement is contradicted by eager population?
+A. Fork can inherit mappings.
+B. Nonpresent entries can encode special states.
+C. A page-table entry cannot exist before the process first accesses its address.
+D. Demand-only untouched pages may lack entries.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q18-mcq-alpha.svg
+
+Beta. What determines whether first access must fault?
+A. Only page size.
+B. Current mapping and permission state at the time of access.
+C. Only whether source ever mentioned address.
+D. Only process age.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q18-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A readable anonymous zero-filled mapping proves a unique private physical page has already been allocated.
+B. Writing can require private backing.
+C. Entries and backing are distinct.
+D. Population policy matters.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q18-mcq-gamma.svg
+
+Delta. Two fresh anonymous pages read as zero; both use shared zero page by premise. Number of distinct private data pages required by those reads?
+A. 1
+B. 2
+C. 4096
+D. 0.
+Choice: ____
+Reason or calculation: ____
+Diagram: Q18-mcq-delta.svg
+
+Epsilon. One of those2 pages gets private backing on write; other stays shared zero page. Private data page count?
+A. 2
+B. 3
+C. 1.
+D. 0
+Choice: ____
+Reason or calculation: ____
+Diagram: Q18-mcq-epsilon.svg
+

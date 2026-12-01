@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. A
+A correct option: Zombie requires own exit and unreaped status.
+B distractor: Parent relationship changes.
+C distractor: Zombie.
+D distractor: Linux behavior.
+
+Beta. D
+A distractor: Orphan condition.
+B distractor: No.
+C distractor: Unrelated.
+D correct option: Parent exit alone is insufficient.
+
+Gamma. C
+A distractor: Definition.
+B distractor: Operation.
+C correct option: Eligible reaper selection depends on context.
+D distractor: Ordinary case.
+
+Delta. B
+A distractor: Reverses fields.
+B correct option: Reparent changes relationship, not child identity.
+C distractor: Wrong PID.
+D distractor: Old parent exited.
+
+Epsilon. A
+A correct option: Now its own exit plus unreaped status.
+B distractor: Status retained.
+C distractor: Only one child counted.
+D distractor: Not condition.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/kernel/exit.c#L624-L656
+https://github.com/torvalds/linux/blob/v6.14/kernel/exit.c#L691-L765
+
+Historical evidence:
+No exact defect claimed; inspect the reparenting and exit-state paths separately.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

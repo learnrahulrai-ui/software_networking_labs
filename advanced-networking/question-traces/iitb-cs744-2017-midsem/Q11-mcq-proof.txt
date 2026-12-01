@@ -1,0 +1,39 @@
+Attempt worksheet first.
+
+Alpha. B
+A distractor: Multiplexing.
+B correct option: Kernel execution contexts supply the execution paths.
+C distractor: Allowed.
+D distractor: Allowed.
+
+Beta. A
+A correct option: Each executing user context needs one such thread.
+B distractor: Larger than available mapping.
+C distractor: No execution slots.
+D distractor: Insufficient.
+
+Gamma. D
+A distractor: Definition.
+B distractor: Possible.
+C distractor: Bound.
+D correct option: Mapping and CPU capacity also constrain execution.
+
+Delta. C
+A distractor: Exceeds mapping and cores.
+B distractor: Multiplication invalid.
+C correct option: min(10,2,8)=2.
+D distractor: Kernel bottleneck.
+
+Epsilon. B
+A distractor: Subtracts wrong values.
+B correct option: 10-2=8; they may be waiting or runnable.
+C distractor: Executing count.
+D distractor: All cannot run.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/kernel/sched/core.c#L6645-L6771
+
+Historical evidence:
+Scheduling capacity reasoning, not an identified bug.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.

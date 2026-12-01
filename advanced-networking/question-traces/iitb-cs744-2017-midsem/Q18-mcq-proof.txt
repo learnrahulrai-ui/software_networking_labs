@@ -1,0 +1,40 @@
+Attempt worksheet first.
+
+Alpha. C
+A distractor: Possible.
+B distractor: Possible.
+C correct option: Population can establish entries before user access.
+D distractor: Conditional.
+
+Beta. B
+A distractor: Insufficient.
+B correct option: A present permitted mapping can avoid a fault.
+C distractor: Not hardware state.
+D distractor: Not relevant.
+
+Gamma. A
+A correct option: Reads may use a shared zero page.
+B distractor: COW behavior.
+C distractor: Representation.
+D distractor: Scope.
+
+Delta. D
+A distractor: Shared page not private.
+B distractor: No private allocation required.
+C distractor: Bytes not page count.
+D correct option: Shared zero page supplies both reads.
+
+Epsilon. C
+A distractor: Other remains shared.
+B distractor: Counts shared page and mappings wrongly.
+C correct option: Only written page allocated privately in fixture.
+D distractor: Write premise changed backing.
+
+Primary evidence:
+https://github.com/torvalds/linux/blob/v6.14/mm/memory.c#L4842-L4886
+https://github.com/torvalds/linux/blob/v6.14/mm/mmap.c#L337-L381
+
+Historical evidence:
+Related proposed fixes, merge status not established: https://lists.openwall.net/linux-kernel/2026/11/18/1118 and https://lists.openwall.net/linux-kernel/2026/11/18/1119 concern stale TLB translations around page changes. These are related historical races, not exact reproductions of the exam.
+
+Model inputs, not host measurements. Source relationship is not recursive runtime execution. SVG schematics, not photographs; independent visual review pending.
