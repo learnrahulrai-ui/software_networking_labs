@@ -1,0 +1,17 @@
+IIT Bombay CS716, 17 September 2011 mid-semester | Q05-d | PDF page 2
+Original: https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=2
+Question restatement: Prove no collisions.
+
+Invariant: one token authority total, either held or in transit. Data only sent by holder; holder finishes last frame before token transmission; after token sent no additional frame from old holder. Successor waits until full token received and medium clear; use conservative local guard≥2d (d bound) if needed to clear propagation; clocks need only local interval measurement, not shared phase. Induction: base one holder; transition held→in transit→next holder never creates two active transmitters. For token100bits at1Mb/s=.1ms and d=.1ms, conservative transfer delay≤.1+.1+.2=.4ms (ignoring processing); no two valid holders. This proof assumes no spontaneous control traffic or duplicate tokens.
+
+Kernel source path / boundary (Linux v6.14):
+Proposed custom token-passing over a shared collision domain, not ordinary Ethernet CSMA/CD. Linux driver boundary: https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_output.c#L199-L246 passes a packet to neighbor output; no generic Linux kernel token scheduler enforces distributed LAN ownership. A host queue lock cannot by itself serialize independent NICs. Need all participating devices to implement protocol and ordinary autonomous transmissions disabled or included in token discipline.
+
+Bug evidence:
+Related real queue ownership failures, not exact token-ring bugs: Related real mac80211 defects: https://lists.openwall.net/linux-kernel/2021/12/20/762 — upstream db7205af049d230e7e0abf61c1e74c1aab40f390: reconfiguration skipped queue wake without preserving need-to-wake state; mark stopped TXQ for later catchup. https://lists.openwall.net/linux-kernel/2014/03/21/56 — upstream 1d147bfa64293b2723c4fec50922168658e613ba: AP power-save wake and TX enqueue raced, leaving frames stranded/out of order; synchronize both paths. These are queue state defects, not exact matches to theoretical collisions or backoff. No claim that these are defects in proposed protocol.
+
+Harder worked case:
+If old owner transmits after handing token while successor already starts, invariant broken despite valid packet formats. If token corrupt/lost, zero holders -> no collision but no liveness. Fail-stop alone cannot safely regenerate token from timeout without additional coordination.
+
+Native audit, not executed: Implement deterministic C/C++ model of packet events on own laptop, assert numerical results. Physical MAC timing is not reproduced by normal sockets.
+All non-exam numerical values are model inputs, not measured host state. Source lines refer to inspected tagged code. Unexpanded callees and assumed return values are explicit. No VM, BPF, Wireshark or unsafe host experiments. Text-only batch with inline numerical diagrams; no actual hardware result or two exact-match bugs per question asserted.

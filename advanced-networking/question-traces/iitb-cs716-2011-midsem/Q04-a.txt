@@ -1,0 +1,17 @@
+IIT Bombay CS716, 17 September 2011 mid-semester | Q04-a | PDF page 2
+Original: https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=2
+Question restatement: Minimum time in six-node Wi-Fi chain, no backoff.
+
+Under intended RTS/CTS reservation model, links i→i+1 and j→j+1 conflict if |i-j|≤2 (shared endpoint or sender within other's receiver hearing range). Each transaction RTS1+CTS1+DATA10+ACK1=13 units. Links1,2,3 form clique; cannot overlap reserved transactions ->lower bound39. Feasible: t0..13 links1 and4; t13..26 links2 and5; t26..39 link3. For each group relative times0..1 RTS,1..2 CTS,2..12 DATA,12..13 ACK. Nodes distance3 or more between transmitting link starts allow spatial reuse. This proves39 in stated reservation model, not every possible PHY micro-timing convention.
+
+Kernel source path / boundary (Linux v6.14):
+Linux software rate-control path net/mac80211/tx.c:680 obtains header;688 clears txrc;692 len=min(skb length+FCS_LEN, frag_threshold). Example skb length796, FCS4, frag_threshold2346 ->len800. 696–700 fill rate-control inputs;718 compare800>rts_threshold; threshold500 ->true,719 txrc.rts=true;722 copies flag to control.use_rts. Threshold800 ->false (strict >); initial flag remains false. 723 separately sets CTS protection. Hardware/firmware can implement different rate-control/RTS decisions; no claim that this code implements every dongle's physical MAC. https://github.com/torvalds/linux/blob/v6.14/net/mac80211/tx.c#L680-L723.
+
+Bug evidence:
+Related real mac80211 defects: https://lists.openwall.net/linux-kernel/2021/12/20/762 — upstream db7205af049d230e7e0abf61c1e74c1aab40f390: reconfiguration skipped queue wake without preserving need-to-wake state; mark stopped TXQ for later catchup. https://lists.openwall.net/linux-kernel/2014/03/21/56 — upstream 1d147bfa64293b2723c4fec50922168658e613ba: AP power-save wake and TX enqueue raced, leaving frames stranded/out of order; synchronize both paths. These are queue state defects, not exact matches to theoretical collisions or backoff.
+
+Harder worked case:
+Seven links in chain: three colors repeating 1,2,3,1,2,3,1; groups {1,4,7},{2,5},{3,6}; still39 for one transfer per link in ideal model. For n=2 links,26.
+
+Native audit, not executed: Implement deterministic C/C++ model of packet events on own laptop, assert numerical results. Physical MAC timing is not reproduced by normal sockets.
+All non-exam numerical values are model inputs, not measured host state. Source lines refer to inspected tagged code. Unexpanded callees and assumed return values are explicit. No VM, BPF, Wireshark or unsafe host experiments. Text-only batch with inline numerical diagrams; no actual hardware result or two exact-match bugs per question asserted.

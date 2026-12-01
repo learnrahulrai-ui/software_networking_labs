@@ -1,0 +1,17 @@
+IIT Bombay CS716, 17 September 2011 mid-semester | Q01-c | PDF page 1
+Original: https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Question restatement: Compare p-persistent and nonpersistent CSMA.
+
+p-persistent: in slotted idle medium, transmit with probability p, defer one slot with 1-p and retry if idle. If busy, wait until free. Nonpersistent: if idle transmit; if busy wait random time before sensing again. Example p=.25, idle continually -> expected trials1/.25=4, mean3 deferred slots before attempt. Two contenders independent probability exactly one transmits=2×.25×.75=.375; both=.0625; neither=.5625. Nonpersistent random recheck can leave channel idle while waiting, but reduces synchronized attempts.
+
+Kernel source path / boundary (Linux v6.14):
+Linux software rate-control path net/mac80211/tx.c:680 obtains header;688 clears txrc;692 len=min(skb length+FCS_LEN, frag_threshold). Example skb length796, FCS4, frag_threshold2346 ->len800. 696–700 fill rate-control inputs;718 compare800>rts_threshold; threshold500 ->true,719 txrc.rts=true;722 copies flag to control.use_rts. Threshold800 ->false (strict >); initial flag remains false. 723 separately sets CTS protection. Hardware/firmware can implement different rate-control/RTS decisions; no claim that this code implements every dongle's physical MAC. https://github.com/torvalds/linux/blob/v6.14/net/mac80211/tx.c#L680-L723.
+
+Bug evidence:
+Related real mac80211 defects: https://lists.openwall.net/linux-kernel/2021/12/20/762 — upstream db7205af049d230e7e0abf61c1e74c1aab40f390: reconfiguration skipped queue wake without preserving need-to-wake state; mark stopped TXQ for later catchup. https://lists.openwall.net/linux-kernel/2014/03/21/56 — upstream 1d147bfa64293b2723c4fec50922168658e613ba: AP power-save wake and TX enqueue raced, leaving frames stranded/out of order; synchronize both paths. These are queue state defects, not exact matches to theoretical collisions or backoff.
+
+Harder worked case:
+p=1 two contenders both ready -> probability1 simultaneous attempt; p=.5 -> collision.25, exactly one.5. Neither is the exact IEEE802.11 DCF algorithm.
+
+Native audit, not executed: Implement deterministic C/C++ model of packet events on own laptop, assert numerical results. Physical MAC timing is not reproduced by normal sockets.
+All non-exam numerical values are model inputs, not measured host state. Source lines refer to inspected tagged code. Unexpanded callees and assumed return values are explicit. No VM, BPF, Wireshark or unsafe host experiments. Text-only batch with inline numerical diagrams; no actual hardware result or two exact-match bugs per question asserted.

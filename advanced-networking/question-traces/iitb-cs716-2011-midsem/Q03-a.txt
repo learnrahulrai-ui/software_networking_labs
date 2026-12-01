@@ -1,0 +1,17 @@
+IIT Bombay CS716, 17 September 2011 mid-semester | Q03-a | PDF page 1
+Original: https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Question restatement: Store-and-forward transmission over n equal-rate links.
+
+Assume router receives whole packet before forwarding, negligible processing and propagation. Each hop duration(S+H)/C; packet finishes at B after n(S+H)/C. Example n4,S12000bits,H160,C1Mb/s ->packet12160bits, each12.16ms; finish4×12.16=48.64ms. A→R1 0..12.16; R1→R2 12.16..24.32; R2→R3 24.32..36.48; R3→B 36.48..48.64.
+
+Kernel source path / boundary (Linux v6.14):
+Selected IPv4 egress source, net/ipv4/ip_output.c:199 ip_finish_output2. For an ordinary unicast skb length=1500 and adequate header room: 201 gets dst,202 gets route,203 device,204 computes required link headroom; 208 multicast false,210 broadcast false;214 updates output counters by1500;216 insufficient-headroom false;222 tunnel redirect false (assumption);229 RCU lock;230 ip_neigh_for_gw returns valid neighbor (assumption);231 success;234 confirms neighbor;236 CALL neigh_output; assume return0 (queued/accepted, not wire delivery);237 unlock;238 RETURN0. If neighbor lookup fails,240 unlock,244 frees skb,245 returns error. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_output.c#L199-L246. Lower driver, neighbor resolution and physical serialization not traced.
+
+Bug evidence:
+Related patch evidence: https://lists.openwall.net/netdev/2026/08/13/324 — patch rejects effective MTU too small for a header plus aligned nonfinal fragment payload; otherwise no payload progress. https://lists.openwall.net/netdev/2026/10/26/224 — patch rejects append geometry where moved previous-fragment tail plus transport header exceeds available data, preventing negative copy or unsigned wrap. Both patch bodies read; merge status unverified. No reproduction attempted.
+
+Harder worked case:
+Cut-through switching changes the timing model; cannot infer n times full packet serialization if forwarding starts before complete packet. For 4 links and same packet, lower bound approximately one full serialization plus header-forwarding delays.
+
+Native audit, not executed: Implement deterministic C/C++ model of packet events on own laptop, assert numerical results. Physical MAC timing is not reproduced by normal sockets.
+All non-exam numerical values are model inputs, not measured host state. Source lines refer to inspected tagged code. Unexpanded callees and assumed return values are explicit. No VM, BPF, Wireshark or unsafe host experiments. Text-only batch with inline numerical diagrams; no actual hardware result or two exact-match bugs per question asserted.

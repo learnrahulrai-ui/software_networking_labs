@@ -1,0 +1,17 @@
+IIT Bombay CS716, 17 September 2011 mid-semester | Q01-e | PDF page 1
+Original: https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Question restatement: Choose contention window for high-priority packets.
+
+Smaller CWmin gives shorter expected initial random backoff under same busy time: uniform integer [0,CWmin] mean CWmin/2. High CWmin3 ->1.5 slots; low15 ->7.5 slots. With 9us slots:13.5us vs67.5us mean initial backoff. Collisions and competing traffic can change actual delay; no unconditional per-packet guarantee. Linux default WMM example aCWmin15: util.c:1023 best effort15;1032 video(15+1)/2-1=7;1047 voice(15+1)/4-1=3;1058 regulatory limits applied;1062 stores tx_conf;1063 driver config. https://github.com/torvalds/linux/blob/v6.14/net/mac80211/util.c#L1020-L1064.
+
+Kernel source path / boundary (Linux v6.14):
+Linux software rate-control path net/mac80211/tx.c:680 obtains header;688 clears txrc;692 len=min(skb length+FCS_LEN, frag_threshold). Example skb length796, FCS4, frag_threshold2346 ->len800. 696–700 fill rate-control inputs;718 compare800>rts_threshold; threshold500 ->true,719 txrc.rts=true;722 copies flag to control.use_rts. Threshold800 ->false (strict >); initial flag remains false. 723 separately sets CTS protection. Hardware/firmware can implement different rate-control/RTS decisions; no claim that this code implements every dongle's physical MAC. https://github.com/torvalds/linux/blob/v6.14/net/mac80211/tx.c#L680-L723.
+
+Bug evidence:
+Related real mac80211 defects: https://lists.openwall.net/linux-kernel/2021/12/20/762 — upstream db7205af049d230e7e0abf61c1e74c1aab40f390: reconfiguration skipped queue wake without preserving need-to-wake state; mark stopped TXQ for later catchup. https://lists.openwall.net/linux-kernel/2014/03/21/56 — upstream 1d147bfa64293b2723c4fec50922168658e613ba: AP power-save wake and TX enqueue raced, leaving frames stranded/out of order; synchronize both paths. These are queue state defects, not exact matches to theoretical collisions or backoff.
+
+Harder worked case:
+Two high-priority stations with CW3 choose equal backoff with probability1/4; CW15 gives1/16. Smaller window trades delay for contention risk.
+
+Native audit, not executed: Implement deterministic C/C++ model of packet events on own laptop, assert numerical results. Physical MAC timing is not reproduced by normal sockets.
+All non-exam numerical values are model inputs, not measured host state. Source lines refer to inspected tagged code. Unexpanded callees and assumed return values are explicit. No VM, BPF, Wireshark or unsafe host experiments. Text-only batch with inline numerical diagrams; no actual hardware result or two exact-match bugs per question asserted.

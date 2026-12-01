@@ -1,0 +1,17 @@
+IIT Bombay CS716, 17 September 2011 mid-semester | Q02-b | PDF page 1
+Original: https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Question restatement: Go-back-N throughput for window20.
+
+Sender sends packets1..20 during0..20ms. ACK1 at31ms; idle20..31. At31..51 send21..40 as old ACKs arrive one per ms. Thus 20 packets per31ms ->20000/.031=645161.29b/s=645.161kb/s. Utilization64.516%. Required full-pipe window ceil(31ms/1ms)=31 frames. Formula min(C, W*L/(L/C+2d)).
+
+Kernel source path / boundary (Linux v6.14):
+Selected TCP retransmission source, net/ipv4/tcp_timer.c:529 tcp_retransmit_timer. Inputs packets_out=6, ordinary established socket, no Fast Open, snd_wnd>0. 537 no Fast Open request;549 nonzero;552 selects retransmit queue head (illustrative sequence10000);553 not NULL;556 zero-window branch false;597 timeout statistic increment;598 tcp_write_timeout false (assumed);601 first-retransmit diagnostics branch;622 CALL tcp_enter_loss (not expanded);624 update stats;625 CALL tcp_retransmit_skb(head,1) net/ipv4/tcp_output.c:3448. 3450 tp;3451 lower retransmit returns0 (assumed);3453 true;3459 mark retransmitted;3460 retrans_out increases by actual skb packet count, assume1;3464 if unset record stamp;3467 normalize negative undo count if needed;3469 increment undo_retrans by1;3470 RETURN0 to timer625. Condition >0 false; later rearming not expanded. Source https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_timer.c#L529-L634 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_output.c#L3448-L3477. Linux TCP is not Go-back-N: retransmits selectively under SACK/loss recovery, congestion window limits resending.
+
+Bug evidence:
+Related real TCP timer defects: https://lists.openwall.net/netdev/2017/08/03/128 — incoming ACKs lacking forward progress repeatedly postponed retransmission, corrected by rearming only when sufficient acknowledgment progress occurs. https://lists.openwall.net/netdev/2024/07/11/11 — accepted commit97a9063518f1, zero-window retransmission timer did not honor TCP_USER_TIMEOUT in timeout check, causing repeated probes after expiry; includes maintainer merge confirmation. Neither establishes a defect in the abstract ARQ model.
+
+Harder worked case:
+Window30 ->967741.94b/s, window31 ->1Mb/s. Window40 cannot produce1.29Mb/s because serialization ceiling1Mb/s.
+
+Native audit, not executed: Implement deterministic C/C++ model of packet events on own laptop, assert numerical results. Physical MAC timing is not reproduced by normal sockets.
+All non-exam numerical values are model inputs, not measured host state. Source lines refer to inspected tagged code. Unexpanded callees and assumed return values are explicit. No VM, BPF, Wireshark or unsafe host experiments. Text-only batch with inline numerical diagrams; no actual hardware result or two exact-match bugs per question asserted.

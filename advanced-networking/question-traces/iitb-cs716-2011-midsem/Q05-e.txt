@@ -1,0 +1,17 @@
+IIT Bombay CS716, 17 September 2011 mid-semester | Q05-e | PDF page 2
+Original: https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=2
+Question restatement: Give advantage and disadvantage.
+
+Deterministic bounded access delay under reliable bounded-turn assumptions; no collision/backoff waste or clock synchronization across nodes. Costs token overhead, idle token circulation, token-loss/holder failure stalls, membership/recovery complexity. Example k4, each data frame1ms, token transfer .4ms per Q5d ->round4×1.4=5.6ms. A request arriving just after own service opportunity waits up to approximately one round plus own service under one-frame queue assumption. Payload efficiency4×1000/(1e6×.0056)=71.43%. If only N1 active and others empty, round1+4×.4=2.6ms, utilization38.46%. Unbounded per-node queue can still create unbounded request delay.
+
+Kernel source path / boundary (Linux v6.14):
+Proposed custom token-passing over a shared collision domain, not ordinary Ethernet CSMA/CD. Linux driver boundary: https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_output.c#L199-L246 passes a packet to neighbor output; no generic Linux kernel token scheduler enforces distributed LAN ownership. A host queue lock cannot by itself serialize independent NICs. Need all participating devices to implement protocol and ordinary autonomous transmissions disabled or included in token discipline.
+
+Bug evidence:
+Related real queue ownership failures, not exact token-ring bugs: Related real mac80211 defects: https://lists.openwall.net/linux-kernel/2021/12/20/762 — upstream db7205af049d230e7e0abf61c1e74c1aab40f390: reconfiguration skipped queue wake without preserving need-to-wake state; mark stopped TXQ for later catchup. https://lists.openwall.net/linux-kernel/2014/03/21/56 — upstream 1d147bfa64293b2723c4fec50922168658e613ba: AP power-save wake and TX enqueue raced, leaving frames stranded/out of order; synchronize both paths. These are queue state defects, not exact matches to theoretical collisions or backoff. No claim that these are defects in proposed protocol.
+
+Harder worked case:
+k100 all busy with same quota ->round140ms, per-node rate1000/.14≈7142.86b/s, aggregate714286b/s. Increase quota improves token amortization but raises worst-case wait.
+
+Native audit, not executed: Implement deterministic C/C++ model of packet events on own laptop, assert numerical results. Physical MAC timing is not reproduced by normal sockets.
+All non-exam numerical values are model inputs, not measured host state. Source lines refer to inspected tagged code. Unexpanded callees and assumed return values are explicit. No VM, BPF, Wireshark or unsafe host experiments. Text-only batch with inline numerical diagrams; no actual hardware result or two exact-match bugs per question asserted.

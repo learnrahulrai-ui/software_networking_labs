@@ -1,0 +1,17 @@
+IIT Bombay CS716, 17 September 2011 mid-semester | Q03-b | PDF page 1
+Original: https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Question restatement: Pipeline k equal fragments.
+
+Fragment data S/k, header H each, length Lf=S/k+H. First fragment takes n*Lf/C; subsequent fragments complete one serialization apart (parallel links). Total(n+k-1)(S/k+H)/C. Example n4,k3,S12000,H160,C1Mb/s ->Lf4160bits, duration4.16ms. Completion F1 at16.64ms,F2 20.80,F3 24.96. Total header bits3×160=480 vs160; extra320 bits. In general require S divisible by k or handle uneven final fragment.
+
+Kernel source path / boundary (Linux v6.14):
+Selected IPv4 fragmentation path net/ipv4/ip_output.c:755 ip_do_fragment. Assume skb has completed checksum, IPv4 IHL5, effective MTU1500, frag_max_size=0. 769 partial checksum false;777 obtains header;779 MTU1500;780 no smaller override;787 hlen=5×4=20;788 remaining data allowance1480;789 marks fragmentation complete;790 computes L2 reserve. IPv4 nonfinal fragment payload must be divisible by8; 1480/8=185. For payload2960 B -> two 1480 B data fragments, each total1500 B, offsets0 and185 (8-byte units), MF1 then0. The exam's abstract k-fragment model does not impose these IPv4 constraints; real Linux may use segmentation/offload rather than IP fragmentation. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_output.c#L755-L790. Output loop and allocation helpers not expanded.
+
+Bug evidence:
+Related patch evidence: https://lists.openwall.net/netdev/2026/08/13/324 — patch rejects effective MTU too small for a header plus aligned nonfinal fragment payload; otherwise no payload progress. https://lists.openwall.net/netdev/2026/10/26/224 — patch rejects append geometry where moved previous-fragment tail plus transport header exceeds available data, preventing negative copy or unsigned wrap. Both patch bodies read; merge status unverified. No reproduction attempted.
+
+Harder worked case:
+Optimize continuous k: expand (n+k-1)(S/k+H)=S+H(n-1)+S(n-1)/k+Hk. derivative -S(n-1)/k²+H=0 ->k*=sqrt(S(n-1)/H). n4,S12000,H160 ->sqrt225=15. k15: (4+15-1)*(800+160)=17280 bits-equivalent ->17.28ms, vs48.64ms unfragmented. Check integer and actual fragment limits. With header0 larger k approaches S/C; with header>0 excessive fragments worsen time.
+
+Native audit, not executed: Implement deterministic C/C++ model of packet events on own laptop, assert numerical results. Physical MAC timing is not reproduced by normal sockets.
+All non-exam numerical values are model inputs, not measured host state. Source lines refer to inspected tagged code. Unexpanded callees and assumed return values are explicit. No VM, BPF, Wireshark or unsafe host experiments. Text-only batch with inline numerical diagrams; no actual hardware result or two exact-match bugs per question asserted.

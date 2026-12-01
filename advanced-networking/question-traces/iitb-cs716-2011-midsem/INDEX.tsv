@@ -1,0 +1,19 @@
+question	pdf_page	paraphrase
+01-a	1	Give benefits and costs of layered protocol design.
+01-b	1	Assess bandwidth versus delay for application throughput.
+01-c	1	Compare p-persistent and nonpersistent CSMA.
+01-d	1	Explain non-monotonic throughput versus RTS threshold.
+01-e	1	Choose contention window for high-priority packets.
+01-f	1	Determine Go-back-N retransmission set from given timeout.
+02-a	1	Stop-and-wait throughput.
+02-b	1	Go-back-N throughput for window20.
+03-a	1	Store-and-forward transmission over n equal-rate links.
+03-b	1	Pipeline k equal fragments.
+04-a	2	Minimum time in six-node Wi-Fi chain, no backoff.
+04-b	2	Simultaneous arrivals, choose backoffs and calculate minimum.
+04-c	2	Exhibit DATA collision despite no RTS/CTS collision with each other.
+05-a	2	State assumptions for collision-free round robin.
+05-b	2	Initialize protocol.
+05-c	2	Enforce round-robin order.
+05-d	2	Prove no collisions.
+05-e	2	Give advantage and disadvantage.

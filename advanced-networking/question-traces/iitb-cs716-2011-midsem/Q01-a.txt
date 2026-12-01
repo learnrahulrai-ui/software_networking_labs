@@ -1,0 +1,17 @@
+IIT Bombay CS716, 17 September 2011 mid-semester | Q01-a | PDF page 1
+Original: https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Question restatement: Give benefits and costs of layered protocol design.
+
+Benefits: replace one lower-layer implementation without changing upper-layer API; reuse same transport over several link types. Costs: each layer can add overhead and duplicated processing; strict interfaces can hide useful state or prevent joint optimization. Numeric model: payload1000 B +TCP20 +IP20 +Ethernet14=1054 B before FCS/preamble; overhead54/1054=5.12%. A lower layer can switch Ethernet to Wi-Fi while application byte-stream API remains. Layering does not require a copy at every layer.
+
+Kernel source path / boundary (Linux v6.14):
+Selected IPv4 egress source, net/ipv4/ip_output.c:199 ip_finish_output2. For an ordinary unicast skb length=1500 and adequate header room: 201 gets dst,202 gets route,203 device,204 computes required link headroom; 208 multicast false,210 broadcast false;214 updates output counters by1500;216 insufficient-headroom false;222 tunnel redirect false (assumption);229 RCU lock;230 ip_neigh_for_gw returns valid neighbor (assumption);231 success;234 confirms neighbor;236 CALL neigh_output; assume return0 (queued/accepted, not wire delivery);237 unlock;238 RETURN0. If neighbor lookup fails,240 unlock,244 frees skb,245 returns error. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_output.c#L199-L246. Lower driver, neighbor resolution and physical serialization not traced.
+
+Bug evidence:
+Related patch evidence: https://lists.openwall.net/netdev/2026/08/13/324 — patch rejects effective MTU too small for a header plus aligned nonfinal fragment payload; otherwise no payload progress. https://lists.openwall.net/netdev/2026/10/26/224 — patch rejects append geometry where moved previous-fragment tail plus transport header exceeds available data, preventing negative copy or unsigned wrap. Both patch bodies read; merge status unverified. No reproduction attempted.
+
+Harder worked case:
+Payload100 B with same headers ->154 B; overhead54/154=35.06%. Overhead fraction depends on payload size; packet header cost is not universal.
+
+Native audit, not executed: Native private socket endpoint, use actual application lengths and inspect source for network/header accounting.
+All non-exam numerical values are model inputs, not measured host state. Source lines refer to inspected tagged code. Unexpanded callees and assumed return values are explicit. No VM, BPF, Wireshark or unsafe host experiments. Text-only batch with inline numerical diagrams; no actual hardware result or two exact-match bugs per question asserted.

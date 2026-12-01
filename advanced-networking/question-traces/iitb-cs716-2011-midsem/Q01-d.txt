@@ -1,0 +1,17 @@
+IIT Bombay CS716, 17 September 2011 mid-semester | Q01-d | PDF page 1
+Original: https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf#page=1
+Question restatement: Explain non-monotonic throughput versus RTS threshold.
+
+At low threshold almost every data frame uses reservation overhead. Raising threshold removes overhead on short frames; throughput rises. Raise further and long frames lose protection against hidden-terminal collisions; expensive failed airtime can lower throughput. Toy airtime: short data2, long10, RTS+CTS2, ACK1. For no collisions, protected short payload efficiency2/(2+2+1)=40%; unprotected2/(2+1)=66.7%. Long unprotected with independent collision probability.5 and failed attempt cost10 has mean airtime11+10=21 per success; protected with negligible collision cost13 ->better. Actual optimum depends on rates, traffic and interference; not guaranteed for every network.
+
+Kernel source path / boundary (Linux v6.14):
+Linux software rate-control path net/mac80211/tx.c:680 obtains header;688 clears txrc;692 len=min(skb length+FCS_LEN, frag_threshold). Example skb length796, FCS4, frag_threshold2346 ->len800. 696–700 fill rate-control inputs;718 compare800>rts_threshold; threshold500 ->true,719 txrc.rts=true;722 copies flag to control.use_rts. Threshold800 ->false (strict >); initial flag remains false. 723 separately sets CTS protection. Hardware/firmware can implement different rate-control/RTS decisions; no claim that this code implements every dongle's physical MAC. https://github.com/torvalds/linux/blob/v6.14/net/mac80211/tx.c#L680-L723.
+
+Bug evidence:
+Related real mac80211 defects: https://lists.openwall.net/linux-kernel/2021/12/20/762 — upstream db7205af049d230e7e0abf61c1e74c1aab40f390: reconfiguration skipped queue wake without preserving need-to-wake state; mark stopped TXQ for later catchup. https://lists.openwall.net/linux-kernel/2014/03/21/56 — upstream 1d147bfa64293b2723c4fec50922168658e613ba: AP power-save wake and TX enqueue raced, leaving frames stranded/out of order; synchronize both paths. These are queue state defects, not exact matches to theoretical collisions or backoff.
+
+Harder worked case:
+For long data10 and failure cost10, expected unprotected airtime11+10p/(1-p); exceeds13 if p>1/6. This toy ignores backoff/ACK timeout; derive again with measured costs rather than treating threshold as fixed.
+
+Native audit, not executed: Implement deterministic C/C++ model of packet events on own laptop, assert numerical results. Physical MAC timing is not reproduced by normal sockets.
+All non-exam numerical values are model inputs, not measured host state. Source lines refer to inspected tagged code. Unexpanded callees and assumed return values are explicit. No VM, BPF, Wireshark or unsafe host experiments. Text-only batch with inline numerical diagrams; no actual hardware result or two exact-match bugs per question asserted.
