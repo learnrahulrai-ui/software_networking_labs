@@ -1,0 +1,17 @@
+ETH Advanced Topics in Communication Networks, February 2025 — Q05-a-ii, printed page 22
+Original paper https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=22
+Official key consulted as cross-check: https://adv-net.ethz.ch/pdfs/sol_2025.pdf (PDF index differs from printed page).
+Question restatement: Keep internal DNS service while blackholing external ingress.
+
+R1 exports a host-specific blackhole announcement for 100.64.6.65/32 only to upstream R4 with agreed community666; upstream import policy installs discard next hop 192.0.2.2. Do not propagate the discard route to internal R2/R3 or override internal service reachability at R1. Official key uses a tagged Null0 route on R1; this requires preconfigured redistribution/export policy and ensuring internal legitimate traffic does not traverse that local discard route. A BGP community alone does not create a discard unless receiving policy acts. /32 wins over a covering /24 for that destination in same FIB policy context. The exam addresses are test data, not instructions to change a public ISP.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_semantics.c#L119-L122 RTN_BLACKHOLE maps to -EINVAL; https://github.com/torvalds/linux/blob/v6.14/net/ipv4/route.c#L967-L1005 EINVAL error path discards without ICMP there; Linux boundary: BGP selects and installs routes in a userspace daemon; the kernel looks up installed routes, not BGP local preference or AS-path length. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_trie.c#L1439-L1501: CALL fib_table_lookup; 1446 converts destination to host-order key; 1455 fetches first child; 1456-1458 returns -EAGAIN on empty trie; 1467 gets index; 1483 tests mismatch; 1487-1488 selects a leaf; 1498 follows child. Exact compressed trie topology depends on installed routes; no fabricated pointers.
+
+Evidence and limitations:
+1. FRR #23295: https://github.com/FRRouting/frr/issues/23295 . Report describes stale RIB-failed routes after kernel nexthop group deletion; re-push of group doesn't re-drive dependent routes, leaving FIB empty while BGP bestpath looks normal. Issue body inspected, final correction not checked.
+2. Linux proposed patch series https://lists.openwall.net/netdev/2026/11/16/567 and https://lists.openwall.net/netdev/2026/11/16/568 . IPv6 prefix suppression omitted in raw/cached FIB path; correction adds prefix filtering while retaining reject routes. Search record only; acceptance unverified. IPv6 analogue, not proof of IPv4 bug.
+No claim of two independently verified exact-match kernel bugs unless explicitly established. Original exam data distinguished from constructed examples; source tag v6.14, not running host. Model traces are not runtime observations; actual pointer values, stack layout and unexpanded helpers are not fabricated.
+
+Audit experiment (not executed): Model policy on private experimental routers, verify internal and external paths using only owned addresses. No public route advertisement.
+Four editable SVG schematics, not photographs. The arithmetic and source references were checked in this pass; independent rendering and runtime verification are pending.

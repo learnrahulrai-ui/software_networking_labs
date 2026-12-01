@@ -1,0 +1,18 @@
+ETH Advanced Topics in Communication Networks, February 2025 — Q04-b-ii-2, printed page 21
+Original paper https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=21
+Official key consulted as cross-check: https://adv-net.ethz.ch/pdfs/sol_2025.pdf (PDF index differs from printed page).
+Question restatement: Build equations for target link12–13.
+
+Use p0,p2 only; they intersect exclusively at 12–13. p0 other links={0-8,8-12,13-10,10-4} performance A; p2 other links={3-9,9-12,13-11,11-6} performance B. C=log P(target good).
+Y0=C+A; Y2=C+B; Y02=C+A+B. Other lines unused. Solve C=Y0+Y2-Y02; A=Y02-Y2; B=Y02-Y0. All log probabilities must be<=0. Synthetic measured Y0=-0.7,Y2=-0.7,Y02=-1.6 -> C=0.2>0 impossible, A=B=-0.9. Marginal probability ~.497 each, joint~.202 feasible (between0 and.497). Under independence/stability/separability/stationarity and these measurements, neutral assumption contradicted. Actual exam supplies no performance values, so only equations/test, not actual non-neutrality proof.
+
+Source relationship:
+Primary lecture https://adv-net.ethz.ch/transcripts/tomography/ explains path-pair intersections and neutral-link inference. A kernel interface can supply packet counters but cannot infer a statistical property without observation assumptions. No exact kernel function for inference.
+
+Evidence and limitations:
+1. Linux netdev statistics race proposal https://lists.openwall.net/netdev/2026/08/28/145 . Per-CPU counters proposed for shared packet and byte stats; search excerpt only; relevant to measurement accuracy, not tomography algebra.
+2. Linux documentation clarification https://lists.openwall.net/netdev/2020/09/03/253 distinguishes drop/error counters and scopes. This is a measurement semantics correction, not an independently verified code bug. Exact second bug not established.
+No claim of two independently verified exact-match kernel bugs unless explicitly established. Original exam data distinguished from constructed examples; source tag v6.14, not running host. Model traces are not runtime observations; actual pointer values, stack layout and unexpanded helpers are not fabricated.
+
+Audit experiment (not executed): Use a native C/C++ deterministic model of the stated graph and values; compare assertions to the hand derivation. If applying routes, use only dedicated isolated test routers. No VM/BPF/Wireshark.
+Four editable SVG schematics, not photographs. The arithmetic and source references were checked in this pass; independent rendering and runtime verification are pending.

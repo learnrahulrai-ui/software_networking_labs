@@ -1,0 +1,17 @@
+ETH Advanced Topics in Communication Networks, February 2025 — Q04-b-ii-1, printed page 21
+Original paper https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=21
+Official key consulted as cross-check: https://adv-net.ethz.ch/pdfs/sol_2025.pdf (PDF index differs from printed page).
+Question restatement: Can target link 12–14 be individually identified as non-neutral?
+
+No. Every allowed left-to-right shortest path crossing12–14 also crosses14–13, because 14 has degree2 and cannot be endpoint. All incidence columns for these two links equal. 4 left servers×4 right=16 possible crossing pairs; both links occur in all16. Measurement can identify only combined behavior, not which is responsible. Example probabilities .8 and .9 yield .72 on every crossing path; swapping .9 and .8 gives same .72.
+
+Source relationship:
+Primary lecture https://adv-net.ethz.ch/transcripts/tomography/ explains path-pair intersections and neutral-link inference. A kernel interface can supply packet counters but cannot infer a statistical property without observation assumptions. No exact kernel function for inference.
+
+Evidence and limitations:
+1. Linux netdev statistics race proposal https://lists.openwall.net/netdev/2026/08/28/145 . Per-CPU counters proposed for shared packet and byte stats; search excerpt only; relevant to measurement accuracy, not tomography algebra.
+2. Linux documentation clarification https://lists.openwall.net/netdev/2020/09/03/253 distinguishes drop/error counters and scopes. This is a measurement semantics correction, not an independently verified code bug. Exact second bug not established.
+No claim of two independently verified exact-match kernel bugs unless explicitly established. Original exam data distinguished from constructed examples; source tag v6.14, not running host. Model traces are not runtime observations; actual pointer values, stack layout and unexpanded helpers are not fabricated.
+
+Audit experiment (not executed): Use a native C/C++ deterministic model of the stated graph and values; compare assertions to the hand derivation. If applying routes, use only dedicated isolated test routers. No VM/BPF/Wireshark.
+Four editable SVG schematics, not photographs. The arithmetic and source references were checked in this pass; independent rendering and runtime verification are pending.

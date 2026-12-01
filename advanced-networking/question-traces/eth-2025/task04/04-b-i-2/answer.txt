@@ -1,0 +1,17 @@
+ETH Advanced Topics in Communication Networks, February 2025 — Q04-b-i-2, printed page 20
+Original paper https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=20
+Official key consulted as cross-check: https://adv-net.ethz.ch/pdfs/sol_2025.pdf (PDF index differs from printed page).
+Question restatement: Can extra unobserved links exist?
+
+Yes. Add link 1→7 if no measured path changes. Union of observed paths stays9; true graph has10 edges. An unobserved edge has zero column in the incidence matrix, so its log performance cannot be inferred. Even if shortest paths constrained, add sufficiently high-cost unused edge.
+
+Source relationship:
+Statistical observation boundary; kernel FIB sees configured paths, not unobserved global topology. Linux boundary: BGP selects and installs routes in a userspace daemon; the kernel looks up installed routes, not BGP local preference or AS-path length. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_trie.c#L1439-L1501: CALL fib_table_lookup; 1446 converts destination to host-order key; 1455 fetches first child; 1456-1458 returns -EAGAIN on empty trie; 1467 gets index; 1483 tests mismatch; 1487-1488 selects a leaf; 1498 follows child. Exact compressed trie topology depends on installed routes; no fabricated pointers.
+
+Evidence and limitations:
+1. Linux netdev statistics race proposal https://lists.openwall.net/netdev/2026/08/28/145 . Per-CPU counters proposed for shared packet and byte stats; search excerpt only; relevant to measurement accuracy, not tomography algebra.
+2. Linux documentation clarification https://lists.openwall.net/netdev/2020/09/03/253 distinguishes drop/error counters and scopes. This is a measurement semantics correction, not an independently verified code bug. Exact second bug not established.
+No claim of two independently verified exact-match kernel bugs unless explicitly established. Original exam data distinguished from constructed examples; source tag v6.14, not running host. Model traces are not runtime observations; actual pointer values, stack layout and unexpanded helpers are not fabricated.
+
+Audit experiment (not executed): Use a native C/C++ deterministic model of the stated graph and values; compare assertions to the hand derivation. If applying routes, use only dedicated isolated test routers. No VM/BPF/Wireshark.
+Four editable SVG schematics, not photographs. The arithmetic and source references were checked in this pass; independent rendering and runtime verification are pending.

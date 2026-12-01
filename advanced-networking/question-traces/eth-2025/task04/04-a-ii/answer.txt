@@ -1,0 +1,17 @@
+ETH Advanced Topics in Communication Networks, February 2025 — Q04-a-ii, printed page 19
+Original paper https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=19
+Official key consulted as cross-check: https://adv-net.ethz.ch/pdfs/sol_2025.pdf (PDF index differs from printed page).
+Question restatement: Identify impossible hidden provider-customer edge.
+
+Hidden 1→5 would export customer path1-5-8 with2 hops; observed 1-4-7-8 has3. Both customer routes, shorter wins under intended path selection; hence impossible given observations. Other candidate2→8 does not give1 a better customer path (1 learns via peer2); 3→9 similarly need not alter observed customer/peer choices. Without an assumption of shortest AS-path tie-break, valley-free and local preference alone do not forbid 1→5; exam implicitly uses usual BGP next criterion.
+
+Source relationship:
+The algebra operates on advertised routes, not packets. See https://adv-net.ethz.ch/transcripts/routing_algebras/ . Kernel installs a chosen forwarding next hop; Linux boundary: BGP selects and installs routes in a userspace daemon; the kernel looks up installed routes, not BGP local preference or AS-path length. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_trie.c#L1439-L1501: CALL fib_table_lookup; 1446 converts destination to host-order key; 1455 fetches first child; 1456-1458 returns -EAGAIN on empty trie; 1467 gets index; 1483 tests mismatch; 1487-1488 selects a leaf; 1498 follows child. Exact compressed trie topology depends on installed routes; no fabricated pointers.
+
+Evidence and limitations:
+1. FRR issue #22569 (July 2026): https://github.com/FRRouting/frr/issues/22569 . Report's body identifies NEXT_HOP missing in serialized labeled-unicast to unicast reflected UPDATE despite correct Adj-RIB-Out; receiving peer rejects route. Closed linked #23021; exact fix diff not inspected. Related control-plane failure, not the exam topology.
+2. FRR issue #20447: https://github.com/FRRouting/frr/issues/20447 . Report explains higher-preference path can remain unprocessed after peer returns: unsorted list position plus duplicate UPDATE suppresses re-evaluation. Reproduction and cause in issue body; correction not independently verified.
+No claim of two independently verified exact-match kernel bugs unless explicitly established. Original exam data distinguished from constructed examples; source tag v6.14, not running host. Model traces are not runtime observations; actual pointer values, stack layout and unexpanded helpers are not fabricated.
+
+Audit experiment (not executed): Use a native C/C++ deterministic model of the stated graph and values; compare assertions to the hand derivation. If applying routes, use only dedicated isolated test routers. No VM/BPF/Wireshark.
+Four editable SVG schematics, not photographs. The arithmetic and source references were checked in this pass; independent rendering and runtime verification are pending.

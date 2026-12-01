@@ -1,0 +1,4 @@
+question	printed_page	paraphrase
+02-i	11	Trace initial SYN through printed P4 ingress.
+02-ii	11	Design other-traffic-aware threshold.
+02-iii	12	Identify limitations and mitigations of counters.

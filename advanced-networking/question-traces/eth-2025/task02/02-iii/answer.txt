@@ -1,0 +1,17 @@
+ETH Advanced Topics in Communication Networks, February 2025 — Q02-iii, printed page 12
+Original paper https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=12
+Official key consulted as cross-check: https://adv-net.ethz.ch/pdfs/sol_2025.pdf (PDF index differs from printed page).
+Question restatement: Identify limitations and mitigations of counters.
+
+Collision: two IPs sharing bucket with S600 each appear as1200; other count mixes too. Store key tag or set-associative entries; 65536 buckets ×4-byte IPv4 tag=262144 extra bytes before validity/timestamp. Saturation/aging: 65535+1 wraps0 under 16-bit arithmetic; lifetime counters also penalize long-lived clients. Use saturating wider counters and reset/decay by time window. Two 32-bit arrays×65536×4=524288 B vs 262144 B for two16-bit arrays. Atomic update: two reads99 followed by writes100 lose one increment; serialize per bucket or use target atomic primitive. Drop must remain final.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L7229-L7249 Kernel queue limits are a different resource guard; see also https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_forward.c#L118-L149 for TTL handling.
+
+Evidence and limitations:
+1. Exact defect in printed program: line33 bit<16> cannot represent65536. Compiler may diagnose; if reduced modulo2^16, max=0 and v1model hash returns base0 for every source. See architecture contract https://github.com/p4lang/p4c/blob/main/p4include/v1model.p4 (hash comment inspected). No independent upstream bug report for this exam program.
+2. Exact defect in printed program: line75 mark_to_drop precedes unconditional line80 ipv4_lpm; matching action line24 can overwrite egress_spec. v1model explicitly allows later metadata writes to undo drop. See https://github.com/p4lang/p4c/blob/main/p4include/v1model.p4 and https://github.com/p4lang/behavioral-model/blob/main/docs/simple_switch.md . Official key assumes drop survives; real architecture contradicts it.
+No claim of two independently verified exact-match kernel bugs unless explicitly established. Original exam data distinguished from constructed examples; source tag v6.14, not running host. Model traces are not runtime observations; actual pointer values, stack layout and unexpanded helpers are not fabricated.
+
+Audit experiment (not executed): Use a native C/C++ deterministic model of the stated graph and values; compare assertions to the hand derivation. If applying routes, use only dedicated isolated test routers. No VM/BPF/Wireshark.
+Four editable SVG schematics, not photographs. The arithmetic and source references were checked in this pass; independent rendering and runtime verification are pending.

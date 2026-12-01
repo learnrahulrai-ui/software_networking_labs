@@ -1,0 +1,18 @@
+ETH Advanced Topics in Communication Networks, February 2025 — Q01-a-iii, printed page 4
+Original paper https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=4
+Official key consulted as cross-check: https://adv-net.ethz.ch/pdfs/sol_2025.pdf (PDF index differs from printed page).
+Question restatement: Recompute with second external route at R2.
+
+Exam IGP undirected edges R1-A6, R1-B2, A-R3 2, R3-R2 4, R2-B1. RR clients: R1→A,B; R2→A; R3→B; A↔B nonclient. Assume other BGP attributes tied and next hops preserved.
+R2 now has r2 LP50,length5; r1 LP50,length2. Compare LP50=50; AS length2<5 before external-vs-internal and IGP checks. R2 selects r1 even though r2 is local egress. A retains r1. All five answers unchanged: R1:A6,R2:A6,R3:A2,A:A0,B:A7. Harder: if r2 LP60 rather than50, R2 would prefer r2 regardless of length5; downstream results require recomputing reflection.
+
+Source relationship:
+Linux boundary: BGP selects and installs routes in a userspace daemon; the kernel looks up installed routes, not BGP local preference or AS-path length. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_trie.c#L1439-L1501: CALL fib_table_lookup; 1446 converts destination to host-order key; 1455 fetches first child; 1456-1458 returns -EAGAIN on empty trie; 1467 gets index; 1483 tests mismatch; 1487-1488 selects a leaf; 1498 follows child. Exact compressed trie topology depends on installed routes; no fabricated pointers.
+
+Evidence and limitations:
+1. FRR issue #22569 (July 2026): https://github.com/FRRouting/frr/issues/22569 . Report's body identifies NEXT_HOP missing in serialized labeled-unicast to unicast reflected UPDATE despite correct Adj-RIB-Out; receiving peer rejects route. Closed linked #23021; exact fix diff not inspected. Related control-plane failure, not the exam topology.
+2. FRR issue #20447: https://github.com/FRRouting/frr/issues/20447 . Report explains higher-preference path can remain unprocessed after peer returns: unsorted list position plus duplicate UPDATE suppresses re-evaluation. Reproduction and cause in issue body; correction not independently verified.
+No claim of two independently verified exact-match kernel bugs unless explicitly established. Original exam data distinguished from constructed examples; source tag v6.14, not running host. Model traces are not runtime observations; actual pointer values, stack layout and unexpanded helpers are not fabricated.
+
+Audit experiment (not executed): Use a native C/C++ deterministic model of the stated graph and values; compare assertions to the hand derivation. If applying routes, use only dedicated isolated test routers. No VM/BPF/Wireshark.
+Four editable SVG schematics, not photographs. The arithmetic and source references were checked in this pass; independent rendering and runtime verification are pending.

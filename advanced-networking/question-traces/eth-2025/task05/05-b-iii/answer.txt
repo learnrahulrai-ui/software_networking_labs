@@ -1,0 +1,18 @@
+ETH Advanced Topics in Communication Networks, February 2025 — Q05-b-iii, printed page 24
+Original paper https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=24
+Official key consulted as cross-check: https://adv-net.ethz.ch/pdfs/sol_2025.pdf (PDF index differs from printed page).
+Question restatement: Identify spoofed IPv4 source using Ethernet source.
+
+All100 IPv4 conversation packets appear .1↔.5. Ethernet records: benign MAC 06:bf:13:f4:34:ca has1+1=2 packets; MAC16:91:75:69:af:12 has20 outbound; MAC ec:61:68:df:df:10 has78 outbound. Match those two malicious source MACs in FORWARD with DROP. 20+78=98 blocked,2 benign preserved for fixture, if same L2 observation and rule hook. IP-only blocking .1 would also block benign. MAC itself is forgeable; switch-port binding stronger.
+CALL mac_mt line36: actual source16:91:75:69:af:12 vs target same ->true, invert0 at37 ->true, return38. Benign source first octet06≠16 ->false. Second rule compares ec...; neither matches benign.
+
+Source relationship:
+Kernel https://github.com/torvalds/linux/blob/v6.14/net/netfilter/xt_mac.c#L25-L39: CALL mac_mt; line27 matchinfo; 30 Ethernet device required; 32 header must not precede skb->head; 34 full Ethernet header must precede skb->data; 36 compares 6-byte source; 37 XOR inversion; 38 returns bool. Numeric memory fixture symbolic head0x1000, mac_header0x1000, data0x100e, ETH_HLEN14: 0x1000+14=0x100e, comparison > false; valid Ethernet source compared. This is a match, not drop verdict; ruleset must apply DROP. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_forward.c#L83-L164: CALL ip_forward with PACKET_HOST, skb->sk=NULL, valid policy, TTL=3 and MTU sufficient. 93,96,99 false; 102 policy succeeds (assumed); 110 checksum preparation; 118 3<=1 false; 126 route; 134 MTU; 135 false; 144 skb_cow succeeds (assumed); 149 ip_decrease_ttl sets TTL2; 162-164 NF_INET_FORWARD hook. At next pass TTL2->1; at third pass 118 true, 173-180 ICMP/drop path. No guarantee ICMP actually emitted. Full helper expansion and local execution not performed.
+
+Evidence and limitations:
+1. Linux netfilter request lifetime proposal https://lists.openwall.net/netdev/2026/11/29/266 : queued unrefcounted SYN request outlives ingress RCU scope; reject such queueing. Original report body inspected; BPF-specific path, not used in exercise, merge unverified.
+2. Linux Ethernet-header assumption proposal https://lists.openwall.net/netdev/2026/08/13/231 : generic XDP assumes Ethernet header for all devices, later VLAN push warns. Body and stack report inspected; not a defect in xt_mac; proposed correction not verified.
+No claim of two independently verified exact-match kernel bugs unless explicitly established. Original exam data distinguished from constructed examples; source tag v6.14, not running host. Model traces are not runtime observations; actual pointer values, stack layout and unexpanded helpers are not fabricated.
+
+Audit experiment (not executed): Offline test of exact six-byte addresses using a native C matcher or private header fixtures; no spoofed traffic on shared networks.
+Four editable SVG schematics, not photographs. The arithmetic and source references were checked in this pass; independent rendering and runtime verification are pending.

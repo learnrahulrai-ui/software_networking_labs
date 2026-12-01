@@ -1,0 +1,17 @@
+ETH Advanced Topics in Communication Networks, February 2025 — Q07-iii, printed page 30
+Original paper https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=30
+Official key consulted as cross-check: https://adv-net.ethz.ch/pdfs/sol_2025.pdf (PDF index differs from printed page).
+Question restatement: Design fair comparison.
+
+Use matched functional unit one accepted 250-word output of specified quality. Apply same lifecycle categories and allocation method. Constructed human: computer .086kWh, room .05kWh, grid400g/kWh ->54.4g operational; allocated hardware2g ->56.4g. Constructed AI: inference .001kWh, training allocation .004kWh, network .0002kWh, editing .01kWh ->.0152kWh×400=6.08g; embodied1g ->7.08g. Numbers illustrative only, not empirical claim. Count rejected drafts, user time and uncertainty; compare attribution or marginal consistently, no mixed method.
+
+Source relationship:
+No kernel call implements the economic/lifecycle accounting equation. The original paper is an attribution model, not telemetry from this laptop. Primary paper https://doi.org/10.1038/s41598-024-54271-x ; methods and limitations https://pmc.ncbi.nlm.nih.gov/articles/PMC10867074/ .
+
+Evidence and limitations:
+1. Not a software bug: boundary mismatch in original 2024 paper, https://pmc.ncbi.nlm.nih.gov/articles/PMC10867074/ , methods allocate total resident annual emissions to writing time but use task-related AI components. Methodological criticism, not evidence of fraud.
+2. Not a software bug: the paper's limitations acknowledge writing quality and user time. Exam arithmetic uses rounded numbers; a marginal estimate cannot be derived from average allocations alone. Exact upstream kernel bug requirement is inapplicable to carbon-accounting questions.
+No claim of two independently verified exact-match kernel bugs unless explicitly established. Original exam data distinguished from constructed examples; source tag v6.14, not running host. Model traces are not runtime observations; actual pointer values, stack layout and unexpanded helpers are not fabricated.
+
+Audit experiment (not executed): Implement a native arithmetic worksheet/calculator, check unit consistency and sensitivity.
+Four editable SVG schematics, not photographs. The arithmetic and source references were checked in this pass; independent rendering and runtime verification are pending.

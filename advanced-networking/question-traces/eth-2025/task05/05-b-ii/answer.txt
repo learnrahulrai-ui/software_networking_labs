@@ -1,0 +1,18 @@
+ETH Advanced Topics in Communication Networks, February 2025 — Q05-b-ii, printed page 24
+Original paper https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=24
+Official key consulted as cross-check: https://adv-net.ethz.ch/pdfs/sol_2025.pdf (PDF index differs from printed page).
+Question restatement: Filter malicious hosts and identify router visibility limit.
+
+Exam observed 43 packets .2→.3 and55 .3→.1; .1↔.5 benign2 packets. Requested FORWARD matches -s 1.0.0.2 and -s 1.0.0.3 with DROP. But the topology places .1,.2,.3 on the same Ethernet switch: if frames are switched locally, router FORWARD never sees them. Therefore these rules protect routed traffic only; cannot ensure victim unaffected by local L2 traffic. Enforce source/port isolation at switch or host ingress under authorized policy. No route-only rule can block a frame that never crosses the router.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_forward.c#L83-L164: CALL ip_forward with PACKET_HOST, skb->sk=NULL, valid policy, TTL=3 and MTU sufficient. 93,96,99 false; 102 policy succeeds (assumed); 110 checksum preparation; 118 3<=1 false; 126 route; 134 MTU; 135 false; 144 skb_cow succeeds (assumed); 149 ip_decrease_ttl sets TTL2; 162-164 NF_INET_FORWARD hook. At next pass TTL2->1; at third pass 118 true, 173-180 ICMP/drop path. No guarantee ICMP actually emitted. Full helper expansion and local execution not performed.
+Kernel https://github.com/torvalds/linux/blob/v6.14/net/netfilter/xt_mac.c#L25-L39: CALL mac_mt; line27 matchinfo; 30 Ethernet device required; 32 header must not precede skb->head; 34 full Ethernet header must precede skb->data; 36 compares 6-byte source; 37 XOR inversion; 38 returns bool. Numeric memory fixture symbolic head0x1000, mac_header0x1000, data0x100e, ETH_HLEN14: 0x1000+14=0x100e, comparison > false; valid Ethernet source compared. This is a match, not drop verdict; ruleset must apply DROP. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_forward.c#L83-L164: CALL ip_forward with PACKET_HOST, skb->sk=NULL, valid policy, TTL=3 and MTU sufficient. 93,96,99 false; 102 policy succeeds (assumed); 110 checksum preparation; 118 3<=1 false; 126 route; 134 MTU; 135 false; 144 skb_cow succeeds (assumed); 149 ip_decrease_ttl sets TTL2; 162-164 NF_INET_FORWARD hook. At next pass TTL2->1; at third pass 118 true, 173-180 ICMP/drop path. No guarantee ICMP actually emitted. Full helper expansion and local execution not performed.
+
+Evidence and limitations:
+1. Linux netfilter request lifetime proposal https://lists.openwall.net/netdev/2026/11/29/266 : queued unrefcounted SYN request outlives ingress RCU scope; reject such queueing. Original report body inspected; BPF-specific path, not used in exercise, merge unverified.
+2. Linux Ethernet-header assumption proposal https://lists.openwall.net/netdev/2026/08/13/231 : generic XDP assumes Ethernet header for all devices, later VLAN push warns. Body and stack report inspected; not a defect in xt_mac; proposed correction not verified.
+No claim of two independently verified exact-match kernel bugs unless explicitly established. Original exam data distinguished from constructed examples; source tag v6.14, not running host. Model traces are not runtime observations; actual pointer values, stack layout and unexpanded helpers are not fabricated.
+
+Audit experiment (not executed): Use offline fixture or own switch port isolation tests; do not generate a flood.
+Four editable SVG schematics, not photographs. The arithmetic and source references were checked in this pass; independent rendering and runtime verification are pending.

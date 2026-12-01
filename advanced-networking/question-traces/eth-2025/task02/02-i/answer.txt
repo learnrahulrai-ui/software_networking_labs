@@ -1,0 +1,18 @@
+ETH Advanced Topics in Communication Networks, February 2025 — Q02-i, printed page 11
+Original paper https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=11
+Official key consulted as cross-check: https://adv-net.ethz.ch/pdfs/sol_2025.pdf (PDF index differs from printed page).
+Question restatement: Trace initial SYN through printed P4 ingress.
+
+Exam intended model: assume register arrays instantiated and zeroed, hash index valid. Header IPv4 valid (69), compute index (70/31–36), TCP valid71, SYN=1 ACK=0 at72. At73 call increment: 41 read0;42 write1; return. At74 call threshold:53 read1;55 1>1000 false;58 suspicious0; return. At75 call block:63 false; return. Line80 lookup destination; hit forwards (21–24) or miss default drops. If source unseen but bucket has old count1000, increment1001 -> suspicious, so unseen IP does not imply zero bucket.
+Literal program has defects: line33 65536 exceeds 16-bit width; if truncated max0, all hashes return base0. Missing register sizes/target declarations prevent assuming compilation. Mark-to-drop before unconditional LPM can be overridden by forwarding metadata. TTL subtraction also needs TTL<=1 guard.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L7201-L7249 Linux server-side SYN request handling checks actual queue/cookie state at 7231 and accept queue at7239; not the same P4 algorithm. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_forward.c#L83-L164: CALL ip_forward with PACKET_HOST, skb->sk=NULL, valid policy, TTL=3 and MTU sufficient. 93,96,99 false; 102 policy succeeds (assumed); 110 checksum preparation; 118 3<=1 false; 126 route; 134 MTU; 135 false; 144 skb_cow succeeds (assumed); 149 ip_decrease_ttl sets TTL2; 162-164 NF_INET_FORWARD hook. At next pass TTL2->1; at third pass 118 true, 173-180 ICMP/drop path. No guarantee ICMP actually emitted. Full helper expansion and local execution not performed.
+
+Evidence and limitations:
+1. Exact defect in printed program: line33 bit<16> cannot represent65536. Compiler may diagnose; if reduced modulo2^16, max=0 and v1model hash returns base0 for every source. See architecture contract https://github.com/p4lang/p4c/blob/main/p4include/v1model.p4 (hash comment inspected). No independent upstream bug report for this exam program.
+2. Exact defect in printed program: line75 mark_to_drop precedes unconditional line80 ipv4_lpm; matching action line24 can overwrite egress_spec. v1model explicitly allows later metadata writes to undo drop. See https://github.com/p4lang/p4c/blob/main/p4include/v1model.p4 and https://github.com/p4lang/behavioral-model/blob/main/docs/simple_switch.md . Official key assumes drop survives; real architecture contradicts it.
+No claim of two independently verified exact-match kernel bugs unless explicitly established. Original exam data distinguished from constructed examples; source tag v6.14, not running host. Model traces are not runtime observations; actual pointer values, stack layout and unexpanded helpers are not fabricated.
+
+Audit experiment (not executed): Use a native C/C++ deterministic model of the stated graph and values; compare assertions to the hand derivation. If applying routes, use only dedicated isolated test routers. No VM/BPF/Wireshark.
+Four editable SVG schematics, not photographs. The arithmetic and source references were checked in this pass; independent rendering and runtime verification are pending.

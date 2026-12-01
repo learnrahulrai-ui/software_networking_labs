@@ -1,0 +1,17 @@
+ETH Advanced Topics in Communication Networks, February 2025 — Q03-b-iv, printed page 16
+Original paper https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=16
+Official key consulted as cross-check: https://adv-net.ethz.ch/pdfs/sol_2025.pdf (PDF index differs from printed page).
+Question restatement: Add finite path lengths to rule out cyclic fixed point.
+
+For positive route v≠t, require L(v)=L(From(v))+1 and real edge; L(t)=0; finite integers0..|V|; unreachable nodes Attr0 can use sentinel length. Suppose cycle r1→r2→r3→r1. Substitute L1=L2+1=L3+2=L1+3 ⇒0=3 contradiction. Thus every positive selected chain terminates at t. Along finite chain, recursively apply min; width is realized by a real path. For any alternative path, Bellman inequalities imply selected width≥that path width by backward induction (min monotone). Hence realized selected width is widest. In printed graph choose each ri direct t, L=1, width5, stable; lengths constrain realizability, not preference.
+
+Source relationship:
+The algebra operates on advertised routes, not packets. See https://adv-net.ethz.ch/transcripts/routing_algebras/ . Kernel installs a chosen forwarding next hop; Linux boundary: BGP selects and installs routes in a userspace daemon; the kernel looks up installed routes, not BGP local preference or AS-path length. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_trie.c#L1439-L1501: CALL fib_table_lookup; 1446 converts destination to host-order key; 1455 fetches first child; 1456-1458 returns -EAGAIN on empty trie; 1467 gets index; 1483 tests mismatch; 1487-1488 selects a leaf; 1498 follows child. Exact compressed trie topology depends on installed routes; no fabricated pointers.
+
+Evidence and limitations:
+1. FRR #23295: https://github.com/FRRouting/frr/issues/23295 . Report describes stale RIB-failed routes after kernel nexthop group deletion; re-push of group doesn't re-drive dependent routes, leaving FIB empty while BGP bestpath looks normal. Issue body inspected, final correction not checked.
+2. Linux proposed patch series https://lists.openwall.net/netdev/2026/11/16/567 and https://lists.openwall.net/netdev/2026/11/16/568 . IPv6 prefix suppression omitted in raw/cached FIB path; correction adds prefix filtering while retaining reject routes. Search record only; acceptance unverified. IPv6 analogue, not proof of IPv4 bug.
+No claim of two independently verified exact-match kernel bugs unless explicitly established. Original exam data distinguished from constructed examples; source tag v6.14, not running host. Model traces are not runtime observations; actual pointer values, stack layout and unexpanded helpers are not fabricated.
+
+Audit experiment (not executed): Use a native C/C++ deterministic model of the stated graph and values; compare assertions to the hand derivation. If applying routes, use only dedicated isolated test routers. No VM/BPF/Wireshark.
+Four editable SVG schematics, not photographs. The arithmetic and source references were checked in this pass; independent rendering and runtime verification are pending.

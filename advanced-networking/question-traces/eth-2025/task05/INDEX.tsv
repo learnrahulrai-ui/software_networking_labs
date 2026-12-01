@@ -1,0 +1,6 @@
+question	printed_page	paraphrase
+05-a-i	22	Classify observed NTP-sourced flood at victim.
+05-a-ii	22	Keep internal DNS service while blackholing external ingress.
+05-b-i	23	Filter observed direct flood while preserving benign traffic.
+05-b-ii	24	Filter malicious hosts and identify router visibility limit.
+05-b-iii	24	Identify spoofed IPv4 source using Ethernet source.

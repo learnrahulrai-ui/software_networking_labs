@@ -1,0 +1,9 @@
+question	printed_page	paraphrase
+03-a-i	13	Enumerate receivers of AS6 route under special peers.
+03-a-ii	13	Fill 4-by-5 extension table.
+03-a-iii	14	Check isotonicity of equal-ranked R and Q.
+03-b-i	15	Encode route availability without separate boolean.
+03-b-ii	15	Eliminate self-selected infinite widths.
+03-b-iii	16	Exhibit false widest-path fixed point.
+03-b-iv	16	Add finite path lengths to rule out cyclic fixed point.
+03-b-v	16	State algebra condition excluding cycles in fixed points.

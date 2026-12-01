@@ -1,0 +1,20 @@
+ETH Advanced Topics in Communication Networks, February 2025 — Q01-a-iv, printed page 4
+Original paper https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=4
+Official key consulted as cross-check: https://adv-net.ethz.ch/pdfs/sol_2025.pdf (PDF index differs from printed page).
+Question restatement: Find the forwarding inconsistency when R1 adds equal-length external route.
+
+Exam IGP undirected edges R1-A6, R1-B2, A-R3 2, R3-R2 4, R2-B1. RR clients: R1→A,B; R2→A; R3→B; A↔B nonclient. Assume other BGP attributes tied and next hops preserved.
+R1 chooses its local external r3 (50,2), A chooses local external r1 (50,2); B sees both and chooses R1 (distance2 vs7). R2 hears A's selected r1 and chooses A, distance6. R3 hears B's r3 and chooses R1: R3→R2→B→R1=4+1+2=7 vs R3→A→R1=2+6=8. Table R1:R1/0,R2:A/6,R3:R1/7,A:A/0,B:R1/2.
+Packet at R2 destined p: next R3; R3's own destination lookup sends it to R2. With TTL3: R2 3→2, R3 2→1, R2 drops TTL1. R3 would choose A cost2 with full visibility, but A's best route is hidden by B's reflection. Equal AS path does not imply globally consistent egress.
+
+Source relationship:
+Linux boundary: BGP selects and installs routes in a userspace daemon; the kernel looks up installed routes, not BGP local preference or AS-path length. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_trie.c#L1439-L1501: CALL fib_table_lookup; 1446 converts destination to host-order key; 1455 fetches first child; 1456-1458 returns -EAGAIN on empty trie; 1467 gets index; 1483 tests mismatch; 1487-1488 selects a leaf; 1498 follows child. Exact compressed trie topology depends on installed routes; no fabricated pointers.
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_forward.c#L83-L164: CALL ip_forward with PACKET_HOST, skb->sk=NULL, valid policy, TTL=3 and MTU sufficient. 93,96,99 false; 102 policy succeeds (assumed); 110 checksum preparation; 118 3<=1 false; 126 route; 134 MTU; 135 false; 144 skb_cow succeeds (assumed); 149 ip_decrease_ttl sets TTL2; 162-164 NF_INET_FORWARD hook. At next pass TTL2->1; at third pass 118 true, 173-180 ICMP/drop path. No guarantee ICMP actually emitted. Full helper expansion and local execution not performed.
+
+Evidence and limitations:
+1. FRR issue #22569 (July 2026): https://github.com/FRRouting/frr/issues/22569 . Report's body identifies NEXT_HOP missing in serialized labeled-unicast to unicast reflected UPDATE despite correct Adj-RIB-Out; receiving peer rejects route. Closed linked #23021; exact fix diff not inspected. Related control-plane failure, not the exam topology.
+2. FRR issue #20447: https://github.com/FRRouting/frr/issues/20447 . Report explains higher-preference path can remain unprocessed after peer returns: unsorted list position plus duplicate UPDATE suppresses re-evaluation. Reproduction and cause in issue body; correction not independently verified.
+No claim of two independently verified exact-match kernel bugs unless explicitly established. Original exam data distinguished from constructed examples; source tag v6.14, not running host. Model traces are not runtime observations; actual pointer values, stack layout and unexpanded helpers are not fabricated.
+
+Audit experiment (not executed): Use a native C/C++ deterministic model of the stated graph and values; compare assertions to the hand derivation. If applying routes, use only dedicated isolated test routers. No VM/BPF/Wireshark.
+Four editable SVG schematics, not photographs. The arithmetic and source references were checked in this pass; independent rendering and runtime verification are pending.

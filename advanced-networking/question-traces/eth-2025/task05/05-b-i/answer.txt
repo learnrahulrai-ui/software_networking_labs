@@ -1,0 +1,18 @@
+ETH Advanced Topics in Communication Networks, February 2025 — Q05-b-i, printed page 23
+Original paper https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=23
+Official key consulted as cross-check: https://adv-net.ethz.ch/pdfs/sol_2025.pdf (PDF index differs from printed page).
+Question restatement: Filter observed direct flood while preserving benign traffic.
+
+Exam source1.0.0.2 has90 outbound,5 inbound; benign1.0.0.1 has2 outbound,3 inbound. Match -s 1.0.0.2 (optionally -d 1.0.0.5 for server-only scope) in FORWARD with DROP. In listed fixture 90 malicious outbound matches,2 benign outbound not matched; return traffic direction differs. Count is observed packets, not future guarantee.
+
+Source relationship:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/ip_forward.c#L83-L164: CALL ip_forward with PACKET_HOST, skb->sk=NULL, valid policy, TTL=3 and MTU sufficient. 93,96,99 false; 102 policy succeeds (assumed); 110 checksum preparation; 118 3<=1 false; 126 route; 134 MTU; 135 false; 144 skb_cow succeeds (assumed); 149 ip_decrease_ttl sets TTL2; 162-164 NF_INET_FORWARD hook. At next pass TTL2->1; at third pass 118 true, 173-180 ICMP/drop path. No guarantee ICMP actually emitted. Full helper expansion and local execution not performed.
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/fib_trie.c#L1439-L1468
+
+Evidence and limitations:
+1. Linux netfilter request lifetime proposal https://lists.openwall.net/netdev/2026/11/29/266 : queued unrefcounted SYN request outlives ingress RCU scope; reject such queueing. Original report body inspected; BPF-specific path, not used in exercise, merge unverified.
+2. Linux Ethernet-header assumption proposal https://lists.openwall.net/netdev/2026/08/13/231 : generic XDP assumes Ethernet header for all devices, later VLAN push warns. Body and stack report inspected; not a defect in xt_mac; proposed correction not verified.
+No claim of two independently verified exact-match kernel bugs unless explicitly established. Original exam data distinguished from constructed examples; source tag v6.14, not running host. Model traces are not runtime observations; actual pointer values, stack layout and unexpanded helpers are not fabricated.
+
+Audit experiment (not executed): Offline replay of 92 synthetic packet headers through local matching function; no flood generation.
+Four editable SVG schematics, not photographs. The arithmetic and source references were checked in this pass; independent rendering and runtime verification are pending.

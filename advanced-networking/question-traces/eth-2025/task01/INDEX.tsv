@@ -1,0 +1,13 @@
+question	printed_page	paraphrase
+01-a-i	3	Count full-mesh iBGP sessions.
+01-a-ii	3	Find chosen egress and IGP distances with one external route.
+01-a-iii	4	Recompute with second external route at R2.
+01-a-iv	4	Find the forwarding inconsistency when R1 adds equal-length external route.
+01-b-i	5	Check R4 as loop-free alternate and change one edge.
+01-b-ii	6	Check R5 as remote alternate.
+01-b-iii	6	Choose likely LFA with only local bandwidth information.
+01-b-iv	6	Change heuristic for shortest path.
+01-c-i	7	Does equal commercial preference preserve AS path length?
+01-c-ii	7	Test lexicographic commercial preference and AS length for isotonicity.
+01-c-iii	8	Compute shortest path DRAGON filtering on nine-router graph.
+01-c-iv	8	Construct three-node aggregation that increases actual latency.
