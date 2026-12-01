@@ -1,0 +1,51 @@
+Original question: Q07-c-ii; PDF page 10.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=10
+Existing proof: Q07-c-ii.txt
+
+A peer is the endpoint at the other end of an established secure channel. Server authentication binds that peer to the intended server name and trusted credential policy. Record encryption can protect data to an actual peer without establishing that it is the intended peer. A warning override does not repair a failed identity check.
+
+Alpha. Which conclusion violates the authentication requirement?
+A. A channel to an unverified peer establishes intended-server identity solely because it encrypts data.
+B. The peer can decrypt its own channel.
+C. Identity verification needs applicable credential evidence.
+D. The browser can reject untrusted credentials.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-ii-mcq-alpha.svg
+
+Beta. What security dependency is broken by bypassing failed server validation?
+A. Every byte loses encryption immediately.
+B. TCP cannot carry data anymore.
+C. A DNS cache must be cleared.
+D. The binding between the intended server identity and the peer's authenticated credential.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-ii-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A trusted chain alone is not always sufficient.
+B. A failed identity check weakens assurance.
+C. A peer proving possession of its own key necessarily proves it is the intended server.
+D. Possession and identity binding are distinct.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-ii-mcq-gamma.svg
+
+Delta. Two encrypted sessions to distinct unverified peers; neither has accepted intended-name validation. How many intended-server identity proofs established from these checks?
+A. 4
+B. 0.
+C. 2
+D. 1
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-ii-mcq-delta.svg
+
+Epsilon. Three connections: one passes full identity policy; two bypass failed checks but encrypt. Count protected connections and normally authenticated servers?
+A. 3 and1.
+B. 1 and1
+C. 3 and3
+D. 2 and1
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-ii-mcq-epsilon.svg
+

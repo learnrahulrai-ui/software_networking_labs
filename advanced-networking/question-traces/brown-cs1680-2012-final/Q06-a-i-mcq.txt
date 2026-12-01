@@ -1,0 +1,51 @@
+Original question: Q06-a-i; PDF page 9.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=9
+Existing proof: Q06-a-i.txt
+
+A round-trip time is the elapsed time for a request signal and its response signal to cross the path. The exam assigns a round trip to connection establishment and another to each small request/response exchange. A nonpersistent connection is not reused for another object. The initial HTML reveals object references; sequential scheduling starts later requests only after the preceding exchange finishes.
+
+Alpha. Which transition violates the exam's sequential nonpersistent model?
+A. Request a discovered object on the previously closed connection.
+B. Establish a connection before its request.
+C. Read HTML before discovering embedded references.
+D. Finish an object before starting the next connection.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-i-mcq-alpha.svg
+
+Beta. What directly creates repeated connection-establishment delay?
+A. The cached DNS mapping expires during every exchange.
+B. Each response changes physical path.
+C. The receiver must change its address.
+D. Each object requires a fresh connection in the specified policy.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-i-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Connection reuse would change total delay.
+B. DNS caching removes lookup work.
+C. Small objects remove the need for fresh connection establishment.
+D. Small response data can fit a request/reply round.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-i-mcq-gamma.svg
+
+Delta. HTML plus10 objects, sequential nonpersistent; each connection setup1 RTT, response1 RTT. RTT count?
+A. 11
+B. 22.
+C. 20
+D. 12
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-i-mcq-delta.svg
+
+Epsilon. RTT40ms, original model. At what time does object10 finish?
+A. 880ms.
+B. 800ms
+C. 480ms
+D. 120ms
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-i-mcq-epsilon.svg
+

@@ -1,0 +1,41 @@
+Open after attempting the worksheet.
+
+Alpha. C
+A invalid: Separate property.
+B invalid: Separate mechanism.
+C valid: No certificate proof exists in that handshake mode.
+D invalid: Different endpoint.
+
+Beta. B
+A invalid: No such dependency.
+B valid: That proof requires a validated client credential and applicable proof of possession.
+C invalid: Encryption can remain.
+D invalid: Application credentials can work.
+
+Gamma. A
+A valid: Encryption protects records; user identity needs separate evidence.
+B invalid: Application policy.
+C invalid: Asymmetric authentication.
+D invalid: No identity proof required.
+
+Delta. D
+A invalid: Confuses encryption with identity.
+B invalid: Counts directional keys.
+C invalid: Invents a client proof.
+D valid: No client certificate proof was presented.
+
+Epsilon. C
+A invalid: Ignores valid app credentials.
+B invalid: Invents certificate proof.
+C valid: Separate scopes; absence of certificate does not invalidate app authentication.
+D invalid: Conflates credential types.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc5246.html#section-7.4
+https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4
+https://github.com/torvalds/linux/blob/v6.14/net/tls/tls_main.c#L821-L826
+
+Historical evidence / limits:
+The exam describes historical SSL/TLS. Modern TLS record protection and certificate authentication are distinct. No independently checked pair of exact certificate-policy bugs in this pass. Kernel TLS configuration is not the browser's identity verification path. Do not bypass certificate validation in a real session.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

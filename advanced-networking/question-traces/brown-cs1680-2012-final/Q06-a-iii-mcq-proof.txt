@@ -1,0 +1,42 @@
+Open after attempting the worksheet.
+
+Alpha. C
+A invalid: Required.
+B invalid: Application parsing.
+C valid: The premise imposes a request/response dependency.
+D invalid: Persistence.
+
+Beta. B
+A invalid: False mechanism.
+B valid: Only the initial transport setup remains.
+C invalid: Pipelining would be needed.
+D invalid: Not the reason for reuse.
+
+Gamma. A
+A valid: Reuse and request ordering are independent policies.
+B invalid: Persistence.
+C invalid: Specified dependency.
+D invalid: Separate assumption.
+
+Delta. D
+A invalid: Omits setup.
+B invalid: Adds per-object handshakes.
+C invalid: Assumes pipelining.
+D valid: 1+1+10=12.
+
+Epsilon. C
+A invalid: Assumes overlap.
+B invalid: Fresh connection per object.
+C valid: HTML ends80ms; first object adds40; tenth adds400 to80.
+D invalid: Omits a response interval.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc1945.html#section-8
+https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_ipv4.c#L343-L346
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L6573-L6576
+
+Historical evidence / limits:
+Historical stream-send bug: https://lists.openwall.net/linux-kernel/2017/03/10/773 . sendmmsg could continue with later stream messages after a short positive send, violating expected byte order; fix stops the batch. Previously inspected in this repository, not freshly reopened in this pass. This concerns application framing boundaries, not the exam latency model itself. No exact pair established.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

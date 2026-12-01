@@ -1,0 +1,51 @@
+Original question: Q06-a-iv; PDF page 9.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=9
+Existing proof: Q06-a-iv.txt
+
+Pipelining allows sending a later request before receiving the earlier response on an established connection. In ordinary HTTP pipelining, responses are sent in request order. Under the exam's small-batch assumption, the discovered object requests and replies occupy a shared round-trip interval. Persistence avoids reconnecting for that batch.
+
+Alpha. Which claim violates ordinary HTTP pipelined response ordering?
+A. A slow earlier response can delay later responses.
+B. A later response may arbitrarily precede an earlier response on the same ordered pipeline.
+C. Later requests can be sent before earlier responses arrive.
+D. The transport connection can be reused.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-iv-mcq-alpha.svg
+
+Beta. What eliminates the serial request wait between discovered objects?
+A. Submitting the batch without waiting for each preceding response.
+B. Opening a fresh transport for every object.
+C. Changing the DNS TTL.
+D. Giving packets a larger forwarding TTL.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-iv-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Pipelining can reduce request idle time.
+B. An earlier slow response can hold later output.
+C. The small-object assumption affects the timing model.
+D. A pipeline eliminates every possible head-of-line delay.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-iv-mcq-gamma.svg
+
+Delta. One setup RTT, HTML1 RTT, all10 embedded objects fit one request/reply RTT. Total?
+A. 12
+B. 6
+C. 3 RTT.
+D. 2
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-iv-mcq-delta.svg
+
+Epsilon. Ten objects of1500 B each; bottleneck1 Mb/s. Total payload serialization alone?
+A. 40ms
+B. 120ms.
+C. 12ms
+D. 15ms
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-iv-mcq-epsilon.svg
+

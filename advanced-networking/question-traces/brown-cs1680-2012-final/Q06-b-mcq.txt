@@ -1,0 +1,51 @@
+Original question: Q06-b; PDF page 9.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=9
+Existing proof: Q06-b.txt
+
+Multiplexing labels independent logical streams carried by a shared transport connection. An application protocol can schedule frames from a ready stream before a slower one. HTTP pipelining retains response order. TCP still exposes a single ordered byte stream to its application, so missing earlier transport bytes can block later stream frames.
+
+Alpha. Which state contradicts ordinary pipelined response ordering?
+A. A later response begins before the earlier response finishes solely because it is ready sooner.
+B. A ready later response waits.
+C. Requests can be submitted before previous replies.
+D. A multiplexing protocol can schedule another stream instead.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-b-mcq-alpha.svg
+
+Beta. What directly enables application-level multiplexing to bypass a slow response?
+A. TCP abandons ordered byte delivery.
+B. DNS selects a new address.
+C. Encryption shortens every response.
+D. Stream identifiers and independent response scheduling.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-b-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A ready stream can be scheduled earlier.
+B. Transport loss can delay later frames.
+C. Logical multiplexing over TCP removes transport-level blocking across streams.
+D. Application order and TCP order differ.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-b-mcq-gamma.svg
+
+Delta. A ready100ms, B ready5ms; negligible serialization. Earliest B completion under ordered pipeline versus multiplexing?
+A. 5ms versus5ms
+B. 100ms versus5ms.
+C. 5ms versus100ms
+D. 100ms versus100ms
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-b-mcq-delta.svg
+
+Epsilon. TCP contiguous frontier1000; missing [1000,2000); later bytes [2000,3000) include other stream. New contiguous bytes deliverable beyond frontier before gap closes?
+A. 0 B.
+B. 1000 B
+C. 2000 B
+D. 3000 B
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-b-mcq-epsilon.svg
+

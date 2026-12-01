@@ -1,0 +1,51 @@
+Original question: Q06-a-iii; PDF page 9.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=9
+Existing proof: Q06-a-iii.txt
+
+A persistent connection remains available for subsequent requests. Without pipelining, the next request waits for completion of the previous response on that connection. Reuse removes repeated setup but not this request dependency. The numerical model assumes a single established persistent connection and negligible payload transmission time.
+
+Alpha. Which transition violates the specified nonpipelined connection policy?
+A. Wait for the prior response.
+B. Discover object references in HTML.
+C. Send a later request before the previous response completes.
+D. Reuse the established connection.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-iii-mcq-alpha.svg
+
+Beta. What directly saves time compared with sequential nonpersistent HTTP?
+A. The TCP connection becomes a datagram service.
+B. The established connection is reused instead of handshaking for every object.
+C. The response dependencies vanish.
+D. The objects have no size.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-iii-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Connection persistence by itself implies requests are pipelined.
+B. An established connection can send another request after response.
+C. A single nonpipelined connection serializes exchanges.
+D. Additional established connections would change concurrency.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-iii-mcq-gamma.svg
+
+Delta. One persistent connection,1 RTT setup,1 HTML reply RTT,10 serial object RTTs. Total?
+A. 11
+B. 22
+C. 3
+D. 12 RTT.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-iii-mcq-delta.svg
+
+Epsilon. Same original RTT40ms; first embedded object finishes when? Last finishes when?
+A. 120ms;120ms
+B. 160ms;880ms
+C. 120ms;480ms.
+D. 80ms;440ms
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-iii-mcq-epsilon.svg
+

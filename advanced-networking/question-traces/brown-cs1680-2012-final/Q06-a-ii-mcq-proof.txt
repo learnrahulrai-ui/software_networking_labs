@@ -1,0 +1,42 @@
+Open after attempting the worksheet.
+
+Alpha. D
+A invalid: Their active lifetime ended.
+B invalid: Permitted scheduling.
+C invalid: Total and simultaneous count differ.
+D valid: A cap is an admission constraint on active connections.
+
+Beta. C
+A invalid: False.
+B invalid: Not required.
+C valid: Concurrent groups share the elapsed interval rather than summing durations.
+D invalid: Different policy.
+
+Gamma. B
+A invalid: Nonpersistent.
+B valid: Slots can be reused by later fresh connections.
+C invalid: Under equal-duration grouping.
+D invalid: Model premise.
+
+Delta. A
+A valid: 10/5=2 groups;2+2×2=6.
+B invalid: Omits HTML.
+C invalid: Treats all object replies serial or other policy.
+D invalid: No overlap.
+
+Epsilon. D
+A invalid: Omits group.
+B invalid: Last group count wrong.
+C invalid: Rounds down.
+D valid: 11=5+5+1;3 groups×2+HTML2=8 RTT=320ms.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc1945.html#section-8
+https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_ipv4.c#L343-L346
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L6573-L6576
+
+Historical evidence / limits:
+Historical stream-send bug: https://lists.openwall.net/linux-kernel/2017/03/10/773 . sendmmsg could continue with later stream messages after a short positive send, violating expected byte order; fix stops the batch. Previously inspected in this repository, not freshly reopened in this pass. This concerns application framing boundaries, not the exam latency model itself. No exact pair established.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

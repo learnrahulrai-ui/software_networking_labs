@@ -1,0 +1,43 @@
+Open after attempting the worksheet.
+
+Alpha. D
+A invalid: Time check fails.
+B invalid: Trust requirement.
+C invalid: Identity requirement.
+D valid: All required checks must pass; time validity cannot replace name matching.
+
+Beta. C
+A invalid: Not identity proof.
+B invalid: A different name is insufficient.
+C valid: Time and trust do not establish service-name correspondence alone.
+D invalid: Necessary but insufficient.
+
+Gamma. B
+A invalid: Separate predicate.
+B valid: Trust-path validity does not remove name and time restrictions.
+C invalid: Name scope.
+D invalid: Separate requirement.
+
+Delta. A
+A valid: 101>100; time condition fails.
+B invalid: Ignores time.
+C invalid: Subtracts start rather than end.
+D invalid: Reverses sign.
+
+Epsilon. D
+A invalid: Accepts partial success.
+B invalid: Counts certificates with exactly two passes.
+C invalid: Ignores C.
+D valid: A fails name; B fails time; only C passes conjunction. Additional real policy requirements are outside fixture.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc5246.html#section-7.4
+https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4
+https://github.com/torvalds/linux/blob/v6.14/net/tls/tls_main.c#L821-L826
+https://www.rfc-editor.org/rfc/rfc5280.html#section-6
+https://www.rfc-editor.org/rfc/rfc9525.html#section-6
+
+Historical evidence / limits:
+The exam describes historical SSL/TLS. Modern TLS record protection and certificate authentication are distinct. No independently checked pair of exact certificate-policy bugs in this pass. Kernel TLS configuration is not the browser's identity verification path. Do not bypass certificate validation in a real session.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

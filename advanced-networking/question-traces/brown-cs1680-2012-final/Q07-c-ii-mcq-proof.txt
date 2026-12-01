@@ -1,0 +1,43 @@
+Open after attempting the worksheet.
+
+Alpha. A
+A valid: Encryption authenticates record possession of key material, not necessarily the intended identity.
+B invalid: Endpoint property.
+C invalid: Necessary.
+D invalid: Policy.
+
+Beta. D
+A invalid: Not implied.
+B invalid: Unrelated.
+C invalid: No necessary dependency.
+D valid: Normal verification tests that relationship before trusting the session.
+
+Gamma. C
+A invalid: Name matching also matters.
+B invalid: Direct consequence.
+C valid: Possession must be bound to the intended identity through validation.
+D invalid: Credential logic.
+
+Delta. B
+A invalid: Counts direction slots.
+B valid: Both checks failed or were bypassed.
+C invalid: Counts channels as proofs.
+D invalid: Invents a successful check.
+
+Epsilon. A
+A valid: All three encrypt; only one passes stipulated identity policy.
+B invalid: Ignores encryption of bypassed sessions.
+C invalid: Conflates protection and authentication.
+D invalid: Counts only bypassed protection.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc5246.html#section-7.4
+https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4
+https://github.com/torvalds/linux/blob/v6.14/net/tls/tls_main.c#L821-L826
+https://www.rfc-editor.org/rfc/rfc5280.html#section-6
+https://www.rfc-editor.org/rfc/rfc9525.html#section-6
+
+Historical evidence / limits:
+The exam describes historical SSL/TLS. Modern TLS record protection and certificate authentication are distinct. No independently checked pair of exact certificate-policy bugs in this pass. Kernel TLS configuration is not the browser's identity verification path. Do not bypass certificate validation in a real session.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

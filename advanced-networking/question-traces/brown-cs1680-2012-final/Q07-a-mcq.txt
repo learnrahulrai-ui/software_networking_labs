@@ -1,0 +1,51 @@
+Original question: Q07-a; PDF page 10.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=10
+Existing proof: Q07-a.txt
+
+Confidentiality prevents unauthorized reading of protected content. Authentication establishes an endpoint identity or possession of credentials. A key exchange establishes shared secret material; it need not use a client certificate. Traffic keys derived for opposite directions can protect data both ways. Kernel TLS accepts record-layer configuration, not the complete certificate handshake.
+
+Alpha. Which claim contradicts the distinction between key establishment and client certificate authentication?
+A. The server can authenticate with a certificate.
+B. The client can participate in key exchange.
+C. Both directions can use distinct secrets.
+D. Without a client certificate no confidential traffic can be sent toward that client.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-a-mcq-alpha.svg
+
+Beta. What directly supplies record encryption material for both directions?
+A. A client certificate alone.
+B. A TCP acknowledgment.
+C. The handshake's key establishment and traffic-key derivation.
+D. The server's DNS TTL.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-a-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Record protection can exist without client certificate identity.
+B. A client without a certificate cannot possess secret key material.
+C. A client can have ephemeral key material.
+D. Server authentication and client authentication differ.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-a-mcq-gamma.svg
+
+Delta. Two successfully established sessions; each has one transmit and one receive application traffic key at a given epoch. Total distinct directional key slots?
+A. 4.
+B. 2
+C. 0
+D. 8
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-a-mcq-delta.svg
+
+Epsilon. Toy Diffie-Hellman arithmetic only: modulus23, generator5, private exponents6 and15; public values8 and19. Shared result?
+A. 8
+B. 19
+C. 23
+D. 2.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-a-mcq-epsilon.svg
+

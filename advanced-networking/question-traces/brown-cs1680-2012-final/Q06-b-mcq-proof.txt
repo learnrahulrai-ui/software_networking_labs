@@ -1,0 +1,44 @@
+Open after attempting the worksheet.
+
+Alpha. A
+A valid: The response-order dependency prevents this under ordinary HTTP pipelining.
+B invalid: Required.
+C invalid: Pipelining.
+D invalid: Different framing rules.
+
+Beta. D
+A invalid: False transport claim.
+B invalid: Not needed.
+C invalid: Unrelated.
+D valid: Frames can be associated with their own logical responses rather than relying on request order alone.
+
+Gamma. C
+A invalid: Application benefit.
+B invalid: Byte ordering.
+C valid: TCP still delivers its ordered bytes; a gap can withhold later frames belonging to another stream.
+D invalid: Distinct layers.
+
+Delta. B
+A invalid: Ignores pipeline order.
+B valid: B waits for A under ordering; multiplexing can send B at readiness.
+C invalid: Reverses policies.
+D invalid: Ignores independent scheduling.
+
+Epsilon. A
+A valid: Later buffered bytes cannot cross unresolved TCP gap.
+B invalid: Arrival not contiguous delivery.
+C invalid: Includes missing data.
+D invalid: Sequence number is not byte count.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc1945.html#section-8
+https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_ipv4.c#L343-L346
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L6573-L6576
+https://www.rfc-editor.org/rfc/rfc7540.html#section-5
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L4946-L4985
+
+Historical evidence / limits:
+Historical stream-send bug: https://lists.openwall.net/linux-kernel/2017/03/10/773 . sendmmsg could continue with later stream messages after a short positive send, violating expected byte order; fix stops the batch. Previously inspected in this repository, not freshly reopened in this pass. This concerns application framing boundaries, not the exam latency model itself. No exact pair established.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

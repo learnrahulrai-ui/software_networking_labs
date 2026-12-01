@@ -1,0 +1,51 @@
+Original question: Q07-c-iii; PDF page 10.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=10
+Existing proof: Q07-c-iii.txt
+
+Certificate validity time bounds when a certificate can be accepted. Name matching checks the requested service identity against allowed certificate identifiers. Trust-path validation checks applicable signatures, issuing authorities and policy constraints. Normal identity acceptance requires all required checks to pass; passing a subset is insufficient.
+
+Alpha. Which acceptance decision violates the stipulated normal validation policy?
+A. Reject an expired certificate.
+B. Reject an untrusted chain.
+C. Reject a name mismatch.
+D. Accept identity solely because time validity passes while required name matching fails.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-iii-mcq-alpha.svg
+
+Beta. What directly establishes that a valid credential applies to the intended service?
+A. The TCP endpoint sends ciphertext.
+B. The certificate includes any domain name.
+C. Successful matching of the intended service identifier under the applicable certificate identity rules, together with the other required validation.
+D. The certificate has not expired.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-iii-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Name mismatch can reject an otherwise trusted credential.
+B. A certificate signed by a trusted issuer is valid for every requested service.
+C. A trusted issuer can sign a credential for a particular service.
+D. Time validity must still be checked.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-iii-mcq-gamma.svg
+
+Delta. Validity interval day10..100, current day101; name and chain pass. Decision and expiry age?
+A. Reject; expired by1 day.
+B. Accept; name passes
+C. Reject; expired91 days
+D. Accept; one day remains
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-iii-mcq-delta.svg
+
+Epsilon. Three certificates: A time/pass,name/fail,chain/pass; B time/fail,name/pass,chain/pass; C all pass. How many pass all three stipulated checks?
+A. 3
+B. 2
+C. 0
+D. 1.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-iii-mcq-epsilon.svg
+

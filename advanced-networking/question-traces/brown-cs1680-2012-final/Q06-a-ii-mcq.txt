@@ -1,0 +1,51 @@
+Original question: Q06-a-ii; PDF page 9.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=9
+Existing proof: Q06-a-ii.txt
+
+Nonpersistent retrieval establishes a separate connection for each object. A concurrency cap limits how many retrievals can overlap. A group of equal-duration independent retrievals can finish together. The initial HTML must arrive before its embedded references are known. The exam neglects competing serialization and other overheads.
+
+Alpha. Which scheduling state violates the parallel cap?
+A. Completed connections free slots.
+B. Later objects reuse available slots.
+C. The total connection count exceeds the concurrency cap over the whole retrieval.
+D. The browser starts more simultaneous object connections than its configured limit.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-ii-mcq-alpha.svg
+
+Beta. What directly reduces elapsed time relative to serial nonpersistent retrieval?
+A. The objects stop requiring requests.
+B. The RTT physically shrinks because of parallelism.
+C. Independent connection and request delays overlap in time.
+D. The connections become persistent automatically.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-ii-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Concurrent retrieval can still require a fresh handshake per object.
+B. A concurrency limit is the total number of connections opened during the page retrieval.
+C. More objects than slots require multiple groups.
+D. The initial HTML has its own connection.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-ii-mcq-gamma.svg
+
+Delta. HTML setup+reply2 RTT;10 objects, cap5, each group2 RTT. Total?
+A. 6 RTT.
+B. 4
+C. 12
+D. 22
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-ii-mcq-delta.svg
+
+Epsilon. 11 embedded objects, cap5, RTT40ms. Same policy. Last group size and total elapsed?
+A. 1,240ms
+B. 5,320ms
+C. 0,240ms
+D. 1 object,320ms.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q06-a-ii-mcq-epsilon.svg
+

@@ -1,0 +1,51 @@
+Original question: Q07-c-i; PDF page 10.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=10
+Existing proof: Q07-c-i.txt
+
+A certificate warning means the usual identity validation did not establish trust under its policy. Some historical browser warnings allow continuation; others do not. A successful encrypted handshake can still establish record keys after an allowed override, but identity assurance is weakened. Failed handshakes do not establish a protected session.
+
+Alpha. Which state is impossible under the stated successful-session condition?
+A. Server identity assurance can be missing.
+B. A failed handshake is counted as an established encrypted session.
+C. An allowed override can precede an encrypted handshake completion.
+D. Record protection can remain enabled.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-i-mcq-alpha.svg
+
+Beta. What directly determines whether record encryption remains active after an allowed warning override?
+A. Successful handshake completion with negotiated record protection.
+B. The browser displays a warning.
+C. The server has a public DNS name.
+D. TCP connected successfully.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-i-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. A passive observer may be unable to read protected records.
+B. The actual peer can still read session plaintext.
+C. An override can reduce authentication assurance.
+D. An encrypted record proves that the intended server's identity was validated.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-i-mcq-gamma.svg
+
+Delta. Ten permitted overrides;8 handshakes establish encrypted sessions and2 fail. Established encrypted sessions?
+A. 2
+B. 0
+C. 8.
+D. 10
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-i-mcq-delta.svg
+
+Epsilon. Those8 successful sessions use two directional record-key slots each. How many slots? How many normal server identity validations established by the bypassed checks?
+A. 0;0
+B. 16 slots;0 normal validations from those failed checks.
+C. 8;8
+D. 16;8
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-c-i-mcq-epsilon.svg
+

@@ -1,0 +1,51 @@
+Original question: Q07-b; PDF page 10.
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf#page=10
+Existing proof: Q07-b.txt
+
+A client certificate can supply certificate-based proof of client identity when the protocol requests and validates it. Absence of that proof does not imply absence of encryption. An application can separately authenticate a user using credentials. Transport peer and application account identity are distinct scopes.
+
+Alpha. Which claim violates the stated absence of client certificate authentication?
+A. The session may be encrypted.
+B. The application can authenticate a user later.
+C. The server has established the client's certificate identity solely from a certificate that was never presented.
+D. The server may authenticate itself.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-b-mcq-alpha.svg
+
+Beta. What is missing without a client certificate in the stated certificate-based mode?
+A. The ability to receive application data.
+B. Certificate-based evidence of the client's identity.
+C. All confidentiality.
+D. Every possible form of user authentication.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-b-mcq-beta.svg
+
+Gamma. Which inference is invalid?
+A. Encrypted client traffic necessarily identifies an authenticated user account.
+B. Credentials can authenticate a user after handshake.
+C. Server identity can be established separately.
+D. An encrypted session can be anonymous to the service.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-b-mcq-gamma.svg
+
+Delta. Ten successful encrypted sessions, no client certificates. Number of certificate-authenticated client identities established by these sessions?
+A. 10
+B. 20
+C. 1
+D. 0.
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-b-mcq-delta.svg
+
+Epsilon. Of those10 sessions,8 independently authenticate valid application accounts. Count certificate-authenticated clients and application-authenticated sessions?
+A. 0 and0
+B. 10 and8
+C. 0 and8.
+D. 8 and8
+Choice: ____
+Dependency or arithmetic: ____
+Diagram: Q07-b-mcq-epsilon.svg
+

@@ -1,0 +1,42 @@
+Open after attempting the worksheet.
+
+Alpha. B
+A invalid: Ordered output.
+B valid: Pipelining permits overlapping requests, not arbitrary response order.
+C invalid: Pipelining.
+D invalid: Persistence.
+
+Beta. A
+A valid: Removes client-side request dependency while retaining response-order rules.
+B invalid: Different policy.
+C invalid: Irrelevant.
+D invalid: Irrelevant.
+
+Gamma. D
+A invalid: Direct effect.
+B invalid: Ordered dependency.
+C invalid: Serialization constraint.
+D valid: Ordered responses can wait for earlier work; the underlying TCP stream also preserves byte ordering.
+
+Delta. C
+A invalid: Serial requests.
+B invalid: Fresh parallel groups.
+C valid: 1+1+1=3.
+D invalid: Omits object batch.
+
+Epsilon. B
+A invalid: Uses propagation assumption instead of service.
+B valid: 10×1500×8/1000000=.12s. This changes the small-batch premise.
+C invalid: One object.
+D invalid: Wrong units.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc1945.html#section-8
+https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_ipv4.c#L343-L346
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L6573-L6576
+
+Historical evidence / limits:
+Historical stream-send bug: https://lists.openwall.net/linux-kernel/2017/03/10/773 . sendmmsg could continue with later stream messages after a short positive send, violating expected byte order; fix stops the batch. Previously inspected in this repository, not freshly reopened in this pass. This concerns application framing boundaries, not the exam latency model itself. No exact pair established.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

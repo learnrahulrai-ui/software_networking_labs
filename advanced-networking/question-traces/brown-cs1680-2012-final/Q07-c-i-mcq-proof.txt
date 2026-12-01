@@ -1,0 +1,43 @@
+Open after attempting the worksheet.
+
+Alpha. B
+A invalid: Validation bypass.
+B valid: Establishment must succeed before the session exists.
+C invalid: Historical premise.
+D invalid: Keys still derived.
+
+Beta. A
+A valid: The override affects identity policy; keys and record mode determine protection.
+B invalid: Insufficient.
+C invalid: Not sufficient.
+D invalid: Transport only.
+
+Gamma. D
+A invalid: Cryptographic condition.
+B invalid: Endpoint property.
+C invalid: Policy consequence.
+D valid: The peer can possess session keys without meeting the intended identity policy.
+
+Delta. C
+A invalid: Counts failures.
+B invalid: Assumes encryption disabled by warning.
+C valid: Only successful handshakes create sessions.
+D invalid: Counts failed attempts.
+
+Epsilon. B
+A invalid: Ignores established protection.
+B valid: 8×2=16. A bypass is not a successful normal identity check; independently verified identity would require other evidence.
+C invalid: Confuses sessions and keys, and encryption and validation.
+D invalid: Invents validation.
+
+Primary evidence:
+https://www.rfc-editor.org/rfc/rfc5246.html#section-7.4
+https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4
+https://github.com/torvalds/linux/blob/v6.14/net/tls/tls_main.c#L821-L826
+https://www.rfc-editor.org/rfc/rfc5280.html#section-6
+https://www.rfc-editor.org/rfc/rfc9525.html#section-6
+
+Historical evidence / limits:
+The exam describes historical SSL/TLS. Modern TLS record protection and certificate authentication are distinct. No independently checked pair of exact certificate-policy bugs in this pass. Kernel TLS configuration is not the browser's identity verification path. Do not bypass certificate validation in a real session.
+
+Constructed test values, not laptop observations. Existing kernel traces are cross-references, not recursive runtime execution. SVG causal schematics, not real photographs; independent visual audit incomplete.

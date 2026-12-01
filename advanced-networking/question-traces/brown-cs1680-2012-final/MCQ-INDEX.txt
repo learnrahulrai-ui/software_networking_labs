@@ -1,0 +1,32 @@
+All Brown final leaf prompts are included. Read the worksheet before its separate proof. No prior answer removed. All diagrams are SVG causal schematics, not photos. Independent exact bug matching and local execution remain incomplete.
+
+Q01-a-i.txt -> Q01-a-i-mcq.txt -> Q01-a-i-mcq-proof.txt -> five SVGs
+Q01-a-ii.txt -> Q01-a-ii-mcq.txt -> Q01-a-ii-mcq-proof.txt -> five SVGs
+Q01-b.txt -> Q01-b-mcq.txt -> Q01-b-mcq-proof.txt -> five SVGs
+Q01-c.txt -> Q01-c-mcq.txt -> Q01-c-mcq-proof.txt -> five SVGs
+Q02-a.txt -> Q02-a-mcq.txt -> Q02-a-mcq-proof.txt -> five SVGs
+Q02-b.txt -> Q02-b-mcq.txt -> Q02-b-mcq-proof.txt -> five SVGs
+Q02-c.txt -> Q02-c-mcq.txt -> Q02-c-mcq-proof.txt -> five SVGs
+Q03-a.txt -> Q03-a-mcq.txt -> Q03-a-mcq-proof.txt -> five SVGs
+Q03-b-i.txt -> Q03-b-i-mcq.txt -> Q03-b-i-mcq-proof.txt -> five SVGs
+Q03-b-ii.txt -> Q03-b-ii-mcq.txt -> Q03-b-ii-mcq-proof.txt -> five SVGs
+Q03-c-i.txt -> Q03-c-i-mcq.txt -> Q03-c-i-mcq-proof.txt -> five SVGs
+Q03-c-ii.txt -> Q03-c-ii-mcq.txt -> Q03-c-ii-mcq-proof.txt -> five SVGs
+Q03-d-i.txt -> Q03-d-i-mcq.txt -> Q03-d-i-mcq-proof.txt -> five SVGs
+Q03-d-ii.txt -> Q03-d-ii-mcq.txt -> Q03-d-ii-mcq-proof.txt -> five SVGs
+Q04-a.txt -> Q04-a-mcq.txt -> Q04-a-mcq-proof.txt -> five SVGs
+Q04-b.txt -> Q04-b-mcq.txt -> Q04-b-mcq-proof.txt -> five SVGs
+Q04-c.txt -> Q04-c-mcq.txt -> Q04-c-mcq-proof.txt -> five SVGs
+Q04-d.txt -> Q04-d-mcq.txt -> Q04-d-mcq-proof.txt -> five SVGs
+Q05-a.txt -> Q05-a-mcq.txt -> Q05-a-mcq-proof.txt -> five SVGs
+Q05-b.txt -> Q05-b-mcq.txt -> Q05-b-mcq-proof.txt -> five SVGs
+Q06-a-i.txt -> Q06-a-i-mcq.txt -> Q06-a-i-mcq-proof.txt -> five SVGs
+Q06-a-ii.txt -> Q06-a-ii-mcq.txt -> Q06-a-ii-mcq-proof.txt -> five SVGs
+Q06-a-iii.txt -> Q06-a-iii-mcq.txt -> Q06-a-iii-mcq-proof.txt -> five SVGs
+Q06-a-iv.txt -> Q06-a-iv-mcq.txt -> Q06-a-iv-mcq-proof.txt -> five SVGs
+Q06-b.txt -> Q06-b-mcq.txt -> Q06-b-mcq-proof.txt -> five SVGs
+Q07-a.txt -> Q07-a-mcq.txt -> Q07-a-mcq-proof.txt -> five SVGs
+Q07-b.txt -> Q07-b-mcq.txt -> Q07-b-mcq-proof.txt -> five SVGs
+Q07-c-i.txt -> Q07-c-i-mcq.txt -> Q07-c-i-mcq-proof.txt -> five SVGs
+Q07-c-ii.txt -> Q07-c-ii-mcq.txt -> Q07-c-ii-mcq-proof.txt -> five SVGs
+Q07-c-iii.txt -> Q07-c-iii-mcq.txt -> Q07-c-iii-mcq-proof.txt -> five SVGs
