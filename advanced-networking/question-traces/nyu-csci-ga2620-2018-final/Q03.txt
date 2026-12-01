@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q03 | PDF page 2
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=2
+Question restatement: Two conditions where BBR can beat CUBIC
+
+(1) Deep FIFO buffers: metric RTT/queue delay. 100Mb/s, queued1.25MB adds100ms; BBR targets inflight using estimated bottleneck rate and minimum RTT instead of waiting for overflow. (2) Random non-congestion loss on high-BDP link: metric throughput. Example RTT100ms,MSS1460,p=.001; Reno-style approximation T≈4.52Mb/s, far below1Gb/s. CUBIC differs from Reno, but loss-driven reduction still reacts to non-congestion losses; BBR's rate model can sustain more under some loss patterns. No numerical CUBIC or BBR throughput claimed from this approximation.
+
+Evidence and implementation boundary:
+../nyu-csci-ga2620-2019-final/Q01.txt and Q02.txt; Linux BBR https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L214-L228, https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L360-L383.
+
+Native audit (not executed): Run only an owned isolated bottleneck with TCP_INFO; compare RTT distribution and goodput, record exact CCA version.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

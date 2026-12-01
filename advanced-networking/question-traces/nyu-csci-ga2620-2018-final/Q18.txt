@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q18 | PDF page 7
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=7
+Question restatement: Why TCP_NODELAY instead of UDP in Tor experiment
+
+Nagle may hold small writes while previous data unacknowledged, adding transport-side delay that distorts timing samples. TCP_NODELAY disables Nagle suppression. Example partial20-byte write, unacked packet exists, no CORK: Nagle can defer; NODELAY permits transmission subject to remaining TCP constraints. Tor of that era carries TCP streams; substituting UDP would change the supported transport and experiment. Linux: tcp.c:3835 TCP_NODELAY case ->3836 __tcp_sock_set_nodelay (helper not expanded). tcp_output.c:1996 CALL tcp_nagle_check(partial=true,tp,nonagle=0), packets_out=1, assume minshall=true; line1999 expression true -> suppression. With NODELAY nonagle=TCP_NAGLE_OFF, no CORK: second term false -> return false. Not proof immediate wire transmission; cwnd, qdisc, pacing still apply.
+
+Evidence and implementation boundary:
+Murdoch/Danezis original https://www.cl.cam.ac.uk/users/sjm217/papers/oakland05torta.pdf Section4; https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp.c#L3835-L3837 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_output.c#L1996-L2002.
+
+Native audit (not executed): Native loopback TCP between owned processes; compare small-write behavior, no Tor traffic-analysis experiment.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

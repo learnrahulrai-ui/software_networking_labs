@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q04 | PDF page 2
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=2
+Question restatement: WFQ property and implementation cost relative to XCP
+
+Weighted fair queueing isolates competing backlogged flows and allocates service according to configured weights; under model, rate_i=C*w_i/sum(active weights). 100Mb/s, weights1:3 ->25:75. A nonresponsive sender cannot take the other flow's reserved weighted share when both are backlogged and classifier is correct. XCP computes explicit feedback and relies on sender compliance rather than directly enforcing that service discipline. WFQ maintains per-flow queues/finish times and chooses smallest virtual finish tag; 10000 active flows require tracking 10000 flow states. A heap reference implementation needs O(log n) selection/update, whereas XCP aggregate feedback avoids per-flow scheduling state. Not all hardware WFQ implementations use heaps.
+
+Evidence and implementation boundary:
+XCP specification https://datatracker.ietf.org/doc/html/draft-falk-xcp-spec-00 ; Linux fair-queueing analogue https://github.com/torvalds/linux/blob/v6.14/net/sched/sch_fq.c (not an exact textbook WFQ implementation; not traced in this batch).
+
+Native audit (not executed): Simulate three weighted queues, weights1,2,3, compare long-run service to1/6,2/6,3/6; account for packet size.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

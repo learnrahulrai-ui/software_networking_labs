@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q13 | PDF page 5
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=5
+Question restatement: TLS security properties
+
+Confidentiality: passive network observers cannot recover protected application plaintext under cryptographic assumptions. Integrity/authenticity of records: modification is detected, invalid records rejected. Peer authentication: usual HTTPS authenticates server identity via certificate validation; client identity only if appropriate client authentication used. Forward secrecy depends on protocol version/key exchange; TLS1.3 normally uses ephemeral key exchange but PSK-only modes differ. Example message length100 protected in transit; attacker replacing one authenticated byte should cause verification failure, not silently accepted modified data. TLS does not hide every traffic metadata field or protect compromised endpoints.
+
+Evidence and implementation boundary:
+TLS1.3 RFC8446 https://www.rfc-editor.org/rfc/rfc8446 ; TLS1.2 RFC5246 https://www.rfc-editor.org/rfc/rfc5246 . No kernel TLS internals claimed.
+
+Native audit (not executed): Use a local toy integrity-check test or standard library's test vectors; never invent production cryptography.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

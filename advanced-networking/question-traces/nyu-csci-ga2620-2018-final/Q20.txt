@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q20 | PDF page 7
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=7
+Question restatement: Why two phones for Saturator
+
+One phone carries test uplink and downlink, second lightly loaded phone carries feedback. If both directions of first device are backlogged, feedback shares congested queue and arrives late, impairing sender's ability to adjust offered load. Published feedback path generally about20ms; if same phone queues each add1s, control feedback can be delayed by seconds rather than tens of ms. Directional measurements no longer reliably stay saturated.
+
+Evidence and implementation boundary:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/sprout.pdf Section4.1.
+
+Native audit (not executed): Simulate separate feedback queue versus shared queue, using synthetic service events; no saturation of public cellular network.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

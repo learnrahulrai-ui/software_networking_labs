@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q01 | PDF page 1
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=1
+Question restatement: Derive AIMD TCP throughput equation
+
+Assume Reno-style AIMD, fixed RTT R, no timeout, one MSS increase per RTT, one loss per sawtooth, peak cwnd W packets, immediate reduction W/2. Congestion cycle spans approximately W/2 RTTs. Mean cwnd=(W/2+W)/2=3W/4. Delivered/sent packet count approximation N=(W/2)*(3W/4)=3W²/8. Loss probability p≈1/N=8/(3W²) -> W≈sqrt(8/(3p)). Throughput T≈(3W/4)*MSS/R = sqrt(3/2)*MSS/(R*sqrt(p)) B/s. Example W=80, p≈1/2400=.0004167; mean60 packets; MSS1460,R=.1s ->876000 B/s =7.008Mb/s. Verify 40 rounds*60=2400 packets. Discrete round endpoints differ by O(W); formula asymptotic. Bound by actual link capacity; receiver window and application must not limit.
+
+Evidence and implementation boundary:
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L514-L520 Linux CALL tcp_reno_ssthresh with cwnd80 at line514; line516 obtains tcp_sock; line518 max(80>>1,2)=40; return40. This is a threshold callback; actual recovery and cwnd transitions are more complex. Formula is not a CUBIC or BBR model.
+
+Native audit (not executed): Implement integer sawtooth cycles with W from20 to1000 and compare empirical mean to continuous approximation.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

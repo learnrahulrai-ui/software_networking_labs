@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q09 | PDF page 4
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=4
+Question restatement: DCTCP ECN marking on commodity fixed-function switch
+
+Configure existing ECN-capable queue management to mark at a low threshold rather than requiring a new programmable parser. Where switch offers RED/WRED parameters, configure min/max thresholds together or close and mark probability1 above threshold, if supported, to approximate deterministic marking. Example threshold64 packets: occupancy40 no mark;80 mark for ECN-capable packet. Non-ECT packet cannot simply be CE-marked; standard drop policy applies. Hardware behavior varies.
+
+Evidence and implementation boundary:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/dctcp.pdf Section3; DCTCP sender implementation https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_dctcp.c#L127-L170.
+
+Native audit (not executed): Build an offline threshold model and count marks; inspect private switch documentation before changing any settings.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

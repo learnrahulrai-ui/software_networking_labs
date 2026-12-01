@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q14 | PDF page 5
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=5
+Question restatement: Describe Heartbleed
+
+OpenSSL CVE-2014-0160 was a missing bounds validation in TLS heartbeat processing. As a result unrelated memory could be returned in a response. This violates confidentiality despite sound underlying encryption. Example abstract input buffer length16 and copy request20: reject because20>16; reading4 bytes beyond violates memory safety. No remote exploit procedure.
+
+Evidence and implementation boundary:
+Original paper https://faculty.cc.gatech.edu/~mbailey/publications/imc14-heartbleed.pdf Sections2–3. See ../nyu-csci-ga2620-2019-final/Q14.txt.
+
+Native audit (not executed): Bounds-check synthetic array and verify rejection.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

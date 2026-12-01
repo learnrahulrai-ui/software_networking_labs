@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q24 | PDF page 9
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=9
+Question restatement: Analog versus digital self-interference cancellation
+
+Analog cancellation acts before ADC to avoid receiver saturation and loss of weak signal information; taps actual transmit RF including some transmitter impairments, synthesizes opposing delayed/attenuated components. Digital cancellation estimates and removes remaining interference from digitized samples, including modeled nonlinear components, after ADC. Example simplified power levels own transmit20dBm, desired -80dBm: interference100dB stronger before isolation; 60dB analog attenuation ->-40dBm residual, another50dB digital ->-90dBm. Total110dB cancellation. Digital processing cannot recover clipped ADC samples. Paper reports analog stage includes circulator isolation.
+
+Evidence and implementation boundary:
+Bharadia et al Full Duplex Radios https://www.cs.cmu.edu/~15-821/assets/READINGS/PAPERS/bharadia2013.pdf Fig3 and Section3.1 extracted text read; screenshot access denied. Values in answer illustrative except reported stage structure.
+
+Native audit (not executed): Offline sampled-signal model with clipping; compare pre-ADC cancellation versus post-ADC subtraction.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

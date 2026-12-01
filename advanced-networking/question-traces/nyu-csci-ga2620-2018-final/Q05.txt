@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q05 | PDF page 3
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=3
+Question restatement: Consequence of false BGP advertisement
+
+Example defensive model: legitimate prefix P owned by AS1; an incorrect AS2 announcement for P is accepted by another AS because of ordinary routing policy. Some traffic is redirected, possibly dropped or exposed. If 100 requests were split across two ingress paths and incorrect route attracts one path's 50 requests, up to50 requests affected in that constructed case. Origin validation and prefix filtering reduce risk; origin validity alone does not establish full path validity. No actual route injection or targeting instructions.
+
+Evidence and implementation boundary:
+BGP control-plane trust model; RFC4271 https://www.rfc-editor.org/rfc/rfc4271 ; origin validation RFC6811 https://www.rfc-editor.org/rfc/rfc6811 . Linux FIB is a consumer of selected routes.
+
+Native audit (not executed): Offline graph model with fictional prefixes; reject unauthorized origin.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

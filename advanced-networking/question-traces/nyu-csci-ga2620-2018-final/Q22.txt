@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q22 | PDF page 8
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=8
+Question restatement: Regular MIMO versus multi-user MIMO
+
+Regular point-to-point spatial multiplexing: [TX device antennas t1,t2] -> H -> [RX device antennas r1,r2]. Receiver has both samples and can jointly invert H or perform another equalizer. Example H=[[1,2],[3,4]], transmit(1,2) ->receive(5,11); solve x2=(3*5-11)/2=2, x1=5-4=1. Multi-user downlink: [one AP antennas t1,t2] -> two separate one-antenna receivers U1 and U2. Receivers cannot combine each other's samples, so AP precodes desired(10,20) using inverse/beamforming: H*s=(10,20) ->s=(0,5). Both cases assume full-rank H and known channel; real algorithms can use MMSE, SVD or other precoders/equalizers instead of exact inverse.
+
+Evidence and implementation boundary:
+Linear algebra proof; MegaMIMO Fig1 https://people.csail.mit.edu/rahul/papers/megamimo-sigcomm2012.pdf . See ../nyu-csci-ga2620-2019-final/Q21.txt.
+
+Native audit (not executed): Native matrix multiply/invert with singularity test.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

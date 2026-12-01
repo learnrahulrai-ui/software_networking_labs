@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q17 | PDF page 6
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=6
+Question restatement: Obfs2 weakness and obfs3 change
+
+Obfs2's default key establishment permits a passive observer of the handshake to reconstruct obfuscation keys and recognize the protocol. Obfs3 introduces anonymous Diffie-Hellman so a passive observer cannot derive the shared secret from public exchange values under its security assumptions. This addresses passive recognition, not active probing or unauthenticated man-in-the-middle risk. Conceptual distinction: public transcript only versus public transcript plus private ephemeral secret required for key derivation. These are historical protocols, not recommendations for current deployment.
+
+Evidence and implementation boundary:
+Tor research report https://research.torproject.org/techreports/dos-censorship-report1-2018-11-19.pdf section on obfs2/3; original Ensafi paper DOI https://doi.org/10.1145/2815675.2815690 (PDF fetch failed; Tor report search excerpt available).
+
+Native audit (not executed): Compare abstract passive-observer threat models, no probing or evasion implementation.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

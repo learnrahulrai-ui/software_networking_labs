@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q16 | PDF page 6
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=6
+Question restatement: Examples of unauthorized exposed data
+
+Process memory can contain private TLS keys, passwords, session cookies, request contents or other users' sensitive data. It is not guaranteed any particular key is present in every disclosure. Model a 16-byte input region adjacent to synthetic secret region; only validated input should be readable by response builder. No real secrets or retrieval steps.
+
+Evidence and implementation boundary:
+Heartbleed paper https://faculty.cc.gatech.edu/~mbailey/publications/imc14-heartbleed.pdf Sections1–2.
+
+Native audit (not executed): Inspect access bounds using dummy arrays in an offline test.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

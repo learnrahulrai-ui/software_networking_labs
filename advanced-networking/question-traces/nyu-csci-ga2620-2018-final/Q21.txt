@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q21 | PDF page 8
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=8
+Question restatement: LTE C-RNTI and reassignment
+
+Cell Radio Network Temporary Identifier is a cell-scoped temporary radio identifier used for addressing/scheduling control for a connected UE; it may change after connection release/reestablishment or mobility/handover. It is not a permanent subscriber identity. LTEye links identifiers across logs using RF fingerprint similarity and maximum-weight bipartite assignment, with unmatched NEW/EXIT possibilities. Example old A/B to new X/Y similarities9,8;7,1 gives global A→Y,B→X score15 rather than greedy10. Ambiguity remains.
+
+Evidence and implementation boundary:
+LTEye original https://www.cs.columbia.edu/~lierranli/publications/lteye-sigcomm2014.pdf Section5 Fig4; see ../nyu-csci-ga2620-2019-final/Q20.txt.
+
+Native audit (not executed): Offline assignment on synthetic identifiers only.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

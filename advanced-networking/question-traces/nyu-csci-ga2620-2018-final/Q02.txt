@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q02 | PDF page 2
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=2
+Question restatement: Loss probability at 1% of 1Gb/s, RTT100ms
+
+Target T=.01*10^9=10^7 bit/s=1250000 B/s. R=.1 s. From Q01, p=1.5*(MSS/(R*T))². MSS not specified; no unique numeric p. Assume1460-byte TCP payload (1500-byte IPv4 packet, 20-byte IP/TCP headers and no options): p=1.5*(1460/125000)²=0.0002046336 =0.02046336%, about one loss per4887 packets. If MSS1500, p=.000216 =.0216%, about1/4630. If MSS536, p=1.5*536²/125000². 536²=287296; times1.5=430944; divide15625000000=.000027580416. Units critical: do not mix bytes and bits.
+
+Evidence and implementation boundary:
+Derivation Q01.txt. Formula assumes min RTT equals effective RTT, low loss, no timeouts, payload goodput approximation.
+
+Native audit (not executed): Use double precision calculator and verify p when substituted gives1250000 B/s.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q19 | PDF page 7
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=7
+Question restatement: Why Saturator targets high delay
+
+Purpose is capacity measurement, not low latency: keep queue continuously nonempty so service opportunities are not missed when sender undersupplies rapidly variable cellular link. Published experiment target RTT750–3000ms; upper cap avoids excessive queueing/throttling/drop. Toy capacity10Mb/s, base RTT40ms, observedRTT1s: queue delay.96s, backlog≈10e6*.96/8=1.2MB if rate constant. Positive backlog shows offered load sufficient in this model, not universal proof of radio saturation.
+
+Evidence and implementation boundary:
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/sprout.pdf Section4.1, printed p465.
+
+Native audit (not executed): Offline service trace replay; compare idle service slots with and without backlog.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

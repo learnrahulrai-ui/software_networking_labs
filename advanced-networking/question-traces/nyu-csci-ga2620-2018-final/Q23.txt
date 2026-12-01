@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q23 | PDF page 9
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=9
+Question restatement: Distributed MIMO versus single AP MU-MIMO
+
+Single AP's multiple antennas share timing and usually coherent oscillator reference. Distributed APs have independent oscillators and carrier frequency offsets; phase changes over time break intended cancellation. Example two equal unit-amplitude interfering components +1 and -1 cancel to0 if aligned. A 90° phase error makes 1-j, amplitude sqrt2 instead of0. MegaMIMO's central contribution is low-overhead distributed phase synchronization/compensation to enable joint beamforming across independent APs; timing and channel estimation also needed.
+
+Evidence and implementation boundary:
+Original MegaMIMO SIGCOMM2012 https://people.csail.mit.edu/rahul/papers/megamimo-sigcomm2012.pdf introduction and Fig1, phase synchronization contribution.
+
+Native audit (not executed): Offline complex-number simulation; vary phase error without RF transmission.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

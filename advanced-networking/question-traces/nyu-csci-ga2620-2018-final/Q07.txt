@@ -1,0 +1,12 @@
+NYU CSCI-GA.2620-001 final, May 3 2018 | Q07 | PDF page 3
+Original: https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf#page=3
+Question restatement: Policy made easier by software-defined Internet exchange
+
+Example authorized participant wants its web traffic toward a chosen peer A while other traffic for same destination prefix goes to peer B. Conventional BGP generally selects per-prefix paths, not arbitrary transport ports. SDX can express match(destination prefix, TCP destination port443)→A, fallback→B within allowed routes. 10 web packets and20 other packets ->10 via A,20 via B if both reachable. Need preserve participant policy, next-hop validity and loop freedom.
+
+Evidence and implementation boundary:
+SDX course reading linked at https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/ (Feb5); original reading not independently inspected in this batch. P4 paper https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/p4.pdf illustrates match-action model.
+
+Native audit (not executed): Offline packet classifier with fictional headers and permitted next-hop set.
+
+Constructed numerical models are not measurements. Linux source baseline v6.14 where cited. No VM/BPF/Wireshark. No external probing, interception, radio interference or public-route changes. Full recursive call traces and two exact independently verified historical bugs per question are not claimed. Text-only batch.

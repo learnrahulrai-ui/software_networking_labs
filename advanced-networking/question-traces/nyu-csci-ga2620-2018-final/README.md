@@ -1,0 +1,28 @@
+# NYU Networks and Mobile Systems 2018 final
+
+All 24 numbered questions, 24 individual text answers, 55 marks. Full 9-page exam text read, selected pages visually inspected. Original research and source references where applicable. Q2 packet size assumption made explicit. No separate diagrams in this text-only batch. Full recursive traces, exact bug pairs, native runtime experiments and some primary-source access checks remain outstanding.
+
+- [Q01](Q01.txt)
+- [Q02](Q02.txt)
+- [Q03](Q03.txt)
+- [Q04](Q04.txt)
+- [Q05](Q05.txt)
+- [Q06](Q06.txt)
+- [Q07](Q07.txt)
+- [Q08](Q08.txt)
+- [Q09](Q09.txt)
+- [Q10](Q10.txt)
+- [Q11](Q11.txt)
+- [Q12](Q12.txt)
+- [Q13](Q13.txt)
+- [Q14](Q14.txt)
+- [Q15](Q15.txt)
+- [Q16](Q16.txt)
+- [Q17](Q17.txt)
+- [Q18](Q18.txt)
+- [Q19](Q19.txt)
+- [Q20](Q20.txt)
+- [Q21](Q21.txt)
+- [Q22](Q22.txt)
+- [Q23](Q23.txt)
+- [Q24](Q24.txt)

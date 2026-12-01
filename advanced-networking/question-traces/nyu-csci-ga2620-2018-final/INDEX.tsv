@@ -1,0 +1,25 @@
+question	pdf_page	paraphrase
+01	1	Derive AIMD TCP throughput equation
+02	2	Loss probability at 1% of 1Gb/s, RTT100ms
+03	2	Two conditions where BBR can beat CUBIC
+04	2	WFQ property and implementation cost relative to XCP
+05	3	Consequence of false BGP advertisement
+06	3	Prefer inbound traffic over primary provider, other as backup
+07	3	Policy made easier by software-defined Internet exchange
+08	4	VL2 flow hashing versus packet striping
+09	4	DCTCP ECN marking on commodity fixed-function switch
+10	4	Ethane simple switch and central complexity
+11	4	RMT flexibility and limits
+12	5	Groups that benefit from RMT
+13	5	TLS security properties
+14	5	Describe Heartbleed
+15	6	Fix Heartbleed
+16	6	Examples of unauthorized exposed data
+17	6	Obfs2 weakness and obfs3 change
+18	7	Why TCP_NODELAY instead of UDP in Tor experiment
+19	7	Why Saturator targets high delay
+20	7	Why two phones for Saturator
+21	8	LTE C-RNTI and reassignment
+22	8	Regular MIMO versus multi-user MIMO
+23	9	Distributed MIMO versus single AP MU-MIMO
+24	9	Analog versus digital self-interference cancellation
