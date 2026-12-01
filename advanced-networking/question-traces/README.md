@@ -9,3 +9,5 @@ Statuses: SOURCE-TRACE = selected function with numerical control-flow trace; PA
 [ETH 2025 transport protocols](eth-2025/task06/README.md) — 8 answers, 32 diagrams; remaining tasks pending.
 
 [ETH February 2025 full-paper answer inventory](eth-2025/FULL-PAPER-STATUS.md) — 48 leaf answers; evidence audit pending.
+
+[IITB CS744 2017 midterm](iitb-cs744-2017-midsem/README.md) — 33 leaf answers.

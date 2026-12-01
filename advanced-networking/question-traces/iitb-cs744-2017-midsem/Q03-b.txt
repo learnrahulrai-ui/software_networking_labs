@@ -1,0 +1,17 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q03-b | PDF page 4
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=4
+Question restatement: Maximum throughput with ten workers.
+
+Each worker cycle≥5.1ms; ten workers throughput≤10/.0051=1960.784 requests/s. CPU ceiling10000; min is1960.784. Schedule W1..W10 CPU0..1ms then idle1..5.1ms; repeat. Busy fraction1/5.1=19.6078%.
+
+Source trace / boundary (Linux v6.14):
+Selected source transition: kernel/sched/core.c:6645 CALL __schedule(SM_NONE); 6659 cpu=0; 6660 rq=CPU0 queue; 6661 prev=W1; 6688 lock rq; 6705 prev_state=nonzero sleeping state; 6712 !preempt && prev_state true; 6713 try_to_block_task (assume no pending signal, blocks W1); 6714 voluntary switch counter selected; 6717 pick_next_task returns W2 (assumed runnable); 6726 W1!=W2; 6727 nr_switches 90->91; 6733 rq.curr=W2; 6755 W1.nvcsw 10->11; 6765 context_switch (not expanded). If no other runnable task, select idle instead. https://github.com/torvalds/linux/blob/v6.14/kernel/sched/core.c#L6645-L6771. CPU utilization arithmetic is a workload model, not determined by scheduler line count.
+
+Failure evidence:
+Related real bugs, not defects in the proposed pseudocode: (1) 2026 robust futex missed-wakeup correction merged into tip locking/futex, 474a57058e84c05665c3ffbe7953fab56c032f0d, https://lists.openwall.net/linux-kernel/2026/07/30/2426 . A woken waiter can die before reestablishing the waiter bit; exit path must wake next waiter under specific conditions. (2) 2026 requeue-PI rcuwait lifetime correction, https://lists.openwall.net/linux-kernel/2026/09/04/465 . Completion state published before wake; waiter can leave and free stack state before waker accesses it. Fix avoids redundant rcuwait wake in LOCKED case. Both patch bodies read; neither establishes a flaw in ordinary user-level condition variables.
+
+Harder numerical check:
+10 workers, database wait9.9ms ->10ms cycle ->1000/s. No extra CPU capacity solves the blocking limit without concurrency.
+
+Native audit, not executed: Native single-core-affined private workload: emulate specified CPU and wait durations, count completions and busy time; compare model, not guaranteed OS timing.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.

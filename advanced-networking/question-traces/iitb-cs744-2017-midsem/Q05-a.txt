@@ -1,0 +1,17 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q05-a | PDF page 6
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=6
+Question restatement: Derive number of page-table levels.
+
+Assume each table occupies at most one page, each lower table full size and minimal number of levels. Page2^k / entry2^e=2^(k-e) entries; each indexes k-e bits; virtual page number v-k bits. l=ceil((v-k)/(k-e)), k>e. Physical bits p constrain representability of entries (at least p-k PFN bits plus flags), not l if e fixed. If table size unrestricted or levels not minimal, statement underdetermined. Example v48,p52,k12,e3 ->36/9=4 levels.
+
+Source trace / boundary (Linux v6.14):
+Kernel page geometry: https://github.com/torvalds/linux/blob/v6.14/arch/x86/include/asm/pgtable_64_types.h#L75-L104: 4-level PGDIR_SHIFT39, PUD_SHIFT30, PMD_SHIFT21, PTRS_PER_PTE512. x86 4KiB pages and 8-byte entries imply 4096/8=512 entries, 9 bits per level. Configuration may select 5 levels.
+
+Failure evidence:
+Related primary proposals: https://lists.openwall.net/linux-kernel/2026/11/18/1118 describes stale translations reading old folio after new COW mapping; flush pending TLB before installing new folio. https://lists.openwall.net/linux-kernel/2026/11/18/1119 describes stale writable TLB after reclaim unmaps dirty folio; write can be lost; flush before unlocking. Both patch bodies read; merge status unverified; do not reproduce on host.
+
+Harder numerical check:
+v39,k12,e3 ->27/9=3; v40 ->28/9=3 rem1 ->4. Entry width must still represent PFN plus flags.
+
+Native audit, not executed: Build an integer geometry checker; compare known x86-64 page table constants, not fabricated PTE values.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.

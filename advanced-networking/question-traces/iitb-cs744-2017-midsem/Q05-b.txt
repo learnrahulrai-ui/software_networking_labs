@@ -1,0 +1,17 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q05-b | PDF page 6
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=6
+Question restatement: Derive top-level index width.
+
+Under Q5a assumptions, lower l-1 levels use (l-1)(k-e) bits; top v0=v-k-(l-1)(k-e). For v48,k12,e3,l4:48-12-27=9; top512 entries. v40,k12,e3,l4:40-12-27=1; top2 meaningful entries, 8B each=16B of entries (allocation may be a page). p does not enter once e given.
+
+Source trace / boundary (Linux v6.14):
+Kernel page geometry: https://github.com/torvalds/linux/blob/v6.14/arch/x86/include/asm/pgtable_64_types.h#L75-L104: 4-level PGDIR_SHIFT39, PUD_SHIFT30, PMD_SHIFT21, PTRS_PER_PTE512. x86 4KiB pages and 8-byte entries imply 4096/8=512 entries, 9 bits per level. Configuration may select 5 levels.
+
+Failure evidence:
+Related primary proposals: https://lists.openwall.net/linux-kernel/2026/11/18/1118 describes stale translations reading old folio after new COW mapping; flush pending TLB before installing new folio. https://lists.openwall.net/linux-kernel/2026/11/18/1119 describes stale writable TLB after reclaim unmaps dirty folio; write can be lost; flush before unlocking. Both patch bodies read; merge status unverified; do not reproduce on host.
+
+Harder numerical check:
+v57,k12,e3 ->l5,v0=9; actual canonical-address rules and kernel/user split not covered by abstract virtual size.
+
+Native audit, not executed: Check index fields in a local arithmetic program.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.

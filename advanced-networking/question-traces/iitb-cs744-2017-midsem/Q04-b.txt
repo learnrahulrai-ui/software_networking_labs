@@ -1,0 +1,18 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q04-b | PDF page 5
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=5
+Question restatement: Direct-mapped alternating A and B.
+
+N=2^20=1048576 ints, 4 B each ->4194304 B=4 MiB. Line64 B ->16 ints/line; total65536 lines. Use exam's conventional one memory-access latency per aligned int (1 or145 cycles), not four serial byte accesses. If wording literally charges separate byte accesses, timing model requires clarification.
+Assume arrays adjacent in physical-address model, B base=A+2^22. Cache sets=65536. A line j and B line j+65536 map same set, distinct tag. A0 miss, B0 miss evicts A0; A1 miss, B1 miss evicts A1; repeats. Every A read misses ->145 cycles. A misses1048576; total152043520 cycles. If arrays merely individually contiguous but not adjacent modulo cache capacity, conflict not guaranteed; intended adjacency assumption required.
+
+Source trace / boundary (Linux v6.14):
+Hardware model, not a kernel function trace. Linux false-sharing documentation https://docs.kernel.org/6.10/kernel-hacking/false-sharing.html explains coherence traffic and real layout mitigations. The exam's cache is hypothetical; do not claim the Ryzen laptop has this cache geometry.
+
+Failure evidence:
+Constructed failure cases, not two independently verified upstream bugs: (1) same-set conflicting addresses evict active lines; (2) separate writers share one cache line and cause coherence traffic despite independent words. Linux documentation above is evidence of the mechanism. Exact matching bug reports not established.
+
+Harder numerical check:
+If B base offset modulo cache=64 B instead of0, simultaneous A and B current lines map different sets, sequential scans can have10-cycle average. Real virtual adjacency alone does not imply physical adjacency.
+
+Native audit, not executed: Write C/C++ deterministic cache simulator with stated mapping and LRU/invalid-first policy. Do not use actual laptop cache timings as proof of hypothetical model.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.

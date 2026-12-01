@@ -1,0 +1,17 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q13 | PDF page 8
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Question restatement: MESI modified line written from another core.
+
+Core0 M, core1 I. Core1 requests exclusive ownership; core0 M→I, core1 I→M after transfer/invalidation and write. Example old9, new10 at core1; core0 cannot keep valid stale9.
+
+Source trace / boundary (Linux v6.14):
+Hardware model, not a kernel function trace. Linux false-sharing documentation https://docs.kernel.org/6.10/kernel-hacking/false-sharing.html explains coherence traffic and real layout mitigations. The exam's cache is hypothetical; do not claim the Ryzen laptop has this cache geometry.
+
+Failure evidence:
+Constructed failure cases, not two independently verified upstream bugs: (1) same-set conflicting addresses evict active lines; (2) separate writers share one cache line and cause coherence traffic despite independent words. Linux documentation above is evidence of the mechanism. Exact matching bug reports not established.
+
+Harder numerical check:
+If core0 writes another word in same line after core1, ownership transfers back even though words differ.
+
+Native audit, not executed: Write C/C++ deterministic cache simulator with stated mapping and LRU/invalid-first policy. Do not use actual laptop cache timings as proof of hypothetical model.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.

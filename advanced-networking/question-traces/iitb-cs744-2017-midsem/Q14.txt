@@ -1,0 +1,17 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q14 | PDF page 8
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Question restatement: Need to rewrite portable POSIX source for different ISA/OS?
+
+No, under intended strictly portable C/POSIX assumptions. Example read(fd,buf,4096) has same API semantics despite different native syscall numbers. Source using inline x86 asm or Linux-only epoll is not portable POSIX-only and can need changes.
+
+Source trace / boundary (Linux v6.14):
+POSIX specification https://pubs.opengroup.org/onlinepubs/9799919799/ ; kernel ABI differs. No kernel execution of source portability itself.
+
+Failure evidence:
+No two relevant exact upstream bugs established; portability counterexamples: nonportable inline asm and assumption that all implementations have same sizeof(long).
+
+Harder numerical check:
+An ILP32 target may have long32 bits, LP64 long64; serializing long directly changes wire format. Fixed-width types address size, not byte order.
+
+Native audit, not executed: Compile a portable private C socket program for host and compare source-level assumptions with another target ABI.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.

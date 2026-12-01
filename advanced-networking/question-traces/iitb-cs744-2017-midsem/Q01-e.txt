@@ -1,0 +1,40 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q01-e | PDF page 2
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=2
+Question restatement: Implement write unlock.
+
+Shared variables: mutex m; condition_variable readers,writers; int active_readers=0, waiting_writers=0; bool active_writer=false. All accesses protected by m. No thread exits/cancels while waiting or holding a logical lock in this model.
+ReadLock:
+R1 lock(m)
+R2 while(active_writer || waiting_writers>0) readers.wait(m)
+R3 ++active_readers
+R4 unlock(m)
+ReadUnlock:
+U1 lock(m)
+U2 --active_readers
+U3 if(active_readers==0 && waiting_writers>0) writers.notify_one()
+U4 unlock(m)
+WriteLock:
+W1 lock(m)
+W2 ++waiting_writers
+W3 while(active_writer || active_readers>0) writers.wait(m)
+W4 --waiting_writers; active_writer=true
+W5 unlock(m)
+WriteUnlock:
+X1 lock(m)
+X2 active_writer=false
+X3 if(waiting_writers>0) writers.notify_one(); else readers.notify_all()
+X4 unlock(m)
+Condition wait atomically releases m while sleeping and reacquires before return. For processes, use shared storage and process-shared pthread synchronization attributes, not ordinary process-private std::mutex. Writer preference does not guarantee FIFO among writers or freedom from reader starvation.
+#01 start(0,2,1); X1 lock; X2 active_writer1->0; X3 waiting2>0 signals writer; X4 unlock. Next writer W4 produces(0,1,1). Final writer unlock with waiting0 -> notify_all readers. Reader proceeds only if no new writer wins m first.
+
+Source trace / boundary (Linux v6.14):
+Kernel example (not a claim that every pthread wait calls futex): CALL futex_wait at kernel/futex/waitwake.c:687, uaddr=illustrative aligned 0x1000, expected=7, bitset=0xffffffff, no timeout. 693 timer setup returns NULL; 696 CALL __futex_wait:646; 649 initializes q; 653 bitset nonzero; 656 stores bitset; 663 CALL futex_wait_setup:591; 616 key lookup succeeds (assumed); 621 locks hash bucket; 623 reads word=8; 638 8!=7 true; 639 unlock; 640 ret=-EWOULDBLOCK; 643 RETURN ->663; 664 true; 665 RETURN ->696; 699 !to true; 700 RETURN -EWOULDBLOCK. No sleep. If word instead7, setup returns0 holding bucket lock; 668 queues and waits; after genuine wake, 671 futex_unqueue returns0 (assumed already removed); 672 returns0. Waker CALL futex_wake:155, nr_wake=1, bitset all ones; 166 key lookup0; 173 hash; 176 pending true; 179 lock; 181 matching waiter; 183 no PI; 189 matching mask; 192 callback; 193 increments ret0->1 and breaks; 198 unlock; 199 wake_up_q; 200 RETURN1. A wakeup is not permission to enter critical section; caller rechecks its predicate. https://github.com/torvalds/linux/blob/v6.14/kernel/futex/waitwake.c#L591-L700 https://github.com/torvalds/linux/blob/v6.14/kernel/futex/waitwake.c#L155-L200. Lower key, queue and scheduler helpers not expanded.
+
+Failure evidence:
+Related real bugs, not defects in the proposed pseudocode: (1) 2026 robust futex missed-wakeup correction merged into tip locking/futex, 474a57058e84c05665c3ffbe7953fab56c032f0d, https://lists.openwall.net/linux-kernel/2026/07/30/2426 . A woken waiter can die before reestablishing the waiter bit; exit path must wake next waiter under specific conditions. (2) 2026 requeue-PI rcuwait lifetime correction, https://lists.openwall.net/linux-kernel/2026/09/04/465 . Completion state published before wake; waiter can leave and free stack state before waker accesses it. Fix avoids redundant rcuwait wake in LOCKED case. Both patch bodies read; neither establishes a flaw in ordinary user-level condition variables.
+
+Harder numerical check:
+An endless writer stream can starve readers by design. FIFO writer fairness needs an extra ticket/queue not asked for. No priority inheritance is implied.
+
+Native audit, not executed: Use a native C/C++ process with pthread mutex/condition variables, record every transition under lock and assert invariants. Do not force historical kernel faults.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.

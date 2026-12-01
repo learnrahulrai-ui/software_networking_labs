@@ -1,0 +1,18 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q08 | PDF page 7
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=7
+Question restatement: Multiple server processes share port80.
+
+Bind/listen once in master before fork. Children inherit listener descriptor and each calls nonblocking accept; give each separate epoll instance, not shared epoll ready list unless intentional. Example listener fd3 port80, children W0,W1,W2. Queue contains connection C17; W0 and W1 both wake; W0 removes C17, gets independent accepted fd; W1 sees empty, EAGAIN. W2 blocked reading disk does not prevent W0/W1 accepting. Shared listener stays live until last reference closed. Alternative SO_REUSEPORT independent listeners with kernel selection; not equivalent to one accept queue. EPOLLEXCLUSIVE can reduce herds but not guarantee no spurious wake.
+
+Source trace / boundary (Linux v6.14):
+Linux fork: kernel/fork.c:1784 CALL copy_files with clone_flags lacking CLONE_FILES;1792 oldf valid;1796 no_files false;1801 false;1806 CALL dup_fd fs/file.c:363;370 alloc success;374 new count1;387 lock old;389 get size;416 copy bitmaps;421 loop over slots; at fd3,423 file nonnull,424 get_file increments reference; return new descriptor table;1810 child files=newf;1811 return0. All copied fd3 entries reference same underlying open file/socket, not duplicate listeners. https://github.com/torvalds/linux/blob/v6.14/kernel/fork.c#L1784-L1812 https://github.com/torvalds/linux/blob/v6.14/fs/file.c#L363-L430.
+CALL inet_csk_accept net/ipv4/inet_connection_sock.c:664 by W0;672 socket lock;678 state LISTEN true (error branch false);682 queue nonempty;694 removes one request;695 empty status;696 child socket selected. Assume ordinary non-Fast-Open;698 false;715 releases listener lock. W1 acquires after W0; if empty at682, nonblocking timeo0 at683,686 -EAGAIN,687 true ->out_err. Full child fd installation and lifetime helpers not expanded. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/inet_connection_sock.c#L664-L715.
+
+Failure evidence:
+Real reports: https://lists.openwall.net/netdev/2026/04/21/147 — migration of established child to another reuseport listener failed to notify readiness waiter, despite accept succeeding; patch adds wake and regression test. https://lists.openwall.net/netdev/2026/11/06/349 — repeated listen/unhash after clearing SO_REUSEPORT could insert same closed socket twice; correction guards insertion. Patch bodies inspected; acceptance unverified. Both concern alternative reuseport arrangement, not proof shared-listener fork path is broken.
+
+Harder numerical check:
+3 workers, one disk-blocked, two each accept one of two queued connections; if all block, no worker serves new requests until one returns. Queue capacity finite.
+
+Native audit, not executed: Native C prefork server on loopback port8080 (80 needs permission), 3 workers, one deliberate local delay; test 100 connections, unique acceptance and EAGAIN handling.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.

@@ -1,0 +1,18 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q04-e | PDF page 5
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=5
+Question restatement: Two-way cache, read A twice.
+
+N=2^20=1048576 ints, 4 B each ->4194304 B=4 MiB. Line64 B ->16 ints/line; total65536 lines. Use exam's conventional one memory-access latency per aligned int (1 or145 cycles), not four serial byte accesses. If wording literally charges separate byte accesses, timing model requires clarification.
+First scan fills entire cache: 32768 sets ×2 A lines each. Second scan all hits if no other activity and invalid ways used before eviction. First scan total10485760 cycles; second1048576; sum11534336 /2097152=5.5 cycles.
+
+Source trace / boundary (Linux v6.14):
+Hardware model, not a kernel function trace. Linux false-sharing documentation https://docs.kernel.org/6.10/kernel-hacking/false-sharing.html explains coherence traffic and real layout mitigations. The exam's cache is hypothetical; do not claim the Ryzen laptop has this cache geometry.
+
+Failure evidence:
+Constructed failure cases, not two independently verified upstream bugs: (1) same-set conflicting addresses evict active lines; (2) separate writers share one cache line and cause coherence traffic despite independent words. Linux documentation above is evidence of the mechanism. Exact matching bug reports not established.
+
+Harder numerical check:
+If A grows by one line, LRU set0 has3 lines; second scan causes three misses in set0 under sequential order, other sets hit. Do not assume entire second scan misses.
+
+Native audit, not executed: Write C/C++ deterministic cache simulator with stated mapping and LRU/invalid-first policy. Do not use actual laptop cache timings as proof of hypothetical model.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.

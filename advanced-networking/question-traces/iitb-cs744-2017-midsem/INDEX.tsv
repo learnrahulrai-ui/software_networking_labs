@@ -1,0 +1,34 @@
+question	pdf_page	paraphrase
+01-a	2	Initialize writer-preference synchronization state.
+01-b	2	Implement read lock.
+01-c	2	Implement read unlock.
+01-d	2	Implement write lock.
+01-e	2	Implement write unlock.
+02	3	Assign shared-memory requests exactly once with single-threaded master and workers.
+03-a	4	Minimum pool for full CPU utilization and saturation rate.
+03-b	4	Maximum throughput with ten workers.
+03-c	4	Average active worker count.
+03-d	4	Throughput and CPU utilization for dynamic workers.
+03-e	4	Effect of reducing database wait.
+04-a	5	Direct-mapped sequential A access.
+04-b	5	Direct-mapped alternating A and B.
+04-c	5	Fully associative alternating A and B.
+04-d	5	Two-way set associative alternating A and B.
+04-e	5	Two-way cache, read A twice.
+05-a	6	Derive number of page-table levels.
+05-b	6	Derive top-level index width.
+06	6	Pair buyers and sellers exactly once.
+07-a	7	Cache tag bits for 8-way cache.
+07-b	7	Cache tag bits for direct mapped cache.
+08	7	Multiple server processes share port80.
+09	7	Utilization with mixed CPU demand.
+10	8	Probability of TLB hit followed by fault.
+11	8	Maximum parallel execution of user threads.
+12	8	MESI modified line read from another core.
+13	8	MESI modified line written from another core.
+14	8	Need to rewrite portable POSIX source for different ISA/OS?
+15	8	Recompile native binary for different ISA?
+16	8	Parent exits while child runs: zombie?
+17	8	Can mmap increase process heap?
+18	8	Demand paging creates PTE only on first user access?
+19	8	Separate array elements guarantee separate cache lines?

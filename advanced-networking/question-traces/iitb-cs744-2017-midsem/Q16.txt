@@ -1,0 +1,17 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q16 | PDF page 8
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Question restatement: Parent exits while child runs: zombie?
+
+False. Child is orphaned/reparented, not zombie just because parent exits. CALL exit_notify(parent PID200) kernel/exit.c:730;736 tasklist lock;737 CALL forget_original_parent:691;700 find child reaper (assume PID1);701 children nonempty;704 find_new_reaper:624;629 no alive parent thread;633 no subreaper;656 returns PID1;707 child PID201 real_parent becomes PID1;709 not traced;710 parent PID1;711 no death signal assumed;723 move child list; return737. 742 sets exiting parent EXIT_ZOMBIE, not running child. Parent may autoreap. Child itself later exits and can become zombie until reaped.
+
+Source trace / boundary (Linux v6.14):
+https://github.com/torvalds/linux/blob/v6.14/kernel/exit.c#L624-L656 https://github.com/torvalds/linux/blob/v6.14/kernel/exit.c#L691-L765
+
+Failure evidence:
+Related fork synchronization bugs: glibc popen lock inheritance fix https://sourceware.org/pipermail/glibc-cvs/2025q2/088477.html ; glibc loader/thread deadlock fix https://sourceware.org/pipermail/glibc-cvs/2021q4/075196.html . Prior repo references, not re-opened here; not exact zombie bug.
+
+Harder numerical check:
+Parent200 exits, child201 continues; if a live configured subreaper150 exists, child may reparent to150 rather than PID1.
+
+Native audit, not executed: Native fork test with child lifetime controlled and parent identity logged; no orphan left running indefinitely.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.

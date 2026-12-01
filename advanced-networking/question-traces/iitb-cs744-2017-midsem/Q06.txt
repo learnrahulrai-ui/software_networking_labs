@@ -1,0 +1,18 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q06 | PDF page 6
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=6
+Question restatement: Pair buyers and sellers exactly once.
+
+Use mutex m; FIFO queues of waiting records B,S. Each record contains id, matched=false, partner_id, private condition variable. At arrival under m, if opposite queue nonempty pop its first record, set both partner IDs and both matched=true, notify its condition, release m. Else enqueue own record and wait in while(!matched) with same m. On return release m and completeBuy/completeSell. Record lifetime extends through matching; do not retain raw pointer after owner exits. No cancellation assumed.
+#01 B101 arrives: B=[101],S=[], waits. B102 arrives: B=[101,102]. S201 arrives pops101 -> match(101,201), B=[102]. S202 pops102 -> match(102,202), B=[]. S203 no buyer ->S=[203] waits. B103 pops203 ->match(103,203). Each pop once; 3 pairs, 6 requests completed. Under lock at most one queue nonempty.
+
+Source trace / boundary (Linux v6.14):
+Kernel example (not a claim that every pthread wait calls futex): CALL futex_wait at kernel/futex/waitwake.c:687, uaddr=illustrative aligned 0x1000, expected=7, bitset=0xffffffff, no timeout. 693 timer setup returns NULL; 696 CALL __futex_wait:646; 649 initializes q; 653 bitset nonzero; 656 stores bitset; 663 CALL futex_wait_setup:591; 616 key lookup succeeds (assumed); 621 locks hash bucket; 623 reads word=8; 638 8!=7 true; 639 unlock; 640 ret=-EWOULDBLOCK; 643 RETURN ->663; 664 true; 665 RETURN ->696; 699 !to true; 700 RETURN -EWOULDBLOCK. No sleep. If word instead7, setup returns0 holding bucket lock; 668 queues and waits; after genuine wake, 671 futex_unqueue returns0 (assumed already removed); 672 returns0. Waker CALL futex_wake:155, nr_wake=1, bitset all ones; 166 key lookup0; 173 hash; 176 pending true; 179 lock; 181 matching waiter; 183 no PI; 189 matching mask; 192 callback; 193 increments ret0->1 and breaks; 198 unlock; 199 wake_up_q; 200 RETURN1. A wakeup is not permission to enter critical section; caller rechecks its predicate. https://github.com/torvalds/linux/blob/v6.14/kernel/futex/waitwake.c#L591-L700 https://github.com/torvalds/linux/blob/v6.14/kernel/futex/waitwake.c#L155-L200. Lower key, queue and scheduler helpers not expanded.
+
+Failure evidence:
+Related real bugs, not defects in the proposed pseudocode: (1) 2026 robust futex missed-wakeup correction merged into tip locking/futex, 474a57058e84c05665c3ffbe7953fab56c032f0d, https://lists.openwall.net/linux-kernel/2026/07/30/2426 . A woken waiter can die before reestablishing the waiter bit; exit path must wake next waiter under specific conditions. (2) 2026 requeue-PI rcuwait lifetime correction, https://lists.openwall.net/linux-kernel/2026/09/04/465 . Completion state published before wake; waiter can leave and free stack state before waker accesses it. Fix avoids redundant rcuwait wake in LOCKED case. Both patch bodies read; neither establishes a flaw in ordinary user-level condition variables.
+
+Harder numerical check:
+100 buyers and99 sellers ->99 pairs, 198 completed requests, one buyer remains waiting; a notification without matched predicate cannot release it.
+
+Native audit, not executed: Use a native C/C++ process with pthread mutex/condition variables, record every transition under lock and assert invariants. Do not force historical kernel faults.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.

@@ -1,0 +1,17 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q10 | PDF page 8
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Question restatement: Probability of TLB hit followed by fault.
+
+Expected exam model: random access to 9 pages,3 resident. Nonresident6 require demand fault and cannot have a valid present translation; event TLB-hit AND nonresident page fault is empty, probability0/9=0. Real CPU protection faults can occur on a TLB hit: mapped read-only page accessed by write. With uniform page choice and all3 resident translations cached, one write-protected page and all writes ->1/9 for that scenario. Without permissions and access type no unique probability for arbitrary page faults.
+
+Source trace / boundary (Linux v6.14):
+https://github.com/torvalds/linux/blob/v6.14/mm/memory.c#L3749-L3786 Linux do_wp_page handles write-protection faults, including userfaultfd and flush logic; physical residency does not imply permission.
+
+Failure evidence:
+Related primary proposals: https://lists.openwall.net/linux-kernel/2026/11/18/1118 describes stale translations reading old folio after new COW mapping; flush pending TLB before installing new folio. https://lists.openwall.net/linux-kernel/2026/11/18/1119 describes stale writable TLB after reclaim unmaps dirty folio; write can be lost; flush before unlocking. Both patch bodies read; merge status unverified; do not reproduce on host.
+
+Harder numerical check:
+Read-only COW page resident with TLB read translation, write faults despite resident page. Distinguish translation hit from permission success.
+
+Native audit, not executed: Local safe COW test using fork and private mapping, no stale TLB reproduction.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.

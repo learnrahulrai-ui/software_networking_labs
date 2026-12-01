@@ -1,0 +1,17 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q15 | PDF page 8
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Question restatement: Recompile native binary for different ISA?
+
+Yes, for native execution without compatibility/emulation. x86 machine instruction bytes encode a different ISA from ARM. Rebuild from source for destination ABI and OS; cannot recompile binary as if it were source. Emulation is an explicit exception.
+
+Source trace / boundary (Linux v6.14):
+Kernel loader relevant but not inspected in this batch; no invented ELF load function lines.
+
+Failure evidence:
+No exact bug reports checked. Constructed failures: wrong ELF machine type, wrong dynamic loader path.
+
+Harder numerical check:
+Same ISA but different OS ABI can also require rebuild; ISA equality alone insufficient.
+
+Native audit, not executed: Compare cross-compiled binary headers if toolchain present; no external execution assumed.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.

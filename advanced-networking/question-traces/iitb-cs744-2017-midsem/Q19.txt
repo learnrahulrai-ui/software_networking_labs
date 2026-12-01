@@ -1,0 +1,17 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q19 | PDF page 8
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Question restatement: Separate array elements guarantee separate cache lines?
+
+False. 64B cache line /4B int=16 ints. Base aligned illustrative0x1000: int0 occupies0x1000..1003; int1 0x1004..1007; both line0x1000..103f. 16 threads writing adjacent ints cause potential ownership transfers on same line despite no language data race on distinct elements. Fix align/pad slots to hardware line size if measurement warrants: 16×64=1024B vs64B, 16x storage.
+
+Source trace / boundary (Linux v6.14):
+Hardware model, not a kernel function trace. Linux false-sharing documentation https://docs.kernel.org/6.10/kernel-hacking/false-sharing.html explains coherence traffic and real layout mitigations. The exam's cache is hypothetical; do not claim the Ryzen laptop has this cache geometry.
+
+Failure evidence:
+Constructed failure cases, not two independently verified upstream bugs: (1) same-set conflicting addresses evict active lines; (2) separate writers share one cache line and cause coherence traffic despite independent words. Linux documentation above is evidence of the mechanism. Exact matching bug reports not established.
+
+Harder numerical check:
+12 adjacent counters occupy48B in one aligned line. Padded slots require768B. False-sharing cost depends on interleaving; no fixed miss count.
+
+Native audit, not executed: Write C/C++ deterministic cache simulator with stated mapping and LRU/invalid-first policy. Do not use actual laptop cache timings as proof of hypothetical model.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.

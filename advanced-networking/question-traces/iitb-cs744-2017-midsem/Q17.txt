@@ -1,0 +1,17 @@
+IIT Bombay CS744 Autumn 2017 mid-semester exam | Q17 | PDF page 8
+Original: https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=8
+Question restatement: Can mmap increase process heap?
+
+True in allocator sense: mmap anonymous writable memory can back dynamic allocations; false if heap means strictly brk-managed region. Distinguish definitions. CALL do_mmap mm/mmap.c:337 len5000, flags MAP_PRIVATE|MAP_ANONYMOUS, assume4KiB page;346 populate0;350 nonzero;371 PAGE_ALIGN5000=8192;372 nonzero;376 offset overflow false;409 choose valid address (assumed); actual map insertion not expanded. brk syscall separately reads mm->brk at128 and sets it at159 when aligned range unchanged. Mapping8192 need not change brk.
+
+Source trace / boundary (Linux v6.14):
+https://github.com/torvalds/linux/blob/v6.14/mm/mmap.c#L337-L381 https://github.com/torvalds/linux/blob/v6.14/mm/mmap.c#L399-L423 https://github.com/torvalds/linux/blob/v6.14/mm/mmap.c#L115-L159
+
+Failure evidence:
+Related primary proposals: https://lists.openwall.net/linux-kernel/2026/11/18/1118 describes stale translations reading old folio after new COW mapping; flush pending TLB before installing new folio. https://lists.openwall.net/linux-kernel/2026/11/18/1119 describes stale writable TLB after reclaim unmaps dirty folio; write can be lost; flush before unlocking. Both patch bodies read; merge status unverified; do not reproduce on host.
+
+Harder numerical check:
+malloc(1MiB) can use mmap or another allocator arena; threshold is implementation policy, not universal.
+
+Native audit, not executed: Native private allocation test compare address ranges and brk before/after mapping.
+No VM/BPF/Wireshark. Source line references were inspected; model inputs and symbolic addresses are not laptop measurements. No full recursive helper trace or independent bug match is claimed beyond explicitly stated evidence. Text-only batch per latest request; prior diagrams remain untouched.
