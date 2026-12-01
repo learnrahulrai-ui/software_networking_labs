@@ -1,0 +1,47 @@
+A flow is a transport connection with its own congestion state. Per-flow fair sharing is a model that allocates equal rates to continuously backlogged flows. A host can use several independent connections. Aggregate useful throughput is bounded by the narrowest access or shared link, even if the model share is greater. Congestion window is a limit on unacknowledged data, not the actual flight.
+
+Alpha. Which result violates the stated access-link bound for a sustained lossless upload?
+A. Aggregate rate below access capacity.
+B. Parallel connections together equal access capacity.
+C. Aggregate useful payload rate above access capacity forever.
+D. Separate flow windows with different values.
+Choice: ____
+Reason: ____
+Diagram: mcq-alpha.svg
+
+Beta. Why can additional connections increase aggregate share under per-flow fairness?
+A. Each independent backlogged connection obtains a share of the same bottleneck.
+B. Additional sockets create physical bandwidth.
+C. The receiver stops acknowledging existing flows.
+D. A shared connection gains independent windows without separate flows.
+Choice: ____
+Reason: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference from independent congestion windows is invalid?
+A. Each connection has its own state.
+B. Aggregate allowance is the sum of allowances.
+C. Actual flight can be less than allowance.
+D. The sum of windows proves measured aggregate throughput.
+Choice: ____
+Reason: ____
+Diagram: mcq-gamma.svg
+
+Delta. Shared bottleneck1000 Mb/s, 39 other continuously backlogged equal flows, two local flows, access cap50 Mb/s. Ideal aggregate rate?
+A. 25
+B. 48.78
+C. 71.43
+D. 100
+Choice: ____
+Reason: ____
+Diagram: mcq-delta.svg
+
+Epsilon. tcp_cong_avoid_ai: w=20,cwnd=20,cnt=19,acked=1,clamp=100. What final cwnd,cnt?
+A. 21,0
+B. 20,20
+C. 22,0
+D. 21,20
+Choice: ____
+Reason: ____
+Diagram: mcq-epsilon.svg
+

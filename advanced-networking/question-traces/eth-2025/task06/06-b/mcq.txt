@@ -1,0 +1,47 @@
+A congestion signal is an observation a controller uses to alter sending. A plotted response is an output observation, not source code. A causal claim requires distinguishing competing explanations. Buffer occupancy is queued amount or fraction of capacity; delay also depends on service rate. A controller may receive a signal without immediately changing its output.
+
+Alpha. Which claim cannot be justified by a response plot alone?
+A. The observed output changed.
+B. The plotted loss marker occurred.
+C. The controller's internal decision rule is uniquely identified.
+D. Several rules can produce the same output.
+Choice: ____
+Reason: ____
+Diagram: mcq-alpha.svg
+
+Beta. What is necessary to derive queueing delay from queued amount in a constant-rate model?
+A. The service rate.
+B. A congestion-window label alone.
+C. The loss marker alone.
+D. The name of a controller.
+Choice: ____
+Reason: ____
+Diagram: mcq-beta.svg
+
+Gamma. No immediate response to a loss marker. Which inference is invalid?
+A. The immediate response differs from a simple halving model.
+B. The controller may suppress responses in some states.
+C. Other signals can affect output.
+D. Loss is never used by the controller.
+Choice: ____
+Reason: ____
+Diagram: mcq-gamma.svg
+
+Delta. Reno callback tcp_reno_ssthresh with cwnd=80. What returns?
+A. 80
+B. 40
+C. 20
+D. 2
+Choice: ____
+Reason: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Queue A contains50000 B at125000000 B/s; B contains500000 B at1250000 B/s. What delays?
+A. 0.4 ms and400 ms
+B. 4 ms and40 ms
+C. same delay
+D. 400 ms and0.4 ms
+Choice: ____
+Reason: ____
+Diagram: mcq-epsilon.svg
+

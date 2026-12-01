@@ -1,0 +1,31 @@
+Open only after attempting the worksheet.
+
+Alpha. B
+An ordered stream cannot expose later bytes across its unresolved gap. Buffered arrival does not advance the application ordering frontier past that gap.
+Rejected alternatives: A preserves order. C does not cross the gap. D acknowledges already contiguous data, not unseen bytes.
+
+Beta. C
+Each stream has its own ordering state. A gap in another stream does not enter this stream's delivery predicate.
+Rejected alternatives: A scope leak: UDP does not guarantee retransmission. B necessity/sufficiency error: encryption does not reorder. D illicit reversal: shared congestion control does not eliminate loss.
+
+Gamma. A
+Arrival supplies bytes, not proof that earlier missing bytes exist. The inference reverses the necessary dependency.
+Rejected alternatives: B distinguishes scopes. C follows from gap preservation. D follows from stream order.
+
+Delta. D
+tcp_input.c:4949 dsack_high=1000;4954 selects range;4957 after(2000,1000)=true;4958 break. No removal or frontier update occurs.
+Rejected alternatives: A crosses the gap. B contradicts break before erase. C invents receipt of missing bytes.
+
+Epsilon. B
+4957 after(2000,2000)=false;4966 next;4967 erase;4969 end3000>2000;4975 eaten=false;4976 frontier3000;4979 enqueue. Next4957 after(4000,3000)=true;4958 break. Remaining gap [3000,4000).
+Rejected alternatives: A skips missing range. C ignores contiguous range. D advances into a gap.
+
+Primary evidence (source lines and protocol sections):
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L4946-L4985
+https://www.rfc-editor.org/rfc/rfc9293.html#section-3.10.7.4
+https://www.rfc-editor.org/rfc/rfc9000.html#section-13
+
+Historical failure evidence and limits:
+TCP_REPAIR receive-frontier patch: https://lists.openwall.net/netdev/2026/09/19/250 ; review https://lists.openwall.net/netdev/2026/09/20/311 challenges claimed copied_seq advance, preconditions and missing reproduction. Proposed repair-path correction, not established accepted fix or ordinary TCP bug. No second independently checked exact bug in this pass.
+
+The first three prompts contain no numerical state. Execution inputs in the final prompts are explicit models, not host measurements. SVG diagrams are editable causal schematics with perspective boxes, not photographs; they were not independently rendered or triple-validated. No full runtime trace or exact bug pair is claimed.

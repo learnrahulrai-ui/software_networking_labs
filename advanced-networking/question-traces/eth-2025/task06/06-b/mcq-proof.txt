@@ -1,0 +1,32 @@
+Open only after attempting the worksheet.
+
+Alpha. C
+Output equivalence leaves internal causes unidentified unless other constraints exclude alternatives.
+Rejected alternatives: A direct observation. B direct observation if marker given. D explains ambiguity.
+
+Beta. A
+Queued amount divided by service rate gives time; missing rate leaves delay undetermined.
+Rejected alternatives: B scope leak from sender to queue. C does not provide rate. D name is not a service measurement.
+
+Gamma. D
+Absence of one observed immediate effect does not prove absence of a dependency in every state.
+Rejected alternatives: A narrow trace comparison. B alternate mechanism. C possible confounding.
+
+Delta. B
+tcp_cong.c:518 max(80>>1,2)=max(40,2)=40. This is callback output, not an observed unknown controller.
+Rejected alternatives: A no reduction. C quarter. D lower bound not active.
+
+Epsilon. A
+A=50000/125000000=.0004s=.4ms; B=500000/1250000=.4s=400ms. Ratio1000.
+Rejected alternatives: B wrong scales. C ignores rate and amount. D reverses queues.
+
+Primary evidence (source lines and protocol sections):
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L941-L979
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L360-L383
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L761-L800
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L469-L520
+
+Historical failure evidence and limits:
+See https://lists.openwall.net/netdev/2026/02/02/142 for BBR sender availability issue. An unknown exam controller cannot be identified by matching a graph shape to a bug report. No exact pair established.
+
+The first three prompts contain no numerical state. Execution inputs in the final prompts are explicit models, not host measurements. SVG diagrams are editable causal schematics with perspective boxes, not photographs; they were not independently rendered or triple-validated. No full runtime trace or exact bug pair is claimed.

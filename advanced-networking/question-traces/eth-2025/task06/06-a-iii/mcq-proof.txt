@@ -1,0 +1,31 @@
+Open only after attempting the worksheet.
+
+Alpha. D
+UDP does not implement QUIC stream state; that ordering and reliability belong to QUIC.
+Rejected alternatives: A follows from socket interface. B follows from validation. C is datagram semantics.
+
+Beta. A
+The library can change its own protocol implementation while retaining the kernel socket contract.
+Rejected alternatives: B scope leak: ordinary UDP uses kernel. C no such requirement. D confidentiality is unrelated to ABI.
+
+Gamma. B
+Local acceptance does not establish remote receipt or application consumption.
+Rejected alternatives: A describes local success. C preserves scope. D follows from reliability responsibility.
+
+Delta. C
+udp.c:1293 65536>0xffff=65535 true;1294 returns -EMSGSIZE. No later flag check.
+Rejected alternatives: A exceeds guard. B corresponds to later MSG_OOB check. D no such branch.
+
+Epsilon. A
+UDP length1200+8=1208; IP total1208+20=1228. No link overhead included.
+Rejected alternatives: B omits both headers. C uses IPv6 base-header size. D omits IP header.
+
+Primary evidence (source lines and protocol sections):
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/udp.c#L1271-L1310
+https://www.rfc-editor.org/rfc/rfc9000.html#section-1
+https://www.rfc-editor.org/rfc/rfc8085.html
+
+Historical failure evidence and limits:
+Earlier answer lists UDP GSO and cork bugs; this pass verified source and protocol boundary, not the full historical patch threads. No exact bug pair claimed.
+
+The first three prompts contain no numerical state. Execution inputs in the final prompts are explicit models, not host measurements. SVG diagrams are editable causal schematics with perspective boxes, not photographs; they were not independently rendered or triple-validated. No full runtime trace or exact bug pair is claimed.

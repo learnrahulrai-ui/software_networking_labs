@@ -1,0 +1,31 @@
+Open only after attempting the worksheet.
+
+Alpha. B
+Amount and amount/time have distinct dimensions. A time factor is required.
+Rejected alternatives: A cancels time. C derives time. D derives rate.
+
+Beta. C
+A queued amount requires service time at finite rate; allocated but unused capacity does not create that wait.
+Rejected alternatives: A confuses capacity with occupancy. B unrelated metadata. D reverses observation and cause.
+
+Gamma. A
+Observed delivery depends on supply as well as service. A low app-limited sample is insufficient evidence of reduced capacity.
+Rejected alternatives: B gives alternative cause. C describes measurement. D follows BBR filter.
+
+Delta. D
+785 floor(40×16777216/40000)=floor(671088640/40000)=16777.
+Rejected alternatives: A duration. B delivered count. C scale only.
+
+Epsilon. B
+375 w=671080000;380 (w×256)>>8=w; add16777215 ->687857215; divide16777216 floor40;382 returns40. Rounding upward is distinct from actual cwnd target allowances.
+Rejected alternatives: A truncates without ceiling. C rate scale. D intermediate product.
+
+Primary evidence (source lines and protocol sections):
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L360-L383
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L761-L800
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L941-L979
+
+Historical failure evidence and limits:
+Historical internal-pacing MSS correction https://lists.openwall.net/netdev/2018/06/20/139 ; proposal for insufficient inflight under CPU constraints https://lists.openwall.net/netdev/2026/02/02/142 . Second is proposal, not verified merged or universally correct.
+
+The first three prompts contain no numerical state. Execution inputs in the final prompts are explicit models, not host measurements. SVG diagrams are editable causal schematics with perspective boxes, not photographs; they were not independently rendered or triple-validated. No full runtime trace or exact bug pair is claimed.

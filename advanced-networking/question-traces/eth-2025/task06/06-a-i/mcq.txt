@@ -1,0 +1,47 @@
+A byte stream is an ordered sequence of bytes. A receive frontier is the first byte not yet received contiguously. A gap is missing data before buffered later data. A stream-specific frontier applies only to its own stream. Delivery means making bytes available to the application, not merely receiving a packet. In TCP the receive order belongs to the connection; QUIC assigns ordering separately to streams.
+
+Alpha. Which transition violates ordered TCP delivery?
+A. Keep later bytes buffered until the gap closes.
+B. Deliver later stream bytes before the missing earlier bytes.
+C. Deliver contiguous bytes while a later gap remains.
+D. Acknowledge earlier contiguous bytes.
+Choice: ____
+Reason: ____
+Diagram: mcq-alpha.svg
+
+Beta. What directly permits independent progress across QUIC streams?
+A. UDP guarantees retransmission.
+B. Encryption removes ordering constraints.
+C. Separate stream ordering state.
+D. A shared congestion controller eliminates loss.
+Choice: ____
+Reason: ____
+Diagram: mcq-beta.svg
+
+Gamma. A packet is buffered out of order. Which inference is invalid?
+A. Arrival implies application delivery.
+B. Arrival and delivery are distinct events.
+C. A frontier can remain unchanged after arrival.
+D. A missing preceding range can prevent delivery.
+Choice: ____
+Reason: ____
+Diagram: mcq-gamma.svg
+
+Delta. rcv_nxt=1000; queued range [2000,3000); no FIN. tcp_ofo_queue examines that range. Which outcome follows?
+A. rcv_nxt=3000
+B. range removed and delivered
+C. rcv_nxt=2000
+D. break; frontier remains1000
+Choice: ____
+Reason: ____
+Diagram: mcq-delta.svg
+
+Epsilon. rcv_nxt=2000; first queued range [2000,3000); next [4000,4500); no FIN; coalescing fails. Which final frontier and remaining range?
+A. 4500; empty
+B. 3000; [4000,4500)
+C. 2000; both
+D. 4000; empty
+Choice: ____
+Reason: ____
+Diagram: mcq-epsilon.svg
+

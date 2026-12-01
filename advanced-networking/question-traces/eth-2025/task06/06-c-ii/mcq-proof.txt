@@ -1,0 +1,29 @@
+Open only after attempting the worksheet.
+
+Alpha. A
+With empty backlog and pointwise arrivals no greater than service, conservation leaves no excess to store.
+Rejected alternatives: B allows short overload. C separate scope. D unrelated.
+
+Beta. B
+Storage permits timing redistribution; faster release produces temporary excess at the next queue.
+Rejected alternatives: A insufficient. C,D unrelated.
+
+Gamma. C
+Averages discard time distribution; they do not constrain each subinterval.
+Rejected alternatives: A valid conditional. B counterexample. D distinct egress state.
+
+Delta. D
+Departures50e6×.005/8=31250 B; backlog625000−31250=593750 B.
+Rejected alternatives: A ignores departures. B departures only. C assumes no burst.
+
+Epsilon. A
+50e6/8=6250000 B/s;593750/6250000=.095s=95ms.
+Rejected alternatives: B prior burst duration. C incorrect amount. D unit conversion error.
+
+Primary evidence (source lines and protocol sections):
+https://github.com/torvalds/linux/blob/v6.14/net/sched/sch_fifo.c#L18-L36
+
+Historical failure evidence and limits:
+Same source proof as adjacent queue question. Exact bug evidence and hardware measurement not established in this pass.
+
+The first three prompts contain no numerical state. Execution inputs in the final prompts are explicit models, not host measurements. SVG diagrams are editable causal schematics with perspective boxes, not photographs; they were not independently rendered or triple-validated. No full runtime trace or exact bug pair is claimed.

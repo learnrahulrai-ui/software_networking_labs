@@ -1,0 +1,47 @@
+Average rate is amount divided by a time interval. Instantaneous burst rate describes a shorter interval. A preceding queue may delay data and release it at a faster downstream rate. An egress queue is attached to an output link. Traffic leaving another output does not necessarily contend for the same queue.
+
+Alpha. Which condition guarantees no queue growth in the stated ideal fluid model?
+A. Arrivals never exceed available service while backlog is absent.
+B. Long-run mean arrival equals service, regardless of bursts.
+C. Another port is idle.
+D. The link name is unchanged.
+Choice: ____
+Reason: ____
+Diagram: mcq-alpha.svg
+
+Beta. What directly causes a downstream burst despite steady upstream source?
+A. Equal average rates by themselves.
+B. An earlier buffer releasing accumulated data faster than downstream service.
+C. A wider address field.
+D. Separate route labels.
+Choice: ____
+Reason: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference from equal average rates is invalid?
+A. Long-run excess can be absent.
+B. A burst can still occur.
+C. Every short interval also has equal arrival and service amounts.
+D. Different output queues can behave differently.
+Choice: ____
+Reason: ____
+Diagram: mcq-gamma.svg
+
+Delta. R1 releases625000 B in5ms; R2 service50 Mb/s, initially empty. Backlog at end?
+A. 625000
+B. 31250
+C. 0
+D. 593750
+Choice: ____
+Reason: ____
+Diagram: mcq-delta.svg
+
+Epsilon. Backlog593750 B, service50 Mb/s, no further arrival. Drain time?
+A. 95 ms
+B. 5 ms
+C. 100 ms
+D. 0.095 ms
+Choice: ____
+Reason: ____
+Diagram: mcq-epsilon.svg
+

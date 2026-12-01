@@ -1,0 +1,47 @@
+A datagram is a separately addressed message. UDP provides datagram delivery without a reliable stream or built-in retransmission. QUIC is a transport protocol that carries its frames inside UDP datagrams and implements its own stream, loss and security state. A userspace library executes outside the kernel; its socket calls cross into kernel networking.
+
+Alpha. Which property is not supplied by ordinary UDP delivery?
+A. An application can submit a datagram.
+B. The kernel can reject a send.
+C. Datagrams carry payload.
+D. Reliable ordered QUIC stream delivery.
+Choice: ____
+Reason: ____
+Diagram: mcq-alpha.svg
+
+Beta. What allows updating a userspace QUIC implementation without replacing the kernel?
+A. The library owns QUIC-specific protocol logic above an existing socket interface.
+B. UDP bypasses the kernel entirely.
+C. The NIC implements every QUIC stream.
+D. Encryption guarantees ABI stability.
+Choice: ____
+Reason: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference from successful UDP send is invalid?
+A. The local send path accepted the data.
+B. Remote application consumed the QUIC stream.
+C. Remote receipt is not guaranteed.
+D. QUIC must maintain its own delivery state.
+Choice: ____
+Reason: ____
+Diagram: mcq-gamma.svg
+
+Delta. udp_sendmsg receives len=65536. Which first length-check outcome follows?
+A. accept65536
+B. return -EOPNOTSUPP
+C. return -EMSGSIZE
+D. truncate to zero and send
+Choice: ____
+Reason: ____
+Diagram: mcq-delta.svg
+
+Epsilon. UDP application payload1200 B; IPv4 header20 B, UDP header8 B, no options. What IP packet length?
+A. 1228 B
+B. 1200 B
+C. 1248 B
+D. 1208 B
+Choice: ____
+Reason: ____
+Diagram: mcq-epsilon.svg
+

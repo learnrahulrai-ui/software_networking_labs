@@ -1,0 +1,47 @@
+A TCP subflow is a separate TCP connection belonging to a larger MPTCP connection. A token identifies the candidate existing connection. A nonce is a fresh handshake value. A keyed message authentication code checks knowledge of connection key material. Identification, authentication and permission to attach are distinct conditions.
+
+Alpha. Which state is incompatible with an authenticated MP_JOIN?
+A. Candidate master found by token.
+B. TCP handshake traffic received.
+C. Join accepted despite failed authentication.
+D. Join denied because master is closing.
+Choice: ____
+Reason: ____
+Diagram: mcq-alpha.svg
+
+Beta. What makes an additional path a member of the existing MPTCP connection?
+A. Successful join checks associating the subflow with the master.
+B. The existence of any TCP SYN.
+C. The same destination port alone.
+D. An unrelated socket having the same congestion window.
+Choice: ____
+Reason: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference is invalid when token lookup succeeds?
+A. A candidate exists.
+B. Authentication still matters.
+C. Admission policy can still deny attachment.
+D. The join must succeed.
+Choice: ____
+Reason: ____
+Diagram: mcq-gamma.svg
+
+Delta. An MP_JOIN SYN has token 17; lookup returns NULL. What is the observed branch result in subflow.c:219–232?
+A. return0
+B. return -EPERM
+C. attach child
+D. fall back to ordinary TCP
+Choice: ____
+Reason: ____
+Diagram: mcq-delta.svg
+
+Epsilon. The final ACK has MPJ_ACK, HMAC check=false, admission would be true. Which next state is forced by lines854–861?
+A. fallback=true
+B. join immediately succeeds
+C. fallback=false
+D. HMAC is ignored
+Choice: ____
+Reason: ____
+Diagram: mcq-epsilon.svg
+

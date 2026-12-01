@@ -1,0 +1,47 @@
+A rate is an amount per time. Round-trip time is elapsed time from sending data until its acknowledgement returns. In-flight data has been sent but not yet acknowledged. The bandwidth-delay product is rate times baseline round-trip time and has units of amount. Pacing controls sending rate; congestion window limits allowed flight. Queueing adds delay when arrivals exceed service.
+
+Alpha. Which equality is dimensionally impossible?
+A. Amount equals rate multiplied by time.
+B. Amount equals rate without a time factor.
+C. Time equals amount divided by rate.
+D. Rate equals amount divided by time.
+Choice: ____
+Reason: ____
+Diagram: mcq-alpha.svg
+
+Beta. What directly creates additional queueing delay at a bottleneck?
+A. The mere existence of unused buffer capacity.
+B. A larger sequence number.
+C. An arrival backlog awaiting finite-rate service.
+D. The minimum RTT estimator alone.
+Choice: ____
+Reason: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference from a low delivery sample is invalid?
+A. The path capacity necessarily fell.
+B. An application can temporarily supply little data.
+C. Delivery rate is an observation.
+D. A filter can retain earlier higher samples.
+Choice: ____
+Reason: ____
+Diagram: mcq-gamma.svg
+
+Delta. BBR sample delivered40 packets over40000 us. BW_UNIT=16777216. Which scaled sample?
+A. 40000
+B. 40
+C. 16777216
+D. 16777
+Choice: ____
+Reason: ____
+Diagram: mcq-delta.svg
+
+Epsilon. bw=16777, min_rtt_us=40000, gain=256, BW_SCALE=24, BBR_SCALE=8. What does bbr_bdp return?
+A. 39
+B. 40
+C. 16777
+D. 671080000
+Choice: ____
+Reason: ____
+Diagram: mcq-epsilon.svg
+

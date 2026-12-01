@@ -1,0 +1,30 @@
+Open only after attempting the worksheet.
+
+Alpha. D
+Positive persistent excess accumulates without bound unless arrivals change or data is dropped; finite bounded storage cannot accommodate it.
+Rejected alternatives: A zero growth. B service can drain. C finite excess fits if capacity permits.
+
+Beta. A
+Capacity changes maximum stored amount; it does not change service rate.
+Rejected alternatives: B,C,D confuse storage with link properties.
+
+Gamma. B
+Reduced drop can result from storage alone. No causal arrow from buffer size to physical line rate.
+Rejected alternatives: A plausible in specified comparison. C queue waiting can rise. D conservation.
+
+Delta. C
+(1050−1000)×1000000×.1/8=625000 B.
+Rejected alternatives: A bits not bytes. B wrong factor. D total ingress bits.
+
+Epsilon. D
+sch_fifo.c:32 128<128 false;35 calls qdisc_drop. Packet count is skb count, not guaranteed wire-frame count.
+Rejected alternatives: A inequality false. B no assignment. C no waiting branch.
+
+Primary evidence (source lines and protocol sections):
+https://github.com/torvalds/linux/blob/v6.14/net/sched/sch_fifo.c#L18-L36
+https://www.rfc-editor.org/rfc/rfc7567.html
+
+Historical failure evidence and limits:
+Queue backlog bug candidates from previous answer not independently re-opened in this pass; no two exact historical defects established.
+
+The first three prompts contain no numerical state. Execution inputs in the final prompts are explicit models, not host measurements. SVG diagrams are editable causal schematics with perspective boxes, not photographs; they were not independently rendered or triple-validated. No full runtime trace or exact bug pair is claimed.

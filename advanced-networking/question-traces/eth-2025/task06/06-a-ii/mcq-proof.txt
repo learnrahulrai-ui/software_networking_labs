@@ -1,0 +1,31 @@
+Open only after attempting the worksheet.
+
+Alpha. C
+Authentication is a necessary join condition. Failed authentication cannot authorize attachment.
+Rejected alternatives: A identifies candidate only. B does not claim attachment. D permission can fail despite handshake.
+
+Beta. A
+Join identifies the master and verifies authentication and admission; path transport state alone does not establish membership.
+Rejected alternatives: B confuses initiation with completion. C scope leak from port to identity. D no causal relation.
+
+Gamma. D
+Token lookup is necessary but insufficient. Lines856–858 still test option, HMAC and admission.
+Rejected alternatives: A describes lookup. B preserves necessity. C preserves policy scope.
+
+Delta. B
+220 sets sequence offset;221 marks join;224 stores17;226 lookup NULL;229 true;230 records reset reason;231 returns -EPERM. No successful join.
+Rejected alternatives: A contradicts return. C no master. D explicitly disallowed here.
+
+Epsilon. A
+856 option present ->first OR false;857 !false=true; short-circuit means858 not evaluated;859 increments statistic;860 fallback=true. Final child disposal depends on later fatal handling, not assumed here.
+Rejected alternatives: B ignores failed condition. C reverses assigned value. D contradicts evaluated check.
+
+Primary evidence (source lines and protocol sections):
+https://github.com/torvalds/linux/blob/v6.14/net/mptcp/subflow.c#L219-L244
+https://github.com/torvalds/linux/blob/v6.14/net/mptcp/subflow.c#L854-L883
+https://www.rfc-editor.org/rfc/rfc8684.html#section-3.2
+
+Historical failure evidence and limits:
+Original close/join race https://lists.openwall.net/netdev/2020/05/29/212 ; reply https://lists.openwall.net/netdev/2020/05/29/264 . Closing master and finishing join must be serialized. Related later failed-join counter report https://lists.openwall.net/netdev/2026/07/22/41 (search excerpt only in this pass; not independently verified).
+
+The first three prompts contain no numerical state. Execution inputs in the final prompts are explicit models, not host measurements. SVG diagrams are editable causal schematics with perspective boxes, not photographs; they were not independently rendered or triple-validated. No full runtime trace or exact bug pair is claimed.

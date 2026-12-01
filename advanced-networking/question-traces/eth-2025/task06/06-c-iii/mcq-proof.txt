@@ -1,0 +1,29 @@
+Open only after attempting the worksheet.
+
+Alpha. C
+Every uploaded payload bit must traverse the access link; aggregate sustained payload cannot exceed its service.
+Rejected alternatives: A allowed. B ideal upper bound. D independent state.
+
+Beta. A
+The scheduling model counts flows, so additional independently backlogged flows change share allocation, subject to access bounds.
+Rejected alternatives: B confuses allocation and capacity. C not necessary. D contradicts independent flow premise.
+
+Gamma. D
+A window is an amount limit, not measured rate. Actual sending, RTT, access and receiver limits matter.
+Rejected alternatives: A mechanism. B sum of limits. C limit not equality.
+
+Delta. B
+Total41 flows; per-flow1000/41=24.39024; local2×=48.78049 Mb/s; below50 cap.
+Rejected alternatives: A one local flow. C three local flows before cap. D violates cap.
+
+Epsilon. A
+472 19>=20 false;477 cnt20;478 true;479 delta20/20=1;481 cnt=20−20=0;482 cwnd21;484 min(21,100)=21.
+Rejected alternatives: B ignores earned increment. C double counts credit. D fails to subtract used credit.
+
+Primary evidence (source lines and protocol sections):
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L469-L520
+
+Historical failure evidence and limits:
+Historical bug candidates in previous answer address qdisc accounting, not a demonstrated flaw in independent TCP flow state. Exact pair not independently established.
+
+The first three prompts contain no numerical state. Execution inputs in the final prompts are explicit models, not host measurements. SVG diagrams are editable causal schematics with perspective boxes, not photographs; they were not independently rendered or triple-validated. No full runtime trace or exact bug pair is claimed.

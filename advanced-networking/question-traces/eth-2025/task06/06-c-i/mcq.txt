@@ -1,0 +1,47 @@
+An egress link serves packets at finite rate. An output queue holds arrivals awaiting service. Its capacity limits stored amount, not link speed. During excess arrivals, backlog grows by arrivals minus departures until capacity is reached; additional arrivals can be dropped. A finite burst ends; a sustained overload does not.
+
+Alpha. Which sustained state is impossible in a finite lossless queue?
+A. An empty queue with equal arrival and service rates.
+B. Bounded backlog with arrival rate below service.
+C. A transient backlog after a burst.
+D. Bounded backlog forever with arrival rate above service.
+Choice: ____
+Reason: ____
+Diagram: mcq-alpha.svg
+
+Beta. What does increasing a buffer directly change?
+A. The amount that can wait before overflow.
+B. Physical transmission rate.
+C. The remote sender's access-link speed.
+D. Propagation speed.
+Choice: ____
+Reason: ____
+Diagram: mcq-beta.svg
+
+Gamma. Which inference from fewer drops during a burst is invalid?
+A. The larger queue absorbed some excess.
+B. The larger buffer necessarily increased link capacity.
+C. Packets can wait longer.
+D. Sustained excess still needs control.
+Choice: ____
+Reason: ____
+Diagram: mcq-gamma.svg
+
+Delta. Ingress1050 Mb/s, egress1000 Mb/s, empty initial queue, burst100ms. Excess bytes?
+A. 5000000
+B. 62500
+C. 625000
+D. 105000000
+Choice: ____
+Reason: ____
+Diagram: mcq-delta.svg
+
+Epsilon. pfifo qlen=128, limit=128. Which branch runs?
+A. enqueue
+B. increase limit
+C. wait until space
+D. qdisc_drop
+Choice: ____
+Reason: ____
+Diagram: mcq-epsilon.svg
+
