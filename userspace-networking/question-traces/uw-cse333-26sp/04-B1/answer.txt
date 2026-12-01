@@ -1,0 +1,25 @@
+UW CSE333 Spring 2026 final, Q04-B1, page 16
+Original paper: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=16
+Answer: The path /ex5.cc does not match either accepted prefix; the supplied parser returns an empty string.
+
+All numeric inputs are specified test vectors unless explicitly called exam data. They are not measured on your laptop. Linux source tag v6.14. Actual kernel pointers, object sizes, caller instruction addresses and scheduler interleavings require a local build/runtime audit; none are fabricated here. Line numbers denote source, not instruction addresses. CALL/RESUME follow inspected code; leaf helper results are explicit assumptions. Full recursive trace beyond listed functions is pending.
+
+Application trace (local numbering from exam function body, not kernel source):
+#01 CALL parse_uri with exam path "/ex5.cc" length7; test starts_with("/exercise-") length10 -> false (7<10).
+#02 else-if starts_with("/homework-") length10 -> false (7<10).
+#03 return empty string; caller reports rejection. Kernel is not interpreting HTTP URI.
+#04 Corrected test "/exercise-5.cc" length14; prefix10 matches; substr(10)="5.cc" length4; concatenate "./submissions/ex" (16 chars) +4 -> "./submissions/ex5.cc" length20.
+#05 For proper HTTP/1.1 use correct request framing and Host, body length as applicable; original printed fragment does not establish complete compliant headers. Do not attribute rejection to packet loss.
+Kernel boundary: receive path net/ipv4/tcp.c:2850 tcp_recvmsg; 2856 MSG_ERRQUEUE false; 2859-2862 optional busy polling; 2864 lock; 2865 CALL tcp_recvmsg_locked(len=4096), assume 7 bytes available and returned; 2866 release; no URI parsing here. Exact lower byte-copy path not expanded. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp.c#L2850-L2867.
+
+Harder case / arithmetic proof:
+Split URI across three reads: '/exer' (5), 'cise-' (5), '5.cc' (4) -> total14; only after assembly does prefix length10 match. A read boundary is not an HTTP message boundary. Prefix matching is not sufficient for safe filesystem confinement.
+
+Bug evidence (class relationship explicitly stated):
+1. DOCUMENTED APACHE DEFECT: https://httpd.apache.org/security/vulnerabilities_24#CVE-2021-41773 . Apache 2.4.49 path normalization failed to confine mapping to intended directory. Fixed first in 2.4.50; initial fix incomplete. Related URI validation bug, not the exam's exact prefix mismatch.
+2. DOCUMENTED APACHE DEFECT: https://httpd.apache.org/security/vulnerabilities_24#CVE-2021-42013 . 2.4.50 incomplete correction, resolved in 2.4.51. This is a follow-up in same bug family, not independent proof of a second cause in exam code.
+
+Boundary: Apache defects concern path normalization, not the exact exam prefix mismatch; TCP does not implement the parser.
+Native audit: use private local processes or dedicated NIC, compare return codes and before/after state to the trace; no VM, no BPF, no Wireshark. No vulnerable kernel or filesystem experiments on your production host. Do not interpret reported historical flaws as current vulnerability findings.
+
+Visuals: logic.svg, data.svg, fix.svg, trick.svg. Each is a vector schematic of stated test inputs, not a photo or runtime memory dump. Audit 1: inputs and arithmetic; audit 2: source branch and return; audit 3: bug provenance and application/kernel boundary. Not independently executed or rendered for visual review.

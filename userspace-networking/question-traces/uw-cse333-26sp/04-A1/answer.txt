@@ -1,0 +1,27 @@
+UW CSE333 Spring 2026 final, Q04-A1, page 13
+Original paper: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=13
+Answer: B: listen. It prepares a socket for incoming connections; accept actually waits for or retrieves a connection.
+
+All numeric inputs are specified test vectors unless explicitly called exam data. They are not measured on your laptop. Linux source tag v6.14. Actual kernel pointers, object sizes, caller instruction addresses and scheduler interleavings require a local build/runtime audit; none are fabricated here. Line numbers denote source, not instruction addresses. CALL/RESUME follow inspected code; leaf helper results are explicit assumptions. Full recursive trace beyond listed functions is pending.
+
+#01 CALL net/socket.c:1889 listen(fd=3,backlog=128) -> caller 1891 -> __sys_listen:1875.
+#02 1877 fd lookup; assume fd3 references valid IPv4 stream socket; 1880 false; 1882 sock_from_file returns nonnull; 1883 false; 1886 CALL __sys_listen_socket:1861.
+#03 1865 somaxconn=64 (test configuration); 1866 128>64 true; 1867 backlog=64; 1869 security hook returns0 (assumption); 1871 CALL inet_listen af_inet.c:230.
+#04 232 sk=listener; 235 lock; 237 state=SS_UNCONNECTED,type=SOCK_STREAM -> false; 240 CALL __inet_listen_sk.
+#05 af_inet.c:199 store sk_max_ack_backlog=64; 203 old_state=TCP_CLOSE != TCP_LISTEN true; 210-216 assume Fast Open disabled; 218 CALL inet_csk_listen_start:1342.
+#06 inet_connection_sock.c:1348 ULP validation returns0; 1352 initialize accept queue; 1354 sk_ack_backlog=0; 1355 delayed-ACK init; 1362 set TCP_LISTEN; 1363 get_port for bound port8080 returns0; 1365 htons(8080)=0x901f on little endian; 1367 reset destination; 1368 hash returns0; 1371 RETURN0.
+#07 RESUME af_inet.c:218; 219 false; 222 socket-ops notification (no attached program assumed); 224 RETURN0 -> 240; 243 release lock; 244 RETURN0 -> socket.c:1871; 1872 ->1886 ->1891.
+#08 Later CALL inet_csk_accept:664 with empty queue and O_NONBLOCK; 672 lock; 678 TCP_LISTEN -> false; 682 empty true; 683 timeo0; 686 error=-EAGAIN; 687 true -> out_err. Blocking socket instead enters wait helper at690.
+Sources: https://github.com/torvalds/linux/blob/v6.14/net/socket.c#L1861-L1892 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/af_inet.c#L199-L245 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/inet_connection_sock.c#L1342-L1376 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/inet_connection_sock.c#L664-L696.
+
+Harder case / arithmetic proof:
+Requested backlog 8192, somaxconn4096 -> stored4096. 0 queued connections: listen can succeed and nonblocking accept returns EAGAIN. No equivalence between configured backlog and exact guaranteed connection count.
+
+Bug evidence (class relationship explicitly stated):
+1. UPSTREAM FIX: 62754aad50d0b30938bd8ce30b43474ce502a2af (2026-11-12), https://linux.googlesource.com/linux/kernel/git/torvalds/linux.git/%2B/62754aad50d0b30938bd8ce30b43474ce502a2af . A mutable Fast Open request flag was read outside the queue lock; another path could clear it before finishing its access, permitting the accept path to release the final reference. Fix checks stable child-socket flag and rechecks under lock. This is a historical/fixed bug, not proof your kernel is affected.
+2. UPSTREAM FIX: https://www.mail-archive.com/linux-kernel@vger.kernel.org/msg1483422.html (2017), https://git.zx2c4.com/wireguard-linux/commit/fs/eventpoll.c?id=138e4ad67afd5c6c318b056b4d17c17f2c0ca5c0 . POLLFREE callback cleared wait-head pointer before finishing use of eventpoll; removal could free object. Fix moves publication to end and pairs release/acquire. Relevant to readiness-driven accept/connect servers, not a bug in listen itself.
+
+Boundary: The Fast Open bug is in accept, not in listen; epoll bug is readiness teardown.
+Native audit: use private local processes or dedicated NIC, compare return codes and before/after state to the trace; no VM, no BPF, no Wireshark. No vulnerable kernel or filesystem experiments on your production host. Do not interpret reported historical flaws as current vulnerability findings.
+
+Visuals: logic.svg, data.svg, fix.svg, trick.svg. Each is a vector schematic of stated test inputs, not a photo or runtime memory dump. Audit 1: inputs and arithmetic; audit 2: source branch and return; audit 3: bug provenance and application/kernel boundary. Not independently executed or rendered for visual review.

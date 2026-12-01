@@ -1,0 +1,23 @@
+UW CSE333 Spring 2026 final, Q04-A6, page 14
+Original paper: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=14
+Answer: B: getaddrinfo. It is a libc API, not a Linux system call.
+
+All numeric inputs are specified test vectors unless explicitly called exam data. They are not measured on your laptop. Linux source tag v6.14. Actual kernel pointers, object sizes, caller instruction addresses and scheduler interleavings require a local build/runtime audit; none are fabricated here. Line numbers denote source, not instruction addresses. CALL/RESUME follow inspected code; leaf helper results are explicit assumptions. Full recursive trace beyond listed functions is pending.
+
+#01 Application calls getaddrinfo("localhost","8080", AF_UNSPEC); controlled test return list [::1,127.0.0.1], both port8080. Order is assumed, not guaranteed by libc. Name lookup may use /etc/hosts; no DNS packet required.
+#02 Attempt first sockaddr_in6 size28; assume connect returns ECONNREFUSED; close first fd. Second sockaddr_in size16; connect succeeds on local IPv4 listener. 2 candidates, 2 attempts, 1 success. Never use first result only.
+#03 Kernel boundary for each connection: net/socket.c:2051 input fd and address length; 2057 invalid false; 2060 address copy0; 2064 CALL __sys_connect_file:2028; 2041 security0; 2045 protocol-specific connect; 2048 returns actual outcome. Full IPv6/TCP lookup not traced.
+#04 Kernel dns_query is a separate service, not the implementation of getaddrinfo. See net/dns_resolver/dns_query.c:74-78 and :127-132 (kernel key request). No proof of libc resolver internals from that path.
+Sources https://github.com/torvalds/linux/blob/v6.14/net/socket.c#L2028-L2065 https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L74-L78 https://github.com/torvalds/linux/blob/v6.14/net/dns_resolver/dns_query.c#L127-L132.
+
+Harder case / arithmetic proof:
+Three results, failed attempts take 20ms and 50ms; success takes 5ms. Serial attempts total75ms, excluding lookup. Parallel/staggered policy differs. Two address families do not imply two DNS queries if name data already local.
+
+Bug evidence (class relationship explicitly stated):
+1. GLIBC PATCH: https://sourceware.org/pipermail/libc-alpha/2016-February/068625.html CVE-2015-7547. Resolver buffer pointer and capacity bookkeeping became inconsistent, allowing an overflow. Correct pointer/size together; this is userspace resolver code, not kernel TCP.
+2. GLIBC FIX: https://sourceware.org/pipermail/glibc-cvs/2023q3/083096.html CVE-2023-4806. NSS canonical name retained pointer into scratch storage reallocated by subsequent lookup. Copy the name to independent owned storage, free at end. Patch includes regression tests.
+
+Boundary: No exact libc source-line trace yet; both documented bugs are in glibc, not kernel networking.
+Native audit: use private local processes or dedicated NIC, compare return codes and before/after state to the trace; no VM, no BPF, no Wireshark. No vulnerable kernel or filesystem experiments on your production host. Do not interpret reported historical flaws as current vulnerability findings.
+
+Visuals: logic.svg, data.svg, fix.svg, trick.svg. Each is a vector schematic of stated test inputs, not a photo or runtime memory dump. Audit 1: inputs and arithmetic; audit 2: source branch and return; audit 3: bug provenance and application/kernel boundary. Not independently executed or rendered for visual review.

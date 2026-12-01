@@ -1,0 +1,25 @@
+UW CSE333 Spring 2026 final, Q04-A4, page 14
+Original paper: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=14
+Answer: B: connect, among the offered choices. socket creates the descriptor; connect associates it with the peer.
+
+All numeric inputs are specified test vectors unless explicitly called exam data. They are not measured on your laptop. Linux source tag v6.14. Actual kernel pointers, object sizes, caller instruction addresses and scheduler interleavings require a local build/runtime audit; none are fabricated here. Line numbers denote source, not instruction addresses. CALL/RESUME follow inspected code; leaf helper results are explicit assumptions. Full recursive trace beyond listed functions is pending.
+
+#01 CALL net/socket.c:1702 socket(AF_INET=2, SOCK_STREAM=1, protocol=0); 1704 ->1685; 1690 create returns valid socket; 1692 false; 1695 flags0; 1699 map fd returns6 (assumption).
+#02 CALL 2067 connect(fd6, sockaddr=127.0.0.1:8080, addrlen16); 2070 ->2051; 2054 descriptor lookup; 2057 false; 2060 copy address returns0; 2061 false; 2064 ->2028.
+#03 2034 socket lookup valid; 2035 false; 2041 security0; 2042 false; 2045 CALL af_inet.c:742 inet_stream_connect; 747 lock; 748 CALL __inet_stream_connect:624.
+#04 640 address exists; 641 len16>=sizeof(sa_family)=2; 644 AF_INET!=AF_UNSPEC; 652 state SS_UNCONNECTED; 668 TCP_CLOSE; 671 no pre-connect hook assumed; 677 CALL protocol connect (tcp_v4_connect), success0, TCP_SYN_SENT (assumption, lower handshake not expanded).
+#05 RESUME 677; 678 false; 681 state SS_CONNECTING; 683 no deferred connect; 690 error=-EINPROGRESS; 694 timeo0 for O_NONBLOCK; 696 true TCP_SYN_SENT; 703 !timeo true ->729; 730 RETURN -EINPROGRESS ->748; 749 release; 750 return ->2045; 2048 return ->2064 ->2070.
+#06 Blocking branch instead waits; if established, 719 TCP_CLOSE false; 727 SS_CONNECTED; 728 err0; 730 return0. Async client waits then checks SO_ERROR before using fd.
+Sources https://github.com/torvalds/linux/blob/v6.14/net/socket.c#L1685-L1705 https://github.com/torvalds/linux/blob/v6.14/net/socket.c#L2028-L2071 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/af_inet.c#L624-L750.
+
+Harder case / arithmetic proof:
+fd6 connects nonblocking: return -EINPROGRESS is expected, not proof of success. Readiness plus SO_ERROR=0 confirms completion; SO_ERROR=111 (ECONNREFUSED) is failure. Reuse fd6 for another file after close: stale completion identity must not be inferred from integer6 alone.
+
+Bug evidence (class relationship explicitly stated):
+1. UPSTREAM FIX: https://www.mail-archive.com/linux-kernel@vger.kernel.org/msg1483422.html (2017), https://git.zx2c4.com/wireguard-linux/commit/fs/eventpoll.c?id=138e4ad67afd5c6c318b056b4d17c17f2c0ca5c0 . POLLFREE callback cleared wait-head pointer before finishing use of eventpoll; removal could free object. Fix moves publication to end and pairs release/acquire. Relevant to readiness-driven accept/connect servers, not a bug in listen itself.
+2. DOCUMENTED APPLICATION BUG: https://github.com/libuv/libuv/issues/4323 (2024), maintainer discussion and reproducer inspected. Batched epoll deletion could occur after closing/reusing descriptor while another reference keeps old file alive. Stale readiness then reaches a different stream. This is not an ordinary close kernel bug.
+
+Boundary: Both documented bugs concern asynchronous readiness and descriptor lifetime, not the ordinary connect implementation.
+Native audit: use private local processes or dedicated NIC, compare return codes and before/after state to the trace; no VM, no BPF, no Wireshark. No vulnerable kernel or filesystem experiments on your production host. Do not interpret reported historical flaws as current vulnerability findings.
+
+Visuals: logic.svg, data.svg, fix.svg, trick.svg. Each is a vector schematic of stated test inputs, not a photo or runtime memory dump. Audit 1: inputs and arithmetic; audit 2: source branch and return; audit 3: bug provenance and application/kernel boundary. Not independently executed or rendered for visual review.

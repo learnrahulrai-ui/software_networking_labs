@@ -1,0 +1,25 @@
+UW CSE333 Spring 2026 final, Q04-A3, page 14
+Original paper: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=14
+Answer: A: open, read, close.
+
+All numeric inputs are specified test vectors unless explicitly called exam data. They are not measured on your laptop. Linux source tag v6.14. Actual kernel pointers, object sizes, caller instruction addresses and scheduler interleavings require a local build/runtime audit; none are fabricated here. Line numbers denote source, not instruction addresses. CALL/RESUME follow inspected code; leaf helper results are explicit assumptions. Full recursive trace beyond listed functions is pending.
+
+#01 CALL fs/open.c:1440 do_sys_open(dfd=AT_FDCWD,filename="main.cc",flags=O_RDONLY,mode=0); 1442 build how; 1443 CALL do_sys_openat2:1412; 1416 build flags returns0; 1422 getname valid; 1426 reserve fd5; 1428 do_filp_open success; 1433 CALL fd_install fs/file.c:631.
+#02 fd_install:633 current files; 636 FMODE_BACKING false; 639 RCU lock; 641 resize false; 651 barrier; 652 fdtable; 653 fd5 empty; 654 publish file; 655 unlock; RETURN -> open.c:1433; 1436 putname; 1437 RETURN5 ->1443.
+#03 CALL fs/read_write.c:715 read(fd5,count4096) ->717 ->697 ksys_read; 699 descriptor/position lookup; 702 valid; 703 ppos present; 705 pos=0; 706 local pos pointer; 708 CALL vfs_read:545.
+#04 549 read allowed; 551 read supported; 553 user range valid; 556 verify returns0; 559 4096<=MAX; 564 read_iter present ->565 new_sync_read returns4096 with pos4096 (assumed filesystem success). 568 positive; 569 notification; 570 accounting+4096; 572 increment syscall count; 573 RETURN4096.
+#05 RESUME 708; 709 positive and ppos; 710 f_pos4096; 712 returns4096 ->717. Repeat with 904 remaining in a 5000-byte file: pos4096->5000, return904. Third read at pos5000 returns0; total4096+904+0=5000.
+#06 CALL fs/open.c:1565 close(5); 1570 file_close_fd; file.c:671-687 clears slot and releases fd index under lock; 1574 flush; 1580 fput; 1589 return0 assumed. fd5 reusable before final object release if other references exist.
+Sources: https://github.com/torvalds/linux/blob/v6.14/fs/open.c#L1412-L1459 https://github.com/torvalds/linux/blob/v6.14/fs/file.c#L631-L687 https://github.com/torvalds/linux/blob/v6.14/fs/read_write.c#L545-L574 https://github.com/torvalds/linux/blob/v6.14/fs/read_write.c#L697-L718 https://github.com/torvalds/linux/blob/v6.14/fs/open.c#L1565-L1590.
+
+Harder case / arithmetic proof:
+Two workers sharing one open description: if position updates not synchronized, both read [0,4096), duplicate4096 and omit next4096. Correct atomic position operations give [0,4096),[4096,8192) in either order. Separate independent opens have separate positions.
+
+Bug evidence (class relationship explicitly stated):
+1. UPSTREAM PATCH: https://lkml.rescloud.iu.edu/hypermail/linux/kernel/1403.0/01625.html (2014), commit 9c225f2655e36. Shared open-file position was not serialized across concurrent reads/writes; fix introduces position lock. Illustrative two readers both see position0 and read 4096, overlap4096 instead of disjoint8192.
+2. DOCUMENTED APPLICATION BUG: https://github.com/libuv/libuv/issues/4323 (2024), maintainer discussion and reproducer inspected. Batched epoll deletion could occur after closing/reusing descriptor while another reference keeps old file alive. Stale readiness then reaches a different stream. This is not an ordinary close kernel bug.
+
+Boundary: Filesystem data transfer helper and fd reference internals are unexpanded; libuv issue is an application lifetime analogue.
+Native audit: use private local processes or dedicated NIC, compare return codes and before/after state to the trace; no VM, no BPF, no Wireshark. No vulnerable kernel or filesystem experiments on your production host. Do not interpret reported historical flaws as current vulnerability findings.
+
+Visuals: logic.svg, data.svg, fix.svg, trick.svg. Each is a vector schematic of stated test inputs, not a photo or runtime memory dump. Audit 1: inputs and arithmetic; audit 2: source branch and return; audit 3: bug provenance and application/kernel boundary. Not independently executed or rendered for visual review.

@@ -1,0 +1,27 @@
+UW CSE333 Spring 2026 final, Q04-B2, page 16
+Original paper: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=16
+Answer: Return an actionable client error, for example HTTP 400 with: invalid submission path; use /exercise-5.cc or a valid /homework- path.
+
+All numeric inputs are specified test vectors unless explicitly called exam data. They are not measured on your laptop. Linux source tag v6.14. Actual kernel pointers, object sizes, caller instruction addresses and scheduler interleavings require a local build/runtime audit; none are fabricated here. Line numbers denote source, not instruction addresses. CALL/RESUME follow inspected code; leaf helper results are explicit assumptions. Full recursive trace beyond listed functions is pending.
+
+Application trace (local numbering from exam function body, not kernel source):
+#01 CALL parse_uri with exam path "/ex5.cc" length7; test starts_with("/exercise-") length10 -> false (7<10).
+#02 else-if starts_with("/homework-") length10 -> false (7<10).
+#03 return empty string; caller reports rejection. Kernel is not interpreting HTTP URI.
+#04 Corrected test "/exercise-5.cc" length14; prefix10 matches; substr(10)="5.cc" length4; concatenate "./submissions/ex" (16 chars) +4 -> "./submissions/ex5.cc" length20.
+#05 For proper HTTP/1.1 use correct request framing and Host, body length as applicable; original printed fragment does not establish complete compliant headers. Do not attribute rejection to packet loss.
+Kernel boundary: receive path net/ipv4/tcp.c:2850 tcp_recvmsg; 2856 MSG_ERRQUEUE false; 2859-2862 optional busy polling; 2864 lock; 2865 CALL tcp_recvmsg_locked(len=4096), assume 7 bytes available and returned; 2866 release; no URI parsing here. Exact lower byte-copy path not expanded. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp.c#L2850-L2867.
+#06 Proposed body ASCII: "Invalid submission path." = 24 bytes (7+1+10+1+4+1=24). HTTP response status 400 and Content-Length: 24 if that exact body is sent without trailing newline. A more descriptive body must recompute length. Error response construction is application code; it is not supplied in the exam.
+#07 If response write accepts only 10 bytes of the 24-byte body, remaining14; repeat until total24. Kernel partial-send evidence https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp.c#L1332-L1349.
+
+Harder case / arithmetic proof:
+A diagnostic response with a 24-byte body followed by an unintended LF is 25 bytes. Advertising24 and sending25 violates framing for a persistent connection; count all actual body bytes. Avoid disclosing server filesystem paths or raw secrets.
+
+Bug evidence (class relationship explicitly stated):
+1. DOCUMENTED APACHE DEFECT: https://httpd.apache.org/security/vulnerabilities_24#CVE-2021-31618 . HTTP/2 error response state was not initialized correctly for a rejected initial header/footer; defect affected mod_http2 1.15.17. Related error-path correctness, not identical HTTP/1.1 exam bug.
+2. UPSTREAM FIX: https://lists.openwall.net/linux-kernel/2017/03/10/773 commit 3023898b7d4aac65987bd2f485cc22390aae6f78. sendmmsg continued to later stream message after short positive send of earlier message, violating byte order. Correction stops batch on partial message. Relevant to stream send; not proof a single current send() is defective.
+
+Boundary: HTTP error semantics and message framing are application code. Apache issue concerns error initialization, not the exam's specific message.
+Native audit: use private local processes or dedicated NIC, compare return codes and before/after state to the trace; no VM, no BPF, no Wireshark. No vulnerable kernel or filesystem experiments on your production host. Do not interpret reported historical flaws as current vulnerability findings.
+
+Visuals: logic.svg, data.svg, fix.svg, trick.svg. Each is a vector schematic of stated test inputs, not a photo or runtime memory dump. Audit 1: inputs and arithmetic; audit 2: source branch and return; audit 3: bug provenance and application/kernel boundary. Not independently executed or rendered for visual review.

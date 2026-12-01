@@ -1,0 +1,9 @@
+question	page	answer	boundary
+04-A1	13	B: listen. It prepares a socket for incoming connections; accept actually waits for or retrieves a connection.	The Fast Open bug is in accept, not in listen; epoll bug is readiness teardown.
+04-A2	14	B: opendir, readdir, closedir.	Directory library functions are userspace wrappers; ext4/tmpfs iterator is filesystem-specific. Second bug remains a search candidate.
+04-A3	14	A: open, read, close.	Filesystem data transfer helper and fd reference internals are unexpanded; libuv issue is an application lifetime analogue.
+04-A4	14	B: connect, among the offered choices. socket creates the descriptor; connect associates it with the peer.	Both documented bugs concern asynchronous readiness and descriptor lifetime, not the ordinary connect implementation.
+04-A5	14	C: SendFileOverHTTP. It submits application bytes to the TCP socket; success is not peer receipt.	Selected copy and error path; skb allocation, copy helper, congestion control, NIC DMA and ACK handling not recursively traced.
+04-A6	14	B: getaddrinfo. It is a libc API, not a Linux system call.	No exact libc source-line trace yet; both documented bugs are in glibc, not kernel networking.
+04-B1	16	The path /ex5.cc does not match either accepted prefix; the supplied parser returns an empty string.	Apache defects concern path normalization, not the exact exam prefix mismatch; TCP does not implement the parser.
+04-B2	16	Return an actionable client error, for example HTTP 400 with: invalid submission path; use /exercise-5.cc or a valid /homework- path.	HTTP error semantics and message framing are application code. Apache issue concerns error initialization, not the exam's specific message.

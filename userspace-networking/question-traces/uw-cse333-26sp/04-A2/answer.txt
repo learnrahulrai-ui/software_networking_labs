@@ -1,0 +1,25 @@
+UW CSE333 Spring 2026 final, Q04-A2, page 14
+Original paper: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=14
+Answer: B: opendir, readdir, closedir.
+
+All numeric inputs are specified test vectors unless explicitly called exam data. They are not measured on your laptop. Linux source tag v6.14. Actual kernel pointers, object sizes, caller instruction addresses and scheduler interleavings require a local build/runtime audit; none are fabricated here. Line numbers denote source, not instruction addresses. CALL/RESUME follow inspected code; leaf helper results are explicit assumptions. Full recursive trace beyond listed functions is pending.
+
+#01 CALL getdents64 fs/readdir.c:389 for directory fd4, count=64, user buffer symbolic0x1000. 392 descriptor lookup; 393-397 callback actor=filldir64, remaining64, current0x1000; 400 valid.
+#02 403 CALL iterate_dir:85; 90 iterate_shared exists; 93 permission0; 97 notification0; 101 read lock0; 106 live directory true; 107 ctx.pos receives file position0; 108 filesystem iterator calls filldir64 (filesystem-specific lines not traced).
+#03 CALL filldir64:345 name="a.cc", namlen4, ino51, offset11; 351-352 align(19+4+1,8)=24 (x86-64 linux_dirent64 d_name offset19); 355 valid; 359 24>64 false; 361 prev_reclen0; 362 false; 364 dirent0x1000; 365 prev0x1000; 366 access OK; 370-374 write fields and name; 377 prev_reclen24; 378 current0x1018; 379 remaining40; 380 true.
+#04 Second CALL filldir64:345 name="main.cc", namlen7, ino52, offset12; 351 align(19+7+1,8)=32; 359 32>40 false; 361 previous24; no signal; 364 current0x1018; 365 prev0x1000; 370 previous d_off=12; 371-374 current record; 377 prev32; 378 current0x1038; 379 remaining8; 380 true.
+#05 Next name="z", namlen1 -> align(21,8)=24; 359 24>8 true -> 360 false. Assume filesystem iterator returns0 and ctx.pos12; resume iterate_dir:109 f_pos=12; 113 unlock;115 return0.
+#06 RESUME getdents64:403; 405 error=buf.error; 406 prev32 nonzero; 410 last=0x1038-32=0x1018; 411 writes final cookie; 414 return64-8=56; 416 returns56 bytes. libc readdir exposes entries individually, not 56 entries. Directory cookies are opaque, not array indices.
+Sources: https://github.com/torvalds/linux/blob/v6.14/fs/readdir.c#L85-L116 https://github.com/torvalds/linux/blob/v6.14/fs/readdir.c#L345-L417.
+
+Harder case / arithmetic proof:
+56-byte result comprises 24+32, not two fixed-size records. A 23-byte buffer cannot fit even the 24-byte record; for first entry and no successful record, error may be EINVAL under this trace. Do not treat short getdents as EOF. Concurrent directory changes require an application snapshot policy.
+
+Bug evidence (class relationship explicitly stated):
+1. REPORTED PATCH v2: https://lists.openwall.net/linux-kernel/2026/07/06/214 . ext4 readdir invalid resume position on damaged directory reaches adjacent freed page; KASAN reports a 2-byte invalid read. Proposed correction validates offset before accessing entry; merge status not verified. Never reproduce on host filesystem.
+2. DOCUMENTED REPORT, BODY NOT VERIFIED: https://mirrors.hust.edu.cn/git/linux.git/commit/?id=66a52b662e5c09c7e784d2656e0b7ab14b396a8f . Search excerpt describes tmpfs directory list order diverging from offset order after rename/unlink, causing skipped/repeated entries. Open returned 404; this remains a candidate, not a verified fix.
+
+Boundary: Directory library functions are userspace wrappers; ext4/tmpfs iterator is filesystem-specific. Second bug remains a search candidate.
+Native audit: use private local processes or dedicated NIC, compare return codes and before/after state to the trace; no VM, no BPF, no Wireshark. No vulnerable kernel or filesystem experiments on your production host. Do not interpret reported historical flaws as current vulnerability findings.
+
+Visuals: logic.svg, data.svg, fix.svg, trick.svg. Each is a vector schematic of stated test inputs, not a photo or runtime memory dump. Audit 1: inputs and arithmetic; audit 2: source branch and return; audit 3: bug provenance and application/kernel boundary. Not independently executed or rendered for visual review.

@@ -1,0 +1,25 @@
+UW CSE333 Spring 2026 final, Q04-A5, page 14
+Original paper: https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf#page=14
+Answer: C: SendFileOverHTTP. It submits application bytes to the TCP socket; success is not peer receipt.
+
+All numeric inputs are specified test vectors unless explicitly called exam data. They are not measured on your laptop. Linux source tag v6.14. Actual kernel pointers, object sizes, caller instruction addresses and scheduler interleavings require a local build/runtime audit; none are fabricated here. Line numbers denote source, not instruction addresses. CALL/RESUME follow inspected code; leaf helper results are explicit assumptions. Full recursive trace beyond listed functions is pending.
+
+#01 CALL net/socket.c:2201 send(fd6,buf symbolic0x1000,len8192,flags0); 2204 ->2152 __sys_sendto; 2160 import source iterator success; 2165 fd valid; 2167 socket valid; 2171-2175 no destination/control; 2176 addr=NULL; 2183 sanitize flags; 2184 nonblocking true; 2185 add MSG_DONTWAIT; 2187 CALL __sock_sendmsg. Security and protocol dispatch not expanded.
+#02 CALL net/ipv4/tcp.c:1353 tcp_sendmsg with size8192; 1357 lock; 1358 CALL tcp_sendmsg_locked:1052; 1054 tp; 1058 copied0; 1064 flags MSG_DONTWAIT; assume established, no zerocopy, no repair or ancillary data; 1139 copied0; 1142 mss1460,size_goal set by helper; 1145 no error/shutdown; 1148 data left8192.
+#03 Selected accepted-copy transition: assume lower copy helper accepted4096 bytes before exhaustion; tp.write_seq=100000, skb.end_seq=100000 at start of this selected update; 1288 write_seq104096; 1289 end_seq104096; 1292 copied4096; 1293 left4096 nonzero. This is a batched illustrative transition, not a claim of one skb or one wire packet.
+#04 At 1309 wait_for_space; 1310 mark no space; 1311 remove empty skb; 1312 copied positive -> push; 1316 wait_memory returns -EAGAIN under nonblocking; 1317 true ->1334.
+#05 1335 remove empty skb; 1337 copied+copied_syn=4096+0 nonzero; 1338 goto1323; 1324 true; 1325 timestamp; 1326 push; 1330 no zero-copy reference; 1332 RETURN4096 ->1358; 1359 release;1361 return4096 -> send wrapper.
+#06 Application resumes: remaining8192-4096=4096; next address0x1000+4096=0x2000; if next send accepts4096, total8192. If -EAGAIN, retain remaining4096 and wait for readiness. Never resend first4096. If write_seq=104096 and snd_una=100000, 4096 accepted bytes are not yet cumulatively acknowledged.
+Sources https://github.com/torvalds/linux/blob/v6.14/net/socket.c#L2152-L2205 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp.c#L1052-L1066 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp.c#L1138-L1155 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp.c#L1288-L1362.
+
+Harder case / arithmetic proof:
+16384-byte request, sends4096,2048,-EAGAIN,10240 -> accepted6144 before block, remaining10240; final accepted16384. An application that advances by requested16384 after first call silently loses12288 bytes. A successful send return is not an HTTP success response.
+
+Bug evidence (class relationship explicitly stated):
+1. UPSTREAM FIX: https://lists.openwall.net/linux-kernel/2017/03/10/773 commit 3023898b7d4aac65987bd2f485cc22390aae6f78. sendmmsg continued to later stream message after short positive send of earlier message, violating byte order. Correction stops batch on partial message. Relevant to stream send; not proof a single current send() is defective.
+2. DOCUMENTED APPLICATION BUG: https://github.com/libuv/libuv/issues/4323 (2024), maintainer discussion and reproducer inspected. Batched epoll deletion could occur after closing/reusing descriptor while another reference keeps old file alive. Stale readiness then reaches a different stream. This is not an ordinary close kernel bug.
+
+Boundary: Selected copy and error path; skb allocation, copy helper, congestion control, NIC DMA and ACK handling not recursively traced.
+Native audit: use private local processes or dedicated NIC, compare return codes and before/after state to the trace; no VM, no BPF, no Wireshark. No vulnerable kernel or filesystem experiments on your production host. Do not interpret reported historical flaws as current vulnerability findings.
+
+Visuals: logic.svg, data.svg, fix.svg, trick.svg. Each is a vector schematic of stated test inputs, not a photo or runtime memory dump. Audit 1: inputs and arithmetic; audit 2: source branch and return; audit 3: bug provenance and application/kernel boundary. Not independently executed or rendered for visual review.
