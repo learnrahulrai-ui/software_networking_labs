@@ -1,0 +1,24 @@
+ETH Zurich Advanced Topics in Communication Networks, 10 February 2025, Q06-a-ii, p25
+Original: https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=25
+Question restatement: Explain the per-subflow three-way handshake in MPTCP.
+Answer: Each subflow is an independent TCP connection, with its own address/port tuple, TCP sequence space, options and reachability. MP_JOIN associates it with the existing MPTCP connection using token and authenticated nonce exchange. A SYN alone is not sufficient proof that the peer controls the new path or is authorized to join.
+
+Numerical source proof (Linux v6.14):
+Existing master established over Wi-Fi. New Ethernet subflow uses source port41000, destination443, SYN seq7000; responder seq9000; SYN/ACK ack7001; final ACK seq7001 ack9001. Separate subflow sequence numbers do not replace MPTCP data sequence numbers.
+#01 CALL subflow_check_req net/mptcp/subflow.c:147, req and incoming SYN; 151 listener context,152 subflow request; 168 parse options; 170 MP_CAPABLE=false;171 MP_JOIN=true;179 join branch;180 counter;182 backup=false.
+#02 219 join and listener request_mptcp=true;220 ssn_offset=7000;221 mp_join=1;222 backup0;223 remote_id=2;224 token=T (opaque, not real key);225 nonce=N;226 token lookup. For unknown token,229 null true;230 reset reason;231 return -EPERM. For valid request, continue through port/policy checks (not all expanded).
+#03 Incoming final ACK: net/mptcp/subflow.c:854 mp_join true;855 parse;856 ACK option present;857 verify HMAC returns true;858 accept-new-subflow returns true (assumed valid case);859-860 skipped;865 TCP syn_recv_sock child creation. If HMAC fails, fallback=true;877 checks fallback;878 fatal MP_JOIN;879 reset reason;880 dispose child. Full cleanup path not expanded.
+#04 Numeric sequence proof: SYN consumes1 ->7001 and9001; final ACK confirms peer sequence+1. HMAC verification is not established by guessing token. RFC8684 https://www.rfc-editor.org/rfc/rfc8684#section-3.2 ; https://github.com/torvalds/linux/blob/v6.14/net/mptcp/subflow.c#L168-L244 https://github.com/torvalds/linux/blob/v6.14/net/mptcp/subflow.c#L854-L883.
+
+Harder check:
+Two subflows with independent ISNs 7000 and 0xffffffff; first data seq7001 and0 (32-bit wrap). Both can map to different MPTCP DSNs. A second path blocked in one direction cannot complete handshake merely because first path works.
+
+Two upstream evidence trails (related unless explicitly exact):
+https://lists.openwall.net/netdev/2020/05/29/212 — MP_JOIN completion racing master close. Patch serializes final subflow attachment against close. Fix identity also cited by subsequent July 2026 patch: 10f6d46c943d.
+
+https://lists.openwall.net/netdev/2026/10/30/447 — v4 proposal to prevent TCP Fast Open on MP_JOIN: new path must not bypass normal join establishment. Acceptance not checked.
+
+Native audit experiment, not performed:
+Native MPTCP socket test over two private NIC links; record subflow handshake sequence, independent data sequence and failed authentication handling from kernel tracepoints or a read-only local test module. Do not change primary routing.
+
+All numerical scenarios except stated exam link rates and graph estimates are constructed test inputs. Source lines were retrieved from tagged Linux v6.14; exact host configuration, runtime addresses, helper results and timings are not measured. Expanded control flow is limited to listed functions; external helpers are named, not falsely claimed fully traced. No VM, BPF or Wireshark; use only dedicated private test links or local processes. Never reproduce kernel crashes on the production laptop. Four editable vector schematics, not photographs; generated directly from numerical model, not independently rendered or triple-verified. Bug acceptance and exact matches not assumed.

@@ -1,0 +1,23 @@
+ETH Zurich Advanced Topics in Communication Networks, 10 February 2025, Q06-c-ii, p28
+Original: https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=28
+Question restatement: Does increasing R2's buffer help the same upload?
+Answer: Not normally for the stated idealized topology: public traffic exits toward Y, not B; A is limited to50 Mbit/s and R2->B also50 Mbit/s. No persistent competition on B's egress. A large buffer adds little under steady flow, but transient burst compression can make some buffering useful, so an unconditional no is stronger than the assumptions establish.
+
+Numerical source proof (Linux v6.14):
+Steady fluid model: input destined B 50Mb/s, output50Mb/s ->growth0. Other public traffic to Y uses different egress; assume independent queues and sufficient internal switching capacity. At queue0, extra buffer changes neither rate nor delay.
+Counterexample to absolute no: A sends 625000B during100ms, held at R1 then released in5ms at1Gb/s. R2->B sends 50Mb/s×0.005/8=31250B during that burst; backlog593750B at R2. Buffer smaller than this drops data; additional buffer helps. This is allowed by queue timing, even though long-run ingress<=50Mb/s. 
+#01 CALL pfifo_enqueue net/sched/sch_fifo.c:29 with qlen=100,limit=128,packet length1500. :32 100<128 true; :33 CALL qdisc_enqueue_tail include/net/sch_generic.h:1001; :1003 CALL __qdisc_enqueue_tail:985; :988 last=tail; :990 nonnull; :991 skb.next=NULL; :992 oldtail.next=skb; :993 tail=skb; :998 qlen101; RETURN->1003; :1004 CALL backlog_inc:894; :897 backlog150000+1500=151500; RETURN->1004; :1005 NET_XMIT_SUCCESS ->F:33. 
+#02 At qlen128,limit128, F:32 false ->35 qdisc_drop (helper not expanded). Increasing limit to256 permits more enqueues but doesn't change output line rate. https://github.com/torvalds/linux/blob/v6.14/net/sched/sch_fifo.c#L29-L36 https://github.com/torvalds/linux/blob/v6.14/include/net/sch_generic.h#L985-L1006 https://github.com/torvalds/linux/blob/v6.14/include/net/sch_generic.h#L894-L898.
+
+Harder check:
+If R2 backlog593750B and no further arrivals, drain time593750/6250000=0.095s=95ms. If A continues50Mb/s, backlog cannot drain until offered rate drops. A 50Mb/s access-link cap alone does not bound instantaneous post-R1 burst rate.
+
+Two upstream evidence trails (related unless explicitly exact):
+https://lists.openwall.net/netdev/2025/08/12/454 — qdisc change handlers for hhf/fq/fq_codel/fq_pie misaccounted backlog when changing limits and dequeuing. Patch corrects backlog accounting. Not the pfifo path shown here; acceptance not checked.
+
+https://lists.openwall.net/netdev/2026/11/30/670 — proposed backlog overflow guard: 32-bit accounting can wrap and mislead AQM, including selection of empty flow. Reject unrepresentable enqueue. Acceptance not checked.
+
+Native audit experiment, not performed:
+Dedicated router: replay private bursts and compare steady and bursty patterns; log actual per-egress occupancy. No assumption that a consumer router exposes its hardware queue.
+
+All numerical scenarios except stated exam link rates and graph estimates are constructed test inputs. Source lines were retrieved from tagged Linux v6.14; exact host configuration, runtime addresses, helper results and timings are not measured. Expanded control flow is limited to listed functions; external helpers are named, not falsely claimed fully traced. No VM, BPF or Wireshark; use only dedicated private test links or local processes. Never reproduce kernel crashes on the production laptop. Four editable vector schematics, not photographs; generated directly from numerical model, not independently rendered or triple-verified. Bug acceptance and exact matches not assumed.

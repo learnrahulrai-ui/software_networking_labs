@@ -1,0 +1,24 @@
+ETH Zurich Advanced Topics in Communication Networks, 10 February 2025, Q06-b, p26
+Original: https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=26
+Question restatement: Identify three congestion signals and determine whether the plots establish their use.
+Answer: Loss, RTT/queueing delay, and delivery rate are common signals. The plotted one loss event near t=0.75 is followed by only a modest oscillation, not a Reno-style immediate halving; the two deep drops have no marked loss. Thus the trace does not show classical loss-triggered halving; it does not prove loss is never used. RTT and delivery-rate use are inconclusive: buffer occupancy is not RTT, and packet-count trace is not a labeled delivery-rate measurement. Strict evidential answers: inconclusive for all three; if interpreting the course as asking about simple direct reactions, mark loss false with the stated narrower assumption.
+
+Numerical source proof (Linux v6.14):
+Approximate readings from exam Figure9: ~53 at t0.5, ~49 at0.75, ~57 at1; ~75 at3.25 ->0 at3.5; ~62 at5.25 ->0 at5.5. Figure10 buffer curves not synchronized to zero and do not identify per-flow route, capacity or propagation delay. No axis specifies measured cwnd vs inflight; do not infer it.
+#01 Candidate loss response: Reno tcp_reno_ssthresh tcp_cong.c:514-518 cwnd80 ->max(80>>1,2)=40. Observed at marked loss ~53->49 not 53->26; this excludes that immediate half-window model only, not arbitrary controllers.
+#02 Candidate delivery rate: bbr_update_bw:768 rejects invalid intervals; :785 sample delivered20,interval20000us ->16777 fixed-point; :798 app-limited check. No equivalent delivered/interval series in figure.
+#03 Candidate RTT: bbr_update_min_rtt:948 filter expiration; :950 valid sample; current min40000us, sample30000us -> true at951, :953 stores30000; sample60000 with filter not expired -> no update. At :957 expired can trigger ProbeRTT if conditions match. Figure's dips do not establish that mechanism; BBR probe still maintains minimum cwnd, not literal zero.
+Sources https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L514-L520 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L761-L800 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L941-L979.
+
+Harder check:
+Construct two controllers with identical plotted outputs: one computes output from time-indexed lookup; another reads loss but suppresses response during current state. Identical trace cannot distinguish these. Additional controlled tests vary only loss, baseline RTT or bottleneck rate and inspect state changes. 50% occupancy of 100KB at1Gbps =0.4ms; 50% of1MB at10Mbps=400ms. Same percentage, 1000× delay.
+
+Two upstream evidence trails (related unless explicitly exact):
+https://lists.openwall.net/netdev/2018/06/20/139 — BBR internal TCP pacing must use payload MSS rather than including headers; fix changes rate conversion for internal pacing.
+
+https://lists.openwall.net/netdev/2026/02/02/142 — proposed BBR adjustment for CPU-contention-limited sender, underestimating bandwidth. Review https://lists.openwall.net/netdev/2026/02/03/160 objects that app limitation produces similar symptoms and higher gain can create queues. Not an accepted correction; outcome unverified.
+
+Native audit experiment, not performed:
+Native controlled link with private traffic; collect TCP_INFO and instrument selected CCA in C. Vary one condition at a time. No claim to reconstruct the unknown CCA from the printed figure.
+
+All numerical scenarios except stated exam link rates and graph estimates are constructed test inputs. Source lines were retrieved from tagged Linux v6.14; exact host configuration, runtime addresses, helper results and timings are not measured. Expanded control flow is limited to listed functions; external helpers are named, not falsely claimed fully traced. No VM, BPF or Wireshark; use only dedicated private test links or local processes. Never reproduce kernel crashes on the production laptop. Four editable vector schematics, not photographs; generated directly from numerical model, not independently rendered or triple-verified. Bug acceptance and exact matches not assumed.

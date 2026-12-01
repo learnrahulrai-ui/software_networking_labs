@@ -1,0 +1,22 @@
+ETH Zurich Advanced Topics in Communication Networks, 10 February 2025, Q06-c-i, p28
+Original: https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=28
+Question restatement: Explain advantage and disadvantage of increasing R1's buffer on its link to R2.
+Answer: R1's shared 1 Gbit/s egress receives A up to50 Mbit/s and public traffic up to1 Gbit/s. A larger queue can absorb transient excess and avoid loss/retransmission, but increases waiting time and can cause bufferbloat. It cannot eliminate sustained oversubscription.
+
+Numerical source proof (Linux v6.14):
+Exam rates: A->R1=50Mb/s, X->R1=1Gb/s, R1->R2=1Gb/s. Worst combined ingress1.05Gb/s; excess50Mb/s=6.25MB/s. Burst lasts0.1s ->625000B queue demand, initially empty. Buffer250000B fills in0.04s and drops375000B aggregate; buffer1MB absorbs burst under fluid assumptions. Max extra delay at625000B /125MB/s=5ms; 250000B full gives2ms. No statement which flow loses each byte without scheduling.
+#01 CALL pfifo_enqueue net/sched/sch_fifo.c:29 with qlen=100,limit=128,packet length1500. :32 100<128 true; :33 CALL qdisc_enqueue_tail include/net/sch_generic.h:1001; :1003 CALL __qdisc_enqueue_tail:985; :988 last=tail; :990 nonnull; :991 skb.next=NULL; :992 oldtail.next=skb; :993 tail=skb; :998 qlen101; RETURN->1003; :1004 CALL backlog_inc:894; :897 backlog150000+1500=151500; RETURN->1004; :1005 NET_XMIT_SUCCESS ->F:33. 
+#02 At qlen128,limit128, F:32 false ->35 qdisc_drop (helper not expanded). Increasing limit to256 permits more enqueues but doesn't change output line rate. https://github.com/torvalds/linux/blob/v6.14/net/sched/sch_fifo.c#L29-L36 https://github.com/torvalds/linux/blob/v6.14/include/net/sch_generic.h#L985-L1006 https://github.com/torvalds/linux/blob/v6.14/include/net/sch_generic.h#L894-L898.
+
+Harder check:
+Continuous max offered over1s ->6.25MB excess. 1MB buffer fills after0.16s; remaining excess5.25MB drops in fluid model. Larger queue delays onset, not long-run bottleneck. With public traffic950Mb/s, aggregate1000Mb/s no sustained excess.
+
+Two upstream evidence trails (related unless explicitly exact):
+https://lists.openwall.net/netdev/2025/08/12/454 — qdisc change handlers for hhf/fq/fq_codel/fq_pie misaccounted backlog when changing limits and dequeuing. Patch corrects backlog accounting. Not the pfifo path shown here; acceptance not checked.
+
+https://lists.openwall.net/netdev/2026/11/30/670 — proposed backlog overflow guard: 32-bit accounting can wrap and mislead AQM, including selection of empty flow. Reject unrepresentable enqueue. Acceptance not checked.
+
+Native audit experiment, not performed:
+Use dedicated experimental routers and own endpoint traffic; native qdisc test module logs occupancy/drops. Scale rates to actual NIC capacity and report it; no public traffic generation.
+
+All numerical scenarios except stated exam link rates and graph estimates are constructed test inputs. Source lines were retrieved from tagged Linux v6.14; exact host configuration, runtime addresses, helper results and timings are not measured. Expanded control flow is limited to listed functions; external helpers are named, not falsely claimed fully traced. No VM, BPF or Wireshark; use only dedicated private test links or local processes. Never reproduce kernel crashes on the production laptop. Four editable vector schematics, not photographs; generated directly from numerical model, not independently rendered or triple-verified. Bug acceptance and exact matches not assumed.

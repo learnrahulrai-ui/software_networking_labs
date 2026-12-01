@@ -1,0 +1,9 @@
+question	page	paraphrase
+06-a-i	25	Explain transport head-of-line blocking in TCP versus QUIC.
+06-a-ii	25	Explain the per-subflow three-way handshake in MPTCP.
+06-a-iii	25	Explain why QUIC is usually a userspace library.
+06-a-iv	25	Explain BBR's bandwidth-delay product target and under/overshoot.
+06-b	26	Identify three congestion signals and determine whether the plots establish their use.
+06-c-i	28	Explain advantage and disadvantage of increasing R1's buffer on its link to R2.
+06-c-ii	28	Does increasing R2's buffer help the same upload?
+06-c-iii	28	Give a host-only strategy to improve upload under contention.

@@ -1,0 +1,23 @@
+ETH Zurich Advanced Topics in Communication Networks, 10 February 2025, Q06-a-iii, p25
+Original: https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=25
+Question restatement: Explain why QUIC is usually a userspace library.
+Answer: UDP provides a widely deployed datagram boundary through the existing kernel. Userspace implements handshake, encryption, congestion control and streams, allowing updates without replacing the kernel or needing privileged kernel code. It still depends on kernel UDP and device paths; userspace is not a guarantee of greater performance.
+
+Numerical source proof (Linux v6.14):
+#01 Application creates UDP socket, supplies 1200-byte QUIC datagram. IPv4 no options: 1200+8+20=1228 bytes before link overhead. IPv6:1200+8+40=1248. Both below1500 MTU.
+#02 CALL udp_sendmsg net/ipv4/udp.c:1271; 1273 inet_sk,1274 udp_sk;1275 destination;1278 ulen=1200;1280 rt=NULL;1281 free=0;1282 connected=0 initially;1287 corkreq=false assumed;1293 1200>65535 false;1300 MSG_OOB absent;1303 choose ip_generic_getfrag;1305 cork flow address;1306 pending=false. Remaining IP route, send and NIC steps not expanded.
+#03 Oversize alternative len65536:1293 true ->1294 -EMSGSIZE. This first guard is not the exact max legal IPv4 UDP payload (65507 for no IP options). 
+#04 QUIC framing and cryptography occur before UDP submission; no kernel QUIC stream ID field inferred. RFC9000 https://www.rfc-editor.org/rfc/rfc9000 ; https://github.com/torvalds/linux/blob/v6.14/net/ipv4/udp.c#L1271-L1310.
+
+Harder check:
+100 ×1200-byte payloads, IPv4+UDP overhead=100×28=2800 bytes; payload120000; IP total122800. If each call handles one datagram,100 calls; batching can reduce calls but not wire datagram count under ordinary segmentation.
+
+Two upstream evidence trails (related unless explicitly exact):
+https://lists.openwall.net/netdev/2026/05/18/76 — UDP GSO_PARTIAL series reports wrong checksum delta and wrong UDP length on final full-size GSO chunk. Use correct single-segment length in adjustment and final chunk. Acceptance not checked.
+
+https://lists.openwall.net/netdev/2026/09/02/40 — IPv6 cork published after socket converted to IPv4; header reservation no longer matches family. Revalidate under lock. Acceptance not checked.
+
+Native audit experiment, not performed:
+Native C++ UDP endpoint and local QUIC library over private link. Record datagram lengths and return codes in a test application or read-only kernel module. Do not interpret UDP send success as QUIC delivery.
+
+All numerical scenarios except stated exam link rates and graph estimates are constructed test inputs. Source lines were retrieved from tagged Linux v6.14; exact host configuration, runtime addresses, helper results and timings are not measured. Expanded control flow is limited to listed functions; external helpers are named, not falsely claimed fully traced. No VM, BPF or Wireshark; use only dedicated private test links or local processes. Never reproduce kernel crashes on the production laptop. Four editable vector schematics, not photographs; generated directly from numerical model, not independently rendered or triple-verified. Bug acceptance and exact matches not assumed.

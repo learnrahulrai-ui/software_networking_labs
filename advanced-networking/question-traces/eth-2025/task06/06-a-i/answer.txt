@@ -1,0 +1,24 @@
+ETH Zurich Advanced Topics in Communication Networks, 10 February 2025, Q06-a-i, p25
+Original: https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=25
+Question restatement: Explain transport head-of-line blocking in TCP versus QUIC.
+Answer: TCP delivers one ordered byte stream; a missing byte blocks later bytes in that connection. QUIC orders data independently within each stream, so a gap in stream A does not force delivery of complete data in stream B to wait. Loss still affects congestion control and the affected stream; QUIC does not abolish every kind of blocking.
+
+Numerical source proof (Linux v6.14):
+TCP receive state: rcv_nxt=1000; one queued out-of-order segment [2000,3000); later receive [1000,2000). 
+#01 CALL tcp_ofo_queue, net/ipv4/tcp_input.c:4946 (caller tcp_data_queue:5305); initially rcv_nxt=1000 in hypothetical first scan. 4949 dsack_high=1000; 4954 rb_first finds segment [2000,3000); 4955 true; 4956 skb; 4957 after(2000,1000)=true ->4958 break. No movement, gap remains1000.
+#02 Gap filling: tcp_data_queue:5264 seq=1000 equals rcv_nxt; assume receive window positive and memory checks pass; 5298 tcp_queue_rcv accepts 1000 bytes and advances rcv_nxt=2000 (helper not expanded). 5304 tree nonempty; 5305 CALL tcp_ofo_queue.
+#03 4949 dsack_high=2000; 4954 rb_first finds [2000,3000); 4957 after(2000,2000)=false; 4960 before(2000,2000)=false; 4966 rb_next returns NULL; 4967 removes node; 4969 !after(3000,2000)=false; 4974 tail=gap segment; assume coalesce fails; 4976 tcp_rcv_nxt_update sets3000; 4977 FIN absent; 4978 !eaten true; 4979 adds receive skb; loop p=NULL, return to5305; 5310 tree empty ->5311 ACK_NOW; 5314 sack cleanup if needed; 5322 data-ready callback.
+TCP contiguous available range grows by2000; not 1000 before gap. QUIC counterexample: stream A offset0 missing, stream B offset0 length1000 arrives -> B can deliver1000 immediately. Standards: https://www.rfc-editor.org/rfc/rfc9000#section-2 ; kernel TCP source https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L4946-L4985 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L5235-L5265 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_input.c#L5298-L5323.
+
+Harder check:
+Three TCP application messages in one stream: [0,1000) lost, [1000,2000),[2000,3000) received -> 0 deliverable at application boundary. Three independent QUIC streams each carry1000; lose stream0 only -> streams1,2 deliver2000. If one QUIC packet carries frames from all three and is lost, all three affected.
+
+Two upstream evidence trails (related unless explicitly exact):
+https://lists.openwall.net/netdev/2026/09/19/250 — proposed TCP repair receive-queue fix: advancing rcv_nxt failed to drain already contiguous out-of-order segments and update SACK; add drain and SACK removal. Repair path, not ordinary TCP receive. Acceptance not checked.
+
+https://lists.openwall.net/netdev/2026/11/05/372 — proposed limit on repeated receive-queue collapse when memory is exhausted; repeated scans with no useful progress. Charge new memory once, avoid repeated fruitless work. Acceptance not checked.
+
+Native audit experiment, not performed:
+Implement C/C++ private transport test sending two logical streams; log application delivery after intentionally withholding one range. Compare against native TCP byte-stream semantics with a private endpoint. Kernel observation can record sequence ranges; QUIC streams are userspace policy.
+
+All numerical scenarios except stated exam link rates and graph estimates are constructed test inputs. Source lines were retrieved from tagged Linux v6.14; exact host configuration, runtime addresses, helper results and timings are not measured. Expanded control flow is limited to listed functions; external helpers are named, not falsely claimed fully traced. No VM, BPF or Wireshark; use only dedicated private test links or local processes. Never reproduce kernel crashes on the production laptop. Four editable vector schematics, not photographs; generated directly from numerical model, not independently rendered or triple-verified. Bug acceptance and exact matches not assumed.

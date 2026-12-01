@@ -1,0 +1,21 @@
+ETH Zurich Advanced Topics in Communication Networks, 10 February 2025, Q06-c-iii, p28
+Original: https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=28
+Question restatement: Give a host-only strategy to improve upload under contention.
+Answer: Use multiple parallel TCP connections for independent chunks of the same file, or use a controller better suited to the contention. Parallel connections can increase the aggregate share under per-flow competition, but never exceed A/B's 50 Mbit/s access limits and can be unfair; improvement is not guaranteed.
+
+Numerical source proof (Linux v6.14):
+Example under a simplifying per-flow equal-share model: shared1Gb/s bottleneck, 39 competing flows with sufficient offered load. One A flow ->1000/40=25Mb/s. Two A flows ->2×1000/41=48.78Mb/s aggregate. Three A flows ->3×1000/42=71.43Mb/s fair-share target but access links cap50Mb/s. File 100MB=800Mb; transfer ideal32s,16.4s,16s respectively. Real CCA, RTT and cross traffic invalidate equal-share assumption.
+#01 Each TCP flow owns separate tcp_sock and congestion state. CALL tcp_reno_cong_avoid net/ipv4/tcp_cong.c:495;497 tcp_sk;499 if not cwnd_limited return;503 slow-start test; assume false;509 calls tcp_cong_avoid_ai:469. For flow1 cwnd20,cnt19,acked1:472 false;477 cnt20;478 true;479 delta=1;481 cnt0;482 cwnd21;484 clamp>=21;485 return->509. Flow2 independently starts cwnd12,cnt11,acked1 ->13. Combined flight33->34? Initial20+12=32, final21+13=34; increase2. No global single-connection cwnd. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_cong.c#L469-L510.
+
+Harder check:
+If competing load is below950Mb/s, one A flow already reaches50Mb/s; parallelism yields no extra link throughput. With 39 flows but per-host fair queueing, adding connections need not increase allocation. Chunk offsets must be unique, ordered file reconstruction and checksums verified.
+
+Two upstream evidence trails (related unless explicitly exact):
+https://lists.openwall.net/netdev/2025/08/12/454 — qdisc change handlers for hhf/fq/fq_codel/fq_pie misaccounted backlog when changing limits and dequeuing. Patch corrects backlog accounting. Not the pfifo path shown here; acceptance not checked.
+
+https://lists.openwall.net/netdev/2026/11/30/670 — proposed backlog overflow guard: 32-bit accounting can wrap and mislead AQM, including selection of empty flow. Reject unrepresentable enqueue. Acceptance not checked.
+
+Native audit experiment, not performed:
+Implement private parallel chunk uploader in C++; compare 1,2,3 connections, verify exact file contents and total goodput. Do not test against public servers or use this as justification to monopolize shared links.
+
+All numerical scenarios except stated exam link rates and graph estimates are constructed test inputs. Source lines were retrieved from tagged Linux v6.14; exact host configuration, runtime addresses, helper results and timings are not measured. Expanded control flow is limited to listed functions; external helpers are named, not falsely claimed fully traced. No VM, BPF or Wireshark; use only dedicated private test links or local processes. Never reproduce kernel crashes on the production laptop. Four editable vector schematics, not photographs; generated directly from numerical model, not independently rendered or triple-verified. Bug acceptance and exact matches not assumed.

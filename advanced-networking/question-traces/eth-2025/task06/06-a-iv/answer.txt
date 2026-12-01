@@ -1,0 +1,24 @@
+ETH Zurich Advanced Topics in Communication Networks, 10 February 2025, Q06-a-iv, p25
+Original: https://adv-net.ethz.ch/pdfs/exam_2025.pdf#page=25
+Question restatement: Explain BBR's bandwidth-delay product target and under/overshoot.
+Answer: BDP is an amount in flight, not a sending rate. BBR estimates bottleneck bandwidth and minimum RTT; pacing targets bandwidth with a gain, cwnd targets an amount based on BDP plus implementation allowances. Too little flight underfills the path; too much can add queueing delay and loss.
+
+Numerical source proof (Linux v6.14):
+Choose packet payload1000 B; bottleneck 8 Mbit/s ->1,000,000 B/s ->1000 packets/s; min RTT40000 us. Ideal BDP=1000×0.04=40 packets=40000 B.
+#01 CALL bbr_update_bw net/ipv4/tcp_bbr.c:761 from bbr_update_model:1018; sample delivered40, interval40000us; 767 round_start=0;768 valid;772 condition assumed true;773-776 update round;779 lower sampling helper;785 bw=floor(40*16777216/40000)=16777;798 non-app-limited true;800 incorporate max sample; assume this is selected bandwidth.
+#02 CALL bbr_bdp:360 from bbr_set_cwnd:532 with bw16777, gain256 (unity illustrative; actual cwnd gain varies);372 min_rtt_us40000 !=~0U;375 w=671080000;380 ((671080000*256)>>8)=671080000; +16777215=687857215; /16777216 floor40;382 return40.
+#03 RESUME :532;537 aggregation budget,538 quantization budget not expanded. If combined final target=46 as explicit test assumption, cwnd42,acked3,full_bw_reached true:542 min(42+3,46)=45;545 minimum check;548 clamp100 ->45. Actual target not simply40.
+#04 bbr_main:1032 update model;1034 get bandwidth;1035 pacing;1036 cwnd. bbr_set_pacing_rate:290 calls conversion;294 update if full or higher;295 stores rate. Gain and headers determine actual result. https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L68-L85 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L286-L296 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L360-L383 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L519-L551 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L761-L800 https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp_bbr.c#L1016-L1037.
+
+Harder check:
+20 packets/40ms=500 packets/s=4 Mbit/s ideal throughput, half capacity. 60 packets in flight on 40-packet pipe: excess20×1000=20000B; queue delay20000/1e6=20ms; measured RTT60ms if queue persists. If min RTT wrongly estimated60ms, target60 instead of40.
+
+Two upstream evidence trails (related unless explicitly exact):
+https://lists.openwall.net/netdev/2018/06/20/139 — BBR internal TCP pacing must use payload MSS rather than including headers; fix changes rate conversion for internal pacing.
+
+https://lists.openwall.net/netdev/2026/02/02/142 — proposed BBR adjustment for CPU-contention-limited sender, underestimating bandwidth. Review https://lists.openwall.net/netdev/2026/02/03/160 objects that app limitation produces similar symptoms and higher gain can create queues. Not an accepted correction; outcome unverified.
+
+Native audit experiment, not performed:
+Compare native TCP BBR vs Reno on dedicated private router; log TCP_INFO and read-only kernel state for min RTT, cwnd and rate sample. No assumed exact throughput. If BBR unavailable in running build, record configuration blocker.
+
+All numerical scenarios except stated exam link rates and graph estimates are constructed test inputs. Source lines were retrieved from tagged Linux v6.14; exact host configuration, runtime addresses, helper results and timings are not measured. Expanded control flow is limited to listed functions; external helpers are named, not falsely claimed fully traced. No VM, BPF or Wireshark; use only dedicated private test links or local processes. Never reproduce kernel crashes on the production laptop. Four editable vector schematics, not photographs; generated directly from numerical model, not independently rendered or triple-verified. Bug acceptance and exact matches not assumed.

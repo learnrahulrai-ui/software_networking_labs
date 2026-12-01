@@ -5,3 +5,5 @@ First completed question inventory: Brown CSCI 1680 May 2012 final, all 10 pages
 [Brown question inventory](brown-cs1680-2012-final/INDEX.tsv)
 
 Statuses: SOURCE-TRACE = selected function with numerical control-flow trace; PARTIAL-SOURCE-TRACE = explicit unexpanded helpers; MODEL+SOURCE or MODEL+ANALOGUE = analytical proof linked to relevant source; PROTOCOL-BOUNDARY = kernel call site but decision implemented outside ordinary kernel driver; DEFENSIVE-MODEL = safe integrity test.
+
+[ETH 2025 transport protocols](eth-2025/task06/README.md) — 8 answers, 32 diagrams; remaining tasks pending.
