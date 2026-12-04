@@ -1062,3 +1062,10 @@ docker rm -f web
 Kubernetes networking plugins follow the same principles: each pod has its own network namespace connected through a `veth` pair, and pods on different nodes are interconnected through routing or through overlays such as VXLAN, as in [Section 5](#5-connecting-two-linux-namespaces-on-different-hosts-with-gre-tunnels).
 
 
+
+
+## 7. Kernel TUN/TAP ring backpressure and stop/wake race
+
+This supplementary exercise studies the TUN/TAP transmit ring, deferred slot clearing, queue stop/wake ordering, and the paired memory barriers used to prevent a stalled transmit queue. It is a source-based kernel exercise, not part of the original namespace/GRE procedure above.
+
+Open the [TUN/TAP stop-wake race lab](tun-backpressure-race/README.md) for the five-page paper worksheet, the five-TODO kernel-module model, source audit, and build limits. The worksheet pins the exact Linux commit and distinguishes that newer opt-in implementation from upstream v6.14.
