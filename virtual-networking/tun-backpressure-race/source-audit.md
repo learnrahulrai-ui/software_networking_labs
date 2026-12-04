@@ -15,7 +15,7 @@ The commit message states that __tun_wake_queue() races with the producer while 
 
 The two CPUs must not both observe the old state. The producer-side smp_mb__after_atomic() is paired with the consumer-side smp_mb(). The commit message explains the store-buffering argument: both full barriers prevent the producer from seeing a full ring while the consumer simultaneously fails to see the stopped queue.
 
-Primary source: [commit and full commit message](https://github.com/torvalds/linux/commit/d00c7369ef24ac8e0383de0fd8ef3384de20bcfa).
+Primary source: [commit and full commit message](https://github.com/torvalds/linux/commit/d00c7369ef24ac8e0383de0fd8ef3384de20bcfa). The matching [store-buffering recipe](https://github.com/torvalds/linux/blob/d00c7369ef24ac8e0383de0fd8ef3384de20bcfa/tools/memory-model/Documentation/recipes.txt#L475-L499) states that omitting either full barrier permits both reads to return 0, while both barriers prevent that outcome.
 
 ## Producer path
 
@@ -61,6 +61,7 @@ For the worksheet's stated model values SMP_CACHE_BYTES=64 and sizeof(pointer)=8
 - A NULL consume does not call the wake helper and must not add one unit of consumed credit.
 - The threshold condition is cons_cnt >= size/2 or ring_empty, not threshold alone.
 - The qdisc guard is material: this backpressure path is disabled when there is no qdisc.
+- The commit explains why the feature is opt-in: an earlier unconditional version caused a throughput regression in an IPv6 multicast test, so the implementation is gated by IFF_BACKPRESSURE.
 
 ## Upstream v6.14 comparison
 
