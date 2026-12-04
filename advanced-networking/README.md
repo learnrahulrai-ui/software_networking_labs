@@ -80,3 +80,14 @@ Known gaps: Cornell starter archive is private; no public exact exams were ident
 - [Exam selection tool](select_exams.py)
 
 The manifest now contains 95 entries; the original count above, if present, is historical. New direct DOCX: Wisconsin spring 2015; web reader could not decode it. Some cached PDFs have failing live links. Run the existing downloader locally, then inspect its inventory. Solution-bearing papers are flagged in the manifest or title; not every archive guarantees answer-free content.
+
+
+## Runtime investigations and active practice
+
+- [Recent investigation index](runtime-investigations/README.md)
+- [WARP packet accounting and paired PCAP observations](runtime-investigations/WARP-AND-ACCOUNTING.md)
+- [Packet parser audit, pktlab exercise, and 802.11 exposed terminals](runtime-investigations/PACKET-PARSER-AND-DRIVER.md)
+- [pktlab kernel driver starter](active-practice/pktlab/pktlab.c)
+- [Packet parser arithmetic exercise](active-practice/packet-parser/packet_parse_exercise.c)
+
+The existing TUN stop/wake lab remains under virtual-networking/tun-backpressure-race. Its source audit now includes the separate upstream v6.14 baseline. Runtime and build status are recorded in the investigation index.

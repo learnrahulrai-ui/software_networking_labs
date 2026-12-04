@@ -70,3 +70,20 @@ For the worksheet's stated model values SMP_CACHE_BYTES=64 and sizeof(pointer)=8
 - [v6.14 include/linux/ptr_ring.h](https://github.com/torvalds/linux/blob/v6.14/include/linux/ptr_ring.h) does contain batched slot clearing, with different code layout and line numbers.
 
 Therefore the newer TUN stop/wake race is not evidence of a defect in upstream v6.14. A vendor kernel may carry backports; its exact source package must be inspected before asserting that the feature or race is present.
+
+
+## v6.14 baseline: the two TUN entry tables
+
+This section is checked against [upstream Linux v6.14 drivers/net/tun.c](https://github.com/torvalds/linux/blob/v6.14/drivers/net/tun.c), not the newer IFF_BACKPRESSURE commit pinned above.
+
+- tun_netdev_ops.ndo_start_xmit points to tun_net_xmit(). This is the network-device transmit entry.
+- tun_fops.read_iter points to tun_chr_read_iter().
+- tun_fops.write_iter points to tun_chr_write_iter().
+- tun_fops.poll points to tun_chr_poll().
+- These are two distinct operation tables: the network stack calls the net_device callback; a process using the TUN file descriptor calls the file callbacks.
+- tun_net_xmit() publishes the skb into the selected tun_file tx_ring with ptr_ring_produce(). In this v6.14 path, a full ring follows the drop path; it does not use the later IFF_BACKPRESSURE stop/recheck logic.
+- tun_chr_read_iter() consumes queued packets and copies packet bytes to userspace. tun_chr_poll() registers the wait queue and checks readiness; poll/epoll does not transfer packet bytes.
+- tun_chr_write_iter() enters tun_get_user(). The receive-side delivery can use batched/NAPI paths or the netif_rx() fallback, depending on the active configuration. Do not state that every write calls netif_rx() directly.
+- The v6.14 source therefore has the two directions: network stack → TUN file reader, and TUN file writer → network receive path.
+
+This baseline is why the newer stop/wake race lab must not be presented as proof that upstream v6.14 has IFF_BACKPRESSURE. A vendor kernel requires its exact source package or backport list to establish that feature.
