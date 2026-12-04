@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bde8ff"/><stop offset="1" stop-color="#3187c8"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8f7b2"/><stop offset="1" stop-color="#65a83c"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#d9872b"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc1b7"/><stop offset="1" stop-color="#d34b43"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6d3ff"/><stop offset="1" stop-color="#8660bf"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="150%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dx="5" dy="7"/><feComponentTransfer><feFuncA type="linear" slope="0.25"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#263746"/></marker>
+ <marker id="redarrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c43e36"/></marker>
+ <style>text{font-family:'Comic Sans MS',cursive;font-size:23px;fill:#1e2934;font-weight:600} .small{font-size:18px} .arrow{fill:none;stroke:#263746;stroke-width:6;stroke-linecap:round;marker-end:url(#arrow)} .redarrow{fill:none;stroke:#c43e36;stroke-width:7;stroke-linecap:round;marker-end:url(#redarrow)} .pencil{stroke:#34495e;stroke-width:3;stroke-linejoin:round;stroke-dasharray:2 1}</style>
+</defs>
+<rect width="1000" height="560" fill="#fffdf6"/>
+<path d="M22 36 Q245 18 482 31 T978 29 M22 525 Q290 544 520 529 T980 531" fill="none" stroke="#d9d2c4" stroke-width="2" stroke-dasharray="5 7"/>
+<g filter="url(#shadow)">
+<polygon class="pencil" points="50,80 76,58 456,58 430,80" fill="url(#blue)"/>
+<polygon class="pencil" points="430,80 456,58 456,143 430,165" fill="#4c7189"/>
+<rect class="pencil" x="50" y="80" width="380" height="85" rx="8" fill="url(#blue)"/>
+<text x="240" y="129.5" text-anchor="middle" class="">CPU 0 · producer</text>
+</g><g filter="url(#shadow)">
+<polygon class="pencil" points="570,80 596,58 976,58 950,80" fill="url(#green)"/>
+<polygon class="pencil" points="950,80 976,58 976,143 950,165" fill="#4c7189"/>
+<rect class="pencil" x="570" y="80" width="380" height="85" rx="8" fill="url(#green)"/>
+<text x="760" y="129.5" text-anchor="middle" class="">CPU 1 · consumer</text>
+</g><g filter="url(#shadow)">
+<polygon class="pencil" points="80,235 106,213 406,213 380,235" fill="url(#red)"/>
+<polygon class="pencil" points="380,235 406,213 406,283 380,305" fill="#4c7189"/>
+<rect class="pencil" x="80" y="235" width="300" height="70" rx="8" fill="url(#red)"/>
+<text x="230" y="277" text-anchor="middle" class="">stop TX queue</text>
+</g><g filter="url(#shadow)">
+<polygon class="pencil" points="620,235 646,213 946,213 920,235" fill="url(#orange)"/>
+<polygon class="pencil" points="920,235 946,213 946,283 920,305" fill="#4c7189"/>
+<rect class="pencil" x="620" y="235" width="300" height="70" rx="8" fill="url(#orange)"/>
+<text x="770" y="277" text-anchor="middle" class="">clear ring slot</text>
+</g><g filter="url(#shadow)">
+<polygon class="pencil" points="80,385 106,363 406,363 380,385" fill="url(#purple)"/>
+<polygon class="pencil" points="380,385 406,363 406,433 380,455" fill="#4c7189"/>
+<rect class="pencil" x="80" y="385" width="300" height="70" rx="8" fill="url(#purple)"/>
+<text x="230" y="427" text-anchor="middle" class="">full barrier + recheck</text>
+</g><g filter="url(#shadow)">
+<polygon class="pencil" points="620,385 646,363 946,363 920,385" fill="url(#purple)"/>
+<polygon class="pencil" points="920,385 946,363 946,433 920,455" fill="#4c7189"/>
+<rect class="pencil" x="620" y="385" width="300" height="70" rx="8" fill="url(#purple)"/>
+<text x="770" y="427" text-anchor="middle" class="">full barrier + read stop</text>
+</g><path d="M235 170 L235 225" class="arrow"/><path d="M770 170 L770 225" class="arrow"/><path d="M235 315 L235 375" class="arrow"/><path d="M770 315 L770 375" class="arrow"/><path d="M390 420 C480 485 520 485 610 420" class="redarrow"/><text x="500" y="520" text-anchor="middle" class="small">both sides must not miss the other state change</text>
+</svg>

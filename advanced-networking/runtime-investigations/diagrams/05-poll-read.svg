@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bde8ff"/><stop offset="1" stop-color="#3187c8"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8f7b2"/><stop offset="1" stop-color="#65a83c"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#d9872b"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc1b7"/><stop offset="1" stop-color="#d34b43"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6d3ff"/><stop offset="1" stop-color="#8660bf"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="150%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dx="5" dy="7"/><feComponentTransfer><feFuncA type="linear" slope="0.25"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#263746"/></marker>
+ <marker id="redarrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c43e36"/></marker>
+ <style>text{font-family:'Comic Sans MS',cursive;font-size:23px;fill:#1e2934;font-weight:600} .small{font-size:18px} .arrow{fill:none;stroke:#263746;stroke-width:6;stroke-linecap:round;marker-end:url(#arrow)} .redarrow{fill:none;stroke:#c43e36;stroke-width:7;stroke-linecap:round;marker-end:url(#redarrow)} .pencil{stroke:#34495e;stroke-width:3;stroke-linejoin:round;stroke-dasharray:2 1}</style>
+</defs>
+<rect width="1000" height="560" fill="#fffdf6"/>
+<path d="M22 36 Q245 18 482 31 T978 29 M22 525 Q290 544 520 529 T980 531" fill="none" stroke="#d9d2c4" stroke-width="2" stroke-dasharray="5 7"/>
+<g filter="url(#shadow)">
+<polygon class="pencil" points="65,110 91,88 281,88 255,110" fill="url(#red)"/>
+<polygon class="pencil" points="255,110 281,88 281,178 255,200" fill="#4c7189"/>
+<rect class="pencil" x="65" y="110" width="190" height="90" rx="8" fill="url(#red)"/>
+<text x="160" y="162" text-anchor="middle" class="">tx_ring</text>
+</g><g filter="url(#shadow)">
+<polygon class="pencil" points="365,75 391,53 601,53 575,75" fill="url(#purple)"/>
+<polygon class="pencil" points="575,75 601,53 601,133 575,155" fill="#4c7189"/>
+<rect class="pencil" x="365" y="75" width="210" height="80" rx="8" fill="url(#purple)"/>
+<text x="470" y="122" text-anchor="middle" class="">poll_wait()</text>
+</g><g filter="url(#shadow)">
+<polygon class="pencil" points="365,205 391,183 601,183 575,205" fill="url(#green)"/>
+<polygon class="pencil" points="575,205 601,183 601,263 575,285" fill="#4c7189"/>
+<rect class="pencil" x="365" y="205" width="210" height="80" rx="8" fill="url(#green)"/>
+<text x="470" y="252" text-anchor="middle" class="">EPOLLIN</text>
+</g><g filter="url(#shadow)">
+<polygon class="pencil" points="720,140 746,118 956,118 930,140" fill="url(#blue)"/>
+<polygon class="pencil" points="930,140 956,118 956,208 930,230" fill="#4c7189"/>
+<rect class="pencil" x="720" y="140" width="210" height="90" rx="8" fill="url(#blue)"/>
+<text x="825" y="192" text-anchor="middle" class="">read() copies skb</text>
+</g><path d="M265 150 L355 115" class="arrow"/><path d="M470 165 L470 195" class="arrow"/><path d="M585 245 L710 190" class="arrow"/><text x="470" y="365" text-anchor="middle" class="small">readiness ≠ packet transfer</text><path d="M470 300 C470 405 820 405 820 240" class="redarrow"/>
+</svg>

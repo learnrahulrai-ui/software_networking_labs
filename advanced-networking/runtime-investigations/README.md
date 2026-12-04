@@ -32,3 +32,17 @@ DERIVED = arithmetic from displayed values.
 PENDING = not verified or not implemented.
 
 Do not promote MEASURED-REPORTED or DERIVED to SOURCE-VERIFIED.
+
+
+## Diagrams
+
+- [01-two-entry-paths.svg](diagrams/01-two-entry-paths.svg)
+- [02-ring-slots.svg](diagrams/02-ring-slots.svg)
+- [03-publish-order.svg](diagrams/03-publish-order.svg)
+- [04-stop-wake-race.svg](diagrams/04-stop-wake-race.svg)
+- [05-poll-read.svg](diagrams/05-poll-read.svg)
+- [06-warp-inner-outer.svg](diagrams/06-warp-inner-outer.svg)
+- [07-counter-double-count.svg](diagrams/07-counter-double-count.svg)
+- [08-pcap-layout.svg](diagrams/08-pcap-layout.svg)
+- [09-protocol-dispatch.svg](diagrams/09-protocol-dispatch.svg)
+- [10-exposed-hidden.svg](diagrams/10-exposed-hidden.svg)

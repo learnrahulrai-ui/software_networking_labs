@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<defs>
+ <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8efff"/><stop offset="1" stop-color="#287db7"/></linearGradient>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f9bd"/><stop offset="1" stop-color="#66a83d"/></linearGradient>
+ <linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc7bd"/><stop offset="1" stop-color="#c84c43"/></linearGradient>
+ <filter id="s" x="-20%" y="-20%" width="150%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dx="5" dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <marker id="a" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#263746"/></marker>
+ <marker id="ra" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c43e36"/></marker>
+ <style>text{font-family:'Comic Sans MS',cursive;font-size:21px;fill:#1e2934;font-weight:600}.sm{font-size:16px}.ar{fill:none;stroke:#263746;stroke-width:6;stroke-linecap:round;marker-end:url(#a)}.rr{fill:none;stroke:#c43e36;stroke-width:7;stroke-linecap:round;marker-end:url(#ra)}</style>
+</defs>
+<rect width="1000" height="560" fill="#fffdf6"/>
+<path d="M22 36Q245 18 482 31T978 29M22 525Q290 544 520 529T980 531" fill="none" stroke="#d9d2c4" stroke-width="2" stroke-dasharray="5 7"/>
+<g>
+ <circle cx="250" cy="260" r="205" fill="#bde8ff" fill-opacity=".15" stroke="#287db7" stroke-width="4" stroke-dasharray="11 8"/>
+ <circle cx="160" cy="390" r="105" fill="#ffc7bd" fill-opacity=".18" stroke="#c84c43" stroke-width="3" stroke-dasharray="7 7"/>
+ <circle cx="440" cy="390" r="105" fill="#ffc7bd" fill-opacity=".18" stroke="#c84c43" stroke-width="3" stroke-dasharray="7 7"/>
+ <circle cx="700" cy="260" r="110" fill="#bde8ff" fill-opacity=".15" stroke="#287db7" stroke-width="4" stroke-dasharray="11 8"/>
+ <circle cx="930" cy="260" r="110" fill="#bde8ff" fill-opacity=".15" stroke="#287db7" stroke-width="4" stroke-dasharray="11 8"/>
+ <circle cx="790" cy="390" r="330" fill="#ffc7bd" fill-opacity=".08" stroke="#c84c43" stroke-width="3" stroke-dasharray="7 7"/>
+ <circle cx="840" cy="390" r="330" fill="#ffc7bd" fill-opacity=".08" stroke="#c84c43" stroke-width="3" stroke-dasharray="7 7"/>
+</g>
+<g filter="url(#s)">
+ <circle cx="160" cy="190" r="25" fill="url(#b)" stroke="#1e4e72" stroke-width="4"/>
+ <circle cx="160" cy="470" r="25" fill="url(#g)" stroke="#376b26" stroke-width="4"/>
+ <circle cx="440" cy="190" r="25" fill="url(#b)" stroke="#1e4e72" stroke-width="4"/>
+ <circle cx="440" cy="470" r="25" fill="url(#g)" stroke="#376b26" stroke-width="4"/>
+ <circle cx="700" cy="190" r="25" fill="url(#b)" stroke="#1e4e72" stroke-width="4"/>
+ <circle cx="790" cy="470" r="25" fill="url(#g)" stroke="#376b26" stroke-width="4"/>
+ <circle cx="930" cy="190" r="25" fill="url(#b)" stroke="#1e4e72" stroke-width="4"/>
+ <circle cx="840" cy="470" r="25" fill="url(#g)" stroke="#376b26" stroke-width="4"/>
+</g>
+<path class="ar" d="M160 220L160 435M440 220L440 435"/>
+<path class="rr" d="M700 220L790 435M930 220L840 435"/>
+<text x="250" y="75" text-anchor="middle">A and C sense each other</text>
+<text x="810" y="75" text-anchor="middle">A and C do not sense each other</text>
+<text x="160" y="520" text-anchor="middle" class="sm">A → B</text>
+<text x="440" y="520" text-anchor="middle" class="sm">C → D</text>
+<text x="700" y="520" text-anchor="middle" class="sm">A → B</text>
+<text x="930" y="520" text-anchor="middle" class="sm">C → D</text>
+<text x="500" y="545" text-anchor="middle" class="sm">blue = carrier-sense range · red = receiver interference range</text>
+</svg>
