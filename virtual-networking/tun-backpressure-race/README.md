@@ -6,7 +6,8 @@ The source of the behaviour studied here is the pinned Linux commit [d00c7369ef2
 
 ## Files
 
-- worksheet.md — print-ready text, 76 paper exercises; failure predictions F1–F17 are at the end.
+- worksheet.pdf — five-page A4 landscape print copy; arrows and checks use ASCII-safe forms.
+- worksheet.md — editable Unicode text, 76 paper exercises; failure predictions F1–F17 are at the end.
 - tun_race_lab.c — kernel-module starter with five TODOs and seven deterministic event schedules.
 - Makefile — external-module build file.
 - source-audit.md — pinned source locations, derived behaviour, and version boundary.
@@ -14,7 +15,7 @@ The source of the behaviour studied here is the pinned Linux commit [d00c7369ef2
 
 ## Work order
 
-1. Print worksheet.md from GitHub or a Markdown editor; complete items 1–58 in order. Each line uses only state derived earlier in the worksheet.
+1. Print worksheet.pdf, or print worksheet.md from GitHub; complete items 1–58 in order. The Markdown file preserves the Unicode symbols.
 2. Complete failure predictions F1–F17, items 59–76, at the end. Do not treat the model as a measurement of the running kernel.
 3. Fill TODO 1–5 in tun_race_lab.c. The comments map each TODO to worksheet items.
 4. Build against the intended kernel headers, for example:
