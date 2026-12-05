@@ -1,0 +1,44 @@
+paper_url	question	pdf_page	topic	status	blocker
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	1a	1	HPC memory utilization: research problem	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	1b	1	HPC memory utilization: key findings	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	1c	1	HPC memory utilization: causes of unused memory	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	1d	1	HPC memory utilization: reuse of unused memory	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	1e	1	HPC memory utilization: limitations	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	2a	1	SRAM remanence: research problem	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	2b	1	SRAM remanence: key findings	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	2c	1	SRAM remanence: reliability	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	2d	1	SRAM remanence: performance	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	2e	1	SRAM remanence: limitations	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	3a	1	Server memory frequency margin: research problem	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	3b	1	Server memory frequency margin: key findings	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	3c	1	Server memory frequency margin: uncorrectable error handling	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	3d	1	Server memory frequency margin: reliability above specification	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	3e	1	Server memory frequency margin: limitations	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	4a	1	OCSP Must-Staple: need for revocation	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	4b	1	OCSP Must-Staple: revocation mechanisms	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	4c	1	OCSP Must-Staple: mechanism vulnerabilities	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	4d	1-2	OCSP Must-Staple: deployment barriers	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	5a	2	DNSSEC ecosystem: need for authentication	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	5b	2	DNSSEC ecosystem: ZSK and KSK	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	5c	2	DNSSEC ecosystem: A record authentication	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	5d	2	DNSSEC ecosystem: resolver deployment measurement	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	5e	2	DNSSEC ecosystem: deployment barriers and remedies	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	6a	2	NXNSAttack: attack overview	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	6b	2	NXNSAttack: root causes	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	6c	2	NXNSAttack: local resolver exposure	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	6d	2	NXNSAttack: amplification analysis	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	7a	2	ATP: paper synthesis	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	7b	2	ATP: switch properties and constraints	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	7c	2	ATP: baseline limitations	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	7d	2	ATP: ATP limitations and improvements	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	7e	2	ATP: other switch applications	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	8a	2	nPrint: paper synthesis	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	8b	2	nPrint: traffic representations	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	8c	2	nPrint: nPrint properties and improvements	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	8d	2	nPrint: switch feasibility	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	8e	2	nPrint: other applications	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	9a	2	LoRa sensing: paper synthesis	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	9b	2	LoRa sensing: existing sensing methods	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	9c	2-3	LoRa sensing: LoRa properties	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	9d	3	LoRa sensing: performance factors and robustness	PENDING_ANSWER	Primary research and proof audit outstanding
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf	9e	3	LoRa sensing: other applications	PENDING_ANSWER	Primary research and proof audit outstanding
