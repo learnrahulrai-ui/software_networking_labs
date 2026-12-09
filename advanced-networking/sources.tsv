@@ -94,3 +94,35 @@ reference	linux	Netdev maintainer testing requirements	https://kernel.org/doc/ht
 reference	linux	AF_XDP rings and buffer ownership	https://docs.kernel.org/networking/af_xdp.html	link
 reference	linux	MSG_ZEROCOPY lifetime and completion rules	https://docs.kernel.org/networking/msg_zerocopy.html	link
 reference	linux	PACKET_MMAP shared ring documentation	https://docs.kernel.org/networking/packet_mmap.html	link
+exams	iit-kharagpur	CS31006 Spring 2017 exam archive	https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/main_2017.html	archive
+exams	iit-kharagpur	2016 endsem	https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2016/ComputerNetworks_EndSem.pdf	document
+exams	iit-kharagpur	2017 midsem question paper	https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/2017-Spring-Midsem-QP%20%281%29.docx	document
+exams	iit-kharagpur	2017 midsem solutions	https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/2017-Spring-Midsem-Solutions.docx	document
+exams	iit-kharagpur	2017 quiz	https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/Computer%20Networks%20Quiz.docx	document
+exams	iit-kharagpur	2017 endsem question paper	https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/Computer%20Networks2017_EndSem.doc	document
+exams	iit-kharagpur	2017 endsem solutions	https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/Computer%20Networks2017_EndSem_Solutions.docx	document
+exams	iit-bombay	CS348 midsem 10 Sep 2012 with solutions	https://www.cse.iitb.ac.in/~sri/cs348/cs348-midsem-solutions-2012.pdf	document
+exams	iit-bombay	CS348 endsem 19 Nov 2012	https://www.cse.iitb.ac.in/~sri/cs348/cs348-endsem-2012.pdf	document
+labs	iit-bombay	CS641 Advanced Computer Networks Autumn 2015	https://www.cse.iitb.ac.in/~mythili/teaching/cs641_autumn2015/index.html	link
+labs	iit-bombay	CS348M Computer Networks Spring 2015	https://www.cse.iitb.ac.in/~mythili/teaching/cs348m_spring2015/index.html	link
+labs	iit-bombay	CS224M Computer Networks Autumn 2017	https://www.cse.iitb.ac.in/~cs224m/index.html	link
+exams	iit-delhi	COL334/672 minor Diwali 2021	https://bsw.iitd.ac.in/studydatabase/COL/COL334/minor1/COL334_Minor1_2021-22_Sem1.pdf	document
+exams	iit-delhi	COL334/672 major Diwali 2021	https://bsw.iitd.ac.in/studydatabase/COL/COL334/major/COL334_Major_2016-17_Sem1.pdf	document
+exams	iit-delhi	COL334/672 minor Diwali 2022	https://bsw.iitd.ac.in/studydatabase/COL/COL334/minor1/col334_Minor1_2022-23_Sem1.pdf	document
+reference	iit-delhi	COL334 Computer Networks	https://homecse.iitd.ac.in/col334-computer-networks/	link
+reference	iit-delhi	COL672 Computer Networks	https://homecse.iitd.ac.in/col-672-computer-networks/	link
+reference	iit-delhi	COL724 Advanced Computer Networks	https://homecse.iitd.ac.in/col724-advanced-computer-networks/	link
+reference	iit-delhi	COL7524 Advanced Computer Networks	https://homecse.iitd.ac.in/col7524-advanced-computer-networks/	link
+reference	iit-delhi	COL867 Special Topics in High Speed Networks	https://homecse.iitd.ac.in/col867-special-topics-in-high-speed-networks/	link
+exams	iit-hyderabad	CS5060 Advanced Computer Networks Monsoon 2024	https://people.iith.ac.in/tbr/course-acn.html	archive
+exams	iit-hyderabad	CS5060 Quiz 1 solutions	https://drive.google.com/file/d/1f-m-mW_5pvVtvVRwuAgJKDN-RlsLUV4W/view	link
+exams	iit-hyderabad	CS5060 Quiz 2 solutions	https://drive.google.com/file/d/1MnrG9jlrZdk3jic-XNXGFkmjs6FJ5vtI/view	link
+exams	iit-hyderabad	CS5060 Quiz 3 solutions	https://drive.google.com/file/d/1Qf2KgRF_3iCgmLlobgPB0Jy2SaVDuMJG/view	link
+exams	iit-hyderabad	CS5060 TCP worked solution	https://drive.google.com/file/d/116mCtxBGCY1hG5_SybZyDNPlHJtrfHUv/view	link
+reference	iit-kanpur	CS425 Computer Networks	https://www.cse.iitk.ac.in/pages/CS425.html	link
+reference	iit-kanpur	CS625 Advanced Computer Networks	https://cse.iitk.ac.in/pages/CS625.html	link
+reference	iit-kanpur	CS725 Topics in Networking	https://cse.iitk.ac.in/pages/CS725.html	link
+labs	iit-madras	CS3205 Introduction to Computer Networks	https://www.cse.iitm.ac.in/~ayon/courses/CS3205/CS3205.html	link
+exams	iit-madras	BS Computer Networks past-paper collection (third party)	https://quizspacee.com/pyq/computer-networks	link
+labs	iit-indore	CS306 Computer Networks Spring 2020	https://neminath.profiles.iiti.ac.in/ComputerNetworksCourse2020.html	link
+reference	iit-palakkad	CS5656 Computer Networks and Internet Protocols	https://cse.iitpkd.ac.in/courses/cs5656-Computer-Networks-and-Internet-Protocols/	link
