@@ -91,3 +91,9 @@ The manifest now contains 95 entries; the original count above, if present, is h
 - [Packet parser arithmetic exercise](active-practice/packet-parser/packet_parse_exercise.c)
 
 The existing TUN stop/wake lab remains under virtual-networking/tun-backpressure-race. Its source audit now includes the separate upstream v6.14 baseline. Runtime and build status are recorded in the investigation index.
+
+## IIT networking courses and examinations (2026-12-09)
+
+- [IIT course and exam index, direct paper links, and selected question topics](IIT-COURSES-AND-EXAMS.md)
+
+Includes verified PDFs, official course-linked Word and Drive files whose contents could not be opened, indexed IIT Delhi papers with live access failures, and syllabus-only courses. The source manifest includes new non-duplicate links.
