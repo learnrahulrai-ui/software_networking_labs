@@ -1,0 +1,1297 @@
+Open the paper link before assigning a row. Each row starts pending. Confirm the printed prompt, diagram, nested parts and required output. The project and action are practice suggestions. The source decides the task. Follow InterviewPlan.txt restrictions.
+
+Use p for PDF page, Q for question, T for task. A plus sign marks a practice obligation within the same question. A label on its own can introduce the subparts below it. Keep written answers on paper. Hold restricted items. Record learner work separately from source checks.
+
+washington / CSE333 12sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-12sp-final.pdf
+p2  Q1.i  |  language.cpp  |  Apply the original language rules
+p2  Q1.ii  |  language.cpp  |  Apply the original language rules
+p2  Q1.iii  |  language.cpp  |  Apply the original language rules
+p2  Q1.iv  |  language.cpp  |  Apply the original language rules
+p3  Q1.v  |  language.cpp  |  Apply the original language rules
+p3  Q1.vi  |  language.cpp  |  Apply the original language rules
+p3  Q1.vii  |  language.cpp  |  Apply the original language rules
+p3  Q1.viii  |  language.cpp  |  Apply the original language rules
+p4  Q1.ix  |  language.cpp  |  Apply the original language rules
+p4  Q1.x  |  language.cpp  |  Apply the original language rules
+p5  Q1.xi  |  language.cpp  |  Apply the original language rules
+p5  Q1.xii  |  language.cpp  |  Apply the original language rules
+p6  Q2  |  language.cpp  |  Apply the original language rules
+p8  Q3  |  language.cpp  |  Apply the original language rules
+p10  Q4  |  language.cpp  |  Apply the original language rules
+p13  Q5  |  paper  |  Retain the exact written task
+
+washington / CSE333 12su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-12su-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  language.cpp  |  Apply the original language rules
+p5  Q3  |  language.cpp  |  Apply the original language rules
+p7  Q4  |  web.cpp  |  Trace the application exchange
+p8  Q5  |  access.cpp  |  Replay permitted thread actions
+p9  Q6.a  |  language.cpp  |  Apply the original language rules
+p9  Q6.b  |  language.cpp  |  Apply the original language rules
+p9  Q6.c  |  language.cpp  |  Apply the original language rules
+p9  Q6.d  |  language.cpp  |  Apply the original language rules
+p9  Q6.e  |  language.cpp  |  Apply the original language rules
+p9  Q6.f  |  language.cpp  |  Apply the original language rules
+p9  Q6.g  |  language.cpp  |  Apply the original language rules
+p9  Q6.h  |  language.cpp  |  Apply the original language rules
+p9  Q6.i  |  language.cpp  |  Apply the original language rules
+p9  Q6.v  |  language.cpp  |  Apply the original language rules
+p9  Q6.x  |  language.cpp  |  Apply the original language rules
+
+washington / CSE333 13sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-13sp-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  language.cpp  |  Apply the original language rules
+p6  Q3  |  Read the common setup here.
+p7  Q3.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q4  |  access.cpp  |  Replay permitted thread actions
+p9  Q5  |  access.cpp  |  Replay permitted thread actions
+p10  Q6  |  listener.cpp  |  Mark endpoint roles at each call
+p10  Q7  |  listener.cpp  |  Mark endpoint roles at each call
+p11  Q8  |  dispatch_types.cpp  |  Trace the requested call behavior
+p11  Q9  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p12  Q10  |  language.cpp  |  Apply the original language rules
+p13  Q11.a  |  language.cpp  |  Apply the original language rules
+p13  Q11.b  |  language.cpp  |  Apply the original language rules
+p13  Q11.c  |  language.cpp  |  Apply the original language rules
+p13  Q12  |  memory.cpp  |  Trace memory use
+p14  Q13.a  |  language.cpp  |  Apply the original language rules
+p14  Q13.b  |  language.cpp  |  Apply the original language rules
+p14  Q13.c  |  language.cpp  |  Apply the original language rules
+p14  Q13.d  |  language.cpp  |  Apply the original language rules
+p14  Q13.e  |  language.cpp  |  Apply the original language rules
+p14  Q13.f  |  language.cpp  |  Apply the original language rules
+p14  Q13.g  |  language.cpp  |  Apply the original language rules
+p14  Q13.h  |  language.cpp  |  Apply the original language rules
+p14  Q13.i  |  language.cpp  |  Apply the original language rules
+
+washington / CSE333 13su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-13su-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  language.cpp  |  Apply the original language rules
+p6  Q3  |  dispatch_types.cpp  |  Trace the requested call behavior
+p7  Q4  |  transport.cpp  |  Trace delivery and recovery
+p8  Q5.a  |  access.cpp  |  Replay permitted thread actions
+p8  Q5.b  |  access.cpp  |  Replay permitted thread actions
+p9  Q6  |  language.cpp  |  Apply the original language rules
+p9  Q7  |  dispatch_types.cpp  |  Trace the requested call behavior
+p10  Q8  |  paper  |  Retain the exact written task
+
+washington / CSE333 14sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-14sp-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p3  Q2  |  Read the common setup here.
+p5  Q2.a  |  language.cpp  |  Apply the original language rules
+p8  Q3  |  Read the common setup here.
+p9  Q3.a  |  dispatch_types.cpp  |  Trace the requested call behavior
+p9  Q3.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p10  Q4  |  language.cpp  |  Apply the original language rules
+p11  Q5.a  |  access.cpp  |  Replay permitted thread actions
+p13  Q6  |  web.cpp  |  Trace the application exchange
+p14  Q7.a  |  paper  |  Retain the exact written task
+p14  Q7.b  |  paper  |  Retain the exact written task
+p14  Q7.c  |  paper  |  Retain the exact written task
+p14  Q7.d  |  paper  |  Retain the exact written task
+p14  Q7.e  |  paper  |  Retain the exact written task
+p14  Q7.f  |  paper  |  Retain the exact written task
+p14  Q7.g  |  paper  |  Retain the exact written task
+p14  Q7.h  |  paper  |  Retain the exact written task
+p14  Q7.i  |  paper  |  Retain the exact written task
+p14  Q7.v  |  paper  |  Retain the exact written task
+
+washington / CSE333 14su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-14su-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  language.cpp  |  Apply the original language rules
+p5  Q3  |  dispatch_types.cpp  |  Trace the requested call behavior
+p6  Q4  |  Read the common setup here.
+p7  Q4.b  |  language.cpp  |  Apply the original language rules
+p8  Q5  |  sketch.cpp  |  Compare queries with source data
+p11  Q6  |  Read the common setup here.
+p12  Q6.b  |  language.cpp  |  Apply the original language rules
+p13  Q7.a  |  paper  |  Retain the exact written task
+p13  Q7.b  |  paper  |  Retain the exact written task
+p13  Q7.c  |  paper  |  Retain the exact written task
+p13  Q7.d  |  paper  |  Retain the exact written task
+p13  Q7.e  |  paper  |  Retain the exact written task
+p13  Q7.f  |  paper  |  Retain the exact written task
+p13  Q7.g  |  paper  |  Retain the exact written task
+p13  Q7.h  |  paper  |  Retain the exact written task
+p13  Q7.i  |  paper  |  Retain the exact written task
+
+washington / CSE333 14wi final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-14wi-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2.a  |  language.cpp  |  Apply the original language rules
+p5  Q2.b  |  language.cpp  |  Apply the original language rules
+p5  Q2.c  |  language.cpp  |  Apply the original language rules
+p6  Q3  |  Read the common setup here.
+p7  Q3.b  |  language.cpp  |  Apply the original language rules
+p7  Q3.c  |  language.cpp  |  Apply the original language rules
+p7  Q3.d  |  language.cpp  |  Apply the original language rules
+p8  Q4.a  |  language.cpp  |  Apply the original language rules
+p8  Q4.b  |  language.cpp  |  Apply the original language rules
+p9  Q5.a  |  access.cpp  |  Replay permitted thread actions
+p9  Q5.b  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.a  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.b  |  access.cpp  |  Replay permitted thread actions
+p11  Q7  |  listener.cpp  |  Mark endpoint roles at each call
+p12  Q8.a  |  paper  |  Retain the exact written task
+p12  Q8.b  |  paper  |  Retain the exact written task
+p12  Q8.c  |  paper  |  Retain the exact written task
+p12  Q8.d  |  paper  |  Retain the exact written task
+p12  Q8.e  |  paper  |  Retain the exact written task
+p12  Q8.f  |  paper  |  Retain the exact written task
+p12  Q8.g  |  paper  |  Retain the exact written task
+p12  Q8.h  |  paper  |  Retain the exact written task
+p12  Q8.i  |  paper  |  Retain the exact written task
+
+washington / CSE333 15sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-15sp-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  Read the common setup here.
+p5  Q2.b  |  language.cpp  |  Apply the original language rules
+p5  Q3  |  Read the common setup here.
+p6  Q3.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q3.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q3.c  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.c  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p9  Q5.a  |  transport.cpp  |  Trace delivery and recovery
+p11  Q5.b  |  transport.cpp  |  Trace delivery and recovery
+p11  Q5.c  |  transport.cpp  |  Trace delivery and recovery
+p12  Q6  |  Read the common setup here.
+p13  Q6.b  |  access.cpp  |  Replay permitted thread actions
+p13  Q6.c  |  access.cpp  |  Replay permitted thread actions
+p14  Q7.a  |  paper  |  Retain the exact written task
+p14  Q7.b  |  paper  |  Retain the exact written task
+p14  Q7.c  |  paper  |  Retain the exact written task
+p14  Q7.d  |  paper  |  Retain the exact written task
+p14  Q7.e  |  paper  |  Retain the exact written task
+p14  Q7.f  |  paper  |  Retain the exact written task
+p14  Q7.g  |  paper  |  Retain the exact written task
+p14  Q7.h  |  paper  |  Retain the exact written task
+p14  Q7.i  |  paper  |  Retain the exact written task
+p14  Q7.v  |  paper  |  Retain the exact written task
+p14  Q7.x  |  paper  |  Retain the exact written task
+
+washington / CSE333 15su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-15su-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p5  Q3  |  dispatch_types.cpp  |  Trace the requested call behavior
+p6  Q4.a  |  language.cpp  |  Apply the original language rules
+p6  Q4.b  |  language.cpp  |  Apply the original language rules
+p6  Q4.c  |  language.cpp  |  Apply the original language rules
+p7  Q5.a  |  transport.cpp  |  Trace delivery and recovery
+p7  Q5.b  |  transport.cpp  |  Trace delivery and recovery
+p7  Q5.c  |  transport.cpp  |  Trace delivery and recovery
+p7  Q5.d  |  transport.cpp  |  Trace delivery and recovery
+p7  Q5.e  |  transport.cpp  |  Trace delivery and recovery
+p8  Q6  |  Read the common setup here.
+p9  Q6.b  |  access.cpp  |  Replay permitted thread actions
+p9  Q6.c  |  access.cpp  |  Replay permitted thread actions
+p10  Q7  |  paper  |  Retain the exact written task
+
+washington / CSE333 16sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-16sp-final.pdf
+p3  Q1  |  Read the common setup here.
+p4  Q1.a  |  language.cpp  |  Apply the original language rules
+p6  Q2  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q3  |  Read the common setup here.
+p9  Q3.b  |  language.cpp  |  Apply the original language rules
+p10  Q4.a  |  dispatch_types.cpp  |  Trace the requested call behavior
+p10  Q4.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p11  Q5.a  |  access.cpp  |  Replay permitted thread actions
+p11  Q5.b  |  access.cpp  |  Replay permitted thread actions
+p12  Q6  |  Read the common setup here.
+p14  Q6.a  |  access.cpp  |  Replay permitted thread actions
+p14  Q6.b  |  access.cpp  |  Replay permitted thread actions
+p15  Q7.a  |  listener.cpp  |  Mark endpoint roles at each call
+p15  Q7.b  |  listener.cpp  |  Mark endpoint roles at each call
+p16  Q8  |  paper  |  Retain the exact written task
+
+washington / CSE333 16su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-16su-final.pdf
+p3  Q1.a  |  language.cpp  |  Apply the original language rules
+p5  Q2  |  Read the common setup here.
+p6  Q2.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q3  |  dispatch_types.cpp  |  Trace the requested call behavior
+p9  Q4  |  Read the common setup here.
+p10  Q4.a  |  access.cpp  |  Replay permitted thread actions
+p10  Q4.b  |  access.cpp  |  Replay permitted thread actions
+p11  Q5.a  |  listener.cpp  |  Mark endpoint roles at each call
+p11  Q5.b  |  listener.cpp  |  Mark endpoint roles at each call
+p11  Q5.c  |  listener.cpp  |  Mark endpoint roles at each call
+p11  Q5.d  |  listener.cpp  |  Mark endpoint roles at each call
+p11  Q5.e  |  listener.cpp  |  Mark endpoint roles at each call
+p11  Q5.f  |  listener.cpp  |  Mark endpoint roles at each call
+p11  Q5.g  |  listener.cpp  |  Mark endpoint roles at each call
+p12  Q6.a  |  paper  |  Retain the exact written task
+p12  Q6.i  |  paper  |  Retain the exact written task
+p12  Q6.ii  |  paper  |  Retain the exact written task
+p12  Q6.iii  |  paper  |  Retain the exact written task
+p12  Q6.iv  |  paper  |  Retain the exact written task
+p12  Q6.v  |  paper  |  Retain the exact written task
+p12  Q6.vi  |  paper  |  Retain the exact written task
+p12  Q6.vii  |  paper  |  Retain the exact written task
+p12  Q6.viii  |  paper  |  Retain the exact written task
+p12  Q6.ix  |  paper  |  Retain the exact written task
+p12  Q6.x  |  paper  |  Retain the exact written task
+p12  Q6.xi  |  paper  |  Retain the exact written task
+p12  Q6.xii  |  paper  |  Retain the exact written task
+p12  Q6.xiii  |  paper  |  Retain the exact written task
+p12  Q6.xiv  |  paper  |  Retain the exact written task
+p12  Q6.xv  |  paper  |  Retain the exact written task
+p12  Q6.xvi  |  paper  |  Retain the exact written task
+p12  Q6.xvii  |  paper  |  Retain the exact written task
+p12  Q6.xviii  |  paper  |  Retain the exact written task
+p12  Q6.xix  |  paper  |  Retain the exact written task
+p12  Q6.xx  |  paper  |  Retain the exact written task
+p12  Q6.b  |  paper  |  Retain the exact written task
+
+washington / CSE333 16wi final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-16wi-final.pdf
+p3  Q1  |  language.cpp  |  Apply the original language rules
+p5  Q2.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p5  Q2.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q3  |  Read the common setup here.
+p7  Q3.b  |  language.cpp  |  Apply the original language rules
+p8  Q4  |  Read the common setup here.
+p9  Q4.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p10  Q5  |  Read the common setup here.
+p11  Q5.a  |  access.cpp  |  Replay permitted thread actions
+p11  Q5.b  |  access.cpp  |  Replay permitted thread actions
+p11  Q5.c  |  access.cpp  |  Replay permitted thread actions
+p12  Q6.a  |  language.cpp  |  Apply the original language rules
+p12  Q6.b  |  language.cpp  |  Apply the original language rules
+p12  Q7  |  transport.cpp  |  Trace delivery and recovery
+p13  Q8.a  |  paper  |  Retain the exact written task
+p13  Q8.b  |  paper  |  Retain the exact written task
+p13  Q8.c  |  paper  |  Retain the exact written task
+p13  Q8.d  |  paper  |  Retain the exact written task
+p13  Q8.e  |  paper  |  Retain the exact written task
+p13  Q8.f  |  paper  |  Retain the exact written task
+p13  Q8.g  |  paper  |  Retain the exact written task
+p13  Q8.h  |  paper  |  Retain the exact written task
+p13  Q8.i  |  paper  |  Retain the exact written task
+p13  Q8.x  |  paper  |  Retain the exact written task
+
+washington / CSE333 17au final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-17au-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p3  Q2  |  Read the common setup here.
+p4  Q2.a  |  language.cpp  |  Apply the original language rules
+p6  Q2.c  |  language.cpp  |  Apply the original language rules
+p7  Q3  |  Read the common setup here.
+p8  Q3.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q3.i  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q3.ii  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q3.iii  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q3.iv  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q3.v  |  dispatch_types.cpp  |  Trace the requested call behavior
+p9  Q3.d  |  dispatch_types.cpp  |  Trace the requested call behavior
+p10  Q4.a  |  access.cpp  |  Replay permitted thread actions
+p11  Q4.c  |  access.cpp  |  Replay permitted thread actions
+p12  Q5.a  |  access.cpp  |  Replay permitted thread actions
+p12  Q5.b  |  access.cpp  |  Replay permitted thread actions
+p12  Q6  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7  |  dispatch_types.cpp  |  Trace the requested call behavior
+p13  Q8  |  language.cpp  |  Apply the original language rules
+p14  Q9  |  language.cpp  |  Apply the original language rules
+p14  Q10  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p15  Q11  |  listener.cpp  |  Mark endpoint roles at each call
+p15  Q12  |  paper  |  Retain the exact written task
+
+washington / CSE333 17sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-17sp-final.pdf
+p4  Q1  |  storage.cpp  |  Trace observable file state
+p6  Q2  |  language.cpp  |  Apply the original language rules
+p8  Q3  |  Read the common setup here.
+p9  Q3.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p10  Q4  |  language.cpp  |  Apply the original language rules
+p11  Q5  |  language.cpp  |  Apply the original language rules
+p12  Q6  |  language.cpp  |  Apply the original language rules
+p13  Q7  |  Read the common setup here.
+p14  Q7.a  |  access.cpp  |  Replay permitted thread actions
+p14  Q7.b  |  access.cpp  |  Replay permitted thread actions
+p15  Q8  |  paper  |  Retain the exact written task
+
+washington / CSE333 17su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-17su-final.pdf
+p4  Q1  |  language.cpp  |  Apply the original language rules
+p5  Q2  |  language.cpp  |  Apply the original language rules
+p6  Q3  |  Read the common setup here.
+p7  Q3.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q4  |  Read the common setup here.
+p9  Q4.a  |  access.cpp  |  Replay permitted thread actions
+p9  Q4.b  |  access.cpp  |  Replay permitted thread actions
+p9  Q4.c  |  access.cpp  |  Replay permitted thread actions
+p10  Q5.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p10  Q5.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p11  Q6.a  |  web.cpp  |  Trace the application exchange
+p11  Q6.b  |  web.cpp  |  Trace the application exchange
+p11  Q6.c  |  web.cpp  |  Trace the application exchange
+p11  Q6.d  |  web.cpp  |  Trace the application exchange
+p11  Q6.e  |  web.cpp  |  Trace the application exchange
+p12  Q6.f  |  web.cpp  |  Trace the application exchange
+p12  Q7  |  paper  |  Retain the exact written task
+
+washington / CSE333 18au final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-18au-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  Read the common setup here.
+p6  Q2.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q2.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q3.a  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q3.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q3.c  |  dispatch_types.cpp  |  Trace the requested call behavior
+p10  Q4.a  |  language.cpp  |  Apply the original language rules
+p10  Q4.b  |  language.cpp  |  Apply the original language rules
+p10  Q4.c  |  language.cpp  |  Apply the original language rules
+p10  Q4.d  |  language.cpp  |  Apply the original language rules
+p10  Q4.e  |  language.cpp  |  Apply the original language rules
+p11  Q4.f  |  language.cpp  |  Apply the original language rules
+p11  Q5.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p11  Q5.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p11  Q5.c  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p11  Q5.d  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p11  Q5.e  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p11  Q5.f  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p12  Q6.a  |  hold  |  Hold under the existing restrictions
+p15  Q7  |  access.cpp  |  Replay permitted thread actions
+p18  Q8  |  paper  |  Retain the exact written task
+
+washington / CSE333 18sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-18sp-final.pdf
+p2  Q1.A  |  language.cpp  |  Apply the original language rules
+p2  Q1.B  |  language.cpp  |  Apply the original language rules
+p2  Q1.C  |  language.cpp  |  Apply the original language rules
+p3  Q1.D  |  language.cpp  |  Apply the original language rules
+p3  Q1.E  |  language.cpp  |  Apply the original language rules
+p3  Q1.F  |  language.cpp  |  Apply the original language rules
+p4  Q2.A  |  language.cpp  |  Apply the original language rules
+p4  Q2.B  |  language.cpp  |  Apply the original language rules
+p4  Q2.C  |  language.cpp  |  Apply the original language rules
+p5  Q3.A  |  listener.cpp  |  Mark endpoint roles at each call
+p5  Q3.B  |  listener.cpp  |  Mark endpoint roles at each call
+p5  Q3.C  |  listener.cpp  |  Mark endpoint roles at each call
+p5  Q3.D  |  listener.cpp  |  Mark endpoint roles at each call
+p5  Q3.E  |  listener.cpp  |  Mark endpoint roles at each call
+p5  Q3.F  |  listener.cpp  |  Mark endpoint roles at each call
+p6  Q4.A  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.B  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.C  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q5.A  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q5.B  |  dispatch_types.cpp  |  Trace the requested call behavior
+p9  Q5.C  |  dispatch_types.cpp  |  Trace the requested call behavior
+p9  Q5.D  |  dispatch_types.cpp  |  Trace the requested call behavior
+p10  Q6.A  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.B  |  access.cpp  |  Replay permitted thread actions
+p11  Q6.C  |  access.cpp  |  Replay permitted thread actions
+p11  Q6.D  |  access.cpp  |  Replay permitted thread actions
+p11  Q6.E  |  access.cpp  |  Replay permitted thread actions
+
+washington / CSE333 18su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-18su-final.pdf
+p2  Q1  |  Read the common setup here.
+p3  Q1.a  |  language.cpp  |  Apply the original language rules
+p3  Q1.b  |  language.cpp  |  Apply the original language rules
+p5  Q2.a  |  dispatch_types.cpp  |  Trace the requested call behavior
+p7  Q2.i  |  dispatch_types.cpp  |  Trace the requested call behavior
+p7  Q2.ii  |  dispatch_types.cpp  |  Trace the requested call behavior
+p7  Q2.iii  |  dispatch_types.cpp  |  Trace the requested call behavior
+p7  Q2.iv  |  dispatch_types.cpp  |  Trace the requested call behavior
+p7  Q2.v  |  dispatch_types.cpp  |  Trace the requested call behavior
+p7  Q2.vi  |  dispatch_types.cpp  |  Trace the requested call behavior
+p7  Q2.vii  |  dispatch_types.cpp  |  Trace the requested call behavior
+p7  Q2.c  |  dispatch_types.cpp  |  Trace the requested call behavior
+p7  Q2.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q3  |  Read the common setup here.
+p11  Q3.a  |  listener.cpp  |  Mark endpoint roles at each call
+p11  Q3.b  |  listener.cpp  |  Mark endpoint roles at each call
+p12  Q4.a  |  access.cpp  |  Replay permitted thread actions
+p13  Q4.c  |  access.cpp  |  Replay permitted thread actions
+p14  Q5.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p16  Q6  |  paper  |  Retain the exact written task
+
+washington / CSE333 19au final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19au-final.pdf
+p2  Q1  |  storage.cpp  |  Trace observable file state
+p2  Q2  |  memory.cpp  |  Trace memory use
+p3  Q3.A  |  access.cpp  |  Replay permitted thread actions
+p3  Q3.B  |  access.cpp  |  Replay permitted thread actions
+p3  Q3.C  |  access.cpp  |  Replay permitted thread actions
+p3  Q3.D  |  access.cpp  |  Replay permitted thread actions
+p4  Q4  |  Read the common setup here.
+p5  Q4.A  |  dispatch_types.cpp  |  Trace the requested call behavior
+p5  Q4.B  |  dispatch_types.cpp  |  Trace the requested call behavior
+p6  Q4.C  |  dispatch_types.cpp  |  Trace the requested call behavior
+p7  Q5  |  service.cpp  |  Reconstruct the workload and requested result
+p7  Q6  |  language.cpp  |  Apply the original language rules
+p9  Q7.A  |  listener.cpp  |  Mark endpoint roles at each call
+p10  Q7.B  |  listener.cpp  |  Mark endpoint roles at each call
+p10  Q7.C  |  listener.cpp  |  Mark endpoint roles at each call
+p11  Q7.D  |  listener.cpp  |  Mark endpoint roles at each call
+p11  Q8.A  |  transport.cpp  |  Trace delivery and recovery
+p11  Q8.B  |  transport.cpp  |  Trace delivery and recovery
+p11  Q9  |  paper  |  Retain the exact written task
+
+washington / CSE333 19sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19sp-final.pdf
+p2  Q1.A  |  hold  |  Hold under the existing restrictions
+p2  Q1.B  |  hold  |  Hold under the existing restrictions
+p2  Q1.C  |  hold  |  Hold under the existing restrictions
+p2  Q1.D  |  language.cpp  |  Apply the original language rules
+p2  Q1.E  |  language.cpp  |  Apply the original language rules
+p3  Q2.A  |  listener.cpp  |  Mark endpoint roles at each call
+p3  Q2.B  |  listener.cpp  |  Mark endpoint roles at each call
+p3  Q2.C  |  listener.cpp  |  Mark endpoint roles at each call
+p4  Q3.A  |  keypad.cpp  |  Apply the requested dictionary query
+p4  Q3.B  |  keypad.cpp  |  Apply the requested dictionary query
+p5  Q3.C  |  keypad.cpp  |  Apply the requested dictionary query
+p5  Q3.D  |  keypad.cpp  |  Apply the requested dictionary query
+p6  Q4.A  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.B  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.C  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.D  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.E  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q5.A  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q5.B  |  dispatch_types.cpp  |  Trace the requested call behavior
+p9  Q5.C  |  dispatch_types.cpp  |  Trace the requested call behavior
+p9  Q5.D  |  dispatch_types.cpp  |  Trace the requested call behavior
+p10  Q6.A  |  reduction.cpp  |  Reconstruct the supplied work assignments
+p11  Q6.B  |  reduction.cpp  |  Reconstruct the supplied work assignments
+p11  Q6.C  |  reduction.cpp  |  Reconstruct the supplied work assignments
+p11  Q6.D  |  reduction.cpp  |  Reconstruct the supplied work assignments
+
+washington / CSE333 19su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19su-final.pdf
+p2  Q1.a  |  language.cpp  |  Apply the original language rules
+p2  Q1.b  |  language.cpp  |  Apply the original language rules
+p3  Q1.c  |  language.cpp  |  Apply the original language rules
+p3  Q1.i  |  language.cpp  |  Apply the original language rules
+p3  Q1.ii  |  language.cpp  |  Apply the original language rules
+p4  Q2.a  |  dispatch_types.cpp  |  Trace the requested call behavior
+p5  Q2.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p5  Q2.c  |  dispatch_types.cpp  |  Trace the requested call behavior
+p6  Q3.a  |  language.cpp  |  Apply the original language rules
+p6  Q3.b  |  language.cpp  |  Apply the original language rules
+p7  Q3.c  |  language.cpp  |  Apply the original language rules
+p7  Q4.a  |  listener.cpp  |  Mark endpoint roles at each call
+p7  Q4.i  |  listener.cpp  |  Mark endpoint roles at each call
+p7  Q4.ii  |  listener.cpp  |  Mark endpoint roles at each call
+p7  Q4.b  |  listener.cpp  |  Mark endpoint roles at each call
+p8  Q4.c  |  listener.cpp  |  Mark endpoint roles at each call
+p9  Q4.d  |  listener.cpp  |  Mark endpoint roles at each call
+p9  Q5.a  |  access.cpp  |  Replay permitted thread actions
+p9  Q5.b  |  access.cpp  |  Replay permitted thread actions
+p10  Q5.c  |  access.cpp  |  Replay permitted thread actions
+p10  Q5.d  |  access.cpp  |  Replay permitted thread actions
+p11  Q6  |  paper  |  Retain the exact written task
+
+washington / CSE333 19wi final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19wi-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q3  |  Read the common setup here.
+p7  Q3.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q3.d  |  dispatch_types.cpp  |  Trace the requested call behavior
+p9  Q4.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p9  Q4.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p10  Q4.c  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p10  Q4.d  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p10  Q4.e  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p11  Q5  |  listener.cpp  |  Mark endpoint roles at each call
+p14  Q6.a  |  access.cpp  |  Replay permitted thread actions
+p14  Q6.b  |  access.cpp  |  Replay permitted thread actions
+p15  Q7  |  paper  |  Retain the exact written task
+
+washington / CSE333 22au final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-22au-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  Read the common setup here.
+p5  Q2.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p6  Q3  |  Read the common setup here.
+p8  Q3.c  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p9  Q4  |  language.cpp  |  Apply the original language rules
+p11  Q5  |  listener.cpp  |  Mark endpoint roles at each call
+p13  Q6.a  |  access.cpp  |  Replay permitted thread actions
+p14  Q6.c  |  access.cpp  |  Replay permitted thread actions
+p15  Q7  |  language.cpp  |  Apply the original language rules
+p15  Q8  |  language.cpp  |  Apply the original language rules
+p16  Q9  |  paper  |  Retain the exact written task
+
+washington / CSE333 22sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-22sp-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2.a  |  language.cpp  |  Apply the original language rules
+p5  Q2.b  |  language.cpp  |  Apply the original language rules
+p5  Q2.c  |  language.cpp  |  Apply the original language rules
+p6  Q3  |  Read the common setup here.
+p7  Q3.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q4  |  language.cpp  |  Apply the original language rules
+p9  Q5  |  listener.cpp  |  Mark endpoint roles at each call
+p10  Q6  |  access.cpp  |  Replay permitted thread actions
+p11  Q7  |  paper  |  Retain the exact written task
+
+washington / CSE333 24wi final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-24wi-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  Read the common setup here.
+p5  Q2.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p6  Q3  |  Read the common setup here.
+p7  Q3.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q3.d  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q3.e  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p9  Q4  |  language.cpp  |  Apply the original language rules
+p10  Q5  |  listener.cpp  |  Mark endpoint roles at each call
+p12  Q6.a  |  access.cpp  |  Replay permitted thread actions
+p13  Q6.c  |  access.cpp  |  Replay permitted thread actions
+p15  Q7  |  paper  |  Retain the exact written task
+
+washington / CSE333 25au final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-25au-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  Read the common setup here.
+p5  Q2.a  |  dispatch_types.cpp  |  Trace the requested call behavior
+p5  Q2.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p7  Q2.c  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q2.d  |  dispatch_types.cpp  |  Trace the requested call behavior
+p9  Q3.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p9  Q3.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p10  Q3.c  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p11  Q4.a  |  hold  |  Hold under the existing restrictions
+p12  Q4.b  |  hold  |  Hold under the existing restrictions
+p13  Q5  |  language.cpp  |  Apply the original language rules
+p15  Q6  |  Read the common setup here.
+p20  Q6.a  |  listener.cpp  |  Mark endpoint roles at each call
+p22  Q6.b  |  listener.cpp  |  Mark endpoint roles at each call
+p23  Q7  |  Read the common setup here.
+p24  Q7.a  |  access.cpp  |  Replay permitted thread actions
+p25  Q7.b  |  access.cpp  |  Replay permitted thread actions
+p25  Q7.c  |  access.cpp  |  Replay permitted thread actions
+p25  Q7.d  |  access.cpp  |  Replay permitted thread actions
+
+washington / CSE333 25sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-25sp-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  Read the common setup here.
+p5  Q2.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p5  Q2.c  |  dispatch_types.cpp  |  Trace the requested call behavior
+p6  Q3.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q3.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4  |  language.cpp  |  Apply the original language rules
+p8  Q5  |  listener.cpp  |  Mark endpoint roles at each call
+p10  Q6.a  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.b  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.c  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.d  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.e  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.f  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.g  |  access.cpp  |  Replay permitted thread actions
+p11  Q6.h  |  access.cpp  |  Replay permitted thread actions
+p11  Q7.a  |  language.cpp  |  Apply the original language rules
+p11  Q7.b  |  language.cpp  |  Apply the original language rules
+p12  Q8  |  paper  |  Retain the exact written task
+
+washington / CSE333 25wi final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-25wi-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  Read the common setup here.
+p5  Q2.b  |  dispatch_types.cpp  |  Trace the requested call behavior
+p5  Q2.i  |  dispatch_types.cpp  |  Trace the requested call behavior
+p5  Q2.ii  |  dispatch_types.cpp  |  Trace the requested call behavior
+p5  Q2.iii  |  dispatch_types.cpp  |  Trace the requested call behavior
+p5  Q2.iv  |  dispatch_types.cpp  |  Trace the requested call behavior
+p5  Q2.v  |  dispatch_types.cpp  |  Trace the requested call behavior
+p6  Q3  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q4  |  Read the common setup here.
+p9  Q4.b  |  language.cpp  |  Apply the original language rules
+p10  Q5  |  listener.cpp  |  Mark endpoint roles at each call
+p12  Q6  |  Read the common setup here.
+p13  Q6.b  |  access.cpp  |  Replay permitted thread actions
+p13  Q6.c  |  access.cpp  |  Replay permitted thread actions
+p13  Q6.d  |  access.cpp  |  Replay permitted thread actions
+p14  Q7  |  paper  |  Retain the exact written task
+
+washington / CSE333 26sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p5  Q2  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q3  |  Read the common setup here.
+p10  Q3.i  |  dispatch_types.cpp  |  Trace the requested call behavior
+p10  Q3.ii  |  dispatch_types.cpp  |  Trace the requested call behavior
+p10  Q3.iii  |  dispatch_types.cpp  |  Trace the requested call behavior
+p12  Q4  |  uploads.cpp  |  Trace each client submission
+p17  Q5  |  language.cpp  |  Apply the original language rules
+p20  Q6.A  |  execution.cpp  |  Trace the specified execution model
+p21  Q6.B  |  execution.cpp  |  Trace the specified execution model
+p22  Qbonus  |  paper  |  Retain the exact written task
+
+washington / CSE333 26wi final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26wi-final.pdf
+p2  Q1.A  |  hold  |  Hold under the existing restrictions
+p2  Q1.B  |  hold  |  Hold under the existing restrictions
+p2  Q1.C  |  hold  |  Hold under the existing restrictions
+p3  Q2.A  |  listener.cpp  |  Mark endpoint roles at each call
+p3  Q2.B  |  listener.cpp  |  Mark endpoint roles at each call
+p3  Q2.C  |  listener.cpp  |  Mark endpoint roles at each call
+p4  Q3.A  |  language.cpp  |  Apply the original language rules
+p5  Q3.B  |  language.cpp  |  Apply the original language rules
+p5  Q3.C  |  language.cpp  |  Apply the original language rules
+p6  Q4.A  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.B  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.C  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.D  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.E  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q5.A  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q5.B  |  dispatch_types.cpp  |  Trace the requested call behavior
+p9  Q5.C  |  dispatch_types.cpp  |  Trace the requested call behavior
+p9  Q5.D  |  dispatch_types.cpp  |  Trace the requested call behavior
+p10  Q6.A  |  reduction.cpp  |  Reconstruct the supplied work assignments
+p10  Q6.B  |  reduction.cpp  |  Reconstruct the supplied work assignments
+p11  Q6.C  |  reduction.cpp  |  Reconstruct the supplied work assignments
+p11  Q6.D  |  reduction.cpp  |  Reconstruct the supplied work assignments
+
+washington / CSE333 26su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26su-final.pdf
+p2  Q1.A  |  hold  |  Hold under the existing restrictions
+p2  Q1.B  |  hold  |  Hold under the existing restrictions
+p3  Q2.A  |  transport.cpp  |  Trace delivery and recovery
+p3  Q2.B  |  transport.cpp  |  Trace delivery and recovery
+p3  Q2.i  |  transport.cpp  |  Trace delivery and recovery
+p3  Q2.ii  |  transport.cpp  |  Trace delivery and recovery
+p4  Q3  |  Read the common setup here.
+p5  Q3.B  |  dispatch_types.cpp  |  Trace the requested call behavior
+p5  Q3.C  |  dispatch_types.cpp  |  Trace the requested call behavior
+p6  Q4  |  Read the common setup here.
+p7  Q4.B  |  dispatch_types.cpp  |  Trace the requested call behavior
+p7  Q4.C  |  dispatch_types.cpp  |  Trace the requested call behavior
+p7  Q4.D  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q5  |  Read the common setup here.
+p9  Q5.B  |  language.cpp  |  Apply the original language rules
+p9  Q5.C  |  language.cpp  |  Apply the original language rules
+p10  Q6.a  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.b  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.c  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.d  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.e  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.f  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.g  |  access.cpp  |  Replay permitted thread actions
+p10  Q6.h  |  access.cpp  |  Replay permitted thread actions
+p11  Q7  |  execution.cpp  |  Trace the specified execution model
+p14  Q8  |  unavailable  |  Personal question text missing
+p15  Q9  |  unavailable  |  Personal question text missing
+
+washington / CSE333 11sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-11sp-midterm.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  language.cpp  |  Apply the original language rules
+p6  Q3.a  |  language.cpp  |  Apply the original language rules
+p6  Q3.i  |  language.cpp  |  Apply the original language rules
+p6  Q3.ii  |  language.cpp  |  Apply the original language rules
+p6  Q3.iii  |  language.cpp  |  Apply the original language rules
+p6  Q3.iv  |  language.cpp  |  Apply the original language rules
+p6  Q3.v  |  language.cpp  |  Apply the original language rules
+p6  Q3.b  |  language.cpp  |  Apply the original language rules
+p6  Q3.c  |  language.cpp  |  Apply the original language rules
+p9  Q4  |  language.cpp  |  Apply the original language rules
+p10  Q5  |  language.cpp  |  Apply the original language rules
+
+washington / CSE333 12sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-12sp-midterm.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  language.cpp  |  Apply the original language rules
+p6  Q3.a  |  language.cpp  |  Apply the original language rules
+p6  Q3.i  |  language.cpp  |  Apply the original language rules
+p6  Q3.ii  |  language.cpp  |  Apply the original language rules
+p6  Q3.iii  |  language.cpp  |  Apply the original language rules
+p6  Q3.iv  |  language.cpp  |  Apply the original language rules
+p6  Q3.v  |  language.cpp  |  Apply the original language rules
+p6  Q3.vi  |  language.cpp  |  Apply the original language rules
+p6  Q3.b  |  language.cpp  |  Apply the original language rules
+p6  Q3.c  |  language.cpp  |  Apply the original language rules
+p9  Q4  |  language.cpp  |  Apply the original language rules
+p10  Q5  |  paper  |  Retain the exact written task
+
+washington / CSE333 12su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-12su-midterm.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p3  Q2  |  hold  |  Hold under the existing restrictions
+p4  Q3  |  language.cpp  |  Apply the original language rules
+p5  Q4  |  language.cpp  |  Apply the original language rules
+p7  Q5  |  language.cpp  |  Apply the original language rules
+p9  Q6.a  |  language.cpp  |  Apply the original language rules
+p9  Q6.b  |  language.cpp  |  Apply the original language rules
+p9  Q6.c  |  language.cpp  |  Apply the original language rules
+p9  Q6.d  |  language.cpp  |  Apply the original language rules
+p9  Q6.e  |  language.cpp  |  Apply the original language rules
+p9  Q6.f  |  language.cpp  |  Apply the original language rules
+p9  Q6.g  |  language.cpp  |  Apply the original language rules
+p9  Q6.h  |  language.cpp  |  Apply the original language rules
+p9  Q6.i  |  language.cpp  |  Apply the original language rules
+
+washington / CSE333 13sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-13sp-midterm.pdf
+p2  Q1.a  |  language.cpp  |  Apply the original language rules
+p2  Q1.b  |  language.cpp  |  Apply the original language rules
+p2  Q1.c  |  language.cpp  |  Apply the original language rules
+p2  Q1.d  |  language.cpp  |  Apply the original language rules
+p3  Q2.a  |  language.cpp  |  Apply the original language rules
+p4  Q2.b  |  language.cpp  |  Apply the original language rules
+p4  Q3  |  language.cpp  |  Apply the original language rules
+p6  Q4  |  language.cpp  |  Apply the original language rules
+p8  Q5.a  |  memory.cpp  |  Trace memory use
+p8  Q5.b  |  memory.cpp  |  Trace memory use
+p8  Q5.c  |  memory.cpp  |  Trace memory use
+p8  Q5.d  |  memory.cpp  |  Trace memory use
+p8  Q5.i  |  memory.cpp  |  Trace memory use
+p8  Q5.ii  |  memory.cpp  |  Trace memory use
+p8  Q5.iii  |  memory.cpp  |  Trace memory use
+p8  Q5.iv  |  memory.cpp  |  Trace memory use
+p8  Q5.v  |  memory.cpp  |  Trace memory use
+p8  Q5.e  |  memory.cpp  |  Trace memory use
+p8  Q5.f  |  memory.cpp  |  Trace memory use
+
+washington / CSE333 13su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-13su-midterm.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p6  Q2.a  |  language.cpp  |  Apply the original language rules
+p7  Q2.b  |  language.cpp  |  Apply the original language rules
+p7  Q3  |  hold  |  Hold under the existing restrictions
+p8  Q4.a  |  language.cpp  |  Apply the original language rules
+p8  Q4.b  |  language.cpp  |  Apply the original language rules
+p9  Q5.a  |  language.cpp  |  Apply the original language rules
+p9  Q5.b  |  language.cpp  |  Apply the original language rules
+p9  Q5.c  |  language.cpp  |  Apply the original language rules
+p9  Q5.d  |  language.cpp  |  Apply the original language rules
+p9  Q5.e  |  language.cpp  |  Apply the original language rules
+p9  Q5.f  |  language.cpp  |  Apply the original language rules
+p9  Q5.g  |  language.cpp  |  Apply the original language rules
+p9  Q5.h  |  language.cpp  |  Apply the original language rules
+p9  Q5.i  |  language.cpp  |  Apply the original language rules
+
+washington / CSE333 14sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-14sp-midterm.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p3  Q2  |  language.cpp  |  Apply the original language rules
+p5  Q3  |  Read the common setup here.
+p7  Q3.b  |  language.cpp  |  Apply the original language rules
+p7  Q4  |  language.cpp  |  Apply the original language rules
+p8  Q5  |  language.cpp  |  Apply the original language rules
+
+washington / CSE333 14su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-14su-midterm.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p3  Q2  |  language.cpp  |  Apply the original language rules
+p4  Q3  |  Read the common setup here.
+p6  Q3.b  |  language.cpp  |  Apply the original language rules
+p6  Q4  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p9  Q5  |  Read the common setup here.
+p10  Q5.a  |  language.cpp  |  Apply the original language rules
+p10  Q5.b  |  language.cpp  |  Apply the original language rules
+
+washington / CSE333 14wi-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-14wi-midterm.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p5  Q2  |  Read the common setup here.
+p7  Q2.b  |  language.cpp  |  Apply the original language rules
+p7  Q3  |  language.cpp  |  Apply the original language rules
+p10  Q4  |  paper  |  Retain the exact written task
+
+washington / CSE333 15sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-15sp-midterm.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2.a  |  language.cpp  |  Apply the original language rules
+p4  Q2.b  |  language.cpp  |  Apply the original language rules
+p5  Q3  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.a  |  language.cpp  |  Apply the original language rules
+p6  Q4.b  |  language.cpp  |  Apply the original language rules
+p7  Q5  |  Read the common setup here.
+p8  Q5.a  |  language.cpp  |  Apply the original language rules
+p8  Q5.b  |  language.cpp  |  Apply the original language rules
+p9  Q6  |  hold  |  Hold under the existing restrictions
+
+washington / CSE333 15su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-15su-midterm.pdf
+p2  Q1  |  Read the common setup here.
+p3  Q1.a  |  language.cpp  |  Apply the original language rules
+p4  Q1.b  |  language.cpp  |  Apply the original language rules
+p5  Q2.a  |  hold  |  Hold under the existing restrictions
+p5  Q2.b  |  hold  |  Hold under the existing restrictions
+p6  Q3  |  hold  |  Hold under the existing restrictions
+p7  Q4.a  |  language.cpp  |  Apply the original language rules
+p7  Q4.b  |  language.cpp  |  Apply the original language rules
+p8  Q5.a  |  memory.cpp  |  Trace memory use
+p9  Q5.b  |  memory.cpp  |  Trace memory use
+p9  Q6  |  Read the common setup here.
+p10  Q6.b  |  language.cpp  |  Apply the original language rules
+
+washington / CSE333 16sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-16sp-midterm.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  language.cpp  |  Apply the original language rules
+p7  Q3  |  Read the common setup here.
+p9  Q3.b  |  language.cpp  |  Apply the original language rules
+p9  Q4  |  language.cpp  |  Apply the original language rules
+p11  Q5  |  Read the common setup here.
+p14  Q5.c  |  language.cpp  |  Apply the original language rules
+
+washington / CSE333 16su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-16su-midterm.pdf
+p2  Q1.a  |  hold  |  Hold under the existing restrictions
+p3  Q1.b  |  hold  |  Hold under the existing restrictions
+p3  Q2.a  |  hold  |  Hold under the existing restrictions
+p3  Q2.i  |  hold  |  Hold under the existing restrictions
+p3  Q2.ii  |  hold  |  Hold under the existing restrictions
+p3  Q2.iii  |  hold  |  Hold under the existing restrictions
+p3  Q2.b  |  hold  |  Hold under the existing restrictions
+p3  Q2.c  |  hold  |  Hold under the existing restrictions
+p4  Q3  |  hold  |  Hold under the existing restrictions
+p5  Q4  |  language.cpp  |  Apply the original language rules
+p7  Q5  |  language.cpp  |  Apply the original language rules
+p9  Q6  |  language.cpp  |  Apply the original language rules
+p10  Q7.a  |  paper  |  Retain the exact written task
+p10  Q7.b  |  paper  |  Retain the exact written task
+
+washington / CSE333 16wi-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-16wi-midterm.pdf
+p2  Q1.a  |  hold  |  Hold under the existing restrictions
+p3  Q1.b  |  hold  |  Hold under the existing restrictions
+p3  Q2  |  language.cpp  |  Apply the original language rules
+p5  Q3.a  |  memory.cpp  |  Trace memory use
+p6  Q3.b  |  memory.cpp  |  Trace memory use
+p6  Q4  |  language.cpp  |  Apply the original language rules
+p8  Q5.a  |  language.cpp  |  Apply the original language rules
+p8  Q5.b  |  language.cpp  |  Apply the original language rules
+p8  Q5.c  |  language.cpp  |  Apply the original language rules
+p9  Q6  |  language.cpp  |  Apply the original language rules
+
+washington / CSE333 17au-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-17au-midterm.pdf
+p2  Q1.a  |  hold  |  Hold under the existing restrictions
+p2  Q1.b  |  hold  |  Hold under the existing restrictions
+p3  Q1.c  |  hold  |  Hold under the existing restrictions
+p3  Q2.a  |  language.cpp  |  Apply the original language rules
+p3  Q2.b  |  language.cpp  |  Apply the original language rules
+p4  Q3  |  language.cpp  |  Apply the original language rules
+p5  Q4  |  language.cpp  |  Apply the original language rules
+p7  Q5  |  Read the common setup here.
+p8  Q5.b  |  language.cpp  |  Apply the original language rules
+p9  Q6.a  |  language.cpp  |  Apply the original language rules
+p11  Q7.a  |  paper  |  Retain the exact written task
+p11  Q7.b  |  paper  |  Retain the exact written task
+
+washington / CSE333 17sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-17sp-midterm.pdf
+p2  Q1.a  |  hold  |  Hold under the existing restrictions
+p2  Q1.b  |  hold  |  Hold under the existing restrictions
+p3  Q2  |  Read the common setup here.
+p4  Q2.b  |  language.cpp  |  Apply the original language rules
+p5  Q3  |  language.cpp  |  Apply the original language rules
+p7  Q4  |  language.cpp  |  Apply the original language rules
+p9  Q5  |  Read the common setup here.
+p10  Q5.b  |  language.cpp  |  Apply the original language rules
+p10  Q5.c  |  language.cpp  |  Apply the original language rules
+p12  Q6.a  |  paper  |  Retain the exact written task
+p12  Q6.b  |  paper  |  Retain the exact written task
+
+washington / CSE333 17su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-17su-midterm.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p4  Q2.a  |  hold  |  Hold under the existing restrictions
+p4  Q2.b  |  hold  |  Hold under the existing restrictions
+p4  Q2.c  |  hold  |  Hold under the existing restrictions
+p5  Q3  |  language.cpp  |  Apply the original language rules
+p7  Q4  |  language.cpp  |  Apply the original language rules
+p9  Q5.a  |  language.cpp  |  Apply the original language rules
+p14  Q6.a  |  paper  |  Retain the exact written task
+p14  Q6.b  |  paper  |  Retain the exact written task
+
+washington / CSE333 18au-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-18au-midterm.pdf
+p2  Q1.a  |  language.cpp  |  Apply the original language rules
+p3  Q1.c  |  language.cpp  |  Apply the original language rules
+p4  Q2.a  |  hold  |  Hold under the existing restrictions
+p4  Q2.b  |  hold  |  Hold under the existing restrictions
+p5  Q3  |  language.cpp  |  Apply the original language rules
+p7  Q4  |  Read the common setup here.
+p9  Q4.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p9  Q5  |  language.cpp  |  Apply the original language rules
+p11  Q6  |  language.cpp  |  Apply the original language rules
+p13  Q7.a  |  paper  |  Retain the exact written task
+p14  Q7.b  |  paper  |  Retain the exact written task
+
+washington / CSE333 18sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-18sp-midterm.pdf
+p2  Q1.A  |  hold  |  Hold under the existing restrictions
+p2  Q1.B  |  hold  |  Hold under the existing restrictions
+p2  Q1.C  |  hold  |  Hold under the existing restrictions
+p2  Q1.D  |  hold  |  Hold under the existing restrictions
+p3  Q2.A  |  switch.cpp  |  Trace forwarding decisions
+p3  Q2.B  |  switch.cpp  |  Trace forwarding decisions
+p3  Q2.C  |  switch.cpp  |  Trace forwarding decisions
+p3  Q2.D  |  switch.cpp  |  Trace forwarding decisions
+p4  Q3  |  Read the common setup here.
+p5  Q3.A  |  language.cpp  |  Apply the original language rules
+p5  Q3.B  |  language.cpp  |  Apply the original language rules
+p6  Q4.A  |  language.cpp  |  Apply the original language rules
+p6  Q4.B  |  language.cpp  |  Apply the original language rules
+p7  Q5.A  |  language.cpp  |  Apply the original language rules
+p7  Q5.B  |  language.cpp  |  Apply the original language rules
+p7  Q5.C  |  language.cpp  |  Apply the original language rules
+p7  Q5.D  |  language.cpp  |  Apply the original language rules
+p7  Q5.E  |  language.cpp  |  Apply the original language rules
+p8  Q6.A  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q6.B  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p9  Q6.C  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p9  Q6.D  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p9  Q6.E  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p9  Q6.F  |  lifetime.cpp  |  Draw object lifetime through the marked event
+
+washington / CSE333 18su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-18su-midterm.pdf
+p2  Q1.a  |  hold  |  Hold under the existing restrictions
+p3  Q1.b  |  hold  |  Hold under the existing restrictions
+p3  Q1.c  |  hold  |  Hold under the existing restrictions
+p4  Q2.a  |  language.cpp  |  Apply the original language rules
+p4  Q2.b  |  language.cpp  |  Apply the original language rules
+p5  Q3  |  language.cpp  |  Apply the original language rules
+p7  Q4  |  language.cpp  |  Apply the original language rules
+p9  Q5  |  Read the common setup here.
+p11  Q5.c  |  language.cpp  |  Apply the original language rules
+p13  Q6.a  |  language.cpp  |  Apply the original language rules
+p13  Q6.b  |  language.cpp  |  Apply the original language rules
+p14  Q7.a  |  paper  |  Retain the exact written task
+p14  Q7.b  |  paper  |  Retain the exact written task
+
+washington / CSE333 19au-midterm-A
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19au-midterm-A.pdf
+p2  Q1.A  |  hold  |  Hold under the existing restrictions
+p2  Q1.B  |  hold  |  Hold under the existing restrictions
+p2  Q1.C  |  hold  |  Hold under the existing restrictions
+p2  Q1.D  |  hold  |  Hold under the existing restrictions
+p3  Q2  |  storage.cpp  |  Trace observable file state
+p3  Q3  |  language.cpp  |  Apply the original language rules
+p3  Q4.A  |  language.cpp  |  Apply the original language rules
+p4  Q4.B  |  language.cpp  |  Apply the original language rules
+p4  Q5  |  Read the common setup here.
+p5  Q5.A  |  language.cpp  |  Apply the original language rules
+p5  Q5.B  |  language.cpp  |  Apply the original language rules
+p6  Q6  |  language.cpp  |  Apply the original language rules
+p7  Q7.A  |  language.cpp  |  Apply the original language rules
+p7  Q7.B  |  language.cpp  |  Apply the original language rules
+p8  Q7.C  |  language.cpp  |  Apply the original language rules
+p8  Q7.D  |  language.cpp  |  Apply the original language rules
+p8  Q8  |  paper  |  Retain the exact written task
+
+washington / CSE333 19au-midterm-B
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19au-midterm-B-sol.pdf
+Use only the prompts in the alternate copy. Cover all printed answers.
+p2  Q1.A  |  hold  |  Hold under the existing restrictions
+p2  Q1.B  |  hold  |  Hold under the existing restrictions
+p2  Q1.C  |  hold  |  Hold under the existing restrictions
+p2  Q1.D  |  hold  |  Hold under the existing restrictions
+p3  Q2  |  storage.cpp  |  Trace observable file state
+p3  Q3  |  language.cpp  |  Apply the original language rules
+p3  Q4.A  |  language.cpp  |  Apply the original language rules
+p4  Q4.B  |  language.cpp  |  Apply the original language rules
+p4  Q5.A  |  language.cpp  |  Apply the original language rules
+p5  Q5.B  |  language.cpp  |  Apply the original language rules
+p6  Q6  |  language.cpp  |  Apply the original language rules
+p7  Q7.A  |  language.cpp  |  Apply the original language rules
+p7  Q7.B  |  language.cpp  |  Apply the original language rules
+p8  Q7.C  |  language.cpp  |  Apply the original language rules
+p8  Q7.D  |  language.cpp  |  Apply the original language rules
+p8  Q8  |  paper  |  Retain the exact written task
+
+washington / CSE333 19sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19sp-midterm.pdf
+p2  Q1.A  |  hold  |  Hold under the existing restrictions
+p2  Q1.B  |  hold  |  Hold under the existing restrictions
+p2  Q1.C  |  hold  |  Hold under the existing restrictions
+p2  Q1.D  |  hold  |  Hold under the existing restrictions
+p2  Q1.E  |  hold  |  Hold under the existing restrictions
+p2  Q1.F  |  hold  |  Hold under the existing restrictions
+p3  Q2.A  |  switch.cpp  |  Trace forwarding decisions
+p3  Q2.B  |  switch.cpp  |  Trace forwarding decisions
+p3  Q2.C  |  switch.cpp  |  Trace forwarding decisions
+p3  Q2.D  |  switch.cpp  |  Trace forwarding decisions
+p4  Q3.A  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p5  Q3.B  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p5  Q3.C  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p5  Q3.D  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.A  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.B  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.C  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.D  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.E  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.F  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.G  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.H  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q5.A  |  language.cpp  |  Apply the original language rules
+p8  Q5.B  |  language.cpp  |  Apply the original language rules
+p8  Q5.C  |  language.cpp  |  Apply the original language rules
+p8  Q5.D  |  language.cpp  |  Apply the original language rules
+
+washington / CSE333 19su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19su-midterm.pdf
+p2  Q1.a  |  language.cpp  |  Apply the original language rules
+p2  Q1.b  |  language.cpp  |  Apply the original language rules
+p3  Q1.c  |  language.cpp  |  Apply the original language rules
+p4  Q2.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p5  Q2.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p5  Q3  |  hold  |  Hold under the existing restrictions
+p6  Q4.a  |  language.cpp  |  Apply the original language rules
+p7  Q4.b  |  language.cpp  |  Apply the original language rules
+p8  Q4.c  |  language.cpp  |  Apply the original language rules
+p8  Q4.d  |  language.cpp  |  Apply the original language rules
+p9  Q5.a  |  storage.cpp  |  Trace observable file state
+p9  Q5.b  |  storage.cpp  |  Trace observable file state
+p10  Q6.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p10  Q6.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+
+washington / CSE333 19wi-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19wi-midterm.pdf
+p2  Q1.a  |  hold  |  Hold under the existing restrictions
+p3  Q1.c  |  hold  |  Hold under the existing restrictions
+p4  Q2.a  |  hold  |  Hold under the existing restrictions
+p4  Q2.b  |  hold  |  Hold under the existing restrictions
+p5  Q3  |  language.cpp  |  Apply the original language rules
+p7  Q4  |  Read the common setup here.
+p9  Q4.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p9  Q5  |  Read the common setup here.
+p10  Q5.b  |  language.cpp  |  Apply the original language rules
+p11  Q6  |  language.cpp  |  Apply the original language rules
+p12  Q7  |  language.cpp  |  Apply the original language rules
+p14  Q8  |  paper  |  Retain the exact written task
+
+washington / CSE333 20wi-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-20wi-midterm.pdf
+p2  Q1.A  |  hold  |  Hold under the existing restrictions
+p2  Q1.B  |  hold  |  Hold under the existing restrictions
+p2  Q1.C  |  hold  |  Hold under the existing restrictions
+p2  Q1.D  |  hold  |  Hold under the existing restrictions
+p2  Q1.E  |  hold  |  Hold under the existing restrictions
+p3  Q2.A  |  switch.cpp  |  Trace forwarding decisions
+p3  Q2.B  |  switch.cpp  |  Trace forwarding decisions
+p3  Q2.C  |  switch.cpp  |  Trace forwarding decisions
+p4  Q3.A  |  language.cpp  |  Apply the original language rules
+p5  Q3.B  |  language.cpp  |  Apply the original language rules
+p5  Q3.C  |  language.cpp  |  Apply the original language rules
+p5  Q3.D  |  language.cpp  |  Apply the original language rules
+p6  Q4.A  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.B  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.C  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.D  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.E  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.F  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.G  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.H  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q5.A  |  storage.cpp  |  Trace observable file state
+p8  Q5.B  |  storage.cpp  |  Trace observable file state
+p8  Q5.C  |  storage.cpp  |  Trace observable file state
+p8  Q5.D  |  storage.cpp  |  Trace observable file state
+p8  Q5.E  |  storage.cpp  |  Trace observable file state
+
+washington / CSE333 22au-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-22au-midterm.pdf
+p2  Q1  |  hold  |  Hold under the existing restrictions
+p3  Q2.a  |  language.cpp  |  Apply the original language rules
+p5  Q3  |  language.cpp  |  Apply the original language rules
+p6  Q4  |  language.cpp  |  Apply the original language rules
+p8  Q5  |  language.cpp  |  Apply the original language rules
+p10  Q6.a  |  paper  |  Retain the exact written task
+p10  Q6.b  |  paper  |  Retain the exact written task
+
+washington / CSE333 22sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-22sp-midterm.pdf
+p2  Q1.a  |  language.cpp  |  Apply the original language rules
+p2  Q1.b  |  language.cpp  |  Apply the original language rules
+p2  Q1.c  |  language.cpp  |  Apply the original language rules
+p2  Q1.d  |  language.cpp  |  Apply the original language rules
+p3  Q2.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p3  Q2.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p5  Q3  |  language.cpp  |  Apply the original language rules
+p6  Q4  |  Read the common setup here.
+p7  Q4.b  |  language.cpp  |  Apply the original language rules
+p8  Q5  |  language.cpp  |  Apply the original language rules
+p10  Q6.a  |  paper  |  Retain the exact written task
+p10  Q6.b  |  paper  |  Retain the exact written task
+
+washington / CSE333 24wi-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-24wi-midterm.pdf
+p2  Q1.a  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  hold  |  Hold under the existing restrictions
+p5  Q3  |  language.cpp  |  Apply the original language rules
+p6  Q4  |  Read the common setup here.
+p8  Q4.b  |  language.cpp  |  Apply the original language rules
+p8  Q5  |  language.cpp  |  Apply the original language rules
+p9  Q6  |  language.cpp  |  Apply the original language rules
+p10  Q7.a  |  paper  |  Retain the exact written task
+p10  Q7.b  |  paper  |  Retain the exact written task
+
+washington / CSE333 25au-midterm-A
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-25au-midterm-A.pdf
+p2  Q1.a  |  hold  |  Hold under the existing restrictions
+p3  Q1.b  |  hold  |  Hold under the existing restrictions
+p3  Q2  |  language.cpp  |  Apply the original language rules
+p5  Q3  |  Read the common setup here.
+p7  Q3.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q3.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p9  Q4.a  |  language.cpp  |  Apply the original language rules
+p10  Q4.b  |  language.cpp  |  Apply the original language rules
+p10  Q4.c  |  language.cpp  |  Apply the original language rules
+p11  Q5  |  language.cpp  |  Apply the original language rules
+p12  Q6  |  paper  |  Retain the exact written task
+
+washington / CSE333 25au-midterm-B
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-25au-midterm-B.pdf
+p2  Q1.a  |  hold  |  Hold under the existing restrictions
+p3  Q1.b  |  hold  |  Hold under the existing restrictions
+p4  Q2  |  Read the common setup here.
+p5  Q2.a  |  language.cpp  |  Apply the original language rules
+p5  Q2.b  |  language.cpp  |  Apply the original language rules
+p6  Q3  |  Read the common setup here.
+p7  Q3.a  |  language.cpp  |  Apply the original language rules
+p7  Q3.b  |  language.cpp  |  Apply the original language rules
+p8  Q3.c  |  language.cpp  |  Apply the original language rules
+p9  Q4.a  |  language.cpp  |  Apply the original language rules
+p10  Q4.b  |  language.cpp  |  Apply the original language rules
+p10  Q4.c  |  language.cpp  |  Apply the original language rules
+p11  Q5  |  language.cpp  |  Apply the original language rules
+p12  Q6  |  paper  |  Retain the exact written task
+
+washington / CSE333 25sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-25sp-midterm.pdf
+p2  Q1.a  |  language.cpp  |  Apply the original language rules
+p3  Q1.c  |  language.cpp  |  Apply the original language rules
+p4  Q2  |  language.cpp  |  Apply the original language rules
+p8  Q3  |  language.cpp  |  Apply the original language rules
+p10  Q4  |  hold  |  Hold under the existing restrictions
+p11  Q5  |  language.cpp  |  Apply the original language rules
+p12  Q6.a  |  language.cpp  |  Apply the original language rules
+p12  Q6.b  |  language.cpp  |  Apply the original language rules
+p13  Q7.a  |  paper  |  Retain the exact written task
+p13  Q7.b  |  paper  |  Retain the exact written task
+
+washington / CSE333 25wi-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-25wi-midterm.pdf
+p2  Q1.a  |  language.cpp  |  Apply the original language rules
+p3  Q1.b  |  language.cpp  |  Apply the original language rules
+p3  Q1.c  |  language.cpp  |  Apply the original language rules
+p4  Q1.d  |  language.cpp  |  Apply the original language rules
+p4  Q1.e  |  language.cpp  |  Apply the original language rules
+p5  Q2  |  hold  |  Hold under the existing restrictions
+p6  Q3  |  language.cpp  |  Apply the original language rules
+p10  Q4  |  language.cpp  |  Apply the original language rules
+p12  Q5  |  language.cpp  |  Apply the original language rules
+p13  Q6.a  |  language.cpp  |  Apply the original language rules
+p13  Q6.b  |  language.cpp  |  Apply the original language rules
+p14  Q7.a  |  paper  |  Retain the exact written task
+p14  Q7.b  |  paper  |  Retain the exact written task
+
+washington / CSE333 26sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-midterm.pdf
+p3  Q1  |  hold  |  Hold under the existing restrictions
+p4  Q2  |  Read the common setup here.
+p5  Q2.a  |  language.cpp  |  Apply the original language rules
+p5  Q2.b  |  language.cpp  |  Apply the original language rules
+p6  Q2.c  |  language.cpp  |  Apply the original language rules
+p7  Q3  |  hold  |  Hold under the existing restrictions
+p9  Q4  |  Read the common setup here.
+p10  Q4.a  |  language.cpp  |  Apply the original language rules
+p11  Q4.b  |  language.cpp  |  Apply the original language rules
+p11  Q5  |  storage.cpp  |  Trace observable file state
+
+washington / CSE333 26wi-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26wi-midterm.pdf
+p2  Q1.A  |  hold  |  Hold under the existing restrictions
+p2  Q1.B  |  hold  |  Hold under the existing restrictions
+p2  Q1.C  |  hold  |  Hold under the existing restrictions
+p2  Q1.D  |  hold  |  Hold under the existing restrictions
+p2  Q1.E  |  hold  |  Hold under the existing restrictions
+p3  Q2.A  |  language.cpp  |  Apply the original language rules
+p3  Q2.B  |  language.cpp  |  Apply the original language rules
+p3  Q2.C  |  language.cpp  |  Apply the original language rules
+p4  Q3.A  |  language.cpp  |  Apply the original language rules
+p5  Q3.B  |  language.cpp  |  Apply the original language rules
+p5  Q3.C  |  language.cpp  |  Apply the original language rules
+p5  Q3.D  |  language.cpp  |  Apply the original language rules
+p6  Q4.A  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.B  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.C  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.D  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.E  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.F  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.G  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q5.A  |  language.cpp  |  Apply the original language rules
+p8  Q5.B  |  language.cpp  |  Apply the original language rules
+
+washington / cse333-26au-midterm.pdf
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26au-midterm.pdf
+p2  Q1.A  |  hold  |  Hold under the existing restrictions
+p2  Q1.B  |  hold  |  Hold under the existing restrictions
+p2  Q1.C  |  hold  |  Hold under the existing restrictions
+p2  Q1.D  |  hold  |  Hold under the existing restrictions
+p2  Q1.E  |  hold  |  Hold under the existing restrictions
+p3  Q2.A  |  language.cpp  |  Apply the original language rules
+p3  Q2.B  |  language.cpp  |  Apply the original language rules
+p3  Q2.C  |  language.cpp  |  Apply the original language rules
+p4  Q3.A  |  language.cpp  |  Apply the original language rules
+p4  Q3.B  |  language.cpp  |  Apply the original language rules
+p5  Q3.C  |  language.cpp  |  Apply the original language rules
+p5  Q3.D  |  language.cpp  |  Apply the original language rules
+p6  Q4.A  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.B  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.C  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4.D  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.E  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.F  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p7  Q4.G  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p8  Q5.A  |  language.cpp  |  Apply the original language rules
+p8  Q5.B  |  language.cpp  |  Apply the original language rules
+
+washington / cse333-26su-midterm.pdf
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26su-midterm.pdf
+Q6 | unavailable | Personalized question absent from public copy.
+p2  Q1  |  Read the common setup here.
+p3  Q1.B  |  language.cpp  |  Apply the original language rules
+p3  Q1.C  |  language.cpp  |  Apply the original language rules
+p3  Q1.D  |  language.cpp  |  Apply the original language rules
+p4  Q2.A  |  memory.cpp  |  Trace memory use
+p4  Q2.B  |  memory.cpp  |  Trace memory use
+p5  Q3  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p6  Q4  |  Read the common setup here.
+p7  Q4.B  |  hold  |  Hold under the existing restrictions
+p7  Q4.C  |  hold  |  Hold under the existing restrictions
+p8  Q5  |  Read the common setup here.
+p9  Q5.B  |  dispatch_types.cpp  |  Trace the requested call behavior
+
+washington / cse333-26au-final.pdf
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26au-final.pdf
+p2  Q1.A  |  language.cpp  |  Apply the original language rules
+p2  Q1.B  |  language.cpp  |  Apply the original language rules
+p2  Q1.C  |  language.cpp  |  Apply the original language rules
+p3  Q2.A  |  language.cpp  |  Apply the original language rules
+p3  Q2.B  |  language.cpp  |  Apply the original language rules
+p3  Q2.C  |  language.cpp  |  Apply the original language rules
+p4  Q3.A  |  language.cpp  |  Apply the original language rules
+p5  Q3.B  |  language.cpp  |  Apply the original language rules
+p5  Q3.C  |  language.cpp  |  Apply the original language rules
+p6  Q4.A  |  language.cpp  |  Apply the original language rules
+p6  Q4.B  |  language.cpp  |  Apply the original language rules
+p6  Q4.C  |  language.cpp  |  Apply the original language rules
+p7  Q4.D  |  language.cpp  |  Apply the original language rules
+p8  Q5.A  |  dispatch_types.cpp  |  Trace the requested call behavior
+p8  Q5.B  |  dispatch_types.cpp  |  Trace the requested call behavior
+p9  Q5.C  |  dispatch_types.cpp  |  Trace the requested call behavior
+p9  Q5.D  |  dispatch_types.cpp  |  Trace the requested call behavior
+p10  Q6.A  |  access.cpp  |  Replay permitted thread actions
+p11  Q6.B  |  access.cpp  |  Replay permitted thread actions
+p11  Q6.C  |  access.cpp  |  Replay permitted thread actions
+p11  Q6.D  |  access.cpp  |  Replay permitted thread actions
