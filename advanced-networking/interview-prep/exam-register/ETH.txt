@@ -1,0 +1,413 @@
+Open the paper link before assigning a row. Each row starts pending. Confirm the printed prompt, diagram, nested parts and required output. The project and action are practice suggestions. The source decides the task. Follow InterviewPlan.txt restrictions.
+
+Use p for PDF page, Q for question, T for task. A plus sign marks a practice obligation within the same question. A label on its own can introduce the subparts below it. Keep written answers on paper. Hold restricted items. Record learner work separately from source checks.
+
+eth / Advanced networking exam 2026
+https://adv-net.ethz.ch/pdfs/exam_2026.pdf
+p3  T1.a  |  paths.cpp  |  Draw advertised and selected paths
+p3  T1.a.i  |  paths.cpp  |  Draw advertised and selected paths
+p4  T1.a.ii  |  paths.cpp  |  Draw advertised and selected paths
+p5  T1.b  |  convergence.cpp  |  Trace visibility during a route change
+p5  T1.b.i  |  convergence.cpp  |  Trace visibility during a route change
+p5  T1.b.ii  |  convergence.cpp  |  Trace visibility during a route change
+p6  T1.b.iii  |  convergence.cpp  |  Trace visibility during a route change
+p7  T1.c  |  prefixes.cpp  |  Compare forwarding outcomes
+p8  T1.c.i  |  prefixes.cpp  |  Compare forwarding outcomes
+p9  T1.c.ii  |  prefixes.cpp  |  Compare forwarding outcomes
+p9  T1.c.iii  |  prefixes.cpp  |  Compare forwarding outcomes
+p11  T2.a  |  energy.cpp  |  Annotate the supplied power or workload data
+p11  T2.a.i  |  energy.cpp  |  Annotate the supplied power or workload data
+p11  T2.a.ii  |  energy.cpp  |  Annotate the supplied power or workload data
+p12  T2.a.iii  |  energy.cpp  |  Annotate the supplied power or workload data
+p12  T2.a.iv  |  energy.cpp  |  Annotate the supplied power or workload data
+p12  T2.b  |  energy.cpp  |  Annotate the supplied power or workload data
+p12  T2.b.i  |  energy.cpp  |  Annotate the supplied power or workload data
+p12  T2.b.ii  |  energy.cpp  |  Annotate the supplied power or workload data
+p12  T2.b.iii  |  energy.cpp  |  Annotate the supplied power or workload data
+p13  T2.c  |  energy.cpp  |  Annotate the supplied power or workload data
+p13  T2.c.i  |  energy.cpp  |  Annotate the supplied power or workload data
+p13  T2.c.ii  |  energy.cpp  |  Annotate the supplied power or workload data
+p14  T3  |  Read the common setup here.
+p16  T3.a  |  steering.cpp  |  Trace the path assigned to each flow
+p17  T3.b  |  steering.cpp  |  Trace the path assigned to each flow
+p18  T3.c  |  steering.cpp  |  Trace the path assigned to each flow
+p19  T4.a  |  policy.cpp  |  Check the printed policy against the paths
+p19  T4.a.i  |  policy.cpp  |  Check the printed policy against the paths
+p19  T4.a.ii  |  policy.cpp  |  Check the printed policy against the paths
+p19  T4.a.iii  |  policy.cpp  |  Check the printed policy against the paths
+p20  T4.b  |  policy.cpp  |  Check the printed policy against the paths
+p20  T4.b.i  |  policy.cpp  |  Check the printed policy against the paths
+p20  T4.b.ii  |  policy.cpp  |  Check the printed policy against the paths
+p21  T4.c  |  policy.cpp  |  Check the printed policy against the paths
+p21  T4.c.i  |  policy.cpp  |  Check the printed policy against the paths
+p21  T4.c.ii  |  policy.cpp  |  Check the printed policy against the paths
+p22  T4.c.iii  |  policy.cpp  |  Check the printed policy against the paths
+p22  T4.c.iv  |  policy.cpp  |  Check the printed policy against the paths
+p22  T4.c.v  |  policy.cpp  |  Check the printed policy against the paths
+p23  T5.a  |  transport.cpp  |  Trace delivery and recovery
+p23  T5.a.i  |  transport.cpp  |  Trace delivery and recovery
+p24  T5.a.ii  |  transport.cpp  |  Trace delivery and recovery
+p24  T5.b  |  transport.cpp  |  Trace delivery and recovery
+p24  T5.b.i  |  transport.cpp  |  Trace delivery and recovery
+p24  T5.b.ii  |  transport.cpp  |  Trace delivery and recovery
+p25  T5.c  |  congestion.cpp  |  Trace sender feedback and response
+p25  T5.c.i  |  congestion.cpp  |  Trace sender feedback and response
+p25  T5.c.ii  |  congestion.cpp  |  Trace sender feedback and response
+p26  T6.i  |  collective.cpp  |  Trace each participating device
+p28  T6.ii  |  collective.cpp  |  Trace each participating device
+p29  T6.iii  |  collective.cpp  |  Trace each participating device
+p30  T7.a  |  control.cpp  |  Test the stated decision against its observations
+p30  T7.a.i  |  control.cpp  |  Test the stated decision against its observations
+p30  T7.a.ii  |  control.cpp  |  Test the stated decision against its observations
+p30  T7.a.iii  |  control.cpp  |  Test the stated decision against its observations
+p31  T7.b  |  control.cpp  |  Test the stated decision against its observations
+p31  T7.b.i  |  control.cpp  |  Test the stated decision against its observations
+p31  T7.b.ii  |  control.cpp  |  Test the stated decision against its observations
+p31  T7.b.iii  |  control.cpp  |  Test the stated decision against its observations
+p32  T7.b.iv  |  control.cpp  |  Test the stated decision against its observations
+
+eth / Advanced networking exam 2025
+https://adv-net.ethz.ch/pdfs/exam_2025.pdf
+p3  T1.a  |  paths.cpp  |  Draw advertised and selected paths
+p3  T1.a.i  |  paths.cpp  |  Draw advertised and selected paths
+p3  T1.a.ii  |  paths.cpp  |  Draw advertised and selected paths
+p4  T1.a.iii  |  paths.cpp  |  Draw advertised and selected paths
+p4  T1.a.iv  |  paths.cpp  |  Draw advertised and selected paths
+p5  T1.b  |  convergence.cpp  |  Trace visibility during a route change
+p5  T1.b.i  |  convergence.cpp  |  Trace visibility during a route change
+p6  T1.b.ii  |  convergence.cpp  |  Trace visibility during a route change
+p6  T1.b.iii  |  convergence.cpp  |  Trace visibility during a route change
+p6  T1.b.iv  |  convergence.cpp  |  Trace visibility during a route change
+p7  T1.c  |  prefixes.cpp  |  Compare forwarding outcomes
+p7  T1.c.i  |  prefixes.cpp  |  Compare forwarding outcomes
+p7  T1.c.ii  |  prefixes.cpp  |  Compare forwarding outcomes
+p8  T1.c.iii  |  prefixes.cpp  |  Compare forwarding outcomes
+p8  T1.c.iv  |  prefixes.cpp  |  Compare forwarding outcomes
+p9  T2  |  Read the common setup here.
+p11  T2.i  |  switch.cpp  |  Trace forwarding decisions
+p11  T2.ii  |  switch.cpp  |  Trace forwarding decisions
+p12  T2.iii  |  switch.cpp  |  Trace forwarding decisions
+p13  T3.a  |  policy.cpp  |  Check the printed policy against the paths
+p13  T3.a.i  |  policy.cpp  |  Check the printed policy against the paths
+p13  T3.a.ii  |  policy.cpp  |  Check the printed policy against the paths
+p14  T3.a.iii  |  policy.cpp  |  Check the printed policy against the paths
+p15  T3.b  |  policy.cpp  |  Check the printed policy against the paths
+p15  T3.b.i  |  policy.cpp  |  Check the printed policy against the paths
+p15  T3.b.ii  |  policy.cpp  |  Check the printed policy against the paths
+p16  T3.b.iii  |  policy.cpp  |  Check the printed policy against the paths
+p16  T3.b.iv  |  policy.cpp  |  Check the printed policy against the paths
+p16  T3.b.v  |  policy.cpp  |  Check the printed policy against the paths
+p18  T4.a  |  inference.cpp  |  Relate observed data to the claim
+p19  T4.a.i  |  inference.cpp  |  Relate observed data to the claim
+p19  T4.a.ii  |  inference.cpp  |  Relate observed data to the claim
+p20  T4.b  |  inference.cpp  |  Relate observed data to the claim
+p20  T4.b.i  |  inference.cpp  |  Relate observed data to the claim
+p20  T4.b.ii  |  inference.cpp  |  Relate observed data to the claim
+p22  T5.a  |  defense.cpp  |  Review the stated protection goal
+p22  T5.a.i  |  defense.cpp  |  Review the stated protection goal
+p22  T5.a.ii  |  defense.cpp  |  Review the stated protection goal
+p23  T5.b  |  defense.cpp  |  Review the stated protection goal
+p25  T6.a  |  congestion.cpp  |  Trace sender feedback and response
+p25  T6.a.i  |  congestion.cpp  |  Trace sender feedback and response
+p25  T6.a.ii  |  congestion.cpp  |  Trace sender feedback and response
+p25  T6.a.iii  |  congestion.cpp  |  Trace sender feedback and response
+p25  T6.a.iv  |  congestion.cpp  |  Trace sender feedback and response
+p26  T6.b  |  congestion.cpp  |  Trace sender feedback and response
+p28  T6.c  |  congestion.cpp  |  Trace sender feedback and response
+p28  T6.c.i  |  congestion.cpp  |  Trace sender feedback and response
+p28  T6.c.ii  |  congestion.cpp  |  Trace sender feedback and response
+p28  T6.c.iii  |  congestion.cpp  |  Trace sender feedback and response
+p29  T7.i  |  energy.cpp  |  Annotate the supplied power or workload data
+p30  T7.ii  |  energy.cpp  |  Annotate the supplied power or workload data
+p30  T7.iii  |  energy.cpp  |  Annotate the supplied power or workload data
+p30  T7.iv  |  energy.cpp  |  Annotate the supplied power or workload data
+p30  T7.v  |  energy.cpp  |  Annotate the supplied power or workload data
+
+eth / Advanced networking exam 2024
+https://adv-net.ethz.ch/pdfs/exam_2024.pdf
+p3  T1.a  |  paths.cpp  |  Draw advertised and selected paths
+p3  T1.a.i  |  paths.cpp  |  Draw advertised and selected paths
+p3  T1.a.ii  |  paths.cpp  |  Draw advertised and selected paths
+p4  T1.a.iii  |  paths.cpp  |  Draw advertised and selected paths
+p4  T1.a.iv  |  paths.cpp  |  Draw advertised and selected paths
+p5  T1.b  |  convergence.cpp  |  Trace visibility during a route change
+p5  T1.b.i  |  convergence.cpp  |  Trace visibility during a route change
+p5  T1.b.ii  |  convergence.cpp  |  Trace visibility during a route change
+p5  T1.b.iii  |  convergence.cpp  |  Trace visibility during a route change
+p6  T1.b.iv  |  convergence.cpp  |  Trace visibility during a route change
+p6  T1.b.v  |  convergence.cpp  |  Trace visibility during a route change
+p6  T1.b.vi  |  convergence.cpp  |  Trace visibility during a route change
+p7  T1.c  |  prefixes.cpp  |  Compare forwarding outcomes
+p7  T1.c.i  |  prefixes.cpp  |  Compare forwarding outcomes
+p7  T1.c.ii  |  prefixes.cpp  |  Compare forwarding outcomes
+p8  T1.c.iii  |  prefixes.cpp  |  Compare forwarding outcomes
+p8  T1.c.iv  |  prefixes.cpp  |  Compare forwarding outcomes
+p8  T1.c.v  |  prefixes.cpp  |  Compare forwarding outcomes
+p9  T1.d  |  prefixes.cpp  |  Compare forwarding outcomes
+p9  T1.d.i  |  prefixes.cpp  |  Compare forwarding outcomes
+p9  T1.d.ii  |  prefixes.cpp  |  Compare forwarding outcomes
+p11  T2.a  |  switch.cpp  |  Trace forwarding decisions
+p12  T2.b  |  sketch.cpp  |  Compare queries with source data
+p12  T2.b.i  |  sketch.cpp  |  Compare queries with source data
+p13  T2.b.ii  |  sketch.cpp  |  Compare queries with source data
+p13  T2.b.iii  |  sketch.cpp  |  Compare queries with source data
+p13  T2.b.iv  |  sketch.cpp  |  Compare queries with source data
+p14  T2.b.v  |  sketch.cpp  |  Compare queries with source data
+p17  T3.a  |  policy.cpp  |  Check the printed policy against the paths
+p17  T3.a.i  |  policy.cpp  |  Check the printed policy against the paths
+p17  T3.a.ii  |  policy.cpp  |  Check the printed policy against the paths
+p18  T3.b  |  policy.cpp  |  Check the printed policy against the paths
+p18  T3.b.ii  |  policy.cpp  |  Check the printed policy against the paths
+p19  T3.b.iii  |  policy.cpp  |  Check the printed policy against the paths
+p19  T3.b.iv  |  policy.cpp  |  Check the printed policy against the paths
+p19  T3.b.v  |  policy.cpp  |  Check the printed policy against the paths
+p20  T3.b.vi  |  policy.cpp  |  Check the printed policy against the paths
+p20  T3.c  |  policy.cpp  |  Check the printed policy against the paths
+p20  T3.c.i  |  policy.cpp  |  Check the printed policy against the paths
+p20  T3.c.ii  |  policy.cpp  |  Check the printed policy against the paths
+p20  T3.c.iii  |  policy.cpp  |  Check the printed policy against the paths
+p21  T3.c.iv  |  policy.cpp  |  Check the printed policy against the paths
+p22  T3.d  |  policy.cpp  |  Check the printed policy against the paths
+p22  T3.d.i  |  policy.cpp  |  Check the printed policy against the paths
+p22  T3.d.ii  |  policy.cpp  |  Check the printed policy against the paths
+p22  T3.d.iii  |  policy.cpp  |  Check the printed policy against the paths
+p23  T4.a  |  inference.cpp  |  Relate observed data to the claim
+p24  T4.b  |  inference.cpp  |  Relate observed data to the claim
+p24  T4.c  |  inference.cpp  |  Relate observed data to the claim
+p24  T4.a.i  |  inference.cpp  |  Relate observed data to the claim
+p24  T4.a.ii  |  inference.cpp  |  Relate observed data to the claim
+p25  T4.a.iii  |  inference.cpp  |  Relate observed data to the claim
+p25  T4.a.iv  |  inference.cpp  |  Relate observed data to the claim
+p25  T4.a.v  |  inference.cpp  |  Relate observed data to the claim
+p25  T4.a.vi  |  inference.cpp  |  Relate observed data to the claim
+p26  T4.b.i  |  inference.cpp  |  Relate observed data to the claim
+p27  T4.b.ii  |  inference.cpp  |  Relate observed data to the claim
+p29  T5.a  |  defense.cpp  |  Review the stated protection goal
+p30  T5.b  |  defense.cpp  |  Review the stated protection goal
+p30  T5.b.i  |  defense.cpp  |  Review the stated protection goal
+p31  T5.b.ii  |  defense.cpp  |  Review the stated protection goal
+p31  T5.b.iii  |  defense.cpp  |  Review the stated protection goal
+p31  T5.b.iv  |  defense.cpp  |  Review the stated protection goal
+p31  T5.c  |  defense.cpp  |  Review the stated protection goal
+p31  T5.c.i  |  defense.cpp  |  Review the stated protection goal
+p32  T5.c.ii  |  defense.cpp  |  Review the stated protection goal
+p32  T5.c.iii  |  defense.cpp  |  Review the stated protection goal
+p32  T5.c.iv  |  defense.cpp  |  Review the stated protection goal
+p33  T6.a  |  congestion.cpp  |  Trace sender feedback and response
+p33  T6.a.i  |  congestion.cpp  |  Trace sender feedback and response
+p33  T6.a.ii  |  congestion.cpp  |  Trace sender feedback and response
+p33  T6.a.iii  |  congestion.cpp  |  Trace sender feedback and response
+p34  T6.b  |  buffers.cpp  |  Record the buffer state at each event
+p34  T6.b.i  |  buffers.cpp  |  Record the buffer state at each event
+p34  T6.b.ii  |  buffers.cpp  |  Record the buffer state at each event
+p35  T6.b.iii  |  buffers.cpp  |  Record the buffer state at each event
+p36  T6.b.iv  |  buffers.cpp  |  Record the buffer state at each event
+p36  T6.b.v  |  buffers.cpp  |  Record the buffer state at each event
+p37  T6.c  |  congestion.cpp  |  Trace sender feedback and response
+p37  T6.c.i  |  congestion.cpp  |  Trace sender feedback and response
+p38  T6.c.ii  |  congestion.cpp  |  Trace sender feedback and response
+p39  T7.i  |  energy.cpp  |  Annotate the supplied power or workload data
+p39  T7.ii  |  energy.cpp  |  Annotate the supplied power or workload data
+p39  T7.iii  |  energy.cpp  |  Annotate the supplied power or workload data
+p40  T7.iv  |  energy.cpp  |  Annotate the supplied power or workload data
+p40  T7.v  |  energy.cpp  |  Annotate the supplied power or workload data
+p40  T7.vi  |  energy.cpp  |  Annotate the supplied power or workload data
+
+eth / Advanced networking exam 2023
+https://adv-net.ethz.ch/pdfs/exam_2023.pdf
+p3  T1.a  |  switch.cpp  |  Trace forwarding decisions
+p3  T1.a.i  |  switch.cpp  |  Trace forwarding decisions
+p3  T1.a.ii  |  switch.cpp  |  Trace forwarding decisions
+p3  T1.a.iii  |  switch.cpp  |  Trace forwarding decisions
+p4  T1.b  |  sketch.cpp  |  Compare queries with source data
+p4  T1.b.i  |  sketch.cpp  |  Compare queries with source data
+p4  T1.b.ii  |  sketch.cpp  |  Compare queries with source data
+p5  T1.b.iii  |  sketch.cpp  |  Compare queries with source data
+p5  T1.b.iv  |  sketch.cpp  |  Compare queries with source data
+p6  T2.a  |  labels.cpp  |  Draw each forwarding hop
+p7  T2.b  |  labels.cpp  |  Draw each forwarding hop
+p7  T2.b.i  |  labels.cpp  |  Draw each forwarding hop
+p7  T2.b.ii  |  labels.cpp  |  Draw each forwarding hop
+p8  T2.b.iii  |  labels.cpp  |  Draw each forwarding hop
+p9  T2.b.iv  |  labels.cpp  |  Draw each forwarding hop
+p10  T3.a  |  scheduling.cpp  |  Trace the service order
+p10  T3.a.i  |  scheduling.cpp  |  Trace the service order
+p11  T3.a.ii  |  scheduling.cpp  |  Trace the service order
+p12  T3.a.iii  |  scheduling.cpp  |  Trace the service order
+p13  T3.b  |  convergence.cpp  |  Trace visibility during a route change
+p13  T3.b.i  |  convergence.cpp  |  Trace visibility during a route change
+p14  T3.b.ii  |  convergence.cpp  |  Trace visibility during a route change
+p14  T3.b.iii  |  convergence.cpp  |  Trace visibility during a route change
+p14  T3.b.iv  |  convergence.cpp  |  Trace visibility during a route change
+p15  T3.b.v  |  convergence.cpp  |  Trace visibility during a route change
+p17  T4  |  Read the common setup here.
+p18  T4.a  |  bridge.cpp  |  Trace link delivery and learning
+p21  T4.b  |  bridge.cpp  |  Trace link delivery and learning
+p23  T4.c  |  bridge.cpp  |  Trace link delivery and learning
+p23  T4.c.i  |  bridge.cpp  |  Trace link delivery and learning
+p24  T4.c.ii  |  bridge.cpp  |  Trace link delivery and learning
+p24  T4.d  |  bridge.cpp  |  Trace link delivery and learning
+p24  T4.d.i  |  bridge.cpp  |  Trace link delivery and learning
+p25  T4.d.ii  |  bridge.cpp  |  Trace link delivery and learning
+p25  T4.d.iii  |  bridge.cpp  |  Trace link delivery and learning
+
+eth / Advanced networking exam 2022_SS
+https://adv-net.ethz.ch/pdfs/exam_2022_SS.pdf
+p3  T1.a  |  switch.cpp  |  Trace forwarding decisions
+p3  T1.a.i  |  switch.cpp  |  Trace forwarding decisions
+p3  T1.a.ii  |  switch.cpp  |  Trace forwarding decisions
+p4  T1.b  |  sketch.cpp  |  Compare queries with source data
+p4  T1.b.i  |  sketch.cpp  |  Compare queries with source data
+p4  T1.b.ii  |  sketch.cpp  |  Compare queries with source data
+p5  T1.b.iii  |  sketch.cpp  |  Compare queries with source data
+p5  T1.b.iv  |  sketch.cpp  |  Compare queries with source data
+p6  T1.b.v  |  sketch.cpp  |  Compare queries with source data
+p9  T2.a  |  labels.cpp  |  Draw each forwarding hop
+p10  T2.b  |  labels.cpp  |  Draw each forwarding hop
+p10  T2.b.i  |  labels.cpp  |  Draw each forwarding hop
+p11  T2.b.ii  |  labels.cpp  |  Draw each forwarding hop
+p12  T2.b.iii  |  labels.cpp  |  Draw each forwarding hop
+p12  T2.b.iv  |  labels.cpp  |  Draw each forwarding hop
+p13  T2.b.v  |  labels.cpp  |  Draw each forwarding hop
+p14  T3.a  |  scheduling.cpp  |  Trace the service order
+p14  T3.a.i  |  scheduling.cpp  |  Trace the service order
+p14  T3.a.ii  |  scheduling.cpp  |  Trace the service order
+p15  T3.a.iii  |  scheduling.cpp  |  Trace the service order
+p15  T3.a.iv  |  scheduling.cpp  |  Trace the service order
+p15  T3.a.v  |  scheduling.cpp  |  Trace the service order
+p15  T3.a.vi  |  scheduling.cpp  |  Trace the service order
+p16  T3.b  |  convergence.cpp  |  Trace visibility during a route change
+p16  T3.b.i  |  convergence.cpp  |  Trace visibility during a route change
+p16  T3.b.ii  |  convergence.cpp  |  Trace visibility during a route change
+p17  T3.b.iii  |  convergence.cpp  |  Trace visibility during a route change
+p17  T3.b.iv  |  convergence.cpp  |  Trace visibility during a route change
+p19  T4  |  Read the common setup here.
+p22  T4.a  |  switch.cpp  |  Trace forwarding decisions
+p22  T4.a.i  |  switch.cpp  |  Trace forwarding decisions
+p22  T4.a.ii  |  switch.cpp  |  Trace forwarding decisions
+p22  T4.a.iii  |  switch.cpp  |  Trace forwarding decisions
+p23  T4.b  |  switch.cpp  |  Trace forwarding decisions
+p23  T4.b.i  |  switch.cpp  |  Trace forwarding decisions
+p23  T4.b.ii  |  switch.cpp  |  Trace forwarding decisions
+p24  T4.c  |  switch.cpp  |  Trace forwarding decisions
+p24  T4.c.i  |  switch.cpp  |  Trace forwarding decisions
+p24  T4.c.ii  |  switch.cpp  |  Trace forwarding decisions
+p24  T4.c.iii  |  switch.cpp  |  Trace forwarding decisions
+p25  T4.d  |  switch.cpp  |  Trace forwarding decisions
+p25  T4.d.i  |  switch.cpp  |  Trace forwarding decisions
+p25  T4.d.ii  |  switch.cpp  |  Trace forwarding decisions
+p26  T4.d.iii  |  switch.cpp  |  Trace forwarding decisions
+p28  T4.e  |  switch.cpp  |  Trace forwarding decisions
+p30  T4.e.i  |  switch.cpp  |  Trace forwarding decisions
+p30  T4.e.ii  |  switch.cpp  |  Trace forwarding decisions
+
+eth / Advanced networking exam 2022_HS
+https://adv-net.ethz.ch/pdfs/exam_2022_HS.pdf
+p3  T1.a  |  switch.cpp  |  Trace forwarding decisions
+p3  T1.a.i  |  switch.cpp  |  Trace forwarding decisions
+p3  T1.a.ii  |  switch.cpp  |  Trace forwarding decisions
+p4  T1.b  |  sketch.cpp  |  Compare queries with source data
+p4  T1.b.i  |  sketch.cpp  |  Compare queries with source data
+p4  T1.b.ii  |  sketch.cpp  |  Compare queries with source data
+p5  T1.b.iii  |  sketch.cpp  |  Compare queries with source data
+p5  T1.b.iv  |  sketch.cpp  |  Compare queries with source data
+p6  T1.b.v  |  sketch.cpp  |  Compare queries with source data
+p9  T2.a  |  labels.cpp  |  Draw each forwarding hop
+p10  T2.b  |  labels.cpp  |  Draw each forwarding hop
+p10  T2.b.i  |  labels.cpp  |  Draw each forwarding hop
+p11  T2.b.ii  |  labels.cpp  |  Draw each forwarding hop
+p12  T2.b.iii  |  labels.cpp  |  Draw each forwarding hop
+p12  T2.b.iv  |  labels.cpp  |  Draw each forwarding hop
+p13  T3.a  |  scheduling.cpp  |  Trace the service order
+p13  T3.a.i  |  scheduling.cpp  |  Trace the service order
+p14  T3.a.ii  |  scheduling.cpp  |  Trace the service order
+p14  T3.a.iii  |  scheduling.cpp  |  Trace the service order
+p15  T3.a.iv  |  scheduling.cpp  |  Trace the service order
+p16  T3.b  |  scheduling.cpp  |  Trace the service order
+p16  T3.b.i  |  scheduling.cpp  |  Trace the service order
+p16  T3.b.ii  |  scheduling.cpp  |  Trace the service order
+p17  T3.c  |  convergence.cpp  |  Trace visibility during a route change
+p17  T3.c.i  |  convergence.cpp  |  Trace visibility during a route change
+p17  T3.c.ii  |  convergence.cpp  |  Trace visibility during a route change
+p18  T3.c.iii  |  convergence.cpp  |  Trace visibility during a route change
+p19  T3.c.iv  |  convergence.cpp  |  Trace visibility during a route change
+p19  T4  |  Read the common setup here.
+p22  T4.a  |  switch.cpp  |  Trace forwarding decisions
+p22  T4.a.i  |  switch.cpp  |  Trace forwarding decisions
+p22  T4.a.ii  |  switch.cpp  |  Trace forwarding decisions
+p22  T4.a.iii  |  switch.cpp  |  Trace forwarding decisions
+p23  T4.b  |  switch.cpp  |  Trace forwarding decisions
+p23  T4.b.i  |  switch.cpp  |  Trace forwarding decisions
+p23  T4.b.ii  |  switch.cpp  |  Trace forwarding decisions
+p24  T4.c  |  switch.cpp  |  Trace forwarding decisions
+p24  T4.c.i  |  switch.cpp  |  Trace forwarding decisions
+p24  T4.c.ii  |  switch.cpp  |  Trace forwarding decisions
+p25  T4.c.iii  |  switch.cpp  |  Trace forwarding decisions
+p25  T4.c.iv  |  switch.cpp  |  Trace forwarding decisions
+p26  T4.c.v  |  switch.cpp  |  Trace forwarding decisions
+p26  T4.c.vi  |  switch.cpp  |  Trace forwarding decisions
+p27  T4.d  |  switch.cpp  |  Trace forwarding decisions
+p27  T4.d.i  |  switch.cpp  |  Trace forwarding decisions
+p28  T4.d.ii  |  switch.cpp  |  Trace forwarding decisions
+p29  T4.e  |  switch.cpp  |  Trace forwarding decisions
+p29  T4.e.i  |  switch.cpp  |  Trace forwarding decisions
+p30  T4.e.ii  |  switch.cpp  |  Trace forwarding decisions
+p30  T4.e.iii  |  switch.cpp  |  Trace forwarding decisions
+p30  T4.e.iv  |  switch.cpp  |  Trace forwarding decisions
+
+eth / Advanced networking exam 2021
+https://adv-net.ethz.ch/pdfs/exam_2021.pdf
+p3  T1.a  |  labels.cpp  |  Draw each forwarding hop
+p3  T1.a.i  |  labels.cpp  |  Draw each forwarding hop
+p3  T1.a.ii  |  labels.cpp  |  Draw each forwarding hop
+p4  T1.a.iii  |  labels.cpp  |  Draw each forwarding hop
+p4  T1.b  |  paths.cpp  |  Draw advertised and selected paths
+p4  T1.b.i  |  paths.cpp  |  Draw advertised and selected paths
+p5  T1.b.ii  |  paths.cpp  |  Draw advertised and selected paths
+p5  T1.b.iii  |  paths.cpp  |  Draw advertised and selected paths
+p6  T1.c  |  admission.cpp  |  Apply the printed traffic contract
+p6  T1.c.i  |  hold  |  Hold under the existing restrictions
+p6  T1.c.ii  |  scheduling.cpp  |  Derive the requested allocation
+p7  T1.c.iii  |  scheduling.cpp  |  Evaluate deployment of the scheduling policy
+p7  T1.d  |  convergence.cpp  |  Trace visibility during a route change
+p7  T1.d.i  |  convergence.cpp  |  Trace visibility during a route change
+p7  T1.d.ii  |  convergence.cpp  |  Trace visibility during a route change
+p8  T1.d.iii  |  convergence.cpp  |  Trace visibility during a route change
+p8  T1.d.iv  |  convergence.cpp  |  Trace visibility during a route change
+p10  T1.e  |  multicast.cpp  |  Draw membership and forwarding
+p10  T1.e.i  |  multicast.cpp  |  Draw membership and forwarding
+p11  T1.e.ii  |  multicast.cpp  |  Draw membership and forwarding
+p11  T1.e.iii  |  multicast.cpp  |  Draw membership and forwarding
+p12  T2  |  Read the common setup here.
+p14  T2.i  |  switch.cpp  |  Trace forwarding decisions
+p14  T2.ii  |  switch.cpp  |  Trace forwarding decisions
+p14  T2.iii  |  switch.cpp  |  Trace forwarding decisions
+p15  T2.iv  |  switch.cpp  |  Trace forwarding decisions
+p15  T2.v  |  switch.cpp  |  Trace forwarding decisions
+p16  T2.vi  |  switch.cpp  |  Trace forwarding decisions
+p17  T3  |  Read the common setup here.
+p18  T3.a  |  provider.cpp  |  Rebuild the customer view
+p18  T3.a.i  |  provider.cpp  |  Rebuild the customer view
+p18  T3.a.ii  |  provider.cpp  |  Rebuild the customer view
+p18  T3.a.iii  |  provider.cpp  |  Rebuild the customer view
+p19  T3.a.iv  |  provider.cpp  |  Rebuild the customer view
+p20  T3.b  |  provider.cpp  |  Rebuild the customer view
+p21  T3.b.i  |  provider.cpp  |  Rebuild the customer view
+p21  T3.b.ii  |  provider.cpp  |  Rebuild the customer view
+p22  T3.b.iii  |  provider.cpp  |  Rebuild the customer view
+p23  T4  |  Read the common setup here.
+p25  T4.a  |  bridge.cpp  |  Trace link delivery and learning
+p25  T4.a.i  |  bridge.cpp  |  Trace link delivery and learning
+p26  T4.a.ii  |  bridge.cpp  |  Trace link delivery and learning
+p26  T4.a.iii  |  bridge.cpp  |  Trace link delivery and learning
+p27  T4.b  |  steering.cpp  |  Trace the path assigned to each flow
+p27  T4.b.i  |  steering.cpp  |  Trace the path assigned to each flow
+p28  T4.b.ii  |  steering.cpp  |  Trace the path assigned to each flow
+p28  T4.b.iii  |  steering.cpp  |  Trace the path assigned to each flow
+p29  T4.c  |  convergence.cpp  |  Trace visibility during a route change
+p29  T4.c.i  |  convergence.cpp  |  Trace visibility during a route change
+p31  T4.c.ii  |  convergence.cpp  |  Trace visibility during a route change
+p31  T4.d  |  monitor.cpp  |  Mark what the observer can see
+p31  T4.d.i  |  monitor.cpp  |  Mark what the observer can see
+p31  T4.d.ii  |  monitor.cpp  |  Mark what the observer can see
+p33  T4.d.iii  |  monitor.cpp  |  Mark what the observer can see
