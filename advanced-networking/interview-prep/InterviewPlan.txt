@@ -17,6 +17,10 @@ Do not use filler, recaps, progress narration, analogies or memorization drills.
 
 Preserve the original exam wording and data in the source. If an exam explicitly requires a banned topic, record the exact part as pending under this restriction. Do not silently rewrite it, teach it under a different name or mark it complete. Required math belongs to the learner. Agent-only source references are for verification.
 
+Use exam-register/ beside this file. Start in SystemsAndNetworks.txt at IIT Bombay CS744 midsem 2017 Q2. Use Stanford.txt for the complete printed sequence of the practice finals, including the short answers omitted from the overview below. Washington.txt, Cambridge.txt, Berkeley.txt and ETH.txt each index their own course material. SystemsAndNetworks.txt also contains NYU, Michigan, Virginia Tech, Wisconsin, Brown, UCSD, IIT Kharagpur, Georgia Tech and Harvard entries.
+
+OpenSources.txt lists retrieval gaps and archives that still require reconciliation. The registers are provisional navigation aids extracted from source text. A row is not a verified attempt. Confirm all printed labels, figures, alternatives and continuation pages. The banned list overrides all suggested actions, even where a row lacks a hold flag. If the original requires a restricted exercise, keep it pending. Preserve written work in its original form. A shared project name never merges different questions.
+
 Keep this plan as the agent’s working copy. Show Rahul only the current action. Wait for his work. If he gives a rule, ask him to apply it to the paper’s actual event. If his work conflicts with the source, point to the conflicting phrase and ask him to redraw that event. Do not supply a repair, a suggested algorithm, a completed trace or an answer key.
 
 Each .cpp name below denotes a future standalone project. Do not create files from this plan now. When Rahul starts a project, keep its cases, working notes, local driver and his implementation together in that file. Default to C++98 for interview practice. Preserve the required language and semantics in paper exercises. Use paper traces for written proofs and programs that require a different environment. Keep native demonstrations pending if the laptop only supports a model.
@@ -64,10 +68,13 @@ A Q1, B Q1–2, C Q1 processes.cpp → keep separate fork, signal, system-call, 
 A Q2 office.cpp → replay the office-hours handoffs. Identify who can leave while other participants still wait.
 A Q3 access.cpp → repeat the lock exercise under Stanford’s own rules. Mark any assumption imported from Bombay.
 A Q4 resolver.cpp → draw the domain group through the blank terminator and the independent lookups. Mark which reply belongs to which request. Preserve the allowed response order and the supplied reader. Add interrupted input and cancellation only in the interview version.
+A Q5 web.cpp → compare the proxy execution choices, the virtualization examples and the request-response examples separately.
 B Q3 evaluation.cpp → trace the supplied concurrent Boolean evaluation. Record which work remains when the answer becomes known.
 B Q4 sockets.cpp → reconstruct the library contract from the supplied calls. Trace concurrent clients through completion and shutdown.
 C Q2 reduction.cpp → use the election roles in the paper. Draw each handoff from precinct to final announcement. Retain the conditions on independent work.
 C Q3 pool.cpp → draw the preforked workers and pipes. Apply the paper’s staffing policy to arrivals, departures and child exits. Show ownership of accepted connections during each change.
+
+C Q4 processes.cpp → review each short answer independently. Preserve the printed descriptor, process, scheduling, waiting and I/O scenarios.
 
 Washington CSE333 spring 2019 → https://courses.cs.washington.edu/courses/cse333/exams/cse333-19sp-final.pdf
 Q1 language.cpp → answer the printed alternatives in the paper’s dialect. Keep each justification attached to its own part.
