@@ -1,0 +1,35 @@
+Princeton COS 461 · Spring 2014 · active course
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/assignments.html
+
+Progress reported on 22 December 2026. The course is in progress. The assignment, subpart and completed work have not been reported. Do not infer completion from this index. Resume from the learner’s current work. If no work is visible, ask for the assignment and last event reached.
+
+Keep course requirements separate from the independent C++98 drills in PacketCodingQuestions.txt. Use the original handout for the course submission. The linked drills are optional practice. Keep restricted topics pending under InterviewPlan.txt. This public folder contains study notes only.
+
+Assignment 1 · Concurrent HTTP proxy
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/assignments-proxy.html
+Trace an absolute HTTP/1.0 GET from client to origin and back. Record which request each origin sees and which client receives its response. Check whether a slow origin prevents another transfer from finishing. The later status clarification overrides the earlier 400/501 wording with 500.
+Practice → proxy.cpp. The cache and eviction work in proxycache.cpp belongs to Carnegie Mellon.
+
+Assignment 2 · Internet router
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/assignments-router.html
+Separate packets addressed to the router from traffic crossing it. Use the assigned topology and routing table. Trace forwarding, ICMP echo, traceroute, unresolved next hops and cache expiry. Follow a pending resolution through silence when no further packets arrive. Record each waiting packet’s eventual outcome.
+Practice → arp.cpp, prefixcache.cpp, simrouted.cpp. Princeton requires waiting for address resolution. The discard-on-miss variation is separate. The course uses static routes. Dynamic routing belongs to the Columbia extension.
+
+Assignment 3 · Transport layer
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/assignments-tcp.html
+Trace both ends of a MYSOCK connection from establishment through data, acknowledgments, changing receive windows and close. Record application delivery when the final segment also carries data. Check a close initiated at either end. The course assumes reliable ordered delivery. Loss recovery and adaptive congestion control are outside this assignment.
+Practice → Use the existing transport exercises in InterviewPlan.txt as extensions. The 29-question bank has no exact STCP equivalent.
+
+Assignment 4 · Internet measurements
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/assignments-measure.html
+Alternate archive → https://www.cs.princeton.edu/courses/archive/spring14/cos461/assignments-measure.html
+Q1.1–1.5 → Internet2 sampled NetFlow. Keep the original packet, flow duration, port, source prefix and Princeton traffic questions with the assigned trace.
+Q2.1–2.5 → BGP routing updates. Repeat Q2.1–2.4 for each assigned session. Keep session results separate before writing the stability assessment. Record any missing historical dataset as blocked. Do not substitute invented observations.
+Practice → sampling.cpp and window.cpp are related drills. policy.cpp asks about route choice, a different question from measuring route changes.
+
+Practice bank · PacketCodingQuestions.txt
+Georgia Tech CS7260 → Network Algorithmics. The 2009 and 2010 pages overlap. Treat repeated references as the same exercise. The handout labels the search invariant 11-11 while the schedule lists 11-14. No exact equivalence is claimed. The substitute exercises are 11-14, 14-1 and 16-1 through 16-4. The opening chapter exercise is a reconstruction.
+Carnegie Mellon → concurrent caching proxy. Princeton → forwarding proxy. Swarthmore → paired and group chat. Columbia → bridge elections, simulated routing, routing convergence, OSPF areas and BGP policy.
+The drills are interview adaptations. They do not establish which questions an employer asks. The exam-register files remain the record for paper coverage. Keep an original exercise pending until its requested work has been reviewed.
+
+Current assignment ___ | original part ___ | last event ___ | learner evidence ___ | next action ___
