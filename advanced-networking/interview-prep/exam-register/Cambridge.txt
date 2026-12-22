@@ -1,0 +1,522 @@
+Open the paper link before assigning a row. Each row starts pending. Confirm the printed prompt, diagram, nested parts and required output. The project and action are practice suggestions. The source decides the task. Follow InterviewPlan.txt restrictions.
+
+Use p for PDF page, Q for question, T for task. A plus sign marks a practice obligation within the same question. A label on its own can introduce the subparts below it. Keep written answers on paper. Hold restricted items. Record learner work separately from source checks.
+
+cambridge / exam--2010-2011.pdf
+https://www.cl.cam.ac.uk/~djw1005/Teach/NP/Problems/exam--2010-2011.pdf
+p1  Q1  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q2  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q3  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q4.a  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q4.b  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q4.c  |  service.cpp  |  Reconstruct the workload and requested result
+p4  Q5.b  |  service.cpp  |  Reconstruct the workload and requested result
+p4  Q5.c  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q6.a  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q6.b  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q6.c  |  service.cpp  |  Reconstruct the workload and requested result
+p6  Q7.b  |  service.cpp  |  Reconstruct the workload and requested result
+
+cambridge / exam--2009-2010.pdf
+https://www.cl.cam.ac.uk/~djw1005/Teach/NP/Problems/exam--2009-2010.pdf
+p1  Q1  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q2  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q3  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q4.a  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q4.b  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q5.b  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q6.a  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q6.b  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q6.c  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q7  |  service.cpp  |  Reconstruct the workload and requested result
+
+cambridge / exam--2008-2009.pdf
+https://www.cl.cam.ac.uk/~djw1005/Teach/NP/Problems/exam--2008-2009.pdf
+p1  Q1.a  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q1.b  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q1.c  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q1.d  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q2.b  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q2.c  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q2.d  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q2.e  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q3.a  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q3.b  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q3.c  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q4.a  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q4.b  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q4.c  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q4.d  |  service.cpp  |  Reconstruct the workload and requested result
+p4  Q5.a  |  service.cpp  |  Reconstruct the workload and requested result
+p4  Q5.b  |  service.cpp  |  Reconstruct the workload and requested result
+p4  Q5.c  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Qsupplement-1.a  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Qsupplement-1.b  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Qsupplement-1.c  |  service.cpp  |  Reconstruct the workload and requested result
+p6  Qsupplement-2.b  |  service.cpp  |  Reconstruct the workload and requested result
+p6  Qsupplement-2.c  |  service.cpp  |  Reconstruct the workload and requested result
+p6  Qsupplement-2.d  |  service.cpp  |  Reconstruct the workload and requested result
+p6  Qsupplement-2.e  |  service.cpp  |  Reconstruct the workload and requested result
+
+cambridge / exam--2007-2008.pdf
+https://www.cl.cam.ac.uk/~djw1005/Teach/NP/Problems/exam--2007-2008.pdf
+p1  Q1.b  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q1.c  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q1.d  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q2.a  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q2.b  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q2.c  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q2.d  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q3.a  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q3.b  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q3.c  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q3.d  |  service.cpp  |  Reconstruct the workload and requested result
+p4  Q4.a  |  service.cpp  |  Reconstruct the workload and requested result
+p4  Q4.b  |  service.cpp  |  Reconstruct the workload and requested result
+p4  Q4.c  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q5.a  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q5.b  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q5.c  |  service.cpp  |  Reconstruct the workload and requested result
+
+cambridge / exam--2006-2007.pdf
+https://www.cl.cam.ac.uk/~djw1005/Teach/NP/Problems/exam--2006-2007.pdf
+p1  Q1.a  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q1.b  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q1.c  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q1.e  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q1.f  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q1.g  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q2  |  Read the common setup here.
+p3  Q2.b  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q2.c  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q2.d  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q3  |  service.cpp  |  Reconstruct the workload and requested result
+
+cambridge / exam--2005-2006.pdf
+https://www.cl.cam.ac.uk/~djw1005/Teach/NP/Problems/exam--2005-2006.pdf
+p1  Q4.a  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q4.b  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q4.c  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q4.d  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q4.e  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q5.a  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q5.b  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q5.c  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q5.d  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q5.e  |  service.cpp  |  Reconstruct the workload and requested result
+
+cambridge / y2025p5q1.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2025p5q1.pdf
+p1  Q1.a  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.b  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.c  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.c.i  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.c.ii  |  transport.cpp  |  Trace delivery and recovery
+
+cambridge / y2025p5q2.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2025p5q2.pdf
+p1  Q2.a  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q2.b  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q2.b.i  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q2.b.ii  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q2.c  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q2.c.i  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q2.c.ii  |  congestion.cpp  |  Trace sender feedback and response
+
+cambridge / y2025p5q3.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2025p5q3.pdf
+p1  Q3.a  |  prefixes.cpp  |  Compare forwarding outcomes
+p1  Q3.b  |  prefixes.cpp  |  Compare forwarding outcomes
+p1  Q3.b.i  |  prefixes.cpp  |  Compare forwarding outcomes
+p1  Q3.b.ii  |  prefixes.cpp  |  Compare forwarding outcomes
+
+cambridge / y2024p5q1.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2024p5q1.pdf
+p1  Q1.a  |  web.cpp  |  Trace the application exchange
+p1  Q1.b  |  web.cpp  |  Trace the application exchange
+p1  Q1.c  |  web.cpp  |  Trace the application exchange
+p1  Q1.d  |  web.cpp  |  Trace the application exchange
+p1  Q1.e  |  web.cpp  |  Trace the application exchange
+
+cambridge / y2024p5q2.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2024p5q2.pdf
+p1  Q2.a  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q2.a.i  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q2.a.ii  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q2.b  |  wireless.cpp  |  Mark transmitters and receivers
+
+cambridge / y2024p5q3.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2024p5q3.pdf
+p1  Q3.a  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q3.b  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q3.c  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q3.c.i  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q3.c.ii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q3.c.iii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q3.c.iv  |  service.cpp  |  Reconstruct the workload and requested result
+
+cambridge / y2023p5q1.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2023p5q1.pdf
+p1  Q1.a  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q1.b  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q1.c  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q1.d  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q1.d.i  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q1.d.ii  |  congestion.cpp  |  Trace sender feedback and response
+
+cambridge / y2023p5q2.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2023p5q2.pdf
+p1  Q2.a  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q2.b  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q2.c  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q2.d  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q2.e  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q2.f  |  service.cpp  |  Reconstruct the workload and requested result
+
+cambridge / y2023p5q3.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2023p5q3.pdf
+p1  Q3.a  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q3.a.i  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q3.a.ii  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q3.a.iii  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q3.a.iv  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q3.b  |  bridge.cpp  |  Trace link delivery and learning
+
+cambridge / y2022p5q1.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2022p5q1.pdf
+web  Q1.a  |  paths.cpp  |  Draw advertised and selected paths
+web  Q1.b  |  paths.cpp  |  Draw advertised and selected paths
+web  Q1.c  |  paths.cpp  |  Draw advertised and selected paths
+web  Q1.d  |  paths.cpp  |  Draw advertised and selected paths
+web  Q1.d.i  |  paths.cpp  |  Draw advertised and selected paths
+web  Q1.d.ii  |  paths.cpp  |  Draw advertised and selected paths
+
+cambridge / y2022p5q2.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2022p5q2.pdf
+web  Q2.a  |  transport.cpp  |  Trace delivery and recovery
+web  Q2.b  |  transport.cpp  |  Trace delivery and recovery
+web  Q2.c  |  transport.cpp  |  Trace delivery and recovery
+
+cambridge / y2022p5q3.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2022p5q3.pdf
+web  Q3.a  |  congestion.cpp  |  Trace sender feedback and response
+web  Q3.b  |  congestion.cpp  |  Trace sender feedback and response
+web  Q3.c  |  congestion.cpp  |  Trace sender feedback and response
+web  Q3.d  |  congestion.cpp  |  Trace sender feedback and response
+
+cambridge / y2021p5q4.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2021p5q4.pdf
+p1  Q4.a  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q4.b  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q4.c  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q4.d  |  bridge.cpp  |  Trace link delivery and learning
+
+cambridge / y2021p5q5.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2021p5q5.pdf
+web  Q5.a  |  web.cpp  |  Trace the application exchange
+web  Q5.b  |  web.cpp  |  Trace the application exchange
+web  Q5.c  |  web.cpp  |  Trace the application exchange
+web  Q5.c.i  |  web.cpp  |  Trace the application exchange
+web  Q5.c.ii  |  web.cpp  |  Trace the application exchange
+
+cambridge / y2021p5q6.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2021p5q6.pdf
+p1  Q6.a  |  prefixes.cpp  |  Compare forwarding outcomes
+p1  Q6.a.i  |  prefixes.cpp  |  Compare forwarding outcomes
+p1  Q6.a.ii  |  prefixes.cpp  |  Compare forwarding outcomes
+p1  Q6.a.iii  |  prefixes.cpp  |  Compare forwarding outcomes
+p1  Q6.b  |  prefixes.cpp  |  Compare forwarding outcomes
+
+cambridge / y2020p5q4.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2020p5q4.pdf
+p1  Q4.a  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q4.b  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q4.c  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q4.d  |  bridge.cpp  |  Trace link delivery and learning
+
+cambridge / y2020p5q5.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2020p5q5.pdf
+p1  Q5.a  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q5.b  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q5.c  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q5.d  |  paths.cpp  |  Draw advertised and selected paths
+
+cambridge / y2020p5q6.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2020p5q6.pdf
+p1  Q6.a  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q6.b  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q6.b.i  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q6.b.ii  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q6.b.iii  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q6.b.iv  |  bridge.cpp  |  Trace link delivery and learning
+
+cambridge / y2019p5q4.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2019p5q4.pdf
+p1  Q4.a  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.b  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.c  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.d  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.e  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.f  |  transport.cpp  |  Trace delivery and recovery
+
+cambridge / y2019p5q5.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2019p5q5.pdf
+p1  Q5.a  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.a.i  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.a.ii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.a.iii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.b  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.b.i  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.b.ii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.c  |  service.cpp  |  Reconstruct the workload and requested result
+
+cambridge / y2019p5q6.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2019p5q6.pdf
+p1  Q6.a  |  scheduling.cpp  |  Trace the service order
+p1  Q6.b  |  scheduling.cpp  |  Trace the service order
+p1  Q6.b.i  |  scheduling.cpp  |  Trace the service order
+p1  Q6.b.ii  |  scheduling.cpp  |  Trace the service order
+p1  Q6.b.iii  |  scheduling.cpp  |  Trace the service order
+p1  Q6.c  |  scheduling.cpp  |  Trace the service order
+p1  Q6.c.i  |  scheduling.cpp  |  Trace the service order
+p1  Q6.c.ii  |  scheduling.cpp  |  Trace the service order
+
+cambridge / y2018p5q4.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2018p5q4.pdf
+p1  Q4.a  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.b  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.b.i  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.b.ii  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.c  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.c.i  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.c.ii  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.c.iii  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.c.iv  |  transport.cpp  |  Trace delivery and recovery
+
+cambridge / y2018p5q5.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2018p5q5.pdf
+p1  Q5.a  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.b  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.c  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.c.i  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.c.ii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.c.iii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.c.iv  |  service.cpp  |  Reconstruct the workload and requested result
+
+cambridge / y2018p5q6.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2018p5q6.pdf
+p1  Q6.a  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.b  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.b.i  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.b.ii  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.c  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.c.i  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.c.ii  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.d  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.e  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.e.i  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.e.ii  |  switch.cpp  |  Trace forwarding decisions
+
+cambridge / y2017p5q4.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2017p5q4.pdf
+p1  Q4.a  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.b  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.b.i  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.b.ii  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.B  |  transport.cpp  |  Trace delivery and recovery
+p1  Q4.b.iii  |  transport.cpp  |  Trace delivery and recovery
+
+cambridge / y2017p5q5.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2017p5q5.pdf
+p1  Q5.a  |  switch.cpp  |  Trace forwarding decisions
+p1  Q5.a.i  |  switch.cpp  |  Trace forwarding decisions
+p1  Q5.a.ii  |  switch.cpp  |  Trace forwarding decisions
+p1  Q5.a.iii  |  switch.cpp  |  Trace forwarding decisions
+p1  Q5.a.iv  |  switch.cpp  |  Trace forwarding decisions
+p1  Q5.b  |  switch.cpp  |  Trace forwarding decisions
+p1  Q5.b.i  |  switch.cpp  |  Trace forwarding decisions
+p1  Q5.b.ii  |  switch.cpp  |  Trace forwarding decisions
+p1  Q5.b.iii  |  switch.cpp  |  Trace forwarding decisions
+
+cambridge / y2017p5q6.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2017p5q6.pdf
+p1  Q6.a  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.b  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.c  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.d  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.e  |  transport.cpp  |  Trace delivery and recovery
+
+cambridge / y2016p5q4.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2016p5q4.pdf
+p1  Q4.a  |  web.cpp  |  Trace the application exchange
+p1  Q4.a.i  |  web.cpp  |  Trace the application exchange
+p1  Q4.a.ii  |  web.cpp  |  Trace the application exchange
+p1  Q4.a.iii  |  web.cpp  |  Trace the application exchange
+p1  Q4.a.iv  |  web.cpp  |  Trace the application exchange
+p1  Q4.b  |  web.cpp  |  Trace the application exchange
+p1  Q4.b.i  |  web.cpp  |  Trace the application exchange
+p1  Q4.b.ii  |  web.cpp  |  Trace the application exchange
+p1  Q4.b.iii  |  web.cpp  |  Trace the application exchange
+p1  Q4.b.iv  |  web.cpp  |  Trace the application exchange
+
+cambridge / y2016p5q5.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2016p5q5.pdf
+p1  Q5.a  |  prefixes.cpp  |  Compare forwarding outcomes
+p1  Q5.a.i  |  prefixes.cpp  |  Compare forwarding outcomes
+p1  Q5.a.ii  |  prefixes.cpp  |  Compare forwarding outcomes
+p1  Q5.b  |  prefixes.cpp  |  Compare forwarding outcomes
+p1  Q5.c  |  prefixes.cpp  |  Compare forwarding outcomes
+p1  Q5.d  |  prefixes.cpp  |  Compare forwarding outcomes
+p1  Q5.e  |  prefixes.cpp  |  Compare forwarding outcomes
+p1  Q5.f  |  prefixes.cpp  |  Compare forwarding outcomes
+
+cambridge / y2016p5q6.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2016p5q6.pdf
+p1  Q6.a  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.a.i  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.a.ii  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.a.iii  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.b  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.b.i  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.b.ii  |  switch.cpp  |  Trace forwarding decisions
+p1  Q6.b.iii  |  switch.cpp  |  Trace forwarding decisions
+
+cambridge / y2015p5q4.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2015p5q4.pdf
+p1  Q4.a  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q4.b  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q4.c  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q4.d  |  congestion.cpp  |  Trace sender feedback and response
+
+cambridge / y2015p5q5.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2015p5q5.pdf
+p1  Q5.a  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q5.b  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q5.b.i  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q5.b.ii  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q5.b.iii  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q5.b.iv  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q5.b.v  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q5.b.vi  |  paths.cpp  |  Draw advertised and selected paths
+
+cambridge / y2015p5q6.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2015p5q6.pdf
+p1  Q6.a  |  scheduling.cpp  |  Trace the service order
+p1  Q6.a.i  |  scheduling.cpp  |  Trace the service order
+p1  Q6.a.ii  |  scheduling.cpp  |  Trace the service order
+p1  Q6.b  |  scheduling.cpp  |  Trace the service order
+p1  Q6.b.i  |  scheduling.cpp  |  Trace the service order
+p1  Q6.b.ii  |  scheduling.cpp  |  Trace the service order
+p1  Q6.b.iii  |  scheduling.cpp  |  Trace the service order
+p1  Q6.c  |  scheduling.cpp  |  Trace the service order
+
+cambridge / y2014p5q4.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2014p5q4.pdf
+p1  Q4.a  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q4.b  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q4.c  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q4.c.i  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q4.c.ii  |  paths.cpp  |  Draw advertised and selected paths
+
+cambridge / y2014p5q5.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2014p5q5.pdf
+p1  Q5.a  |  dns.cpp  |  Trace the lookup and reply
+p1  Q5.a.i  |  dns.cpp  |  Trace the lookup and reply
+p1  Q5.a.ii  |  dns.cpp  |  Trace the lookup and reply
+p1  Q5.a.iii  |  dns.cpp  |  Trace the lookup and reply
+p1  Q5.a.iv  |  dns.cpp  |  Trace the lookup and reply
+p1  Q5.a.v  |  dns.cpp  |  Trace the lookup and reply
+p1  Q5.a.vi  |  dns.cpp  |  Trace the lookup and reply
+p2  Q5.b  |  dns.cpp  |  Trace the lookup and reply
+p2  Q5.b.i  |  dns.cpp  |  Trace the lookup and reply
+p2  Q5.b.ii  |  dns.cpp  |  Trace the lookup and reply
+p2  Q5.b.iii  |  dns.cpp  |  Trace the lookup and reply
+
+cambridge / y2014p5q6.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2014p5q6.pdf
+p1  Q6.a  |  datagrams.cpp  |  Compare sends with observed deliveries
+p1  Q6.b  |  datagrams.cpp  |  Compare sends with observed deliveries
+p1  Q6.b.i  |  datagrams.cpp  |  Compare sends with observed deliveries
+p1  Q6.b.ii  |  datagrams.cpp  |  Compare sends with observed deliveries
+p1  Q6.b.iii  |  datagrams.cpp  |  Compare sends with observed deliveries
+p1  Q6.b.iv  |  datagrams.cpp  |  Compare sends with observed deliveries
+
+cambridge / y2013p5q4.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2013p5q4.pdf
+p1  Q4.a  |  paper  |  Retain the exact written task
+p1  Q4.b  |  paper  |  Retain the exact written task
+p1  Q4.c  |  paper  |  Retain the exact written task
+p1  Q4.c.i  |  paper  |  Retain the exact written task
+p1  Q4.c.ii  |  paper  |  Retain the exact written task
+
+cambridge / y2013p5q5.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2013p5q5.pdf
+p1  Q5.a  |  web.cpp  |  Trace the application exchange
+p1  Q5.b  |  web.cpp  |  Trace the application exchange
+p1  Q5.c  |  web.cpp  |  Trace the application exchange
+
+cambridge / y2013p5q6.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2013p5q6.pdf
+p1  Q6.a  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.b  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.c  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.d  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.d.i  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.d.ii  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.e  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.f  |  transport.cpp  |  Trace delivery and recovery
+
+cambridge / y2012p5q4.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2012p5q4.pdf
+p1  Q4.a  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q4.b  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q4.b.i  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q4.b.ii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q4.c  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q4.c.i  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q4.c.ii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q4.c.iii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q4.d  |  service.cpp  |  Reconstruct the workload and requested result
+
+cambridge / y2012p5q5.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2012p5q5.pdf
+p1  Q5.a  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.a.i  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.a.ii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.a.iii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.a.iv  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.b  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.b.i  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.b.ii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.b.iii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q5.b.iv  |  service.cpp  |  Reconstruct the workload and requested result
+
+cambridge / y2012p5q6.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2012p5q6.pdf
+p1  Q6.a  |  dns.cpp  |  Trace the lookup and reply
+p1  Q6.a.i  |  dns.cpp  |  Trace the lookup and reply
+p1  Q6.a.ii  |  dns.cpp  |  Trace the lookup and reply
+p1  Q6.a.iii  |  dns.cpp  |  Trace the lookup and reply
+p1  Q6.b  |  dns.cpp  |  Trace the lookup and reply
+p1  Q6.b.i  |  dns.cpp  |  Trace the lookup and reply
+p1  Q6.b.ii  |  dns.cpp  |  Trace the lookup and reply
+p1  Q6.b.iii  |  dns.cpp  |  Trace the lookup and reply
+p1  Q6.b.iv  |  dns.cpp  |  Trace the lookup and reply
+p1  Q6.b.v  |  dns.cpp  |  Trace the lookup and reply
+
+cambridge / y2011p5q4.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2011p5q4.pdf
+p1  Q4  |  research.cpp  |  Compare the paper’s claims with its evidence
+
+cambridge / y2011p5q5.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2011p5q5.pdf
+p1  Q5  |  datagrams.cpp  |  Compare sends with observed deliveries
+
+cambridge / y2011p5q6.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2011p5q6.pdf
+p1  Q6.a  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.a.i  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.a.ii  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.b  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.b.i  |  transport.cpp  |  Trace delivery and recovery
+p1  Q6.b.ii  |  transport.cpp  |  Trace delivery and recovery
