@@ -1,5 +1,7 @@
 Resume here → Princeton COS 461, Spring 2014 | course active | assignment and last event unconfirmed.
 https://www.cs.princeton.edu/courses/archive/spr14/cos461/assignments.html
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/exams.html
+All 12 past papers are planned alongside the assignments. Track each midterm and final in exam-register/Princeton.txt. No exam attempt has been reported.
 Open PrincetonCOS461.txt beside this plan for the assignment handouts and progress record. Keep the current assignment active until the learner switches tasks. PacketCodingQuestions.txt contains the optional interview drills and source links. Apply the restrictions below to every drill.
 
 Paused exam checkpoint · Keep the following task for when the learner resumes IIT Bombay.
