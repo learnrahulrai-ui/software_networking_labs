@@ -1,0 +1,247 @@
+Do not mark any item here complete. Open the original and inspect each page before adding question labels. A failed retrieval is not proof a document does not exist.
+
+Each register in this directory is a draft index built from extracted text. A project is a suggested home for practice. Some labels can denote choices, setup, ungraded material or a prompt continued across pages. A page reference locates the task and can fall on the adjacent page when the document joins pages. Check the original visual layout before treating the index as exact. A top-level row covers the entire printed question, including any unlisted nested requests. Record an independent attempt for each. Never use this rule as evidence that an unlisted part was inspected.
+
+Source gaps
+
+Washington CSE333 Summer 2026 final Q8 and Q9 and Summer 2026 midterm Q6 are personalized. The public copies do not supply the individualized prompts. Keep them unavailable.
+Washington Autumn 2019 midterm B uses the prompt text from the university’s alternate copy. Check against an unsolved original if available.
+Stanford’s archive and practice pages can contain different editions. Keep their locators distinct. Berkeley’s honor statements are administrative. Do not assign them.
+For the course notes’ Wisconsin, MIT and IIT Delhi leads, retain the tentative assignments in InterviewPlan.txt. They do not establish complete coverage.
+For the TUN worksheet retain the original exercise identifiers under queue.cpp. It is a local lab, independent of the university examinations.
+
+Unresolved documents and additional sources
+
+epfl / COM208 final 2015
+https://documents.epfl.ch/groups/c/co/com208-staff/public/exams/com208final15-blank.pdf
+No usable body retrieved. Obtain the original.
+
+wisconsin / Fall 2018 qualifier — mobility and wireless systems
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/net_qual_fall_18.pdf
+No usable body retrieved. Obtain the original.
+
+wisconsin / Spring 2016 qualifier — overlay routing and distributed caches
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/Networking-qual_Spring-2016.pdf
+No usable body retrieved. Obtain the original.
+
+wisconsin / Spring 2014 qualifier — packet network availability
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/Networking_Spring-2014.pdf
+No usable body retrieved. Obtain the original.
+
+wisconsin / Fall 2015 qualifier — transport and BGP
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/Networking-qual_Fall-2015.pdf
+No usable body retrieved. Obtain the original.
+
+wisconsin / Fall 2017 qualifier — routing and protocol layering
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/Networking-qual_Fall-2017.pdf
+No usable body retrieved. Obtain the original.
+
+wisconsin / Spring 2015 qualifier (DOCX)
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2019/01/Networking-s15.docx
+No usable body retrieved. Obtain the original.
+
+wisconsin / Spring 2017 qualifier — IPv6 mobility
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2019/01/Networking-qual_Spring-2017.pdf
+No usable body retrieved. Obtain the original.
+
+wisconsin / Fall 2016 qualifier — QoS and fair queueing
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2019/01/Networking-qual_Fall-2016.pdf
+No usable body retrieved. Obtain the original.
+
+wisconsin / Fall 2014 qualifier — deterministic vs probabilistic guarantees
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2019/01/Network-f14.pdf
+No usable body retrieved. Obtain the original.
+
+georgia-tech / Spring 2011 qualifier Part I — virtual networks
+https://prod-cc.cc.gatech.edu/sites/default/files/documents/2021/201102_networking_p1_0.pdf
+No usable body retrieved. Obtain the original.
+
+mit / 6.829 graduate problem set 1 — historical BGP measurements
+https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/b135037a10dda856fcbe4ee7bd12946d_ps1.pdf
+PDF text unreadable. Inspect rendered pages.
+
+mit / 6.829 graduate problem set 2 — active queue management
+https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/fd18c22dcf2ae51fab69a582b943772d_ps2.pdf
+PDF text unreadable. Inspect rendered pages.
+
+mit / 6.829 graduate problem set 3 — overlay scaling
+https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/1fd8366062825e8fb1aa7db72307ff5e_ps3.pdf
+PDF text unreadable. Inspect rendered pages.
+
+toronto / CSC458 fall 2025 sample final — mixed difficulty
+https://www.cs.toronto.edu/~yganjali/assets/csc458-fall-2025/H28--CSC458--Sample-Final.pdf
+No usable body retrieved. Obtain the original.
+
+iit-kharagpur / 2017 midsem question paper
+https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/2017-Spring-Midsem-QP%20%281%29.docx
+No usable body retrieved. Obtain the original.
+
+iit-kharagpur / 2017 midsem solutions
+https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/2017-Spring-Midsem-Solutions.docx
+Answer material. Find corresponding unsolved prompts.
+
+iit-kharagpur / 2017 quiz
+https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/Computer%20Networks%20Quiz.docx
+No usable body retrieved. Obtain the original.
+
+iit-kharagpur / 2017 endsem question paper
+https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/Computer%20Networks2017_EndSem.doc
+No usable body retrieved. Obtain the original.
+
+iit-kharagpur / 2017 endsem solutions
+https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/Computer%20Networks2017_EndSem_Solutions.docx
+Answer material. Find corresponding unsolved prompts.
+
+iit-delhi / COL334/672 minor Diwali 2021
+https://bsw.iitd.ac.in/studydatabase/COL/COL334/minor1/COL334_Minor1_2021-22_Sem1.pdf
+No usable body retrieved. Obtain the original.
+
+iit-delhi / COL334/672 major Diwali 2021
+https://bsw.iitd.ac.in/studydatabase/COL/COL334/major/COL334_Major_2016-17_Sem1.pdf
+No usable body retrieved. Obtain the original.
+
+iit-delhi / COL334/672 minor Diwali 2022
+https://bsw.iitd.ac.in/studydatabase/COL/COL334/minor1/col334_Minor1_2022-23_Sem1.pdf
+No usable body retrieved. Obtain the original.
+
+iit-hyderabad / CS5060 Quiz 1 solutions
+https://drive.google.com/file/d/1f-m-mW_5pvVtvVRwuAgJKDN-RlsLUV4W/view
+Answer material. Find corresponding unsolved prompts.
+
+iit-hyderabad / CS5060 Quiz 2 solutions
+https://drive.google.com/file/d/1MnrG9jlrZdk3jic-XNXGFkmjs6FJ5vtI/view
+Answer material. Find corresponding unsolved prompts.
+
+iit-hyderabad / CS5060 Quiz 3 solutions
+https://drive.google.com/file/d/1Qf2KgRF_3iCgmLlobgPB0Jy2SaVDuMJG/view
+Answer material. Find corresponding unsolved prompts.
+
+iit-hyderabad / CS5060 TCP worked solution
+https://drive.google.com/file/d/116mCtxBGCY1hG5_SybZyDNPlHJtrfHUv/view
+Answer material. Find corresponding unsolved prompts.
+
+iit-madras / BS Computer Networks past-paper collection (third party)
+https://quizspacee.com/pyq/computer-networks
+Collection. Confirm papers with official originals.
+
+tehran / acn-1403-question.pdf
+https://acn2026.hpnl.ir/static_files/exams/acn-1403-question.pdf
+Text order or figures incomplete. Inspect the original page images.
+
+tehran / acn-1401-question.pdf
+https://acn2026.hpnl.ir/static_files/exams/acn-1401-question.pdf
+Text order or figures incomplete. Inspect the original page images.
+
+cambridge / y2026p5q1.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2026p5q1.pdf
+No usable body retrieved. Obtain the original.
+
+cambridge / y2026p5q2.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2026p5q2.pdf
+No usable body retrieved. Obtain the original.
+
+cambridge / y2026p5q3.pdf
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/y2026p5q3.pdf
+No usable body retrieved. Obtain the original.
+
+Archive audit remains open. Inspect all listed years and compare the documents against the indexed editions. A linked archive is not an individual paper.
+
+wisconsin / Computer Networks qualifying exams
+https://www.cs.wisc.edu/computer-networks-quals/
+Verification page instead of exam text.
+
+wisconsin / Historical qualifying exams
+https://research.cs.wisc.edu/includes/quals/net.html
+Historical year listings only. Reconcile with the available Fall 2008 paper.
+
+georgia-tech / PhD past qualifying exams (networking Spring 2011)
+https://www.cc.gatech.edu/phd-cs-past-qualifying-exams
+The requested networking paper was not recovered.
+
+virginia-tech / Systems networking cybersecurity qualifier 2024 (reading list)
+https://people.cs.vt.edu/thanghoang/qual24/
+The written qualifier is indexed. Check earlier year pages.
+
+stanford / Historical comprehensive exam archive (networking sections)
+https://carlstrom.com/stanford/comps/archive/
+Network sections indexed separately by year. Check scans.
+
+berkeley / Preliminary examination preparation and samples
+https://eecs.berkeley.edu/book/phd/exam-prep/
+Preparation page. Confirm whether an exam is available.
+
+eth / Advanced Topics in Communication Networks
+https://adv-net.ethz.ch/
+Check previous editions and separate answer copies.
+
+cambridge / Computer Networking past questions
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/t-ComputerNetworking.html
+Tripos Paper 5. The 2026 entries remain open.
+
+cambridge / Network Performance past exams and problem sets
+https://www.cl.cam.ac.uk/~djw1005/Teach/NP/problems.html
+Confirm supplementary material and practice sets.
+
+stanford / CS144 practice midterms finals and answers
+https://cs144.github.io/
+Published practice papers indexed by term.
+
+tehran / Advanced Computer Networks exams
+https://acn2026.hpnl.ir/exams/
+Check the original figures and language.
+
+berkeley / CS168 past exams 2024–2025 and solutions
+https://sp26.cs168.io/resources/#past-exams
+Listed direct papers indexed. Older course sites remain open.
+
+berkeley / CS168 historical course archive
+https://inst.eecs.berkeley.edu/~cs168/archives
+Historical directory not resolved.
+
+princeton / COS461 exams (previously HTTP 403)
+https://www.cs.princeton.edu/courses/archive/spr23/cos461/exams.html
+Exam links did not return usable bodies.
+
+cmu / 15-441 exam archive
+https://www.andrew.cmu.edu/course/15-441-f12/applications/exams.html
+The linked paper was inaccessible.
+
+umass / CS453 exam archive
+https://www-edlab.cs.umass.edu/cs453/exam_info.html
+Linked papers were inaccessible.
+
+birkbeck / Computer science examination archive
+https://www.bbk.ac.uk/library/exam-papers/computer-science
+Linked networking papers were inaccessible.
+
+virginia-tech / 2023 qualifier archive including earlier years
+https://people.cs.vt.edu/tijay/qual/
+Reconcile individual documents and editions.
+
+virginia-tech / 2022 qualifier archive
+https://people.cs.vt.edu/boji/qual/
+Reconcile individual documents and editions.
+
+iit-kharagpur / CS31006 Spring 2017 exam archive
+https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/main_2017.html
+Reconcile individual documents and editions.
+
+iit-hyderabad / CS5060 Advanced Computer Networks Monsoon 2024
+https://people.iith.ac.in/tbr/course-acn.html
+Reconcile individual documents and editions.
+
+washington / CSE333 2026 autumn official exam archive
+https://courses.cs.washington.edu/courses/cse333/26au/exams/
+Includes newer editions omitted from the course list.
+
+washington / CSE333 historical directory
+https://courses.cs.washington.edu/courses/cse333/exams/
+Directory listing unavailable. Use the course archive.
+
+stanford / CS110 2020 final exam practice archive
+https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/exams/final/
+Check alternate editions against the practice copies.
+
+stanford / CS110 practice assessment archive
+https://web.stanford.edu/class/cs110/assessments/final-assessment.html
+Online questions recorded separately.
