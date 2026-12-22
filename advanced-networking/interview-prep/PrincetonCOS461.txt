@@ -1,5 +1,7 @@
 Princeton COS 461 · Spring 2014 · active course
 https://www.cs.princeton.edu/courses/archive/spr14/cos461/assignments.html
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/exams.html
+All 12 past papers are planned alongside the assignments. Track each midterm and final in exam-register/Princeton.txt. No exam attempt has been reported.
 
 Progress reported on 22 December 2026. The course is in progress. The assignment, subpart and completed work have not been reported. Do not infer completion from this index. Resume from the learner’s current work. If no work is visible, ask for the assignment and last event reached.
 
