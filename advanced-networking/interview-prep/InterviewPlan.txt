@@ -1,9 +1,14 @@
+Resume here → Princeton COS 461, Spring 2014 | course active | assignment and last event unconfirmed.
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/assignments.html
+Open PrincetonCOS461.txt beside this plan for the assignment handouts and progress record. Keep the current assignment active until the learner switches tasks. PacketCodingQuestions.txt contains the optional interview drills and source links. Apply the restrictions below to every drill.
+
+Paused exam checkpoint · Keep the following task for when the learner resumes IIT Bombay.
 Open the IIT Bombay CS744 autumn 2017 midterm, page 3, Q2. Give Rahul only this task.
 
 Draw the shared request area at the instant the worker finishes. Mark who can still use its contents. Leave every unknown blank. Stop for his drawing.
 https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=3
 
-Resume here → dispatch.cpp | paper open | drawing pending | no learner work assessed.
+Paused → dispatch.cpp | paper open | drawing pending | no learner work assessed.
 
 Banned list for the laptop agent. Apply it to every project, prompt, review and follow-up.
 
@@ -17,7 +22,7 @@ Do not use filler, recaps, progress narration, analogies or memorization drills.
 
 Preserve the original exam wording and data in the source. If an exam explicitly requires a banned topic, record the exact part as pending under this restriction. Do not silently rewrite it, teach it under a different name or mark it complete. Required math belongs to the learner. Agent-only source references are for verification.
 
-Use exam-register/ beside this file. Start in SystemsAndNetworks.txt at IIT Bombay CS744 midsem 2017 Q2. Use Stanford.txt for the complete printed sequence of the practice finals, including the short answers omitted from the overview below. Washington.txt, Cambridge.txt, Berkeley.txt and ETH.txt each index their own course material. SystemsAndNetworks.txt also contains NYU, Michigan, Virginia Tech, Wisconsin, Brown, UCSD, IIT Kharagpur, Georgia Tech and Harvard entries.
+When resuming exams, use exam-register/ beside this file. Start in SystemsAndNetworks.txt at IIT Bombay CS744 midsem 2017 Q2. Use Stanford.txt for the complete printed sequence of the practice finals, including the short answers omitted from the overview below. Washington.txt, Cambridge.txt, Berkeley.txt and ETH.txt each index their own course material. SystemsAndNetworks.txt also contains NYU, Michigan, Virginia Tech, Wisconsin, Brown, UCSD, IIT Kharagpur, Georgia Tech and Harvard entries.
 
 OpenSources.txt lists retrieval gaps and archives that still require reconciliation. The registers are provisional navigation aids extracted from source text. A row is not a verified attempt. Confirm all printed labels, figures, alternatives and continuation pages. The banned list overrides all suggested actions, even where a row lacks a hold flag. If the original requires a restricted exercise, keep it pending. Preserve written work in its original form. A shared project name never merges different questions.
 
@@ -163,7 +168,7 @@ IIT Kharagpur final 2016 Q2(b,c), Q3(a) → transport.cpp and wireless.cpp. Harv
 
 The source register below is a work queue. It includes both course manifests. A listing proves only that the course points there. Subject matches do not prove that a paper has been covered. Do not read this register aloud.
 
-Start from the saved resume line. After the opening mock, finish the Bombay paper and the Stanford practice papers. Then work through the ETH papers, Washington finals and remaining register entries, including midterms, quizzes, qualifiers and archived versions. Keep the current paper open until all accessible parts have records. Continue independent work when a source is blocked.
+For the paused exam track, start from the saved Bombay checkpoint. After the opening mock, finish the Bombay paper and the Stanford practice papers. Then work through the ETH papers, Washington finals and remaining register entries, including midterms, quizzes, qualifiers and archived versions. Keep the current paper open until all accessible parts have records. Continue independent work when a source is blocked.
 
 At each archive or course page, follow its exam, quiz, assignment and practice-paper links, including older course pages within the named collection. Record the actual document URL. Include local papers and the TUN worksheet. Compare the two source manifests with the course notes and add any omitted paper. Keep revised versions separate when a question changes. Record duplicate links against the same paper after checking their contents. A course announcement is not a paper. A reading list is not an exam. Hide answers in mixed documents. Keep answer-only material separate.
 
