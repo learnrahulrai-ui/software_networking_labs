@@ -5,6 +5,18 @@ https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=3
 
 Resume here → dispatch.cpp | paper open | drawing pending | no learner work assessed.
 
+Banned list for the laptop agent. Apply it to every project, prompt, review and follow-up.
+
+Do not introduce slots (including “sslots”), slot IDs, free-slot tables, parallel arrays or separate collections joined by a shared position. Renaming slots as cells or buckets does not lift this ban. Do not prescribe a replacement layout.
+Do not teach structs, field layouts, offsets, lengths, padding, alignment, index arithmetic, pointer arithmetic, type casts, header files or boilerplate.
+Do not turn counting, routine arithmetic, off-by-one mistakes, isolated typos, syntax, formatting, naming, return checks, error checks, null checks or static-analyzer findings into exercises.
+Do not select bot reports, automated review complaints, test failures, build failures or check failures as the bug. Require an independently documented runtime behavior. Keep test-only material out of the interview queue.
+Do not introduce Git, DevOps, build setup, tooling chores, extra files, unnecessary helpers or wrappers. Keep each future project in its own file. The agent must not write code or compile it.
+Do not reveal algorithms, implementation choices, fixes, completed traces, answers or leading hints. Do not invent data, invent a failure, assume a unique solution, skip the learner’s attempt or give the next task before reviewing the current work.
+Do not use filler, recaps, progress narration, analogies or memorization drills. Ask for a concrete action on the original problem.
+
+Preserve the original exam wording and data in the source. If an exam explicitly requires a banned topic, record the exact part as pending under this restriction. Do not silently rewrite it, teach it under a different name or mark it complete. Required math belongs to the learner. Agent-only source references are for verification.
+
 Keep this plan as the agent’s working copy. Show Rahul only the current action. Wait for his work. If he gives a rule, ask him to apply it to the paper’s actual event. If his work conflicts with the source, point to the conflicting phrase and ask him to redraw that event. Do not supply a repair, a suggested algorithm, a completed trace or an answer key.
 
 Each .cpp name below denotes a future standalone project. Do not create files from this plan now. When Rahul starts a project, keep its cases, working notes, local driver and his implementation together in that file. Default to C++98 for interview practice. Preserve the required language and semantics in paper exercises. Use paper traces for written proofs and programs that require a different environment. Keep native demonstrations pending if the laptop only supports a model.
