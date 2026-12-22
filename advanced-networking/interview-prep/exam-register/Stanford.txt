@@ -1,0 +1,406 @@
+Open the paper link before assigning a row. Each row starts pending. Confirm the printed prompt, diagram, nested parts and required output. The project and action are practice suggestions. The source decides the task. Follow InterviewPlan.txt restrictions.
+
+Use p for PDF page, Q for question, T for task. A plus sign marks a practice obligation within the same question. A label on its own can introduce the subparts below it. Keep written answers on paper. Hold restricted items. Record learner work separately from source checks.
+
+stanford / CS244 midterm 2016 with solutions
+https://web.stanford.edu/class/archive/cs/cs244/cs244.1156/exams/midterm-2016-sol.pdf
+p2  Q1  |  switch.cpp  |  Trace forwarding decisions
+p2  Q2  |  switch.cpp  |  Trace forwarding decisions
+p3  Q3  |  switch.cpp  |  Trace forwarding decisions
+p4  Q4  |  scheduling.cpp  |  Trace the service order
+p4  Q5  |  policy.cpp  |  Check the printed policy against the paths
+p5  Q6  |  service.cpp  |  Reconstruct the workload and requested result
+p6  Q7.a  |  congestion.cpp  |  Trace sender feedback and response
+p6  Q7.b  |  congestion.cpp  |  Trace sender feedback and response
+p6  Q7.c  |  congestion.cpp  |  Trace sender feedback and response
+p6  Q7.d  |  congestion.cpp  |  Trace sender feedback and response
+p6  Q7.e  |  congestion.cpp  |  Trace sender feedback and response
+p6  Q7.f  |  congestion.cpp  |  Trace sender feedback and response
+p7  Q8.a  |  congestion.cpp  |  Trace sender feedback and response
+p7  Q8.b  |  congestion.cpp  |  Trace sender feedback and response
+p7  Q8.c  |  congestion.cpp  |  Trace sender feedback and response
+p9  Q9.a  |  scheduling.cpp  |  Trace the service order
+p9  Q9.b  |  scheduling.cpp  |  Trace the service order
+p9  Q9.c  |  scheduling.cpp  |  Trace the service order
+p10  Q10.a  |  admission.cpp  |  Apply the printed traffic contract
+p11  Q10.c  |  admission.cpp  |  Apply the printed traffic contract
+p12  Q11.a  |  congestion.cpp  |  Trace sender feedback and response
+p12  Q11.b  |  congestion.cpp  |  Trace sender feedback and response
+p12  Q11.c  |  congestion.cpp  |  Trace sender feedback and response
+
+stanford / CS244a final 2006
+https://web.stanford.edu/class/cs244a/final/final_2006.pdf
+p2  Q1  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2  |  buffers.cpp  |  Record the buffer state at each event
+p2  Q3  |  transport.cpp  |  Trace delivery and recovery
+p2  Q4  |  scheduling.cpp  |  Trace the service order
+p3  Q5  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6  |  bridge.cpp  |  Trace link delivery and learning
+p4  Q7  |  capture.cpp  |  Reconcile the capture with the endpoint view
+p4  Q8  |  wireless.cpp  |  Mark transmitters and receivers
+p4  Q9  |  transport.cpp  |  Trace delivery and recovery
+p4  Q10  |  defense.cpp  |  Review the stated protection goal
+p6  Q11  |  bridge.cpp  |  Trace link delivery and learning
+p7  Q12  |  paths.cpp  |  Draw advertised and selected paths
+p9  Q13  |  congestion.cpp  |  Trace sender feedback and response
+p12  Q14  |  admission.cpp  |  Apply the printed traffic contract
+
+stanford / CS110 practice final 1
+https://web.stanford.edu/class/cs110/assessments/practice/cs110-practice-final-1.pdf
+p3  Q1.a  |  processes.cpp  |  Identify the inconsistent output
+p3  Q1.b  |  processes.cpp  |  Mark interchangeable outputs
+p3  Q1.c  |  processes.cpp  |  Mark output that can disappear
+p4  Q2  |  Read the common setup here.
+p5  Q2.a  |  office.cpp  |  Record the initial office-hours state
+p6  Q2.b  |  office.cpp  |  Complete the participant behaviors requested in the prompt
+p8  Q3  |  Read the common setup here.
+p10  Q3.a  |  access.cpp  |  Replay permitted thread actions
+p10  Q3.b  |  access.cpp  |  Replay permitted thread actions
+p11  Q3.c  |  access.cpp  |  Replay permitted thread actions
+p11  Q3.d  |  access.cpp  |  Replay permitted thread actions
+p12  Q3.e  |  access.cpp  |  Replay permitted thread actions
+p13  Q4  |  Read the common setup here.
+p16  Q4.a  |  resolver.cpp  |  Complete the original resolver exercise with the supplied reader
+p19  Q4.b  |  resolver.cpp  |  Justify the work assigned to the main thread
+p20  Q4.c  |  resolver.cpp  |  Compare the pool arrangements in the question
+p20  Q4.d  |  resolver.cpp  |  Relate name translation to pathname resolution
+p20  Q4.e  |  resolver.cpp  |  Defend the workload assumption
+p21  Q5.a  |  web.cpp  |  Compare proxy execution choices
+p21  Q5.b  |  isolation.cpp  |  Apply virtualization to the specified system
+p21  Q5.c  |  sockets.cpp  |  Identify the requested request-response examples
+
+stanford / CS110 practice final 2
+https://web.stanford.edu/class/cs110/assessments/practice/cs110-practice-final-2.pdf
+p3  Q1  |  processes.cpp  |  Trace each process independently
+p6  Q2.a  |  processes.cpp  |  Trace the supplied pipeline
+p6  Q2.a.left  |  processes.cpp  |  Apply the first printed stop signal
+p6  Q2.a.right  |  processes.cpp  |  Apply the alternative stop signal
+p7  Q2.b  |  processes.cpp  |  Explain the address-space case
+p7  Q2.c  |  processes.cpp  |  Compare the specified call contexts
+p8  Q3  |  evaluation.cpp  |  Trace when each expression becomes known
+p10  Q4.a  |  access.cpp  |  Judge the waiting scenario
+p10  Q4.b  |  access.cpp  |  Trace competing updates
+p11  Q4.c  |  access.cpp  |  Explain the lock choice
+p11  Q4.d  |  sockets.cpp  |  Review the shared socket library behavior
+p12  Q4.e  |  fanout.cpp  |  Trace the worker connection
+p12  Q4.f  |  reduction.cpp  |  Trace the aggregation server
+
+stanford / CS110 practice final 3
+https://web.stanford.edu/class/cs110/assessments/practice/cs110-practice-final-3.pdf
+p3  Q1  |  processes.cpp  |  Trace each process independently
+p6  Q2  |  Read the common setup here.
+p8  Q2.work1  |  reduction.cpp  |  Reconstruct the supplied work assignments
+p8  Q2.work2  |  reduction.cpp  |  Reconstruct the supplied work assignments
+p9  Q2.work3  |  reduction.cpp  |  Reconstruct the supplied work assignments
+p10  Q2.work4  |  reduction.cpp  |  Reconstruct the supplied work assignments
+p10  Q2.work5  |  reduction.cpp  |  Reconstruct the supplied work assignments
+p12  Q3  |  Read the common setup here.
+p16  Q3.a  |  pool.cpp  |  Draw creation of a worker
+p17  Q3.b  |  pool.cpp  |  Trace the availability notification
+p18  Q3.c  |  pool.cpp  |  Trace the requested shutdown
+p19  Q3.d  |  relay.cpp  |  Compare the requested line-forwarding implementations
+p20  Q3.e  |  pool.cpp  |  Trace assignment of the pending request
+p21  Q4.a  |  processes.cpp  |  Trace descriptor inheritance
+p21  Q4.b  |  processes.cpp  |  Compare process creation semantics
+p22  Q4.c  |  processes.cpp  |  Reconstruct the farm handoff
+p22  Q4.d  |  processes.cpp  |  Analyze the supplied command group
+p22  Q4.e  |  scheduling.cpp  |  Classify runnable and blocked work
+p23  Q4.f  |  access.cpp  |  Judge the lock waiting policy
+p24  Q4.g  |  service.cpp  |  Relate workload to thread demand
+p24  Q4.h  |  ready.cpp  |  Apply the final lecture scenario
+
+stanford / 2007-Networks.pdf
+https://carlstrom.com/stanford/comps/archive/2007/2007-Networks.pdf
+p1  Q1.a  |  defense.cpp  |  Review the stated protection goal
+p1  Q1.b  |  defense.cpp  |  Review the stated protection goal
+p1  Q1.c  |  defense.cpp  |  Review the stated protection goal
+p1  Q2.a  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q3.a  |  paths.cpp  |  Draw advertised and selected paths
+p2  Q3.b  |  paths.cpp  |  Draw advertised and selected paths
+p2  Q4.a  |  bridge.cpp  |  Trace link delivery and learning
+p2  Q4.b  |  bridge.cpp  |  Trace link delivery and learning
+p2  Q4.c  |  bridge.cpp  |  Trace link delivery and learning
+
+stanford / 2006-Networks.pdf
+https://carlstrom.com/stanford/comps/archive/2006/2006-Networks.pdf
+p2  Q1  |  paper  |  Retain the exact written task
+p2  Q2  |  transport.cpp  |  Trace delivery and recovery
+p2  Q3  |  switch.cpp  |  Trace forwarding decisions
+p2  Q4  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q5  |  prefixes.cpp  |  Compare forwarding outcomes
+p3  Q6  |  transport.cpp  |  Trace delivery and recovery
+p3  Q7  |  scheduling.cpp  |  Trace the service order
+p3  Q8  |  transport.cpp  |  Trace delivery and recovery
+p3  Q9  |  bridge.cpp  |  Trace link delivery and learning
+p4  Q10  |  transport.cpp  |  Trace delivery and recovery
+p4  Q11  |  transport.cpp  |  Trace delivery and recovery
+p4  Q12  |  congestion.cpp  |  Trace sender feedback and response
+p5  Q13  |  paper  |  Retain the exact written task
+
+stanford / 2005-Networks-scanned.pdf
+https://carlstrom.com/stanford/comps/archive/2005/2005-Networks-scanned.pdf
+p2  Q1.a  |  inference.cpp  |  Relate observed data to the claim
+p2  Q1.b  |  inference.cpp  |  Relate observed data to the claim
+p2  Q1.c  |  inference.cpp  |  Relate observed data to the claim
+p2  Q2.a  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q2.iii  |  congestion.cpp  |  Trace sender feedback and response
+p3  Q3.a  |  paths.cpp  |  Draw advertised and selected paths
+p3  Q3.b  |  paths.cpp  |  Draw advertised and selected paths
+p3  Q4.a  |  bridge.cpp  |  Trace link delivery and learning
+p3  Q4.b  |  bridge.cpp  |  Trace link delivery and learning
+p3  Q4.c  |  bridge.cpp  |  Trace link delivery and learning
+
+stanford / 2004-Networks-scanned.pdf
+https://carlstrom.com/stanford/comps/archive/2004/2004-Networks-scanned.pdf
+p2  Q1.a  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.b  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.c  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.a  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.b  |  transport.cpp  |  Trace delivery and recovery
+p2  Q3.a  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q3.b  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q4.a  |  bridge.cpp  |  Trace link delivery and learning
+p2  Q4.b  |  bridge.cpp  |  Trace link delivery and learning
+p2  Q4.c  |  bridge.cpp  |  Trace link delivery and learning
+
+stanford / 2003-Networks-scanned.pdf
+https://carlstrom.com/stanford/comps/archive/2003/2003-Networks-scanned.pdf
+p2  Q1.a  |  paper  |  Retain the exact written task
+p2  Q1.b  |  paper  |  Retain the exact written task
+p2  Q2.a  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.b  |  transport.cpp  |  Trace delivery and recovery
+p2  Q3.a  |  transport.cpp  |  Trace delivery and recovery
+p2  Q3.b  |  transport.cpp  |  Trace delivery and recovery
+p2  Q3.c  |  transport.cpp  |  Trace delivery and recovery
+p2  Q4.a  |  bridge.cpp  |  Trace link delivery and learning
+p2  Q4.b  |  bridge.cpp  |  Trace link delivery and learning
+
+stanford / 2002-Networks-scanned.pdf
+https://carlstrom.com/stanford/comps/archive/2002/2002-Networks-scanned.pdf
+p2  Q1.a  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.b  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.c  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.a  |  switch.cpp  |  Trace forwarding decisions
+p2  Q2.b  |  switch.cpp  |  Trace forwarding decisions
+p2  Q2.c  |  switch.cpp  |  Trace forwarding decisions
+p2  Q3.a  |  bridge.cpp  |  Trace link delivery and learning
+p2  Q3.b  |  bridge.cpp  |  Trace link delivery and learning
+p2  Q3.c  |  bridge.cpp  |  Trace link delivery and learning
+p2  Q4  |  Read the common setup here.
+p3  Q4.c  |  bridge.cpp  |  Trace link delivery and learning
+
+stanford / 2001-Networks-scanned.pdf
+https://carlstrom.com/stanford/comps/archive/2001/2001-Networks-scanned.pdf
+p2  Q1  |  language.cpp  |  Apply the original language rules
+p2  Q2.a  |  paper  |  Retain the exact written task
+p2  Q2.b  |  paper  |  Retain the exact written task
+p2  Q3  |  switch.cpp  |  Trace forwarding decisions
+p2  Q4  |  transport.cpp  |  Trace delivery and recovery
+p3  Q5.a  |  switch.cpp  |  Trace forwarding decisions
+p3  Q5.b  |  switch.cpp  |  Trace forwarding decisions
+p3  Q5.c  |  switch.cpp  |  Trace forwarding decisions
+p3  Q5.d  |  switch.cpp  |  Trace forwarding decisions
+p3  Q6.a  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6.b  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6.c  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6.d  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6.e  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6.f  |  transport.cpp  |  Trace delivery and recovery
+
+stanford / 2000-Networks-scanned.pdf
+https://carlstrom.com/stanford/comps/archive/2000/2000-Networks-scanned.pdf
+p2  Q1.a  |  wireless.cpp  |  Mark transmitters and receivers
+p2  Q1.b  |  wireless.cpp  |  Mark transmitters and receivers
+p2  Q1.c  |  wireless.cpp  |  Mark transmitters and receivers
+p2  Q2  |  wireless.cpp  |  Mark transmitters and receivers
+p2  Q3.a  |  paths.cpp  |  Draw advertised and selected paths
+p2  Q3.b  |  paths.cpp  |  Draw advertised and selected paths
+p2  Q3.c  |  paths.cpp  |  Draw advertised and selected paths
+p3  Q4.a  |  wireless.cpp  |  Mark transmitters and receivers
+p3  Q4.b  |  wireless.cpp  |  Mark transmitters and receivers
+p3  Q4.c  |  wireless.cpp  |  Mark transmitters and receivers
+
+stanford / 1999-Networks.pdf
+https://carlstrom.com/stanford/comps/archive/1999/1999-Networks.pdf
+p2  Q1.a  |  defense.cpp  |  Review the stated protection goal
+p2  Q1.b  |  defense.cpp  |  Review the stated protection goal
+p2  Q1.c  |  defense.cpp  |  Review the stated protection goal
+p2  Q2.a  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q2.b  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q2.c  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q3.a  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q3.b  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q3.c  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q4  |  Read the common setup here.
+p3  Q4.a  |  paths.cpp  |  Draw advertised and selected paths
+p3  Q4.b  |  paths.cpp  |  Draw advertised and selected paths
+p3  Q4.e  |  paths.cpp  |  Draw advertised and selected paths
+
+stanford / 21fa-midterm.pdf
+https://cs144.github.io/exams/21fa-midterm.pdf
+p2  Q1  |  dns.cpp  |  Trace the lookup and reply
+p3  Q2.a  |  dns.cpp  |  Trace the lookup and reply
+p3  Q2.b  |  dns.cpp  |  Trace the lookup and reply
+p3  Q2.c  |  dns.cpp  |  Trace the lookup and reply
+p4  Q3  |  transport.cpp  |  Trace delivery and recovery
+p5  Q4  |  listener.cpp  |  Mark endpoint roles at each call
+p6  Q5.a  |  paths.cpp  |  Draw advertised and selected paths
+p7  Q5.b  |  paths.cpp  |  Draw advertised and selected paths
+p8  Q5.c  |  paths.cpp  |  Draw advertised and selected paths
+p8  Q5.d  |  paths.cpp  |  Draw advertised and selected paths
+p10  Q6.a  |  service.cpp  |  Reconstruct the workload and requested result
+p10  Q6.b  |  service.cpp  |  Reconstruct the workload and requested result
+p10  Q6.c  |  service.cpp  |  Reconstruct the workload and requested result
+p11  Q6.d  |  service.cpp  |  Reconstruct the workload and requested result
+p12  Q6.e  |  service.cpp  |  Reconstruct the workload and requested result
+p12  Q7.a  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.b  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.c  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.d  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.e  |  transport.cpp  |  Trace delivery and recovery
+p14  Q7.f  |  transport.cpp  |  Trace delivery and recovery
+p15  Q7.g  |  transport.cpp  |  Trace delivery and recovery
+p15  Q7.h  |  transport.cpp  |  Trace delivery and recovery
+p15  Q7.i  |  transport.cpp  |  Trace delivery and recovery
+
+stanford / sp23_midterm.pdf
+https://cs144.github.io/exams/sp23_midterm.pdf
+p2  Q1.a  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.b  |  transport.cpp  |  Trace delivery and recovery
+p3  Q1.c  |  transport.cpp  |  Trace delivery and recovery
+p3  Q1.d  |  transport.cpp  |  Trace delivery and recovery
+p4  Q2.a  |  transport.cpp  |  Trace delivery and recovery
+p4  Q2.b  |  transport.cpp  |  Trace delivery and recovery
+p4  Q2.c  |  transport.cpp  |  Trace delivery and recovery
+p5  Q3.a  |  congestion.cpp  |  Trace sender feedback and response
+p5  Q3.b  |  congestion.cpp  |  Trace sender feedback and response
+p5  Q3.c  |  congestion.cpp  |  Trace sender feedback and response
+p6  Q4.a  |  paths.cpp  |  Draw advertised and selected paths
+p6  Q4.b  |  paths.cpp  |  Draw advertised and selected paths
+p6  Q4.c  |  paths.cpp  |  Draw advertised and selected paths
+p7  Q4.d  |  paths.cpp  |  Draw advertised and selected paths
+
+stanford / 21fa-final.pdf
+https://cs144.github.io/exams/21fa-final.pdf
+p3  Q1.A  |  transport.cpp  |  Trace delivery and recovery
+p3  Q1.B  |  transport.cpp  |  Trace delivery and recovery
+p3  Q1.C  |  transport.cpp  |  Trace delivery and recovery
+p4  Q1.D  |  transport.cpp  |  Trace delivery and recovery
+p4  Q1.E  |  transport.cpp  |  Trace delivery and recovery
+p4  Q1.F  |  transport.cpp  |  Trace delivery and recovery
+p4  Q1.G  |  transport.cpp  |  Trace delivery and recovery
+p4  Q1.H  |  transport.cpp  |  Trace delivery and recovery
+p6  Q2.a  |  wireless.cpp  |  Mark transmitters and receivers
+p6  Q2.b  |  wireless.cpp  |  Mark transmitters and receivers
+p8  Q3.A  |  service.cpp  |  Reconstruct the workload and requested result
+p8  Q3.B  |  service.cpp  |  Reconstruct the workload and requested result
+p10  Q4.a  |  language.cpp  |  Apply the original language rules
+p10  Q4.b  |  language.cpp  |  Apply the original language rules
+p11  Q4.c  |  language.cpp  |  Apply the original language rules
+p11  Q4.d  |  language.cpp  |  Apply the original language rules
+p12  Q4.e  |  language.cpp  |  Apply the original language rules
+p13  Q5.a  |  web.cpp  |  Trace the application exchange
+p13  Q5.b  |  web.cpp  |  Trace the application exchange
+p14  Q5.c  |  web.cpp  |  Trace the application exchange
+p15  Q5.d  |  web.cpp  |  Trace the application exchange
+p15  Q5.e  |  web.cpp  |  Trace the application exchange
+p17  Q6.a  |  service.cpp  |  Reconstruct the workload and requested result
+p17  Q6.b  |  service.cpp  |  Reconstruct the workload and requested result
+p18  Q6.c  |  service.cpp  |  Reconstruct the workload and requested result
+
+stanford / sp23_final.pdf
+https://cs144.github.io/exams/sp23_final.pdf
+p2  Q1  |  wireless.cpp  |  Mark transmitters and receivers
+p3  Q2  |  transport.cpp  |  Trace delivery and recovery
+p4  Q3.a  |  congestion.cpp  |  Trace sender feedback and response
+p4  Q3.b  |  congestion.cpp  |  Trace sender feedback and response
+p4  Q3.c  |  congestion.cpp  |  Trace sender feedback and response
+p4  Q3.d  |  congestion.cpp  |  Trace sender feedback and response
+p5  Q4.a  |  transport.cpp  |  Trace delivery and recovery
+p5  Q4.b  |  transport.cpp  |  Trace delivery and recovery
+p6  Q5.a  |  transport.cpp  |  Trace delivery and recovery
+p6  Q5.b  |  transport.cpp  |  Trace delivery and recovery
+p7  Q6.a  |  research.cpp  |  Compare the paper’s claims with its evidence
+p7  Q6.b  |  research.cpp  |  Compare the paper’s claims with its evidence
+p7  Q6.c  |  research.cpp  |  Compare the paper’s claims with its evidence
+p8  Q6.d  |  research.cpp  |  Compare the paper’s claims with its evidence
+p8  Q6.e  |  research.cpp  |  Compare the paper’s claims with its evidence
+p9  Q7.a  |  transport.cpp  |  Trace delivery and recovery
+p9  Q7.b  |  transport.cpp  |  Trace delivery and recovery
+p9  Q7.c  |  transport.cpp  |  Trace delivery and recovery
+p10  Q8.a  |  service.cpp  |  Reconstruct the workload and requested result
+p10  Q8.b  |  service.cpp  |  Reconstruct the workload and requested result
+p10  Q8.c  |  service.cpp  |  Reconstruct the workload and requested result
+p11  Q9.a  |  paths.cpp  |  Draw advertised and selected paths
+p11  Q9.b  |  paths.cpp  |  Draw advertised and selected paths
+p12  Q9.c  |  paths.cpp  |  Draw advertised and selected paths
+p12  Q9.d  |  paths.cpp  |  Draw advertised and selected paths
+p13  Q10.a  |  transport.cpp  |  Trace delivery and recovery
+p14  Q10.b  |  transport.cpp  |  Trace delivery and recovery
+p14  Q10.c  |  transport.cpp  |  Trace delivery and recovery
+p15  Q10.d  |  transport.cpp  |  Trace delivery and recovery
+
+stanford / cs110-practice-final-1.pdf
+https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/exams/final/cs110-practice-final-1.pdf
+p3  Q1.a  |  processes.cpp  |  Trace each process independently
+p3  Q1.b  |  processes.cpp  |  Trace each process independently
+p3  Q1.c  |  processes.cpp  |  Trace each process independently
+p4  Q2  |  Read the common setup here.
+p5  Q2.a  |  office.cpp  |  Draw the participant handoffs
+p6  Q2.b  |  office.cpp  |  Draw the participant handoffs
+p8  Q3  |  Read the common setup here.
+p10  Q3.a  |  access.cpp  |  Replay permitted thread actions
+p10  Q3.b  |  access.cpp  |  Replay permitted thread actions
+p11  Q3.c  |  access.cpp  |  Replay permitted thread actions
+p11  Q3.d  |  access.cpp  |  Replay permitted thread actions
+p12  Q3.e  |  access.cpp  |  Replay permitted thread actions
+p13  Q4  |  Read the common setup here.
+p16  Q4.a  |  resolver.cpp  |  Track requests and replies by group
+p19  Q4.b  |  resolver.cpp  |  Track requests and replies by group
+p20  Q4.c  |  resolver.cpp  |  Track requests and replies by group
+p20  Q4.d  |  resolver.cpp  |  Track requests and replies by group
+p20  Q4.e  |  resolver.cpp  |  Track requests and replies by group
+p21  Q5.a  |  web.cpp  |  Trace the application exchange
+p21  Q5.b  |  web.cpp  |  Trace the application exchange
+p21  Q5.c  |  web.cpp  |  Trace the application exchange
+
+stanford / cs110-practice-final-2.pdf
+https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/exams/final/cs110-practice-final-2.pdf
+p3  Q1  |  processes.cpp  |  Trace each process independently
+p6  Q2.a  |  processes.cpp  |  Trace each process independently
+p7  Q2.b  |  processes.cpp  |  Trace each process independently
+p7  Q2.c  |  processes.cpp  |  Trace each process independently
+p8  Q3  |  evaluation.cpp  |  Trace when each expression becomes known
+p10  Q4.a  |  sockets.cpp  |  Trace the library contract under concurrency
+p10  Q4.b  |  sockets.cpp  |  Trace the library contract under concurrency
+p11  Q4.c  |  sockets.cpp  |  Trace the library contract under concurrency
+p11  Q4.d  |  sockets.cpp  |  Trace the library contract under concurrency
+p12  Q4.e  |  sockets.cpp  |  Trace the library contract under concurrency
+p12  Q4.f  |  sockets.cpp  |  Trace the library contract under concurrency
+
+stanford / cs110-practice-final-3.pdf
+https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/exams/final/cs110-practice-final-3.pdf
+p3  Q1  |  processes.cpp  |  Trace each process independently
+p6  Q2  |  reduction.cpp  |  Reconstruct the supplied work assignments
+p12  Q3  |  Read the common setup here.
+p16  Q3.a  |  pool.cpp  |  Draw worker roles at the specified event
+p17  Q3.b  |  pool.cpp  |  Draw worker roles at the specified event
+p18  Q3.c  |  pool.cpp  |  Draw worker roles at the specified event
+p19  Q3.d  |  pool.cpp  |  Draw worker roles at the specified event
+p20  Q3.e  |  pool.cpp  |  Draw worker roles at the specified event
+p21  Q4.a  |  processes.cpp  |  Trace each process independently
+p21  Q4.b  |  processes.cpp  |  Trace each process independently
+p22  Q4.c  |  processes.cpp  |  Trace each process independently
+p22  Q4.d  |  processes.cpp  |  Trace each process independently
+p22  Q4.e  |  processes.cpp  |  Trace each process independently
+p23  Q4.f  |  processes.cpp  |  Trace each process independently
+p24  Q4.g  |  processes.cpp  |  Trace each process independently
+p24  Q4.h  |  processes.cpp  |  Trace each process independently
+
+stanford / Online practice questions
+https://web.stanford.edu/class/cs110/assessments/final-assessment.html
+web  Q3  |  access.cpp  |  Draw the technician, flight and unpacking handoffs
+web  Q4.a  |  pool.cpp  |  Compare semaphore roles
+web  Q4.b  |  pool.cpp  |  Classify the supplied workloads
+web  Q4.c  |  pool.cpp  |  Contrast worker startup choices
+web  Q4.d  |  pool.cpp  |  Justify the stated wait protocol
