@@ -1,0 +1,56 @@
+Princeton COS 461 · Spring 2014 archive · all listed past exams
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/exams.html
+
+12 papers planned · 7 midterms and 5 finals. Each row covers the whole paper, including every printed subpart and figure. PDF and Word links under a row are alternative formats. The archive lists no 2009 or 2011 final and no 2014 paper. Answer links are excluded.
+
+All entries were checked against the archive index. The 2012 midterm opened for review. The remaining paper contents were unavailable during indexing. Keep their full scope pending. If a link fails, try the other listed format or revisit the archive. Record an access problem separately from learner progress.
+
+For each sitting, record the paper, printed question and subpart, learner evidence and next unfinished action. Keep the course assignments separate. A related coding drill cannot close an exam question. Use closed-book, closed-notes conditions for a full mock as specified by Princeton.
+
+Pending | 2012 midterm | next part ___ | evidence ___
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring12-cos461-exam1.pdf
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring12-cos461-exam1.doc
+
+Pending | 2012 final | next part ___ | evidence ___
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring12-cos461-exam2.pdf
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring12-cos461-exam2.doc
+
+Pending | 2011 midterm | next part ___ | evidence ___
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring11-cos461-exam1.pdf
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring11-cos461-exam1.doc
+
+Pending | 2010 midterm | next part ___ | evidence ___
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring10-cos461-exam1.pdf
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring10-cos461-exam1.doc
+
+Pending | 2010 final | next part ___ | evidence ___
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring10-cos461-exam2.pdf
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring10-cos461-exam2.doc
+
+Pending | 2009 midterm | next part ___ | evidence ___
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring09-cos461-exam1.pdf
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring09-cos461-exam1.doc
+
+Pending | 2008 midterm | next part ___ | evidence ___
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring08-cos461-exam1.doc
+
+Pending | 2008 final | next part ___ | evidence ___
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring08-cos461-exam2.doc
+
+Pending | 2007 midterm | next part ___ | evidence ___
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring07-cos461-exam1.doc
+
+Pending | 2007 final | next part ___ | evidence ___
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring07-cos461-exam2.doc
+
+Pending | 2006 midterm | next part ___ | evidence ___
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring06-cos461-exam1.doc
+
+Pending | 2006 final | next part ___ | evidence ___
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/docs/spring06-cos461-exam2.doc
+
+2012 midterm · printed questions 1–7 · all pending
+Q1 p2 | Q2 p3 | Q3 p4 | Q4 p5 | Q5 p6 | Q6 p7 | Q7 p8
+
+Attempt log
+Paper ___ | page ___ | question and part ___ | evidence ___ | review status ___ | next action ___
