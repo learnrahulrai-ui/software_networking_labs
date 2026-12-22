@@ -1,0 +1,125 @@
+Optional practice bank. The active course is recorded in InterviewPlan.txt. Use switch.cpp for a separate hard-first mock.
+
+Each prompt stands alone. Use one C++98 file per prompt. Read a replay from standard input and print decisions in event order. For socket labs use local peers. Each filename names a future submission. The replay variations are interview questions I wrote. Course identifiers locate the source material. A substitute does not establish coverage of the original exercise.
+
+switch.cpp  |  Georgia Tech CS7260 · Network Algorithmics 13-4 · adaptation
+Build an iSLIP switch simulator. Inputs request outputs, outputs grant requests, inputs accept grants. A matched port cannot participate again in the same transfer cycle.
+Use the handout’s traffic. A always requests outputs 1, 2 and 3. B and C always request 2. All output preferences start at A. Set A’s initial preference to 1 and B’s and C’s to 2. Scan in cyclic order.
+Replay the same traffic under the published iSLIP rule and a variant that moves both preferences after every accepted grant, including later rounds. Stop each cycle when no further pair can match.
+Print requests, grants, accepts and preferences before and after each round. Stop the replay at a repeated cycle-start state. Identify any continuously requested pair absent from the repeating segment. Does moving a preference after a later grant change which pair receives service?
+
+pim.cpp  |  13-3 · adaptation
+Build a parallel iterative matching simulator with persistent demand 1→{1,2}, 2→{1}. Each available output grants a uniformly chosen requester. Each available input accepts a uniformly chosen grant. Choices are independent. Repeat until no further match is possible.
+Expand every legal branch for one cycle. Print the probability of each finished matching and each input’s share of output 1. Repeat with just the initial round. Which grant decisions explain any difference?
+
+classifier.cpp  |  12-3 · adaptation
+Build a grid of prefix trees for ordered destination and source rules. Read a rule priority and the two patterns. A trailing star accepts any suffix. Lower priority numbers win. Print the winning rule and the search path, or MISS.
+Replay destination 000000 and source 101100 from the handout. Use this independent fixture if the book figure is unavailable. P1=(00*,1011*), P2=(000*,10*), P3=(*,*), in priority order. Withdraw P1 and replay. Reverse the priority of P2 and P3 and replay.
+
+destination.cpp  |  12-4 · adaptation
+Take the same ordered rule format as classifier.cpp. Replace the destination search with a search whose worst-case probe cost grows logarithmically with address width. Keep source search linear in address width. Print destination probes and the selected rule.
+Replay P1=(00*,1011*), P2=(000*,11*), P3=(*,*). Query (000000,101100). Can the first destination choice settle the final result? Demonstrate equivalence to an exhaustive rule scan on every supplied packet.
+
+pruning.cpp  |  12-2 · adaptation
+Generate a rule family with independent wildcard fields. Build a set-pruning tree that preserves rule priority. Print each leaf’s decision and the original identities of rules copied there. Extend the family by another independent field. Produce a replay where all decisions are correct but storage grows faster than the input. Identify the repeated rule references in the trace.
+
+aggregate.cpp  |  12-6 · adaptation
+Build a classifier for sparse rule bitmaps. Each field supplies the rules it permits. Emit the highest-priority rule permitted by all fields. Represent empty regions compactly.
+Replay destination {P1,P65,P129}, source {P65,P129}, protocol {P129}. Withdraw P129 and repeat. Print the stored regions visited on each lookup. Compare with the uncompressed representation, including the metadata needed to search.
+
+crossproduct.cpp  |  12-7 · adaptation
+Implement full-packet-key caching and on-demand caching by the combination of matched field classes. Print hit or miss and the policy decision for each.
+Replay internal web traffic to D1, D2, D1, D3. D1 and D2 share a policy class. D3 has its own. Change D2’s class before another D2 request. Which cached results remain valid? Both modes must agree with the active policy.
+
+ranges.cpp  |  12-1 · adaptation
+Compile an inclusive port interval into disjoint binary prefixes for a prefix-only classifier. Emit a smallest exact cover. Replay the book’s complementary policies ≤1023 and >1023, then the interview interval 1000–1100. Produce a witness for any missing, duplicated or extra match. Explain how a reviewer can verify minimality.
+
+arp.cpp  |  10-1 · adaptation
+Build an address-resolution cache. A packet names a next hop. A later reply supplies the local network destination for that hop. Support holding unresolved traffic and discarding unresolved traffic as separate modes.
+Replay packet A for X → resolution starts → packet B for X → reply for X → packet C for X → deferred work runs. Insert a packet for a known Y while X waits. Print every transmission and discard. Can C pass A? Make the required ordering explicit for each mode.
+
+prefixcache.cpp  |  11-1 · adaptation
+Build a route cache in front of a complete forwarding table. The most specific matching route wins. Use 10*→A, 100*→B, 1001*→C. Start with only 10* cached.
+Replay 1011, 1001, 1000. Withdraw 100* and replay. Print the cached and authoritative decisions separately. Generate a shortest request sequence exposing any disagreement, then require agreement after every route change.
+
+prefixkey.cpp  |  11-2 · adaptation
+Encode every IPv4 prefix, including the default route and an exact host, in a reversible 33-bit key. Use a shared lookup table. Insert 10*, 100*, 1000* and an exact address beginning with 1000. Delete 100* and decode all survivors. Reject any design that merges distinct routes. Supply a round-trip argument for every valid input.
+
+compressed.cpp  |  11-3 · adaptation
+Implement plain and path-compressed binary routing trees. Insert 10*, 100000*, 100001* and 1000001*. Delete 100000*, then delete 100001*. Print the surviving paths after each edit. Find the first address where either tree disagrees with the active routes, or report agreement. Generate a family that stresses long unbranched paths.
+
+lulea.cpp  |  11-5 · adaptation
+Build a Luleå-style compressed forwarding node. Input gives a bitmap marking route changes and a packed list of route decisions. A marked position starts a new decision that persists until the next mark.
+Replay bitmap 10010010 with decisions A,B,C. Query every position from left to right. Emit the decision and the memory records read. Meet the exercise’s goal of fetching the bitmap fragment and its search metadata in one memory access under an explicit record model.
+
+searchproof.cpp  |  11-14 · substitute
+The schedule says 11-14. The handout labels its search-invariant question 11-11. The match is unconfirmed.
+Implement a binary search over prefix specificity. Print the remaining candidates and best route after every probe. Replay routes *, 10*, 1001*, 100101* against 100101 and 100011. At each probe verify that no discarded candidate can invalidate the final choice. Print the earliest failing probe.
+
+scheduler.cpp  |  14-1 · substitute
+Build a packet scheduler for continuously busy and intermittent flows. Read arrival time, required service and flow weight. Never interrupt a packet in service. Compare strict priority with weighted fair scheduling. Replay a permanently busy preferred flow while a competing flow repeatedly goes idle and returns. Print dispatch order and waiting time. State which service promise survives sustained contention.
+
+The following traffic measurement exercises are replacements. The course lists 16-1 through 16-4. The linked handout does not supply their exact questions.
+
+window.cpp  |  16-1 · substitute
+Emit the busiest flow in each closed measurement interval. Input contains packet event times and explicit watermarks declaring that earlier events are complete. Replay out-of-order traffic before a watermark, then a late correction. Print provisional and final results separately. Specify the handling of events that contradict a watermark.
+
+sampling.cpp  |  16-2 · substitute
+Read an offline trace with flow identity, traffic volume and a supplied sample selection for each packet. Estimate per-flow volume under packet sampling and whole-flow sampling. Print estimates next to the full replay. Supply a trace where the methods disagree about the dominant flow. State the sampling assumptions behind each estimate.
+
+merge.cpp  |  16-3 · substitute
+Merge traffic summaries from independent observation points. Each report carries a source, interval and revision. Replay an original report, a delayed duplicate, a correction and a report from a different source. Print the reconstructed traffic matrix after every arrival. Require the same final matrix for every ordering of these reports.
+
+matrix.cpp  |  16-4 · substitute
+Estimate ingress-to-egress traffic from separate observations. Input supplies ingress and egress totals and a list of allowed paths. Output a compatible traffic matrix or INFEASIBLE. If another matrix produces the same observations, emit both. Repeat after a path withdrawal. The Georgia Tech reading reference establishes the topic, not this exact task.
+
+profile.cpp  |  1-1 · reconstructed from the handout’s statistic
+Read a reference distribution of symbols and a stream of fields. Emit the chi-square distance between the observed and expected proportions at each field boundary. Use strictly positive expected proportions. Replay ABBA and AABB under the same reference, then change the reference between fields. Require identical decisions regardless of how the input is split. Do not retain completed fields.
+
+University labs and routing assignments · independent adaptations
+
+proxycache.cpp  |  Carnegie Mellon · CS:APP Proxy Lab
+Build a concurrent HTTP GET proxy with a shared cache and least-recently-used eviction. Use local origins. A slow fetch must not block unrelated cache hits. Concurrent readers must receive complete objects.
+Replay a reader using cached A while another request inserts B under eviction pressure. Disconnect an origin during a separate transfer. Print which object each client received and which objects remain reusable. Use the handout for cache limits and request rules.
+
+proxy.cpp  |  Princeton COS 461 · HTTP proxy
+Accept concurrent HTTP/1.0 requests with absolute URLs. Send each GET to the correct local origin with the correct request target. Forward binary responses intact. Replay a split request, simultaneous requests to different ports on the same host and a client that leaves during delivery.
+Record the request observed by each origin. The page gives conflicting error policies. Use the later explicit 500 override for submission. As an interview variation, replay the earlier 400/501 policy. Keep the successful request behavior identical.
+
+talk.cpp  |  Swarthmore CS 87 · Lab 02, part 1
+Build both roles in one executable. Follow the published HELLO, TALK and QUIT exchanges. Replay a greeting delivered in pieces, consecutive talk messages delivered together, a rejected greeting and a fresh client after a quit. Print each peer’s session state and delivered messages. Verify interoperability against the handout’s wire format.
+
+group.cpp  |  Swarthmore CS 87 · Lab 02, part 2
+Build the group server. Admit up to five simultaneous clients. Use a worker thread per connection. Forward each accepted message with the sender’s name to every other participant. Replay a departure during broadcast and a new arrival before that broadcast completes. Print the recipients of each message. Define precisely when membership takes effect.
+
+bridge.cpp  |  Columbia E6998-02 · HW1
+Use the bridge topology in the linked assignment. Simulate spanning-tree elections until the forwarding links stabilize. Print the root, each bridge’s route to it and blocked links. Change bridge 11’s identifier to 1, then repeat from the original topology with 22. Print every changed port role and verify connectivity without forwarding cycles.
+
+simrouted.cpp  |  Columbia · HW2
+Implement the handout’s simulated routing command interpreter. Replay its interface, route, address-resolution and lookup commands. Print the selected interface and either the link-layer destination or the address requiring resolution. Reuse the published transcript as the acceptance test. Remove an active interface and replay the affected queries.
+
+routes.cpp  |  Columbia · HW3
+Use the assigned network. Implement distance-vector routing through neighbor reports and link-state routing from the advertised topology. Run unit costs, the smaller cost in both directions, then the original directed costs including A→E=4 and E→A=5. Print the forwarding tables for A, E and H. Distinguish stable results, repeating states and an unfinished run. Compare path costs independently of tie choices.
+
+areas.cpp  |  Columbia · HW4
+Build an offline OSPF area simulator. Model router elections per network, area partitions and the route information each area receives. Compare the ordinary backbone with an added hierarchy level and an inter-area shortcut. Mark extensions as experimental. Print a route trace showing whether each reachable destination remains reachable without a loop. Identify what information each router had when it chose its route.
+
+policy.cpp  |  Columbia · HW5
+Use the assigned provider diagram, internal routing costs and external route advertisements. Print router-by-router paths c→d and d→c. Replay AS6 advertising 12.2.0.0/16 through X and Y, then the split advertisements in question 18. For each advertisement policy trace a→b, a→c, a→d, c→a and d→a. Use a=12.2.33.65 and b=12.2.192.66 for the split. Print changed paths and the route choice at each divergence. Apply the inbound preference from question 20 and repeat after withdrawing the preferred link.
+
+Source locations
+Georgia Tech CS7260 · exercise list and linked handouts · use the schedule for numbering
+https://sites.cc.gatech.edu/classes/AY2009/cs7260_fall/
+https://sites.cc.gatech.edu/classes/AY2010/cs7260_spring/
+Carnegie Mellon
+https://csapp.cs.cmu.edu/3e/proxylab.pdf
+Princeton
+https://www.cs.princeton.edu/courses/archive/spr14/cos461/assignments-proxy.html
+Swarthmore
+https://www.cs.swarthmore.edu/~newhall/cs87/f23/Labs/lab02/
+Columbia · use these pages for the original figures, command transcript and policies
+https://www.cs.columbia.edu/~ji/F02/hw1/index.html
+https://www.cs.columbia.edu/~ji/F02/hw2/index.html
+https://www.cs.columbia.edu/~ji/F02/hw3/index.html
+https://www.cs.columbia.edu/~ji/F02/hw4/index.html
+https://www.cs.columbia.edu/~ji/F02/hw5/index.html
