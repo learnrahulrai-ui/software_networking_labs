@@ -1,0 +1,1028 @@
+Open the IIT Bombay CS744 autumn 2017 midterm, page 3, Q2. Give Rahul only this task.
+
+Draw the shared request area at the instant the worker finishes. Mark who can still use its contents. Leave every unknown blank. Stop for his drawing.
+https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf#page=3
+
+Resume here → dispatch.cpp | paper open | drawing pending | no learner work assessed.
+
+Keep this plan as the agent’s working copy. Show Rahul only the current action. Wait for his work. If he gives a rule, ask him to apply it to the paper’s actual event. If his work conflicts with the source, point to the conflicting phrase and ask him to redraw that event. Do not supply a repair, a suggested algorithm, a completed trace or an answer key.
+
+Each .cpp name below denotes a future standalone project. Do not create files from this plan now. When Rahul starts a project, keep its cases, working notes, local driver and his implementation together in that file. Default to C++98 for interview practice. Preserve the required language and semantics in paper exercises. Use paper traces for written proofs and programs that require a different environment. Keep native demonstrations pending if the laptop only supports a model.
+
+For each exercise, read the complete problem and its figures privately. Reread the clauses that constrain the requested output. Preserve source values in the exercise. Ask for the smallest missing piece of the original work. Use only the part of this blank record that fits.
+
+Source phrase ___ → event ___ → actor ___ → state before ___ → state after ___ → evidence ___
+Claim ___ → assumptions ___ → proof or counterexample ___ → condition that changes the claim ___
+Given data ___ → relation written by Rahul ___ → substitution ___ → units ___ → required result ___
+
+Do not expose later tasks. Ask for a prediction before showing an observed result. Compare at the earliest disagreement. Keep the learner’s original attempt. Require the exact answer form the exam asks for, even when the program works. Do not mark a proof done from a successful run. Keep an interview variation separate from the exam answer.
+
+Run the opening mock in this order. These are practice prompts. No claim that Cloudflare administered this combination.
+
+dispatch.cpp — Hardest opening exercise. A single-threaded event-driven master accepts requests. Forked workers share a request area. A worker writes its reply in the request’s place. The client must receive its own reply. Ask Rahul for a schedule that demonstrates exclusive processing, useful work whenever a worker is free, and fair sharing under the paper’s workload. Require separate evidence for each claim. The paper asks for a design. For the coding extension, add a slow client while an unrelated request is ready. Ask for a replay that distinguishes waiting for a client from waiting for a worker. Finish by changing the order of completions without changing the requests.
+
+callbacks.cpp — A UDP send finishes. Its completion callback submits another send while other events wait. Ask Rahul to mark the next observable callback on the original report’s trace. Then ask him to model callback delivery and compare an unrelated event’s progress with the original schedule. Require his account of what the application can observe. Pair with Stanford practice final B, problem 4, for network concurrency. The callback schedule is a separate exercise.
+
+tracking.cpp — Independent processors receive datagrams for the same new flow before either has finished publishing its decision. Give Rahul the original Linux report’s packet history. Ask for the visible packet outcome and the flow history that explains it. Then ask for a local replay with the same arrivals but different execution order. Preserve the patch’s protocol and translation restrictions. Pair with the repository’s concurrent firewall lab and Stanford practice final A, problem 3, for access rules. The paper does not teach connection tracking.
+
+Agent-only evidence for these historical cases. Keep change details hidden during the attempt.
+libuv issue 301, originating description and linked discussion → https://github.com/libuv/libuv/issues/301
+Implementation comparison → https://github.com/libuv/libuv/pull/371/files → src/unix/core.c uv__run_pending and src/unix/udp.c uv__udp_run_completed.
+Linux netdev, May 2016, connection tracking insertion race → https://www.mail-archive.com/netdev@vger.kernel.org/msg109896.html → read the report and the changed confirmation path. Separate what the patch proposes from what is present on the target system. Neither case establishes a live fault on this laptop.
+
+Continue with the original papers. The following references assign work. They do not certify completion.
+
+IIT Bombay CS744 autumn 2017 → use the opening PDF throughout.
+Q1 access.cpp → reproduce the arrival order of readers and writers. Ask for evidence of the stated preference during continuous arrivals.
+Q2 dispatch.cpp → retain the written design beside the mock attempt.
+Q3, Q9, Q11 service.cpp → draw the processor’s work, blocked requests and runnable work separately. Use each problem’s own assumptions. Require the requested utilization or parallelism result for each part.
+Q4, Q7 locality.cpp → replay the given memory accesses and compare the cache organizations asked for. Keep the original diagram and derivation.
+Q5, Q10, Q17, Q18 memory.cpp → draw the mapping state for each question. Mark the observation each statement asks about before judging it.
+Q6 rendezvous.cpp → replay buyers and sellers in the paper’s order. Mark each permitted completion and each pending operation.
+Q8 listener.cpp → draw the accepting processes while a disk operation blocks. Require a design that meets the listening constraint.
+Q12, Q13, Q19 coherence.cpp → replay the specified processor accesses. Record each core’s view and justify the final claim.
+Q14, Q15 portability.cpp → preserve the exact change of execution environment. Answer the source and executable questions independently.
+Q16 processes.cpp → mark parent exit and child execution on the same timeline. Judge the printed statement.
+
+Stanford CS110 practice finals. A, B and C refer to the linked papers in their published order.
+A https://web.stanford.edu/class/cs110/assessments/practice/cs110-practice-final-1.pdf
+B https://web.stanford.edu/class/cs110/assessments/practice/cs110-practice-final-2.pdf
+C https://web.stanford.edu/class/cs110/assessments/practice/cs110-practice-final-3.pdf
+A Q1, B Q1–2, C Q1 processes.cpp → keep separate fork, signal, system-call, process and maze traces. For each requested observation, identify the process that made it. Preserve all legal alternatives.
+A Q2 office.cpp → replay the office-hours handoffs. Identify who can leave while other participants still wait.
+A Q3 access.cpp → repeat the lock exercise under Stanford’s own rules. Mark any assumption imported from Bombay.
+A Q4 resolver.cpp → draw the domain group through the blank terminator and the independent lookups. Mark which reply belongs to which request. Preserve the allowed response order and the supplied reader. Add interrupted input and cancellation only in the interview version.
+B Q3 evaluation.cpp → trace the supplied concurrent Boolean evaluation. Record which work remains when the answer becomes known.
+B Q4 sockets.cpp → reconstruct the library contract from the supplied calls. Trace concurrent clients through completion and shutdown.
+C Q2 reduction.cpp → use the election roles in the paper. Draw each handoff from precinct to final announcement. Retain the conditions on independent work.
+C Q3 pool.cpp → draw the preforked workers and pipes. Apply the paper’s staffing policy to arrivals, departures and child exits. Show ownership of accepted connections during each change.
+
+Washington CSE333 spring 2019 → https://courses.cs.washington.edu/courses/cse333/exams/cse333-19sp-final.pdf
+Q1 language.cpp → answer the printed alternatives in the paper’s dialect. Keep each justification attached to its own part.
+Q2 listener.cpp → draw the actual client and server calls. Mark the state of the listening endpoint and connected endpoint separately.
+Q3 keypad.cpp → use the supplied dictionary and phone input. Require the exact requested matches.
+Q4 lifetime.cpp → draw the objects still reachable at each marked expression. Q5 dispatch_types.cpp → bind each supplied call to the behavior Rahul predicts.
+Q6 reduction.cpp → reproduce the printed division of work. Ask for an execution history that justifies the shared result.
+Spring 2026, upload server on PDF page 12 → uploads.cpp. Follow the supplied client request into the server and ask which work can overlap. Summer 2026, PDF pages 10–11 → execution.cpp. Preserve the labeled thread actions and justify the execution model for each printed workload. Reopen surrounding pages before assigning subparts.
+
+ETH Advanced Topics in Communication Networks. Reuse the projects below across sittings. Reopen each sitting’s own figures. Task references are navigation aids.
+2021 T1 → labels.cpp, paths.cpp, admission.cpp, convergence.cpp, multicast.cpp. For T1(c)(i) replay the printed client traffic under the stated token policy. For (ii) produce the requested fair allocation. T2 → switch.cpp. T3 → provider.cpp.
+2022 SS and HS → switch.cpp for probabilistic state, labels.cpp for forwarding, service.cpp for scheduling, convergence.cpp for route changes. Give each design problem its own named case after opening its full specification.
+2023 T1 → sketch.cpp for approximate membership. T2 → labels.cpp. T3 → service.cpp and convergence.cpp. T4 → bridge.cpp. Use the supplied flooding and learning scenarios, including collisions and the address hierarchy.
+2024 T1 → paths.cpp and prefixes.cpp. Preserve local and distributed aggregation separately. T2 → sketch.cpp for the Bloom filter. T3 → policy.cpp for minimum-hop routing, specifications and synthesis. T4 → inference.cpp. T5 → defense.cpp. T6 → congestion.cpp. T7 → energy.cpp.
+2025 T1 → paths.cpp, convergence.cpp, prefixes.cpp. T2 → switch.cpp for source-based SYN observations. T3 → policy.cpp for peering and path algebra. T4 → inference.cpp. T5 → defense.cpp. T6 → congestion.cpp. T7 → energy.cpp.
+2026 T1 → paths.cpp, convergence.cpp, prefixes.cpp. T2 → energy.cpp. T3 → steering.cpp for path selection with unequal link capabilities. T4 → policy.cpp for RIP and required waypoints. T5 → transport.cpp for protocol choice and recovery. T6 → collective.cpp for the printed ring exchange. T7 → control.cpp for learned decisions and operational evidence.
+
+For the following project briefs, pair the original task with the interview variation only after the written attempt. Use the source register below to open the named papers.
+
+paths.cpp — Use the supplied topology and route advertisements. Mark the route each router can see. Derive the requested path under the actual policy. Add network delay and unreachable destinations as a graph exercise. For MIT routing work, require its original routing snapshot.
+labels.cpp — Draw each hop in the paper’s tunnel. Fill the action seen by each router in each direction.
+provider.cpp — Reconstruct the provider’s customer-specific paths from the supplied tables. Show what each customer can observe.
+prefixes.cpp — Recreate the forwarding table before and after the proposed change. Require a destination that distinguishes different decisions or a proof of equivalence. For the interview, merge overlapping IP ranges and express the union as minimal CIDR blocks. Repeat with late arrivals. Address coverage and forwarding behavior have separate acceptance criteria.
+convergence.cpp — Mark when a link changes and when each router learns of it. Trace the packet during the transition and after routing settles.
+policy.cpp — Transcribe the allowed paths and mandatory waypoints. Ask for a witness or a proof for each specification. Retain the paper’s rule for choosing between paths.
+multicast.cpp — Use the UCSD tree and join history. Draw forwarding state as group membership changes. Revisit the ETH multicast question separately.
+bridge.cpp — Draw actual switch ports and host locations. Replay the paper’s frames. Record the selected ports and learned state.
+inference.cpp — Use only the supplied end-to-end observations. Ask which internal network claims follow and which alternatives remain consistent.
+sketch.cpp — Replay the given updates and queries. Ask which conclusions the observations justify. Keep exact lookup, Bloom and CountMin exercises distinct.
+energy.cpp — Copy the source graph and its assumptions. Mark the operating points asked for. Require the requested comparison and what changes if the workload changes.
+collective.cpp — Redraw the device grid from the exam. Fill the missing partition values after each communication stage and identify which transfers the diagram permits.
+control.cpp — State the permitted observations and available actions in the exam scenario. Demand evidence for the proposed choice and its limits.
+
+Connect the following interview prompts to the paper cases. Treat the added conditions as mock requirements. The names below are projects, not claims about the employer’s question bank.
+
+stream.cpp — Stanford A Q4 gives a reader. Remove that convenience for practice. Present the same application conversation through different read schedules. Ask Rahul to mark when a message becomes available. Keep HTTP, TLV, WebSocket and multiplexed frame exercises independent. Require the same decoded conversation for equivalent delivery schedules. Ask for the outcome when the peer closes mid-message.
+capture.cpp — Use the HTTP-processing lab’s recorded conversation. Pair each request target and host with the corresponding reply. Compare what the capture proves with what the receiving program observes. Use the packet parser exercise for a separate UDP classification task. Preserve its stated fragment policy.
+relay.cpp — Use the Cornell proxy and asynchronous I/O lab as starting points. Pause writes in one direction while the reverse side still has work. Add a half-close. Ask for a delivery history at both peers.
+fanout.cpp — Give processes persistent outgoing connections in the interview graph. Pause a downstream reader. Ask which deliveries occurred and what the sender can prove after reconnect. Specify the delivery promise before judging retries.
+web.cpp — Pair the CMU Liso server with the Washington upload exercise. Replay concurrent requests and a slow response. Require each client’s own ordered conversation. Add proxying as a separate task.
+cache.cpp — From the proxy exercise, stage a repeated read, replacement of an existing key and eviction under pressure. Ask for the resident entries and recency order. Extend to hot and cold storage. Compare with the Wisconsin distributed-cache prompt only after reopening it.
+adaptive.cpp — Use CMU’s adaptive proxy and DNS assignment. Replay the repository’s stale topology update sequence. Ask which server and video choice each client observes during the change.
+ready.cpp — Use the lab’s shutdown and descriptor reuse schedule. Ask which connection an outstanding notification belongs to. Compare readiness and completion under the same schedule. Require the source path for each claim about Linux behavior.
+boundary.cpp — Select a real operation from the current exercise. Find its application call, kernel entry, protocol operation, wait, wake and continuation when present. Use the source version named in the register. Stop the account where evidence ends.
+queue.cpp — From Stanford office hours and the TUN stop/wake worksheet, build separate blocking circular queue and network stop/wake exercises. Replay a stalled consumer, a waiting producer, resumed work and closure. Require a witness for progress as well as the item delivery history. Preserve every worksheet prompt, including those after the implementation section.
+barrier.cpp — Use libuv issue 3872 for a platform-specific synchronization exercise. A released participant enters the next meeting before its peers resume. Trace the original schedule and contrast the implementation used on the laptop. Keep this as supplementary material. The reporter discussed a BIND test and explicitly distinguished Linux. Agent references https://github.com/libuv/libuv/issues/3872 and https://github.com/libuv/libuv/pull/3905/files
+logs.cpp — Pair Stanford C Q2 with the domain-log prompt. Assign a mixed domain stream and a separate error-frequency stream. Preserve the input policy. Ask for the same grouped result under changed worker order, constrained memory and disk-backed processing. Require a hand-derived reference before comparing outputs.
+admission.cpp — Take the UDP arrival rules verbatim from Rahul’s interview prompt. Preserve both rolling constraints and the required a/d stream. Mark unresolved clock and admission assumptions. Require a decision for each supplied arrival. Use ETH 2021 only for the separate token-policy exercise.
+rules.cpp — Give the global, path, user-path and tenant-specific policies together. Ask for a request that matches competing rules. Require a written decision contract before coding. Replay the same arrivals under fixed and moving windows, including a burst across a reset. Add idle expiry, rolling hits and repeated-message suppression as separate cases.
+edge_limit.cpp — Move a client between locations while policy updates are delayed. Require the stated global overrun guarantee under a specified failure model or a counterexample. Keep local admission and global evidence distinct.
+tuples.cpp — Use the interview’s three-sum and four-sum variants. Preserve repeated input values. Ask which outputs are distinct under the given identity rule. Pair only with a paper that requests the same relationship.
+transport.cpp — Follow the userspace stack lab through out-of-order delivery, lost acknowledgments, receive-window reopening and simultaneous close. Require the application-visible stream at both endpoints. Revisit ETH transport choice and loss recovery with the supplied constraints.
+datagrams.cpp — Use the reliable UDP assignment. Replay delayed, repeated, missing and reordered deliveries locally. Ask when each peer can declare completion and what evidence the receiving application has.
+translation.cpp — Use the NAT assignment with overlapping private addresses. Expire a mapping, reuse it and present an old reply. Require the claimed destination and the evidence available to the translator.
+congestion.cpp — Use NYU 2018 Q1–4 and Q9, NYU 2019 Q1–7 and the ETH transport tasks. Mark each sender observation before drawing its next action. Separate Reno, CUBIC, BBR, explicit congestion signals and receiver flow control. Compare the same path under each assigned workload.
+scheduling.cpp — Use the course’s fair-service and delay-bound questions. Derive the actual claim under each traffic assumption. Ask for an admissible arrival history that tests it. Preserve which claims concern every packet and which concern a probability.
+wireless.cpp — Reconstruct the paper’s transmitters and receivers. Label who hears whom during simultaneous activity. Preserve the distinction between carrier detection and reception. Use the NYU antenna diagrams and channel data separately for the requested signal calculations.
+switch.cpp — Trace the paper’s actual programmable-switch stages. Mark what state is visible when each packet makes its decision. Do not attribute a switch exercise to a Linux hook.
+monitor.cpp — Start with the repository’s initial traffic-control monitor. Identify its actual grouping key. Add bidirectional flows, simultaneous updates and expiry as separate exercises. Compare the observations at the tunnel, virtual interface and physical interface only when the provided traces support that comparison.
+defense.cpp — Use the ETH defensive policy questions and the interview packet-policy prompt. On recorded benign traffic, ask for the action at the driver hook, the traffic-control hook and the host firewall. Keep pass/drop decisions, SYN cookies and service availability as distinct claims. A replay cannot establish hardware throughput.
+steering.cpp — Use NYU’s flow assignment questions, the ETH path exercise and the AppSteer lab. Move a busy flow while earlier work remains pending. Require the receiver’s observed ordering.
+pipeline.cpp — Follow the shared packet lab through classifier, forwarder and consumer. Pause a stage and ask which participant can reuse the data. Compare the paper schedule with the documented completion contract.
+buffers.cpp — Use the adaptive buffer lab. Replay a burst, a quiet period and a delayed release. Ask for evidence of safe reuse and distinguish observed cache behavior from a prediction.
+isolation.cpp — Use the virtual networking lab. Draw namespaces, switches and tunnel endpoints. Replay overlapping addresses and removal of an endpoint during delivery. Require the destination visible to each tenant.
+regression.cpp — Revisit the documented connection tracking change. Compare the affected behavior with the published correction and later discussion. Preserve the distinction between the original runtime fault, a change to its demonstration and a later proposal. Require an equivalent observable history before claiming that another release behaves the same way.
+
+Transfer the same work to design interviews. Treat the targets in Rahul’s prompt as mock constraints. Record them verbatim in the future project before beginning. Leave missing inputs open. Use local decision models and paper arguments. Do not claim deployment results.
+
+flags.cpp — Draw the client-to-flag read path. Allocate the requested median and tail budgets with cold and reused connections. Account for a miss during an update storm. Ask how the complete path meets its target and which evidence supports the latency distribution.
+ingestion.cpp — Follow an event from the named edge cities through a regional outage to an on-premises query. Mark what an acknowledgment promises. Ask for proof of durability and the observed query result after replay.
+dns.cpp — Follow a cold lookup from the client through delegation and caching. Repeat after a record change. Require an explanation for cached, expired and unavailable responses and the requested latency target.
+replicas.cpp — Trace a write, concurrent reads in different locations, disconnection and recovery. State which observations the selected consistency promise allows.
+purge.cpp — Race an old origin response with invalidation. Require the visible version at each cache before and after recovery. Use Brown’s object migration case independently.
+feed.cpp — Trace publication, delayed delivery and a change in readership. Require the visible feed under the selected ordering and access rules.
+url.cpp — Follow the supplied URL through DNS, anycast routing, connection setup, TLS, the proxy and origin. Replay with connection reuse, early data, multiplexed HTTP and QUIC. For each supplied HTTP failure status, mark the responding hop and what the status alone cannot establish.
+overlay.cpp — Draw the direct path and the prescribed overlay paths. Use the original workload for the scaling question. Compare availability and service claims under the paper’s own failure assumptions.
+
+These are navigation leads from the course notes. Confirm the printed text and figure before presenting them. Do not assign from a title.
+Wisconsin fall 2014 p2 and fall 2016 p2 E → scheduling.cpp. Fall 2015 Q4(b), Q5 → congestion.cpp and paths.cpp. Spring 2016 Q5(b), Q6(b) → overlay.cpp and cache.cpp. Fall 2017 F3 → overlay.cpp.
+Virginia Tech 2022 Q7–8 → switch.cpp. Require the cited research papers’ actual operating assumptions.
+MIT 6.829 PS1 Q7 → paths.cpp. PS2 figure 2 → scheduling.cpp. PS3 Q3 → overlay.cpp. Use the original dataset or diagram. Text extraction was unreliable. Inspect the rendered pages.
+Brown 2012 Q1(b), Q2 → congestion.cpp. Q5(b) → purge.cpp as an independent migration exercise.
+IIT Bombay CS348 midterm 2012 Q1(a,c) → service.cpp and wireless.cpp for the access comparison. Final Q4–5 → wireless.cpp and paths.cpp.
+IIT Delhi minor 2021 Q1(a,b) → url.cpp. Major Q1(b), Q2(c,d), Q3(b) → service.cpp and wireless.cpp. Keep Ethernet and radio assumptions separate.
+IIT Kharagpur final 2016 Q2(b,c), Q3(a) → transport.cpp and wireless.cpp. Harvard final 2025 Q7D/E → access.cpp.
+
+The source register below is a work queue. It includes both course manifests. A listing proves only that the course points there. Subject matches do not prove that a paper has been covered. Do not read this register aloud.
+
+Start from the saved resume line. After the opening mock, finish the Bombay paper and the Stanford practice papers. Then work through the ETH papers, Washington finals and remaining register entries, including midterms, quizzes, qualifiers and archived versions. Keep the current paper open until all accessible parts have records. Continue independent work when a source is blocked.
+
+At each archive or course page, follow its exam, quiz, assignment and practice-paper links, including older course pages within the named collection. Record the actual document URL. Include local papers and the TUN worksheet. Compare the two source manifests with the course notes and add any omitted paper. Keep revised versions separate when a question changes. Record duplicate links against the same paper after checking their contents. A course announcement is not a paper. A reading list is not an exam. Hide answers in mixed documents. Keep answer-only material separate.
+
+Open each actual paper through the last page. Inspect diagrams, continuations, alternatives, appendices and supplied data. If text is broken, read the page image. If access fails, record the precise missing paper or figure. Preserve every printed question, lettered part, nested choice and requested output, including non-networking material. Never infer that later sittings match earlier ones.
+
+Append a line here for each separately requested deliverable. Use the paper’s own reference. Give a new topic its own descriptive project filename when none fits. Keep mandatory written work attached to the project. Never substitute a related mock for the original. Keep original language questions in the language of the paper.
+Paper and page ___ | part ___ | decisive phrase ___ | project ___ | required output ___ | learner evidence ___ | unresolved ___ | next action ___
+
+Use pending when unattempted, attempted when work exists, revise when evidence conflicts, blocked when an input is missing, complete when the original demand is met. Mark source-only entries as references after inspection. A project can serve many papers. Every part retains its own proof. For an oral prompt, retain Rahul’s answer and the source condition it addresses. For an implementation prompt, require his work and evidence of the requested behavior. If only a model exists, say so.
+
+At the end of a sitting, update the resume line with the exact next blank. For a final rehearsal, give the original prompt without its project name. Require the written answer and a separately identified interview variation. Compare the paper against the records in reverse page order. Reopen any missing part, unsupported claim or unmatched figure. Report blocked material by name. Full coverage remains unverified while any exam source is unresolved.
+
+The entries below start pending. Page cues are search aids from text recovered from the documents. They flag places to inspect, including incidental mentions. They do not replace reading the rest of the paper. A missing cue says nothing about the topics in a document.
+
+exams | eth | Advanced networking exam 2026
+https://adv-net.ethz.ch/pdfs/exam_2026.pdf
+   paths p3,4,7 · transport p14,15,16
+
+exams | eth | Advanced networking exam 2025
+https://adv-net.ethz.ch/pdfs/exam_2025.pdf
+   paths p15,18 · transport p10,11
+
+exams | eth | Advanced networking exam 2024
+https://adv-net.ethz.ch/pdfs/exam_2024.pdf
+   paths p3,7,8,18,20,21,23
+
+exams | eth | Advanced networking exam 2023
+https://adv-net.ethz.ch/pdfs/exam_2023.pdf
+   paths p3,17,21 · transport p11,12
+
+exams | eth | Advanced networking exam 2022_SS
+https://adv-net.ethz.ch/pdfs/exam_2022_SS.pdf
+   paths p11 · service p15
+
+exams | eth | Advanced networking exam 2022_HS
+https://adv-net.ethz.ch/pdfs/exam_2022_HS.pdf
+   paths p11 · transport p3 · service p16
+
+exams | eth | Advanced networking exam 2021
+https://adv-net.ethz.ch/pdfs/exam_2021.pdf
+   paths p3,8,9,17,20 · transport p12,13,14 · service p7
+
+exams | eth | Advanced Topics in Communication Networks
+https://adv-net.ethz.ch/
+
+exams | cambridge | Computer Networking past questions
+https://www.cl.cam.ac.uk/teaching/exams/pastpapers/t-ComputerNetworking.html
+
+exams | cambridge | Network Performance past exams and problem sets
+https://www.cl.cam.ac.uk/~djw1005/Teach/NP/problems.html
+
+exams | nyu | CSCI-GA 2620 final.pdf
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf
+   paths p2,3 · transport p1,2,4,6,7 · wireless p8,9
+
+exams | nyu | CSCI-GA 2620 final2019.pdf
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf
+   transport p1,4,5,11 · service p11 · wireless p12
+
+exams | nyu | CSCI-GA 2620 final_spring_2021.pdf
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final_spring_2021.pdf
+   transport p1,9,11,17 · service p2,9,11,17 · wireless p5,7,8,14,16
+
+exams | stanford | CS244 midterm 2016 with solutions
+https://web.stanford.edu/class/archive/cs/cs244/cs244.1156/exams/midterm-2016-sol.pdf
+
+exams | stanford | CS144 practice midterms finals and answers
+https://cs144.github.io/
+
+exams | stanford | CS244a final 2006
+https://web.stanford.edu/class/cs244a/final/final_2006.pdf
+   paths p7 · transport p2,3,4,9,10 · service p2 · wireless p3
+
+exams | tehran | Advanced Computer Networks exams
+https://acn2026.hpnl.ir/exams/
+
+exams | berkeley | CS168 past exams 2024–2025 and solutions
+https://sp26.cs168.io/resources/#past-exams
+
+exams | berkeley | CS168 historical course archive
+https://inst.eecs.berkeley.edu/~cs168/archives
+
+exams | princeton | COS461 exams (previously HTTP 403)
+https://www.cs.princeton.edu/courses/archive/spr23/cos461/exams.html
+
+exams | cmu | 15-441 exam archive
+https://www.andrew.cmu.edu/course/15-441-f12/applications/exams.html
+
+exams | epfl | COM208 final 2015
+https://documents.epfl.ch/groups/c/co/com208-staff/public/exams/com208final15-blank.pdf
+   Confirm access or obtain the original from the course archive.
+
+exams | umass | CS453 exam archive
+https://www-edlab.cs.umass.edu/cs453/exam_info.html
+
+exams | michigan | EECS489 final with solutions
+https://web.eecs.umich.edu/~zmao/eecs489/Solutions/finalSoln.pdf
+
+exams | birkbeck | Computer science examination archive
+https://www.bbk.ac.uk/library/exam-papers/computer-science
+
+exams | iit-bombay | CS744 midsem 2017
+https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf
+   concurrency p2 · service p4
+
+exams | iit-bombay | CS716 midsem 2011
+https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf
+
+exams | brown | CSCI 1680 May 2012 final — select Q1b Q2 Q5b
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf
+   transport p1,2,3,9 · service p2
+
+exams | iit-kharagpur | CS31006 Spring 2017 exam archive
+https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/main_2017.html
+
+exams | iit-kharagpur | 2016 endsem
+https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2016/ComputerNetworks_EndSem.pdf
+   transport p1,4
+
+exams | iit-kharagpur | 2017 midsem question paper
+https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/2017-Spring-Midsem-QP%20%281%29.docx
+
+exams | iit-kharagpur | 2017 midsem solutions
+https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/2017-Spring-Midsem-Solutions.docx
+
+exams | iit-kharagpur | 2017 quiz
+https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/Computer%20Networks%20Quiz.docx
+
+exams | iit-kharagpur | 2017 endsem question paper
+https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/Computer%20Networks2017_EndSem.doc
+
+exams | iit-kharagpur | 2017 endsem solutions
+https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2017/Computer%20Networks2017_EndSem_Solutions.docx
+
+exams | iit-bombay | CS348 midsem 10 Sep 2012 with solutions
+https://www.cse.iitb.ac.in/~sri/cs348/cs348-midsem-solutions-2012.pdf
+
+exams | iit-bombay | CS348 endsem 19 Nov 2012
+https://www.cse.iitb.ac.in/~sri/cs348/cs348-endsem-2012.pdf
+   transport p1 · wireless p2
+
+exams | iit-delhi | COL334/672 minor Diwali 2021
+https://bsw.iitd.ac.in/studydatabase/COL/COL334/minor1/COL334_Minor1_2021-22_Sem1.pdf
+   Confirm access or obtain the original from the course archive.
+
+exams | iit-delhi | COL334/672 major Diwali 2021
+https://bsw.iitd.ac.in/studydatabase/COL/COL334/major/COL334_Major_2016-17_Sem1.pdf
+   Confirm access or obtain the original from the course archive.
+
+exams | iit-delhi | COL334/672 minor Diwali 2022
+https://bsw.iitd.ac.in/studydatabase/COL/COL334/minor1/col334_Minor1_2022-23_Sem1.pdf
+   Confirm access or obtain the original from the course archive.
+
+exams | iit-hyderabad | CS5060 Advanced Computer Networks Monsoon 2024
+https://people.iith.ac.in/tbr/course-acn.html
+
+exams | iit-hyderabad | CS5060 Quiz 1 solutions
+https://drive.google.com/file/d/1f-m-mW_5pvVtvVRwuAgJKDN-RlsLUV4W/view
+
+exams | iit-hyderabad | CS5060 Quiz 2 solutions
+https://drive.google.com/file/d/1MnrG9jlrZdk3jic-XNXGFkmjs6FJ5vtI/view
+
+exams | iit-hyderabad | CS5060 Quiz 3 solutions
+https://drive.google.com/file/d/1Qf2KgRF_3iCgmLlobgPB0Jy2SaVDuMJG/view
+
+exams | iit-hyderabad | CS5060 TCP worked solution
+https://drive.google.com/file/d/116mCtxBGCY1hG5_SybZyDNPlHJtrfHUv/view
+
+exams | iit-madras | BS Computer Networks past-paper collection (third party)
+https://quizspacee.com/pyq/computer-networks
+
+exams | washington | CSE333 2026 autumn official exam archive
+https://courses.cs.washington.edu/courses/cse333/26au/exams/
+
+exams | washington | CSE333 historical directory
+https://courses.cs.washington.edu/courses/cse333/exams/
+
+exams | harvard | CS61 2025 final
+https://cs61.seas.harvard.edu/site/2026/2025Final/
+
+exams | washington | CSE333 12sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-12sp-final.pdf
+   lifetime p9
+
+exams | washington | CSE333 12su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-12su-final.pdf
+   sockets p7 · concurrency p8
+
+exams | washington | CSE333 13sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-13sp-final.pdf
+   sockets p10 · concurrency p9 · processes p8 · transport p10 · lifetime p11,14
+
+exams | washington | CSE333 13su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-13su-final.pdf
+   sockets p7 · transport p7
+
+exams | washington | CSE333 14sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-14sp-final.pdf
+   concurrency p11,12 · transport p13 · lifetime p10
+
+exams | washington | CSE333 14su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-14su-final.pdf
+   sockets p8,9 · transport p9 · lifetime p6
+
+exams | washington | CSE333 14wi final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-14wi-final.pdf
+   sockets p11 · concurrency p9 · processes p10 · transport p11
+
+exams | washington | CSE333 15sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-15sp-final.pdf
+   sockets p8,9,10,11 · concurrency p12 · processes p13 · transport p8,9 · lifetime p7
+
+exams | washington | CSE333 15su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-15su-final.pdf
+   sockets p7 · concurrency p8 · transport p7 · lifetime p4
+
+exams | washington | CSE333 16sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-16sp-final.pdf
+   sockets p15 · concurrency p12,13,14 · transport p15
+
+exams | washington | CSE333 16su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-16su-final.pdf
+   sockets p11 · concurrency p9 · transport p11 · lifetime p5,7
+
+exams | washington | CSE333 16wi final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-16wi-final.pdf
+   sockets p2,12 · concurrency p10,11 · transport p2,12 · lifetime p5
+
+exams | washington | CSE333 17au final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-17au-final.pdf
+   sockets p15,18 · concurrency p10,18 · transport p12,18 · lifetime p14
+
+exams | washington | CSE333 17sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-17sp-final.pdf
+   sockets p3,12 · concurrency p3,13 · transport p3 · lifetime p10
+
+exams | washington | CSE333 17su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-17su-final.pdf
+   sockets p3,11 · concurrency p3,8 · transport p3,11 · wireless p11 · lifetime p10
+
+exams | washington | CSE333 18au final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-18au-final.pdf
+   sockets p12,13,14 · concurrency p15 · transport p12 · lifetime p11
+
+exams | washington | CSE333 18sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-18sp-final.pdf
+   sockets p5,13,14 · concurrency p3,10,14 · lifetime p6,7,14
+
+exams | washington | CSE333 18su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-18su-final.pdf
+   sockets p8,9,10,11,19 · concurrency p12,19 · transport p9,19 · lifetime p14,15
+
+exams | washington | CSE333 19au final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19au-final.pdf
+   sockets p9 · concurrency p3 · transport p11 · lifetime p4,6
+
+exams | washington | CSE333 19sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19sp-final.pdf
+   sockets p3,13,14 · concurrency p10,11,14 · lifetime p6,14
+
+exams | washington | CSE333 19su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19su-final.pdf
+   sockets p7,8 · concurrency p9,10 · lifetime p7
+
+exams | washington | CSE333 19wi final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19wi-final.pdf
+   sockets p11,12,18 · concurrency p14,18 · transport p18 · lifetime p9,10
+
+exams | washington | CSE333 22au final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-22au-final.pdf
+   sockets p11,12,20 · concurrency p13,20 · transport p20 · lifetime p15
+
+exams | washington | CSE333 22sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-22sp-final.pdf
+   sockets p9,14 · concurrency p10,14 · transport p9,14
+
+exams | washington | CSE333 24wi final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-24wi-final.pdf
+   sockets p10,11,18 · concurrency p12,14 · transport p18
+
+exams | washington | CSE333 25au final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-25au-final.pdf
+   sockets p15,16,17,18,19,20 · concurrency p23,24,25 · transport p16 · lifetime p9
+
+exams | washington | CSE333 25sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-25sp-final.pdf
+   sockets p8,9,16 · concurrency p10,16 · transport p16 · lifetime p6
+
+exams | washington | CSE333 25wi final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-25wi-final.pdf
+   sockets p10,11,18 · concurrency p12,13,18 · transport p18 · lifetime p6
+
+exams | washington | CSE333 26sp final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-final.pdf
+   sockets p14 · processes p21 · lifetime p5,7
+
+exams | washington | CSE333 26wi final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26wi-final.pdf
+   sockets p3,13,14 · concurrency p10,11,14 · lifetime p2,6,7,13,14
+
+exams | washington | CSE333 26su final
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26su-final.pdf
+   sockets p11 · concurrency p10 · lifetime p7
+
+practice | iit-bombay | Networking performance practice
+https://www.cse.iitb.ac.in/~mythili/os/ps/nwperf/ps-nw-perf.pdf
+   sockets p1,2,4 · transport p1,2
+
+practice | iit-bombay | CS744 endsem review
+https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/references/endsem-review.pdf
+
+practice | iit-bombay | CS744 midsem review
+https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/references/midsem-review.pdf
+   concurrency p1,3,4 · processes p4
+
+practice | iit-bombay | Computer systems practice problems
+https://www.cse.iitb.ac.in/~mythili/decs/practice-problems.pdf
+   sockets p7,8 · concurrency p3 · processes p2 · transport p7,8 · service p9
+
+practice | mit | 6.829 graduate problem set 1 — historical BGP measurements
+https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/b135037a10dda856fcbe4ee7bd12946d_ps1.pdf
+
+practice | mit | 6.829 graduate problem set 2 — active queue management
+https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/fd18c22dcf2ae51fab69a582b943772d_ps2.pdf
+
+practice | mit | 6.829 graduate problem set 3 — overlay scaling
+https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/1fd8366062825e8fb1aa7db72307ff5e_ps3.pdf
+
+practice | ucsd | CSE123 sample final — select multicast state problem
+https://cseweb.ucsd.edu/~varghese/TEACH/cs123/samplefinal.pdf
+   paths p1 · transport p1,3 · wireless p3
+
+practice | toronto | CSC458 fall 2025 sample final — mixed difficulty
+https://www.cs.toronto.edu/~yganjali/assets/csc458-fall-2025/H28--CSC458--Sample-Final.pdf
+   Confirm access or obtain the original from the course archive.
+
+practice | stanford | CS110 practice final 1
+https://web.stanford.edu/class/cs110/assessments/practice/cs110-practice-final-1.pdf
+   sockets p2,14,15 · concurrency p2,4,5,6,8,9,10 · processes p2,3
+
+practice | stanford | CS110 practice final 2
+https://web.stanford.edu/class/cs110/assessments/practice/cs110-practice-final-2.pdf
+   concurrency p2,8,10,11 · processes p2,3
+
+practice | stanford | CS110 practice final 3
+https://web.stanford.edu/class/cs110/assessments/practice/cs110-practice-final-3.pdf
+   concurrency p2,7,8,9,14 · processes p2
+
+practice | georgia-tech | CS3251 sample midterm
+https://sites.cc.gatech.edu/fac/Russell.Clark/Classes/08/3251-fall/sample-midterm.pdf
+
+practice | stanford | CS110 2020 final exam practice archive
+https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/exams/final/
+
+practice | stanford | CS110 practice assessment archive
+https://web.stanford.edu/class/cs110/assessments/final-assessment.html
+
+supplementary | washington | CSE333 11sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-11sp-midterm.pdf
+
+supplementary | washington | CSE333 12sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-12sp-midterm.pdf
+
+supplementary | washington | CSE333 12su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-12su-midterm.pdf
+
+supplementary | washington | CSE333 13sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-13sp-midterm.pdf
+
+supplementary | washington | CSE333 13su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-13su-midterm.pdf
+
+supplementary | washington | CSE333 14sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-14sp-midterm.pdf
+
+supplementary | washington | CSE333 14su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-14su-midterm.pdf
+
+supplementary | washington | CSE333 14wi-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-14wi-midterm.pdf
+
+supplementary | washington | CSE333 15sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-15sp-midterm.pdf
+
+supplementary | washington | CSE333 15su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-15su-midterm.pdf
+
+supplementary | washington | CSE333 16sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-16sp-midterm.pdf
+   lifetime p14
+
+supplementary | washington | CSE333 16su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-16su-midterm.pdf
+
+supplementary | washington | CSE333 16wi-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-16wi-midterm.pdf
+
+supplementary | washington | CSE333 17au-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-17au-midterm.pdf
+
+supplementary | washington | CSE333 17sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-17sp-midterm.pdf
+
+supplementary | washington | CSE333 17su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-17su-midterm.pdf
+   lifetime p13
+
+supplementary | washington | CSE333 18au-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-18au-midterm.pdf
+
+supplementary | washington | CSE333 18sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-18sp-midterm.pdf
+
+supplementary | washington | CSE333 18su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-18su-midterm.pdf
+
+supplementary | washington | CSE333 19au-midterm-A
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19au-midterm-A.pdf
+
+supplementary | washington | CSE333 19au-midterm-B
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19au-midterm-B.pdf
+   Confirm access or obtain the original from the course archive.
+
+supplementary | washington | CSE333 19sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19sp-midterm.pdf
+
+supplementary | washington | CSE333 19su-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19su-midterm.pdf
+
+supplementary | washington | CSE333 19wi-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-19wi-midterm.pdf
+
+supplementary | washington | CSE333 20wi-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-20wi-midterm.pdf
+
+supplementary | washington | CSE333 22au-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-22au-midterm.pdf
+
+supplementary | washington | CSE333 22sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-22sp-midterm.pdf
+
+supplementary | washington | CSE333 24wi-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-24wi-midterm.pdf
+
+supplementary | washington | CSE333 25au-midterm-A
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-25au-midterm-A.pdf
+
+supplementary | washington | CSE333 25au-midterm-B
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-25au-midterm-B.pdf
+
+supplementary | washington | CSE333 25sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-25sp-midterm.pdf
+
+supplementary | washington | CSE333 25wi-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-25wi-midterm.pdf
+
+supplementary | washington | CSE333 26sp-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26sp-midterm.pdf
+
+supplementary | washington | CSE333 26wi-midterm
+https://courses.cs.washington.edu/courses/cse333/exams/cse333-26wi-midterm.pdf
+
+phd | wisconsin | Computer Networks qualifying exams
+https://www.cs.wisc.edu/computer-networks-quals/
+
+phd | wisconsin | Historical qualifying exams
+https://research.cs.wisc.edu/includes/quals/net.html
+
+phd | georgia-tech | PhD past qualifying exams (networking Spring 2011)
+https://www.cc.gatech.edu/phd-cs-past-qualifying-exams
+
+phd | virginia-tech | Systems networking cybersecurity qualifier 2024 (reading list)
+https://people.cs.vt.edu/thanghoang/qual24/
+
+phd | stanford | Systems qualifying oral exam guide
+https://cs.stanford.edu/sites/default/files/CS%20Systems%20Qualifying%20Exams.pdf
+
+phd | stanford | Historical comprehensive exam archive (networking sections)
+https://carlstrom.com/stanford/comps/archive/
+
+phd | berkeley | Preliminary examination preparation and samples
+https://eecs.berkeley.edu/book/phd/exam-prep/
+
+phd | wisconsin | Fall 2018 qualifier — mobility and wireless systems
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/net_qual_fall_18.pdf
+   Confirm access or obtain the original from the course archive.
+
+phd | wisconsin | Spring 2016 qualifier — overlay routing and distributed caches
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/Networking-qual_Spring-2016.pdf
+   Confirm access or obtain the original from the course archive.
+
+phd | wisconsin | Spring 2014 qualifier — packet network availability
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/Networking_Spring-2014.pdf
+   Confirm access or obtain the original from the course archive.
+
+phd | wisconsin | Fall 2015 qualifier — transport and BGP
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/Networking-qual_Fall-2015.pdf
+   Confirm access or obtain the original from the course archive.
+
+phd | wisconsin | Fall 2017 qualifier — routing and protocol layering
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2018/12/Networking-qual_Fall-2017.pdf
+   Confirm access or obtain the original from the course archive.
+
+phd | wisconsin | Spring 2015 qualifier (DOCX)
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2019/01/Networking-s15.docx
+
+phd | wisconsin | Spring 2017 qualifier — IPv6 mobility
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2019/01/Networking-qual_Spring-2017.pdf
+   Confirm access or obtain the original from the course archive.
+
+phd | wisconsin | Fall 2016 qualifier — QoS and fair queueing
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2019/01/Networking-qual_Fall-2016.pdf
+   Confirm access or obtain the original from the course archive.
+
+phd | wisconsin | Fall 2014 qualifier — deterministic vs probabilistic guarantees
+https://www.cs.wisc.edu/wp-content/uploads/sites/166/2019/01/Network-f14.pdf
+   Confirm access or obtain the original from the course archive.
+
+phd | wisconsin | Fall 2008 qualifier — packet conservation
+https://ftp.cs.wisc.edu/uw/grad/exams/byexam/net/f08.pdf
+   paths p3 · transport p1,2 · wireless p2,3
+
+phd | georgia-tech | Spring 2011 qualifier Part I — virtual networks
+https://prod-cc.cc.gatech.edu/sites/default/files/documents/2021/201102_networking_p1_0.pdf
+   Confirm access or obtain the original from the course archive.
+
+phd | virginia-tech | 2023 written qualifier
+https://people.cs.vt.edu/tijay/qual/qual.pdf
+
+phd | virginia-tech | 2022 written qualifier — programmable switch limitations and traffic analysis
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf
+   wireless p2
+
+phd | virginia-tech | 2016 qualifier — failure sketching and multicore systems
+https://people.cs.vt.edu/~dongyoon/qualifier/2016/SNC-Qualifying-Exam-Spring-2016.pdf
+
+phd | virginia-tech | 2017 qualifier — concurrency and failure recovery
+https://people.cs.vt.edu/~chjung/qulifier/2017/SNC-Qualifying-Exam-Spring-2017.pdf
+
+phd | virginia-tech | 2023 qualifier archive including earlier years
+https://people.cs.vt.edu/tijay/qual/
+
+phd | virginia-tech | 2022 qualifier archive
+https://people.cs.vt.edu/boji/qual/
+
+assignments | cmu | 15-441 fall2015 Project 1 HTTP server
+https://www.cs.cmu.edu/~prs/15-441-F15/project1/project1.pdf
+
+assignments | cmu | 15-441 fall2015 Project 3 adaptive proxy and DNS load balancing
+https://www.cs.cmu.edu/~prs/15-441-F15/project3/project3.pdf
+
+assignments | iit-goa | CS378 socket programming assignment
+https://www.iitgoa.ac.in/~sreejithav/18Jan/networking/socket-Assignment1.pdf
+
+assignments | iit-delhi | CSL374 socket assignment
+https://www.cse.iitd.ac.in/~vinay/courses/csl374/hw1.pdf
+
+solutions | michigan | EECS489 winter 2007 final with answers — queue starvation
+https://www.eecs.umich.edu/courses/eecs489/w07/finalSoln.pdf
+
+labs | cornell | CS5413 kernel packet sniffer lab 2014
+https://www.cs.cornell.edu/courses/cs5413/2014fa/labs/lab3.htm
+
+labs | bucharest | Linux Kernel Labs networking
+https://linux-kernel-labs.github.io/refs/heads/master/labs/networking.html
+
+labs | polimi | Network Computing labs
+https://github.com/Polimi-NetClasses/058172-network-computing-labs
+
+labs | paderborn | Advanced Networked Systems 2026
+https://en.cs.uni-paderborn.de/cn/teaching/ss26/lecture-advanced-networked-systems-1
+
+labs | polito | Software Networking syllabus
+https://swnet.frisso.net/syllabus
+
+labs | iit-bombay | eBPF Inside-Out 2025
+https://github.com/cloudarxiv/ebpf-inside-out
+
+labs | iit-bombay | CS695 assignment 3 2024
+https://www.cse.iitb.ac.in/~puru/courses/spring2023-24/assignments/a3/assignment3.html
+
+labs | iit-kanpur | CS614 Linux Kernel Programming
+https://cse.iitk.ac.in/users/deba/cs614/schedule.html
+
+labs | iit-indore-gandhinagar | NPTEL Advanced Computer Networks
+https://onlinecourses.nptel.ac.in/noc26_cs60/preview
+
+labs | iiit-delhi | Full-Stack Networking
+https://github.com/pnl-iiitd/acm_fsn
+
+labs | mit | 6.829 assignments and original datasets and simulation scripts
+https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/pages/assignments/
+
+labs | iit-bombay | CS641 Advanced Computer Networks Autumn 2015
+https://www.cse.iitb.ac.in/~mythili/teaching/cs641_autumn2015/index.html
+
+labs | iit-bombay | CS348M Computer Networks Spring 2015
+https://www.cse.iitb.ac.in/~mythili/teaching/cs348m_spring2015/index.html
+
+labs | iit-bombay | CS224M Computer Networks Autumn 2017
+https://www.cse.iitb.ac.in/~cs224m/index.html
+
+labs | iit-madras | CS3205 Introduction to Computer Networks
+https://www.cse.iitm.ac.in/~ayon/courses/CS3205/CS3205.html
+
+labs | iit-indore | CS306 Computer Networks Spring 2020
+https://neminath.profiles.iiti.ac.in/ComputerNetworksCourse2020.html
+
+labs | iit-bombay | CS744 2018 advanced systems
+https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2018/index.html
+
+labs | iit-bombay | CS641 PA1 socket server
+https://www.cse.iitb.ac.in/~mythili/teaching/cs641_autumn2015/pa/pa1/index.html
+
+labs | iit-bombay | CS348m socket programming PA
+https://www.cse.iitb.ac.in/~mythili/teaching/cs348m_spring2015/socketpa/index.html
+
+labs | iit-bombay | CS224m 2017 course
+https://www.cse.iitb.ac.in/~mythili/teaching/cs224m_autumn2017/index.html
+
+labs | iit-bombay | DECS application software track
+https://www.cse.iitb.ac.in/~mythili/decs/
+
+labs | iit-bombay | Operating systems network I/O
+https://www.cse.iitb.ac.in/~mythili/os/
+
+labs | iit-madras | CS3205 Computer Networks
+https://cse.iitm.ac.in/~ayon/courses/CS3205/CS3205.html
+
+labs | iit-kanpur | Computer Networking II
+https://www.cse.iitk.ac.in/users/e-masters/courses/Computer%20Networking%20II.html
+
+labs | iit-delhi | COL334/672 2024
+https://tarunmangla.github.io/teaching/2024-diwali-col334
+
+labs | iit-delhi | COL334 catalog
+https://homecse.iitd.ac.in/col334-computer-networks/
+
+labs | hyderabad | University of Hyderabad Unix Network Programming
+https://dcis.uohyd.ac.in/~apcs/unp/unp11.html
+
+labs | uchicago | chiTCP userspace TCP implementation
+https://chi.cs.uchicago.edu/chitcp/
+
+labs | stanford | CS244a MYSOCK/STCP
+https://web.stanford.edu/class/cs244a/hw3/hw3.html
+
+labs | stanford | CS244a programming rules
+https://web.stanford.edu/class/cs244a/project_guidelines.html
+
+labs | stanford | CS110 2021 course archive
+https://web.stanford.edu/class/archive/cs/cs110/cs110.1214/
+
+labs | stanford | CS110 assignments and handouts
+https://web.stanford.edu/class/archive/cs/cs110/cs110.1212/slides-handouts.html
+
+labs | cmu | 15-441 fall 2015 assignment archive
+https://www.cs.cmu.edu/~prs/15-441-F15/assignments.html
+
+labs | cmu | 15-441 spring 2008 assignments
+https://www.cs.cmu.edu/~dga/15-441/S08/assignments.html
+
+labs | cmu | 15-441 fall 2013 assignments
+https://www.cs.cmu.edu/~prs/15-441-F13/assignments.html
+
+labs | cmu | 15-440 fall 2009 assignments
+https://www.cs.cmu.edu/~dga/15-440/F09/assignments.html
+
+labs | cmu | 15-213 fall 2025 schedule
+https://www.cs.cmu.edu/afs/cs/academic/class/15213-f25/www/schedule.html
+
+labs | washington | CSE333 2026 autumn HW4
+https://courses.cs.washington.edu/courses/cse333/26au/hw/hw4/
+
+labs | washington | CSE333 2026 winter HW4
+https://courses.cs.washington.edu/courses/cse333/26wi/hw/hw4/
+
+labs | washington | CSE333 2024 summer HW4
+https://courses.cs.washington.edu/courses/cse333/24su/hw/hw4/hw4.html
+
+labs | cvut | B4M36ESW asynchronous I/O lab
+https://esw.pages.fel.cvut.cz/labs/03-asynchronous-io/
+
+labs | brown | CSCI1680 fall2023 assignments
+https://cs.brown.edu/courses/csci1680/f23/assignments/
+
+labs | brown | CSCI1680 IP implementation documentation
+https://brown-csci1680.github.io/iptcp-docs/ip/
+
+labs | brown | CSCI1680 course syllabus
+https://brown-csci1680.github.io/syllabus/
+
+labs | duke | CPS214 networked systems projects
+https://users.cs.duke.edu/~chase/cps214/work.html
+
+labs | northeastern | CS3700 spring2020 reliable transport
+https://course.ccs.neu.edu/cs3700sp20/projects/project3.html
+
+labs | northeastern | CS3700 spring2021 reliable transport
+https://course.ccs.neu.edu/cs3700sp21/projects/project4.html
+
+labs | cornell | CS519 1998 nonblocking C++ web proxy
+https://www.cs.cornell.edu/courses/cs519/1998fa/ass/sockets/
+
+labs | cornell | CS4411 2010 reliable minisockets
+https://www.cs.cornell.edu/courses/cs4410/2010fa/CS4411/projects/project4/
+
+labs | cornell | CS4411 2012 reliable minisockets
+https://www.cs.cornell.edu/courses/cs4410/2012fa/CS4411/projects/project4/
+
+labs | unsw | COMP3331/9331 2026 NAT implementation
+https://cgi.cse.unsw.edu.au/~cs3331/26T1/assign/
+
+labs | aalto | ELEC-E7321 Advanced Networking
+https://pasisa.github.io/AdvancedNetworking/
+
+labs | rpi | CSCI4220 fall2025 syllabus
+https://www.cs.rpi.edu/academics/courses/fall25/csci4220/syllabus.html
+
+labs | rpi | CSCI4220 fall2025 calendar
+https://www.cs.rpi.edu/academics/courses/fall25/csci4220/calendar.html
+
+labs | rpi | CSCI4220 fall2006
+https://www.cs.rpi.edu/academics/courses/fall06/netprog/
+
+labs | rpi | CSCI4220 spring2006
+https://www.cs.rpi.edu/academics/courses/spring06/netprog/
+
+labs | illinois | CS438 fall2020
+https://courses.physics.illinois.edu/cs438/fa2020/
+
+labs | snu | Systems Programming proxy lab
+https://compsec.snu.ac.kr/class/systems-programming/programming/proxy
+
+labs | ucsd | CSE124 Networked Services
+https://cseweb.ucsd.edu/classes/wi16/cse124-a/syllabus.html
+
+labs | maine | ECE435 Network Engineering 2026
+https://web.eece.maine.edu/~vweaver/classes/ece435/
+
+labs | hust | IT4062E Network Programming
+https://users.soict.hust.edu.vn/linhtd/courses/NetworkProg/
+
+labs | drexel | ECE-C433 Network Programming
+https://faculty.coe.drexel.edu/sethu/ECE-C433/index.html
+
+labs | anu | COMP2310 Networking lab
+https://comp.anu.edu.au/courses/comp2310/labs/08-networks/
+
+labs | uic | CS361 network lab
+https://www.cs.uic.edu/~ckanich/cs361/s21/labs/lab10/
+
+labs | umass | Kurose/Ross programming labs
+https://gaia.cs.umass.edu/kurose_ross/programming.php
+
+labs | harvard | CS61 2026 process exercises
+https://cs61.seas.harvard.edu/site/2026/ProcessEx/
+
+syllabus | niu | CS631 Network Applications Programming
+https://faculty.cs.niu.edu/~winans/CS631/syllabus.pdf
+
+syllabus | brown | CSCI1675 high-performance network systems 2025
+https://coursetools.brown.edu/syllabus/CSCI%3A1675%3A2025-Fall%3AS01
+
+research | iit-bombay | AppSteer and network systems research
+https://www.cse.iitb.ac.in/~mythili/
+
+research | iit-bombay | FLASH
+https://github.com/networkedsystemsIITB/flash
+
+research | iit-bombay | Toasty research code
+https://github.com/learnrahulrai-ui/toasty
+
+research | iit-delhi | Advanced networking project archive (verify course affiliation)
+https://www.cse.iitb.ac.in/~vinayr/courses/CSL724_f15.html
+
+research | linux | Netfilter conntrack regression
+https://lists.openwall.net/netdev/2024/09/26/82
+
+research | linux | Page pool allocator
+https://docs.kernel.org/networking/page_pool.html
+
+research | linux | TCP BPF congestion control selftests
+https://github.com/torvalds/linux/blob/master/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ca.c
+
+research | linux | Packetdrill
+https://github.com/google/packetdrill
+
+research | linux | Netfilter patch series June 2026
+https://lists.openwall.net/netdev/2026/06/19/142
+
+research | linux | 2016 original conntrack insertion race patch
+https://www.mail-archive.com/netdev@vger.kernel.org/msg109896.html
+
+research | linux | 2025 July 17 conntrack clash regression test
+https://lists.openwall.net/netdev/2025/07/17/157
+
+research | linux | 2025 July 21 v2 conntrack test correction
+https://lists.openwall.net/netdev/2025/07/21/246
+
+research | linux | 2025 July 23 acceptance and commit ID
+https://lists.openwall.net/netdev/2025/07/23/15
+
+research | linux | 2026 January 20 generic protocol clash extension proposal
+https://lists.openwall.net/netdev/2026/01/20/253
+
+research | linux | TCP connection tracking implementation
+https://github.com/torvalds/linux/blob/master/net/netfilter/nf_conntrack_proto_tcp.c
+
+research | linux | Packet ring ownership selftest
+https://github.com/torvalds/linux/blob/master/tools/testing/selftests/net/psock_tpacket.c
+
+research | linux | Socket zero-copy regression selftest
+https://github.com/torvalds/linux/blob/master/tools/testing/selftests/net/msg_zerocopy.c
+
+reference | linux | Linux Kernel Networking book link from conversation (verify access and rights)
+https://github.com/WeitaoZhu/wi-fi_books/blob/master/Linux.Kernel.Networking.Implementation.and.Theory.(Rosen%2C%20Rami).(z-lib.org).pdf
+
+reference | linux | Netdev maintainer testing requirements
+https://kernel.org/doc/html/latest/process/maintainer-netdev.html
+
+reference | linux | AF_XDP rings and buffer ownership
+https://docs.kernel.org/networking/af_xdp.html
+
+reference | linux | MSG_ZEROCOPY lifetime and completion rules
+https://docs.kernel.org/networking/msg_zerocopy.html
+
+reference | linux | PACKET_MMAP shared ring documentation
+https://docs.kernel.org/networking/packet_mmap.html
+
+reference | iit-delhi | COL672 Computer Networks
+https://homecse.iitd.ac.in/col-672-computer-networks/
+
+reference | iit-delhi | COL724 Advanced Computer Networks
+https://homecse.iitd.ac.in/col724-advanced-computer-networks/
+
+reference | iit-delhi | COL7524 Advanced Computer Networks
+https://homecse.iitd.ac.in/col7524-advanced-computer-networks/
+
+reference | iit-delhi | COL867 Special Topics in High Speed Networks
+https://homecse.iitd.ac.in/col867-special-topics-in-high-speed-networks/
+
+reference | iit-kanpur | CS425 Computer Networks
+https://www.cse.iitk.ac.in/pages/CS425.html
+
+reference | iit-kanpur | CS625 Advanced Computer Networks
+https://cse.iitk.ac.in/pages/CS625.html
+
+reference | iit-kanpur | CS725 Topics in Networking
+https://cse.iitk.ac.in/pages/CS725.html
+
+reference | iit-palakkad | CS5656 Computer Networks and Internet Protocols
+https://cse.iitpkd.ac.in/courses/cs5656-Computer-Networks-and-Internet-Protocols/
+
+reference | linux | Socket syscall implementation
+https://github.com/torvalds/linux/blob/v6.14/net/socket.c
+
+reference | linux | TCP send, receive and close
+https://github.com/torvalds/linux/blob/v6.14/net/ipv4/tcp.c
+
+reference | linux | epoll implementation
+https://github.com/torvalds/linux/blob/v6.14/fs/eventpoll.c
+
+reference | linux | io_uring networking
+https://github.com/torvalds/linux/blob/v6.14/io_uring/net.c
+
+reference | linux | io_uring upstream library
+https://github.com/axboe/liburing
+
+reference | man7 | Linux network programming outline
+https://www.man7.org/training/nwp/course_outline.html
+
+reference | research | mTCP userspace stack
+https://github.com/mtcp-stack/mtcp
+
+reference | research | libtpa userspace TCP stack
+https://github.com/bytedance/libtpa
+
+reference | research | QStack multicore userspace TCP
+https://github.com/acs-network/Qstack
+
