@@ -1,0 +1,579 @@
+Open the paper link before assigning a row. Each row starts pending. Confirm the printed prompt, diagram, nested parts and required output. The project and action are practice suggestions. The source decides the task. Follow InterviewPlan.txt restrictions.
+
+Use p for PDF page, Q for question, T for task. A plus sign marks a practice obligation within the same question. A label on its own can introduce the subparts below it. Keep written answers on paper. Hold restricted items. Record learner work separately from source checks.
+
+berkeley / cs168-su25-midterm.pdf
+https://assets.cs168.io/exam/cs168-su25-midterm.pdf
+p2  Q1.1  |  bridge.cpp  |  Trace link delivery and learning
+p2  Q1.2  |  paper  |  Retain the exact written task
+p2  Q1.3  |  paths.cpp  |  Draw advertised and selected paths
+p2  Q1.4  |  paper  |  Retain the exact written task
+p2  Q1.5  |  switch.cpp  |  Trace forwarding decisions
+p2  Q1.6  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.7  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.8  |  paper  |  Retain the exact written task
+p2  Q1.9  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.10  |  prefixes.cpp  |  Compare forwarding outcomes
+p3  Q2.1  |  scheduling.cpp  |  Trace the service order
+p3  Q2.2  |  paper  |  Retain the exact written task
+p3  Q2.3  |  scheduling.cpp  |  Trace the service order
+p3  Q2.4  |  paper  |  Retain the exact written task
+p3  Q2.5  |  scheduling.cpp  |  Trace the service order
+p3  Q2.6  |  service.cpp  |  Reconstruct the workload and requested result
+p4  Q2.7  |  service.cpp  |  Reconstruct the workload and requested result
+p4  Q2.8  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q2.9  |  service.cpp  |  Reconstruct the workload and requested result
+p6  Q3.1  |  paths.cpp  |  Draw advertised and selected paths
+p6  Q3.2  |  paths.cpp  |  Draw advertised and selected paths
+p6  Q3.3  |  paths.cpp  |  Draw advertised and selected paths
+p7  Q3.4  |  paths.cpp  |  Draw advertised and selected paths
+p7  Q3.5  |  service.cpp  |  Reconstruct the workload and requested result
+p8  Q4.1  |  service.cpp  |  Reconstruct the workload and requested result
+p8  Q4.2  |  paper  |  Retain the exact written task
+p8  Q4.3  |  paper  |  Retain the exact written task
+p8  Q4.4  |  paper  |  Retain the exact written task
+p9  Q4.5  |  paths.cpp  |  Draw advertised and selected paths
+p9  Q4.6  |  service.cpp  |  Reconstruct the workload and requested result
+p9  Q4.7  |  paths.cpp  |  Draw advertised and selected paths
+p10  Q5.1  |  paper  |  Retain the exact written task
+p10  Q5.2  |  paper  |  Retain the exact written task
+p10  Q5.3  |  paper  |  Retain the exact written task
+p10  Q5.4  |  transport.cpp  |  Trace delivery and recovery
+p11  Q5.5  |  paper  |  Retain the exact written task
+p11  Q5.6  |  paper  |  Retain the exact written task
+p11  Q5.7  |  paper  |  Retain the exact written task
+p11  Q5.8  |  paper  |  Retain the exact written task
+p11  Q5.9  |  prefixes.cpp  |  Compare forwarding outcomes
+p12  Q6.1  |  prefixes.cpp  |  Compare forwarding outcomes
+p12  Q6.2  |  prefixes.cpp  |  Compare forwarding outcomes
+p12  Q6.3  |  transport.cpp  |  Trace delivery and recovery
+p13  Q6.4  |  switch.cpp  |  Trace forwarding decisions
+p13  Q6.5  |  switch.cpp  |  Trace forwarding decisions
+p13  Q6.6  |  paper  |  Retain the exact written task
+
+berkeley / cs168-su25-final-exam.pdf
+https://assets.cs168.io/exam/cs168-su25-final-exam.pdf
+p2  Q1  |  paper  |  Retain the exact written task
+p2  Q1.1  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q1.2  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q1.3  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q1.4  |  dns.cpp  |  Trace the lookup and reply
+p2  Q1.5  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q1.6  |  switch.cpp  |  Trace forwarding decisions
+p3  Q1.7  |  paper  |  Retain the exact written task
+p3  Q1.8  |  scheduling.cpp  |  Trace the service order
+p3  Q1.9  |  paper  |  Retain the exact written task
+p3  Q1.10  |  paper  |  Retain the exact written task
+p4  Q2  |  congestion.cpp  |  Trace sender feedback and response
+p4  Q2.1  |  paper  |  Retain the exact written task
+p4  Q2.2  |  paper  |  Retain the exact written task
+p4  Q2.3  |  congestion.cpp  |  Trace sender feedback and response
+p4  Q2.4  |  paper  |  Retain the exact written task
+p4  Q2.5  |  congestion.cpp  |  Trace sender feedback and response
+p5  Q2.6  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q2.7  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q2.8  |  congestion.cpp  |  Trace sender feedback and response
+p6  Q2.9  |  paper  |  Retain the exact written task
+p6  Q2.10  |  transport.cpp  |  Trace delivery and recovery
+p7  Q3  |  dns.cpp  |  Trace the lookup and reply
+p7  Q3.1  |  dns.cpp  |  Trace the lookup and reply
+p7  Q3.2  |  dns.cpp  |  Trace the lookup and reply
+p7  Q3.3  |  dns.cpp  |  Trace the lookup and reply
+p7  Q3.4  |  dns.cpp  |  Trace the lookup and reply
+p7  Q3.5  |  paper  |  Retain the exact written task
+p7  Q3.6  |  dns.cpp  |  Trace the lookup and reply
+p7  Q3.7  |  dns.cpp  |  Trace the lookup and reply
+p8  Q4  |  dns.cpp  |  Trace the lookup and reply
+p8  Q4.1  |  transport.cpp  |  Trace delivery and recovery
+p8  Q4.2  |  transport.cpp  |  Trace delivery and recovery
+p8  Q4.3  |  dns.cpp  |  Trace the lookup and reply
+p9  Q4.4  |  dns.cpp  |  Trace the lookup and reply
+p9  Q4.5  |  dns.cpp  |  Trace the lookup and reply
+p9  Q4.6  |  dns.cpp  |  Trace the lookup and reply
+p9  Q4.7  |  transport.cpp  |  Trace delivery and recovery
+p9  Q4.8  |  transport.cpp  |  Trace delivery and recovery
+p9  Q4.9  |  transport.cpp  |  Trace delivery and recovery
+p9  Q4.10  |  bridge.cpp  |  Trace link delivery and learning
+p10  Q5  |  bridge.cpp  |  Trace link delivery and learning
+p10  Q5.1  |  paper  |  Retain the exact written task
+p10  Q5.2  |  paper  |  Retain the exact written task
+p10  Q5.3  |  switch.cpp  |  Trace forwarding decisions
+p11  Q5.4  |  switch.cpp  |  Trace forwarding decisions
+p11  Q5.5  |  switch.cpp  |  Trace forwarding decisions
+p11  Q5.6  |  switch.cpp  |  Trace forwarding decisions
+p11  Q5.7  |  switch.cpp  |  Trace forwarding decisions
+p12  Q6  |  paper  |  Retain the exact written task
+p12  Q6.1  |  service.cpp  |  Reconstruct the workload and requested result
+p13  Q6.2  |  service.cpp  |  Reconstruct the workload and requested result
+p13  Q6.3  |  paper  |  Retain the exact written task
+p13  Q6.4  |  switch.cpp  |  Trace forwarding decisions
+p13  Q6.5  |  switch.cpp  |  Trace forwarding decisions
+p13  Q6.6  |  service.cpp  |  Reconstruct the workload and requested result
+p14  Q7  |  wireless.cpp  |  Mark transmitters and receivers
+p14  Q7.1  |  paper  |  Retain the exact written task
+p14  Q7.2  |  paper  |  Retain the exact written task
+p14  Q7.3  |  wireless.cpp  |  Mark transmitters and receivers
+p15  Q7.4  |  wireless.cpp  |  Mark transmitters and receivers
+p15  Q7.5  |  paper  |  Retain the exact written task
+p16  Q8  |  paths.cpp  |  Draw advertised and selected paths
+p16  Q8.1  |  transport.cpp  |  Trace delivery and recovery
+p16  Q8.2  |  transport.cpp  |  Trace delivery and recovery
+p16  Q8.3  |  transport.cpp  |  Trace delivery and recovery
+p16  Q8.4  |  transport.cpp  |  Trace delivery and recovery
+p17  Q8.5  |  paper  |  Retain the exact written task
+p17  Q8.6  |  paper  |  Retain the exact written task
+p17  Q8.7  |  paper  |  Retain the exact written task
+p17  Q8.8  |  defense.cpp  |  Review the stated protection goal
+
+berkeley / cs168-sp25-midterm.pdf
+https://assets.cs168.io/exam/cs168-sp25-midterm.pdf
+p2  Q1.1  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.2  |  paper  |  Retain the exact written task
+p2  Q1.3  |  paper  |  Retain the exact written task
+p2  Q1.4  |  paper  |  Retain the exact written task
+p2  Q1.5  |  switch.cpp  |  Trace forwarding decisions
+p2  Q1.6  |  switch.cpp  |  Trace forwarding decisions
+p2  Q1.7  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.8  |  paths.cpp  |  Draw advertised and selected paths
+p2  Q1.9  |  paths.cpp  |  Draw advertised and selected paths
+p2  Q1.10  |  transport.cpp  |  Trace delivery and recovery
+p3  Q2.1  |  transport.cpp  |  Trace delivery and recovery
+p3  Q2.2  |  transport.cpp  |  Trace delivery and recovery
+p3  Q2.3  |  transport.cpp  |  Trace delivery and recovery
+p3  Q2.4  |  transport.cpp  |  Trace delivery and recovery
+p4  Q2.5  |  transport.cpp  |  Trace delivery and recovery
+p4  Q2.6  |  transport.cpp  |  Trace delivery and recovery
+p4  Q2.7  |  transport.cpp  |  Trace delivery and recovery
+p5  Q3.1  |  paper  |  Retain the exact written task
+p5  Q3.2  |  paper  |  Retain the exact written task
+p5  Q3.3  |  paper  |  Retain the exact written task
+p6  Q3.4  |  switch.cpp  |  Trace forwarding decisions
+p6  Q3.5  |  paper  |  Retain the exact written task
+p7  Q4.1  |  paper  |  Retain the exact written task
+p7  Q4.2  |  transport.cpp  |  Trace delivery and recovery
+p7  Q4.3  |  transport.cpp  |  Trace delivery and recovery
+p7  Q4.4  |  paths.cpp  |  Draw advertised and selected paths
+p8  Q4.5  |  transport.cpp  |  Trace delivery and recovery
+p8  Q4.6  |  paths.cpp  |  Draw advertised and selected paths
+p9  Q5.1  |  switch.cpp  |  Trace forwarding decisions
+p9  Q5.2  |  paper  |  Retain the exact written task
+p9  Q5.3  |  prefixes.cpp  |  Compare forwarding outcomes
+p9  Q5.4  |  prefixes.cpp  |  Compare forwarding outcomes
+p9  Q5.5  |  prefixes.cpp  |  Compare forwarding outcomes
+p9  Q5.6  |  transport.cpp  |  Trace delivery and recovery
+p10  Q6.1  |  paper  |  Retain the exact written task
+p10  Q6.2  |  paper  |  Retain the exact written task
+p10  Q6.3  |  paper  |  Retain the exact written task
+p10  Q6.4  |  transport.cpp  |  Trace delivery and recovery
+p10  Q6.5  |  transport.cpp  |  Trace delivery and recovery
+p11  Q6.6  |  paper  |  Retain the exact written task
+p11  Q6.7  |  paper  |  Retain the exact written task
+p11  Q6.8  |  paper  |  Retain the exact written task
+p11  Q6.9  |  paper  |  Retain the exact written task
+p11  Q6.10  |  paper  |  Retain the exact written task
+p11  Q6.11  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.1  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.2  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.3  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.4  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.5  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.6  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.7  |  transport.cpp  |  Trace delivery and recovery
+p14  Q7.8  |  transport.cpp  |  Trace delivery and recovery
+p14  Q7.9  |  transport.cpp  |  Trace delivery and recovery
+p14  Q7.10  |  switch.cpp  |  Trace forwarding decisions
+p14  Q7.11  |  transport.cpp  |  Trace delivery and recovery
+p14  Q7.12  |  transport.cpp  |  Trace delivery and recovery
+p14  Q7.13  |  transport.cpp  |  Trace delivery and recovery
+p14  Q7.14  |  switch.cpp  |  Trace forwarding decisions
+p15  Q7.15  |  transport.cpp  |  Trace delivery and recovery
+p15  Q7.16  |  transport.cpp  |  Trace delivery and recovery
+p15  Q7.17  |  transport.cpp  |  Trace delivery and recovery
+p15  Q7.18  |  transport.cpp  |  Trace delivery and recovery
+p15  Q7.19  |  transport.cpp  |  Trace delivery and recovery
+
+berkeley / cs168-sp25-final-exam.pdf
+https://assets.cs168.io/exam/cs168-sp25-final-exam.pdf
+p2  Q1  |  paper  |  Retain the exact written task
+p2  Q1.1  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.2  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q1.3  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.4  |  paper  |  Retain the exact written task
+p2  Q1.5  |  web.cpp  |  Trace the application exchange
+p2  Q1.6  |  web.cpp  |  Trace the application exchange
+p2  Q1.7  |  web.cpp  |  Trace the application exchange
+p3  Q1.8  |  dns.cpp  |  Trace the lookup and reply
+p3  Q1.9  |  paths.cpp  |  Draw advertised and selected paths
+p3  Q1.10  |  switch.cpp  |  Trace forwarding decisions
+p3  Q1.11  |  switch.cpp  |  Trace forwarding decisions
+p3  Q1.12  |  switch.cpp  |  Trace forwarding decisions
+p3  Q1.13  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q1.14  |  transport.cpp  |  Trace delivery and recovery
+p4  Q2  |  congestion.cpp  |  Trace sender feedback and response
+p4  Q2.1  |  transport.cpp  |  Trace delivery and recovery
+p4  Q2.2  |  transport.cpp  |  Trace delivery and recovery
+p4  Q2.3  |  transport.cpp  |  Trace delivery and recovery
+p5  Q2.4  |  congestion.cpp  |  Trace sender feedback and response
+p5  Q2.5  |  congestion.cpp  |  Trace sender feedback and response
+p5  Q2.6  |  transport.cpp  |  Trace delivery and recovery
+p5  Q2.7  |  switch.cpp  |  Trace forwarding decisions
+p5  Q2.8  |  switch.cpp  |  Trace forwarding decisions
+p5  Q2.9  |  congestion.cpp  |  Trace sender feedback and response
+p6  Q3  |  dns.cpp  |  Trace the lookup and reply
+p6  Q3.1  |  paper  |  Retain the exact written task
+p6  Q3.2  |  dns.cpp  |  Trace the lookup and reply
+p6  Q3.3  |  dns.cpp  |  Trace the lookup and reply
+p6  Q3.4  |  dns.cpp  |  Trace the lookup and reply
+p7  Q3.5  |  transport.cpp  |  Trace delivery and recovery
+p7  Q3.6  |  research.cpp  |  Compare the paper’s claims with its evidence
+p7  Q3.7  |  transport.cpp  |  Trace delivery and recovery
+p8  Q4  |  prefixes.cpp  |  Compare forwarding outcomes
+p8  Q4.1  |  transport.cpp  |  Trace delivery and recovery
+p8  Q4.2  |  prefixes.cpp  |  Compare forwarding outcomes
+p8  Q4.3  |  transport.cpp  |  Trace delivery and recovery
+p8  Q4.4  |  transport.cpp  |  Trace delivery and recovery
+p8  Q4.5  |  dns.cpp  |  Trace the lookup and reply
+p8  Q4.6  |  transport.cpp  |  Trace delivery and recovery
+p8  Q4.7  |  transport.cpp  |  Trace delivery and recovery
+p8  Q4.8  |  transport.cpp  |  Trace delivery and recovery
+p9  Q5  |  bridge.cpp  |  Trace link delivery and learning
+p9  Q5.1  |  paper  |  Retain the exact written task
+p9  Q5.2  |  paper  |  Retain the exact written task
+p9  Q5.3  |  paper  |  Retain the exact written task
+p9  Q5.4  |  paper  |  Retain the exact written task
+p9  Q5.5  |  paper  |  Retain the exact written task
+p9  Q5.6  |  switch.cpp  |  Trace forwarding decisions
+p10  Q5.7  |  transport.cpp  |  Trace delivery and recovery
+p10  Q5.8  |  transport.cpp  |  Trace delivery and recovery
+p11  Q6  |  service.cpp  |  Reconstruct the workload and requested result
+p11  Q6.1  |  paper  |  Retain the exact written task
+p11  Q6.2  |  paper  |  Retain the exact written task
+p11  Q6.3  |  paper  |  Retain the exact written task
+p12  Q6.4  |  paper  |  Retain the exact written task
+p12  Q6.5  |  switch.cpp  |  Trace forwarding decisions
+p12  Q6.6  |  switch.cpp  |  Trace forwarding decisions
+p12  Q6.7  |  switch.cpp  |  Trace forwarding decisions
+p13  Q7  |  multicast.cpp  |  Draw membership and forwarding
+p13  Q7.1  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.2  |  paper  |  Retain the exact written task
+p13  Q7.3  |  paper  |  Retain the exact written task
+p13  Q7.4  |  switch.cpp  |  Trace forwarding decisions
+p14  Q7.5  |  multicast.cpp  |  Draw membership and forwarding
+p14  Q7.6  |  transport.cpp  |  Trace delivery and recovery
+p14  Q7.7  |  paths.cpp  |  Draw advertised and selected paths
+p15  Q8  |  paper  |  Retain the exact written task
+p15  Q8.1  |  paper  |  Retain the exact written task
+p15  Q8.2  |  collective.cpp  |  Trace each participating device
+p15  Q8.3  |  paper  |  Retain the exact written task
+p15  Q8.4  |  paper  |  Retain the exact written task
+
+berkeley / cs168-fa24-midterm.pdf
+https://assets.cs168.io/exam/cs168-fa24-midterm.pdf
+p2  Q1  |  paper  |  Retain the exact written task
+p2  Q1.1  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.2  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.3  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.4  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.5  |  paper  |  Retain the exact written task
+p2  Q1.6  |  paper  |  Retain the exact written task
+p2  Q1.7  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.8  |  paper  |  Retain the exact written task
+p2  Q1.9  |  paths.cpp  |  Draw advertised and selected paths
+p2  Q1.10  |  paths.cpp  |  Draw advertised and selected paths
+p2  Q1.11  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.12  |  transport.cpp  |  Trace delivery and recovery
+p3  Q1.13  |  bridge.cpp  |  Trace link delivery and learning
+p3  Q1.14  |  transport.cpp  |  Trace delivery and recovery
+p3  Q1.15  |  scheduling.cpp  |  Trace the service order
+p3  Q1.16  |  prefixes.cpp  |  Compare forwarding outcomes
+p3  Q1.17  |  paths.cpp  |  Draw advertised and selected paths
+p4  Q2  |  bridge.cpp  |  Trace link delivery and learning
+p4  Q2.1  |  paper  |  Retain the exact written task
+p4  Q2.2  |  switch.cpp  |  Trace forwarding decisions
+p5  Q2.3  |  transport.cpp  |  Trace delivery and recovery
+p5  Q2.4  |  transport.cpp  |  Trace delivery and recovery
+p5  Q2.5  |  transport.cpp  |  Trace delivery and recovery
+p5  Q2.6  |  switch.cpp  |  Trace forwarding decisions
+p5  Q2.7  |  switch.cpp  |  Trace forwarding decisions
+p6  Q3  |  paths.cpp  |  Draw advertised and selected paths
+p6  Q3.1  |  paper  |  Retain the exact written task
+p6  Q3.2  |  paper  |  Retain the exact written task
+p6  Q3.3  |  switch.cpp  |  Trace forwarding decisions
+p7  Q3.4  |  paper  |  Retain the exact written task
+p7  Q3.5  |  paper  |  Retain the exact written task
+p7  Q3.6  |  switch.cpp  |  Trace forwarding decisions
+p7  Q3.7  |  paths.cpp  |  Draw advertised and selected paths
+p7  Q3.8  |  paper  |  Retain the exact written task
+p8  Q4  |  switch.cpp  |  Trace forwarding decisions
+p8  Q4.1  |  prefixes.cpp  |  Compare forwarding outcomes
+p8  Q4.2  |  prefixes.cpp  |  Compare forwarding outcomes
+p8  Q4.3  |  prefixes.cpp  |  Compare forwarding outcomes
+p9  Q4.4  |  paths.cpp  |  Draw advertised and selected paths
+p9  Q4.5  |  paths.cpp  |  Draw advertised and selected paths
+p9  Q4.6  |  prefixes.cpp  |  Compare forwarding outcomes
+p9  Q4.7  |  prefixes.cpp  |  Compare forwarding outcomes
+p9  Q4.8  |  prefixes.cpp  |  Compare forwarding outcomes
+p10  Q5  |  paths.cpp  |  Draw advertised and selected paths
+p10  Q5.1  |  paper  |  Retain the exact written task
+p10  Q5.2  |  paper  |  Retain the exact written task
+p10  Q5.3  |  paths.cpp  |  Draw advertised and selected paths
+p10  Q5.4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p10  Q5.5  |  research.cpp  |  Compare the paper’s claims with its evidence
+p11  Q5.6  |  transport.cpp  |  Trace delivery and recovery
+p11  Q5.7  |  paper  |  Retain the exact written task
+p11  Q5.8  |  paths.cpp  |  Draw advertised and selected paths
+p12  Q5.9  |  paths.cpp  |  Draw advertised and selected paths
+p12  Q5.10  |  paper  |  Retain the exact written task
+p12  Q5.11  |  paths.cpp  |  Draw advertised and selected paths
+p13  Q5.12  |  paths.cpp  |  Draw advertised and selected paths
+p13  Q5.13  |  paths.cpp  |  Draw advertised and selected paths
+p13  Q5.14  |  switch.cpp  |  Trace forwarding decisions
+p14  Q6  |  paths.cpp  |  Draw advertised and selected paths
+p14  Q6.1  |  bridge.cpp  |  Trace link delivery and learning
+p14  Q6.2  |  bridge.cpp  |  Trace link delivery and learning
+p14  Q6.3  |  switch.cpp  |  Trace forwarding decisions
+p14  Q6.4  |  prefixes.cpp  |  Compare forwarding outcomes
+p14  Q6.5  |  bridge.cpp  |  Trace link delivery and learning
+p14  Q6.6  |  paper  |  Retain the exact written task
+p14  Q6.7  |  switch.cpp  |  Trace forwarding decisions
+p14  Q6.8  |  switch.cpp  |  Trace forwarding decisions
+p15  Q7  |  transport.cpp  |  Trace delivery and recovery
+p15  Q7.1  |  transport.cpp  |  Trace delivery and recovery
+p15  Q7.2  |  paper  |  Retain the exact written task
+p15  Q7.3  |  paper  |  Retain the exact written task
+p15  Q7.4  |  paper  |  Retain the exact written task
+p15  Q7.5  |  paper  |  Retain the exact written task
+
+berkeley / cs168-fa24-final-exam.pdf
+https://assets.cs168.io/exam/cs168-fa24-final-exam.pdf
+p2  Q1  |  paper  |  Retain the exact written task
+p2  Q1.1  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q1.2  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.3  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.4  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.5  |  paper  |  Retain the exact written task
+p2  Q1.6  |  paper  |  Retain the exact written task
+p2  Q1.7  |  transport.cpp  |  Trace delivery and recovery
+p3  Q1.8  |  paper  |  Retain the exact written task
+p3  Q1.9  |  paper  |  Retain the exact written task
+p3  Q1.10  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q1.11  |  paper  |  Retain the exact written task
+p3  Q1.12  |  paper  |  Retain the exact written task
+p3  Q1.13  |  switch.cpp  |  Trace forwarding decisions
+p3  Q1.14  |  paper  |  Retain the exact written task
+p3  Q1.15  |  wireless.cpp  |  Mark transmitters and receivers
+p4  Q1.16  |  paper  |  Retain the exact written task
+p4  Q1.17  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q2  |  congestion.cpp  |  Trace sender feedback and response
+p5  Q2.1  |  congestion.cpp  |  Trace sender feedback and response
+p5  Q2.2  |  transport.cpp  |  Trace delivery and recovery
+p5  Q2.3  |  transport.cpp  |  Trace delivery and recovery
+p6  Q2.4  |  congestion.cpp  |  Trace sender feedback and response
+p6  Q2.5  |  congestion.cpp  |  Trace sender feedback and response
+p6  Q2.6  |  congestion.cpp  |  Trace sender feedback and response
+p6  Q2.7  |  switch.cpp  |  Trace forwarding decisions
+p7  Q2.8  |  congestion.cpp  |  Trace sender feedback and response
+p7  Q2.9  |  congestion.cpp  |  Trace sender feedback and response
+p7  Q2.10  |  switch.cpp  |  Trace forwarding decisions
+p7  Q2.11  |  congestion.cpp  |  Trace sender feedback and response
+p7  Q2.12  |  congestion.cpp  |  Trace sender feedback and response
+p8  Q3  |  transport.cpp  |  Trace delivery and recovery
+p8  Q3.1  |  transport.cpp  |  Trace delivery and recovery
+p9  Q3.2  |  paper  |  Retain the exact written task
+p9  Q3.3  |  paper  |  Retain the exact written task
+p9  Q3.4  |  service.cpp  |  Reconstruct the workload and requested result
+p9  Q3.5  |  paper  |  Retain the exact written task
+p9  Q3.6  |  service.cpp  |  Reconstruct the workload and requested result
+p10  Q4  |  dns.cpp  |  Trace the lookup and reply
+p10  Q4.1  |  dns.cpp  |  Trace the lookup and reply
+p10  Q4.2  |  dns.cpp  |  Trace the lookup and reply
+p10  Q4.3  |  dns.cpp  |  Trace the lookup and reply
+p11  Q4.4  |  dns.cpp  |  Trace the lookup and reply
+p11  Q4.5  |  transport.cpp  |  Trace delivery and recovery
+p11  Q4.6  |  transport.cpp  |  Trace delivery and recovery
+p11  Q4.7  |  transport.cpp  |  Trace delivery and recovery
+p11  Q4.8  |  transport.cpp  |  Trace delivery and recovery
+p12  Q5  |  prefixes.cpp  |  Compare forwarding outcomes
+p12  Q5.1  |  dns.cpp  |  Trace the lookup and reply
+p12  Q5.2  |  web.cpp  |  Trace the application exchange
+p12  Q5.3  |  dns.cpp  |  Trace the lookup and reply
+p12  Q5.4  |  transport.cpp  |  Trace delivery and recovery
+p13  Q5.5  |  transport.cpp  |  Trace delivery and recovery
+p13  Q5.6  |  transport.cpp  |  Trace delivery and recovery
+p13  Q5.7  |  dns.cpp  |  Trace the lookup and reply
+p13  Q5.8  |  transport.cpp  |  Trace delivery and recovery
+p13  Q5.9  |  transport.cpp  |  Trace delivery and recovery
+p14  Q6  |  paper  |  Retain the exact written task
+p14  Q6.1  |  switch.cpp  |  Trace forwarding decisions
+p14  Q6.2  |  transport.cpp  |  Trace delivery and recovery
+p14  Q6.3  |  transport.cpp  |  Trace delivery and recovery
+p14  Q6.4  |  transport.cpp  |  Trace delivery and recovery
+p15  Q6.5  |  transport.cpp  |  Trace delivery and recovery
+p15  Q6.6  |  transport.cpp  |  Trace delivery and recovery
+p15  Q6.7  |  congestion.cpp  |  Trace sender feedback and response
+p16  Q7  |  multicast.cpp  |  Draw membership and forwarding
+p16  Q7.1  |  transport.cpp  |  Trace delivery and recovery
+p16  Q7.2  |  transport.cpp  |  Trace delivery and recovery
+p16  Q7.3  |  transport.cpp  |  Trace delivery and recovery
+p17  Q7.4  |  paper  |  Retain the exact written task
+p17  Q7.5  |  multicast.cpp  |  Draw membership and forwarding
+p18  Q8  |  wireless.cpp  |  Mark transmitters and receivers
+p18  Q8.1  |  transport.cpp  |  Trace delivery and recovery
+p18  Q8.2  |  transport.cpp  |  Trace delivery and recovery
+p19  Q8.3  |  transport.cpp  |  Trace delivery and recovery
+p19  Q8.4  |  transport.cpp  |  Trace delivery and recovery
+p19  Q8.5  |  transport.cpp  |  Trace delivery and recovery
+p20  Q9  |  wireless.cpp  |  Mark transmitters and receivers
+p20  Q9.1  |  paper  |  Retain the exact written task
+p20  Q9.2  |  paths.cpp  |  Draw advertised and selected paths
+p20  Q9.3  |  wireless.cpp  |  Mark transmitters and receivers
+p20  Q9.4  |  wireless.cpp  |  Mark transmitters and receivers
+p20  Q9.5  |  wireless.cpp  |  Mark transmitters and receivers
+p22  Q10  |  bridge.cpp  |  Trace link delivery and learning
+p22  Q10.1  |  paper  |  Retain the exact written task
+p22  Q10.2  |  paper  |  Retain the exact written task
+p22  Q10.3  |  paper  |  Retain the exact written task
+p22  Q10.4  |  paths.cpp  |  Draw advertised and selected paths
+p23  Q10.5  |  transport.cpp  |  Trace delivery and recovery
+p23  Q10.6  |  transport.cpp  |  Trace delivery and recovery
+p23  Q10.7  |  transport.cpp  |  Trace delivery and recovery
+
+berkeley / cs168-sp24-midterm.pdf
+https://assets.cs168.io/exam/cs168-sp24-midterm.pdf
+p1  Q1  |  paper  |  Retain the exact written task
+p2  Q2  |  paper  |  Retain the exact written task
+p2  Q2.1  |  paper  |  Retain the exact written task
+p2  Q2.2  |  paper  |  Retain the exact written task
+p2  Q2.3  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.4  |  paper  |  Retain the exact written task
+p2  Q2.5  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q2.6  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.7  |  paper  |  Retain the exact written task
+p2  Q2.8  |  switch.cpp  |  Trace forwarding decisions
+p2  Q2.9  |  scheduling.cpp  |  Trace the service order
+p2  Q2.10  |  listener.cpp  |  Mark endpoint roles at each call
+p3  Q3  |  paper  |  Retain the exact written task
+p3  Q3.1  |  transport.cpp  |  Trace delivery and recovery
+p3  Q3.2  |  transport.cpp  |  Trace delivery and recovery
+p3  Q3.3  |  transport.cpp  |  Trace delivery and recovery
+p4  Q3.4  |  paper  |  Retain the exact written task
+p4  Q3.5  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q4  |  paths.cpp  |  Draw advertised and selected paths
+p5  Q4.1  |  transport.cpp  |  Trace delivery and recovery
+p5  Q4.2  |  transport.cpp  |  Trace delivery and recovery
+p6  Q4.3  |  paper  |  Retain the exact written task
+p6  Q4.4  |  paths.cpp  |  Draw advertised and selected paths
+p6  Q4.5  |  transport.cpp  |  Trace delivery and recovery
+p7  Q5  |  paths.cpp  |  Draw advertised and selected paths
+p7  Q5.1  |  transport.cpp  |  Trace delivery and recovery
+p7  Q5.2  |  transport.cpp  |  Trace delivery and recovery
+p7  Q5.3  |  transport.cpp  |  Trace delivery and recovery
+p7  Q5.4  |  transport.cpp  |  Trace delivery and recovery
+p7  Q5.5  |  transport.cpp  |  Trace delivery and recovery
+p8  Q5.6  |  transport.cpp  |  Trace delivery and recovery
+p8  Q5.7  |  transport.cpp  |  Trace delivery and recovery
+p8  Q5.8  |  switch.cpp  |  Trace forwarding decisions
+p9  Q6  |  paths.cpp  |  Draw advertised and selected paths
+p9  Q6.1  |  paper  |  Retain the exact written task
+p10  Q6.2  |  paper  |  Retain the exact written task
+p10  Q6.3  |  paper  |  Retain the exact written task
+p10  Q6.4  |  paper  |  Retain the exact written task
+p10  Q6.5  |  paper  |  Retain the exact written task
+p10  Q6.6  |  paths.cpp  |  Draw advertised and selected paths
+p12  Q6.7  |  paths.cpp  |  Draw advertised and selected paths
+p12  Q6.8  |  transport.cpp  |  Trace delivery and recovery
+p12  Q6.9  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.1  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.2  |  transport.cpp  |  Trace delivery and recovery
+p13  Q7.3  |  transport.cpp  |  Trace delivery and recovery
+p14  Q8  |  congestion.cpp  |  Trace sender feedback and response
+p14  Q8.1  |  transport.cpp  |  Trace delivery and recovery
+p14  Q8.2  |  paper  |  Retain the exact written task
+p14  Q8.3  |  transport.cpp  |  Trace delivery and recovery
+p14  Q8.4  |  transport.cpp  |  Trace delivery and recovery
+p15  Q9  |  congestion.cpp  |  Trace sender feedback and response
+p15  Q9.1  |  paper  |  Retain the exact written task
+p15  Q9.2  |  transport.cpp  |  Trace delivery and recovery
+p15  Q9.3  |  paper  |  Retain the exact written task
+p15  Q9.4  |  transport.cpp  |  Trace delivery and recovery
+p16  Q9.5  |  transport.cpp  |  Trace delivery and recovery
+p17  Q10  |  paths.cpp  |  Draw advertised and selected paths
+p17  Q10.1  |  paths.cpp  |  Draw advertised and selected paths
+p17  Q10.2  |  paths.cpp  |  Draw advertised and selected paths
+p18  Q10.3  |  paths.cpp  |  Draw advertised and selected paths
+p18  Q10.4  |  paths.cpp  |  Draw advertised and selected paths
+
+berkeley / cs168-sp24-final-exam.pdf
+https://assets.cs168.io/exam/cs168-sp24-final-exam.pdf
+p1  Q1  |  paper  |  Retain the exact written task
+p2  Q2  |  paper  |  Retain the exact written task
+p2  Q2.1  |  paper  |  Retain the exact written task
+p2  Q2.2  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.3  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.4  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q2.5  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.6  |  dns.cpp  |  Trace the lookup and reply
+p2  Q2.7  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.8  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.9  |  paper  |  Retain the exact written task
+p2  Q2.10  |  paper  |  Retain the exact written task
+p2  Q2.11  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.12  |  dns.cpp  |  Trace the lookup and reply
+p2  Q2.13  |  transport.cpp  |  Trace delivery and recovery
+p3  Q3  |  paper  |  Retain the exact written task
+p3  Q3.1  |  transport.cpp  |  Trace delivery and recovery
+p3  Q3.2  |  paper  |  Retain the exact written task
+p3  Q3.3  |  congestion.cpp  |  Trace sender feedback and response
+p3  Q3.4  |  dns.cpp  |  Trace the lookup and reply
+p3  Q3.5  |  language.cpp  |  Apply the original language rules
+p4  Q3.6  |  paper  |  Retain the exact written task
+p4  Q3.7  |  paths.cpp  |  Draw advertised and selected paths
+p5  Q4  |  paper  |  Retain the exact written task
+p5  Q4.1  |  paper  |  Retain the exact written task
+p5  Q4.2  |  memory.cpp  |  Trace memory use
+p5  Q4.3  |  transport.cpp  |  Trace delivery and recovery
+p5  Q4.4  |  prefixes.cpp  |  Compare forwarding outcomes
+p6  Q4.5  |  transport.cpp  |  Trace delivery and recovery
+p6  Q4.6  |  paper  |  Retain the exact written task
+p6  Q4.7  |  transport.cpp  |  Trace delivery and recovery
+p7  Q5  |  paper  |  Retain the exact written task
+p7  Q5.1  |  transport.cpp  |  Trace delivery and recovery
+p7  Q5.2  |  congestion.cpp  |  Trace sender feedback and response
+p8  Q5.3  |  listener.cpp  |  Mark endpoint roles at each call
+p8  Q5.4  |  congestion.cpp  |  Trace sender feedback and response
+p8  Q5.5  |  congestion.cpp  |  Trace sender feedback and response
+p8  Q5.6  |  paper  |  Retain the exact written task
+p9  Q5.7  |  admission.cpp  |  Apply the printed traffic contract
+p10  Q6  |  paper  |  Retain the exact written task
+p10  Q6.1  |  service.cpp  |  Reconstruct the workload and requested result
+p11  Q6.2  |  paths.cpp  |  Draw advertised and selected paths
+p12  Q6.3  |  paper  |  Retain the exact written task
+p12  Q6.4  |  paper  |  Retain the exact written task
+p13  Q7  |  wireless.cpp  |  Mark transmitters and receivers
+p14  Q7.1  |  paper  |  Retain the exact written task
+p14  Q7.2  |  paper  |  Retain the exact written task
+p14  Q7.3  |  service.cpp  |  Reconstruct the workload and requested result
+p14  Q7.4  |  transport.cpp  |  Trace delivery and recovery
+p14  Q7.5  |  paper  |  Retain the exact written task
+p14  Q7.6  |  paper  |  Retain the exact written task
+p15  Q7.7  |  paper  |  Retain the exact written task
+p15  Q7.8  |  transport.cpp  |  Trace delivery and recovery
+p16  Q8  |  transport.cpp  |  Trace delivery and recovery
+p16  Q8.1  |  paths.cpp  |  Draw advertised and selected paths
+p16  Q8.2  |  paths.cpp  |  Draw advertised and selected paths
+p17  Q8.3  |  congestion.cpp  |  Trace sender feedback and response
+p17  Q8.4  |  switch.cpp  |  Trace forwarding decisions
+p17  Q8.5  |  service.cpp  |  Reconstruct the workload and requested result
+p17  Q8.6  |  transport.cpp  |  Trace delivery and recovery
+p18  Q9  |  transport.cpp  |  Trace delivery and recovery
+p18  Q9.1  |  wireless.cpp  |  Mark transmitters and receivers
+p18  Q9.2  |  paper  |  Retain the exact written task
+p18  Q9.3  |  wireless.cpp  |  Mark transmitters and receivers
+p19  Q9.4  |  wireless.cpp  |  Mark transmitters and receivers
+p19  Q9.5  |  wireless.cpp  |  Mark transmitters and receivers
+p21  Q9.6  |  transport.cpp  |  Trace delivery and recovery
+p22  Q10  |  paths.cpp  |  Draw advertised and selected paths
+p22  Q10.1  |  paths.cpp  |  Draw advertised and selected paths
+p23  Q10.2  |  paths.cpp  |  Draw advertised and selected paths
+p23  Q10.3  |  paths.cpp  |  Draw advertised and selected paths
