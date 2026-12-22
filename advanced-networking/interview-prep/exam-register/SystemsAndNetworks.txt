@@ -1,0 +1,769 @@
+Open the paper link before assigning a row. Each row starts pending. Confirm the printed prompt, diagram, nested parts and required output. The project and action are practice suggestions. The source decides the task. Follow InterviewPlan.txt restrictions.
+
+Use p for PDF page, Q for question, T for task. A plus sign marks a practice obligation within the same question. A label on its own can introduce the subparts below it. Keep written answers on paper. Hold restricted items. Record learner work separately from source checks.
+
+nyu / CSCI-GA 2620 final.pdf
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final.pdf
+p1  Q1  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q2  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q3  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q4  |  scheduling.cpp  |  Trace the service order
+p3  Q5  |  paths.cpp  |  Draw advertised and selected paths
+p3  Q6  |  paths.cpp  |  Draw advertised and selected paths
+p3  Q7  |  policy.cpp  |  Check the printed policy against the paths
+p4  Q8  |  steering.cpp  |  Trace the path assigned to each flow
+p4  Q9  |  congestion.cpp  |  Trace sender feedback and response
+p4  Q10  |  switch.cpp  |  Trace forwarding decisions
+p4  Q11  |  switch.cpp  |  Trace forwarding decisions
+p5  Q12  |  research.cpp  |  Compare the paper’s claims with its evidence
+p5  Q13  |  defense.cpp  |  Review the stated protection goal
+p5  Q14  |  hold  |  Hold under the existing restrictions
+p6  Q15  |  hold  |  Hold under the existing restrictions
+p6  Q16  |  hold  |  Hold under the existing restrictions
+p6  Q17  |  hold  |  Hold under the existing restrictions
+p7  Q18  |  hold  |  Hold under the existing restrictions
+p7  Q19  |  wireless.cpp  |  Mark transmitters and receivers
+p7  Q20  |  wireless.cpp  |  Mark transmitters and receivers
+p8  Q21  |  wireless.cpp  |  Mark transmitters and receivers
+p8  Q22  |  wireless.cpp  |  Mark transmitters and receivers
+p9  Q23  |  wireless.cpp  |  Mark transmitters and receivers
+p9  Q24  |  wireless.cpp  |  Mark transmitters and receivers
+
+nyu / CSCI-GA 2620 final2019.pdf
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final2019.pdf
+p1  Q1  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q2  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q3  |  congestion.cpp  |  Trace sender feedback and response
+p3  Q4  |  congestion.cpp  |  Trace sender feedback and response
+p4  Q5  |  congestion.cpp  |  Trace sender feedback and response
+p4  Q6  |  congestion.cpp  |  Trace sender feedback and response
+p5  Q7  |  congestion.cpp  |  Trace sender feedback and response
+p5  Q8  |  steering.cpp  |  Trace the path assigned to each flow
+p6  Q9  |  paths.cpp  |  Draw advertised and selected paths
+p6  Q10  |  switch.cpp  |  Trace forwarding decisions
+p7  Q11  |  switch.cpp  |  Trace forwarding decisions
+p8  Q12  |  switch.cpp  |  Trace forwarding decisions
+p8  Q13  |  switch.cpp  |  Trace forwarding decisions
+p9  Q14  |  hold  |  Hold under the existing restrictions
+p9  Q15  |  hold  |  Hold under the existing restrictions
+p10  Q16  |  hold  |  Hold under the existing restrictions
+p10  Q17  |  hold  |  Hold under the existing restrictions
+p11  Q18  |  wireless.cpp  |  Mark transmitters and receivers
+p12  Q19  |  wireless.cpp  |  Mark transmitters and receivers
+p12  Q20  |  wireless.cpp  |  Mark transmitters and receivers
+p13  Q21  |  wireless.cpp  |  Mark transmitters and receivers
+p14  Q22  |  wireless.cpp  |  Mark transmitters and receivers
+
+nyu / CSCI-GA 2620 final_spring_2021.pdf
+https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/exams/final_spring_2021.pdf
+Use the later student-facing question sequence in this export.
+p10  Q1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p11  Q2  |  congestion.cpp  |  Trace sender feedback and response
+p11  Q3  |  scheduling.cpp  |  Trace the service order
+p11  Q4  |  scheduling.cpp  |  Trace the service order
+p11  Q5  |  congestion.cpp  |  Trace sender feedback and response
+p12  Q6  |  paths.cpp  |  Draw advertised and selected paths
+p12  Q7  |  paths.cpp  |  Draw advertised and selected paths
+p12  Q8  |  hold  |  Hold under the existing restrictions
+p12  Q9  |  hold  |  Hold under the existing restrictions
+p13  Q10  |  research.cpp  |  Compare the paper’s claims with its evidence
+p13  Q11  |  research.cpp  |  Compare the paper’s claims with its evidence
+p13  Q12  |  research.cpp  |  Compare the paper’s claims with its evidence
+p13  Q13  |  wireless.cpp  |  Mark transmitters and receivers
+p14  Q14  |  wireless.cpp  |  Mark transmitters and receivers
+p14  Q15  |  wireless.cpp  |  Mark transmitters and receivers
+p14  Q16  |  hold  |  Hold under the existing restrictions
+p15  Q17  |  wireless.cpp  |  Mark transmitters and receivers
+p15  Q18  |  research.cpp  |  Compare the paper’s claims with its evidence
+p15  Q19  |  hold  |  Hold under the existing restrictions
+p15  Q20  |  defense.cpp  |  Review the stated protection goal
+p16  Q21  |  policy.cpp  |  Check the printed policy against the paths
+p16  Q22  |  wireless.cpp  |  Mark transmitters and receivers
+p16  Q23  |  wireless.cpp  |  Mark transmitters and receivers
+p16  Q24  |  switch.cpp  |  Trace forwarding decisions
+p17  Q25  |  switch.cpp  |  Trace forwarding decisions
+p17  Q26  |  switch.cpp  |  Trace forwarding decisions
+p17  Q27  |  switch.cpp  |  Trace forwarding decisions
+p17  Q28  |  transport.cpp  |  Trace delivery and recovery
+p18  Q29  |  paths.cpp  |  Draw advertised and selected paths
+p18  Q30  |  congestion.cpp  |  Trace sender feedback and response
+p18  Q31  |  hold  |  Hold under the existing restrictions
+
+michigan / EECS489 final with solutions
+https://web.eecs.umich.edu/~zmao/eecs489/Solutions/finalSoln.pdf
+p2  Q1.a  |  defense.cpp  |  Review the stated protection goal
+p2  Q1.b  |  defense.cpp  |  Review the stated protection goal
+p3  Q1.d  |  defense.cpp  |  Review the stated protection goal
+p4  Q2.a  |  monitor.cpp  |  Mark what the observer can see
+p5  Q3.a  |  congestion.cpp  |  Trace sender feedback and response
+p6  Q3.b  |  congestion.cpp  |  Trace sender feedback and response
+p6  Q3.c  |  congestion.cpp  |  Trace sender feedback and response
+p6  Q3.d  |  congestion.cpp  |  Trace sender feedback and response
+p7  Q4.a  |  stream.cpp  |  Trace the delivered conversation
+p7  Q4.b  |  stream.cpp  |  Trace the delivered conversation
+p8  Q4.c  |  stream.cpp  |  Trace the delivered conversation
+p8  Q4.d  |  stream.cpp  |  Trace the delivered conversation
+p9  Q5.a  |  wireless.cpp  |  Mark transmitters and receivers
+p9  Q5.b  |  wireless.cpp  |  Mark transmitters and receivers
+p9  Q5.c  |  wireless.cpp  |  Mark transmitters and receivers
+p9  Q5.d  |  wireless.cpp  |  Mark transmitters and receivers
+p9  Q5.e  |  wireless.cpp  |  Mark transmitters and receivers
+p11  Q6.a  |  research.cpp  |  Compare the paper’s claims with its evidence
+p11  Q6.b  |  research.cpp  |  Compare the paper’s claims with its evidence
+p11  Q6.c  |  research.cpp  |  Compare the paper’s claims with its evidence
+
+iit-bombay / CS744 midsem 2017
+https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/midsem.pdf
+p2  Q1.a  |  access.cpp  |  Identify the initial synchronization state
+p2  Q1.b  |  access.cpp  |  Specify reader entry
+p2  Q1.c  |  access.cpp  |  Specify reader departure
+p2  Q1.d  |  access.cpp  |  Specify writer entry
+p2  Q1.e  |  access.cpp  |  Specify writer departure
+p3  Q2+1  |  dispatch.cpp  |  Draw the request area at worker completion
+p3  Q2+2  |  dispatch.cpp  |  Identify the intended recipient of each response
+p3  Q2+3  |  dispatch.cpp  |  Exhibit exclusive processing
+p3  Q2+4  |  dispatch.cpp  |  Demonstrate work conservation
+p3  Q2+5  |  dispatch.cpp  |  Defend fairness under the stated workload
+p4  Q3.a  |  service.cpp  |  Derive the saturation condition and corresponding throughput
+p4  Q3.b  |  service.cpp  |  Rework throughput under the fixed pool
+p4  Q3.c  |  service.cpp  |  Derive active work under the arrival policy
+p4  Q3.d  |  service.cpp  |  Report throughput and utilization
+p4  Q3.e  |  service.cpp  |  Change only the database delay and revisit the requested outputs
+p5  Q4.a  |  locality.cpp  |  Replay the original access order
+p5  Q4.b  |  locality.cpp  |  Replay the altered order
+p5  Q4.c  |  locality.cpp  |  Apply the fully associative case
+p5  Q4.d  |  locality.cpp  |  Apply the set-associative case
+p5  Q4.e  |  locality.cpp  |  Repeat under the final access order
+p6  Q5.a  |  memory.cpp  |  Derive the requested page table depth
+p6  Q5.b  |  memory.cpp  |  Derive the top-level expression
+p6  Q6+1  |  rendezvous.cpp  |  Trace the buy operation while waiting
+p6  Q6+2  |  rendezvous.cpp  |  Trace its matching sale
+p6  Q6+3  |  rendezvous.cpp  |  Show which paired operations may complete
+p7  Q7.a  |  locality.cpp  |  Replay the supplied access history
+p7  Q7.b  |  locality.cpp  |  Replay the supplied access history
+p7  Q8  |  listener.cpp  |  Draw listening processes during a blocking disk operation
+p7  Q9  |  service.cpp  |  Reconstruct the workload and requested result
+p8  Q10  |  memory.cpp  |  Trace memory use
+p8  Q11  |  service.cpp  |  Reconstruct the workload and requested result
+p8  Q12  |  coherence.cpp  |  Mark the cache state after the remote read
+p8  Q13  |  coherence.cpp  |  Repeat for the remote write
+p8  Q14  |  portability.cpp  |  Compare the environments stated in the question
+p8  Q15  |  portability.cpp  |  Compare the environments stated in the question
+p8  Q16  |  processes.cpp  |  Trace each process independently
+p8  Q17  |  memory.cpp  |  Trace memory use
+p8  Q18  |  memory.cpp  |  Trace memory use
+p8  Q19  |  coherence.cpp  |  Judge the sharing claim from the access pattern
+
+iit-bombay / CS716 midsem 2011
+https://www.cse.iitb.ac.in/~sri/cs716/cs716-midsem.pdf
+p1  Q1.a  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.b  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.c  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.d  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.e  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.f  |  transport.cpp  |  Trace delivery and recovery
+p1  Q2.a  |  transport.cpp  |  Trace delivery and recovery
+p1  Q2.b  |  transport.cpp  |  Trace delivery and recovery
+p1  Q3.a  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q3.b  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q4.a  |  wireless.cpp  |  Mark transmitters and receivers
+p2  Q4.b  |  wireless.cpp  |  Mark transmitters and receivers
+p2  Q4.c  |  wireless.cpp  |  Mark transmitters and receivers
+p2  Q5.a  |  bridge.cpp  |  Trace link delivery and learning
+p2  Q5.b  |  bridge.cpp  |  Trace link delivery and learning
+p2  Q5.c  |  bridge.cpp  |  Trace link delivery and learning
+p2  Q5.d  |  bridge.cpp  |  Trace link delivery and learning
+p2  Q5.e  |  bridge.cpp  |  Trace link delivery and learning
+
+iit-bombay / Networking performance practice
+https://www.cse.iitb.ac.in/~mythili/os/ps/nwperf/ps-nw-perf.pdf
+p1  Q1  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q2  |  listener.cpp  |  Mark endpoint roles at each call
+p1  Q3.a  |  ready.cpp  |  Match each notification to its operation
+p2  Q3.b  |  ready.cpp  |  Match each notification to its operation
+p2  Q4.a  |  dispatch.cpp  |  Draw request and reply ownership
+p2  Q4.b  |  dispatch.cpp  |  Draw request and reply ownership
+p2  Q4.c  |  dispatch.cpp  |  Draw request and reply ownership
+p2  Q4.d  |  dispatch.cpp  |  Draw request and reply ownership
+p2  Q5  |  Read the common setup here.
+p3  Q5.a  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q5.b  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q5.c  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q5.d  |  service.cpp  |  Reconstruct the workload and requested result
+p3  Q6.a  |  locality.cpp  |  Replay the supplied access history
+p4  Q6.c  |  locality.cpp  |  Replay the supplied access history
+p4  Q6.d  |  locality.cpp  |  Replay the supplied access history
+p4  Q7.a  |  pool.cpp  |  Draw worker roles at the specified event
+p4  Q7.b  |  pool.cpp  |  Draw worker roles at the specified event
+p4  Q8  |  Read the common setup here.
+p5  Q8.a  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q8.b  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q8.c  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q8.d  |  service.cpp  |  Reconstruct the workload and requested result
+
+iit-bombay / CS744 endsem review
+https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/references/endsem-review.pdf
+p1  Q1.a  |  access.cpp  |  Replay permitted thread actions
+p1  Q1.b  |  access.cpp  |  Replay permitted thread actions
+p1  Q1.c  |  access.cpp  |  Replay permitted thread actions
+p1  Q1.d  |  access.cpp  |  Replay permitted thread actions
+p1  Q2  |  Read the common setup here.
+p2  Q2.a  |  replicas.cpp  |  Compare reader-visible histories
+p2  Q2.b  |  replicas.cpp  |  Compare reader-visible histories
+p2  Q2.c  |  replicas.cpp  |  Compare reader-visible histories
+p2  Q2.d  |  replicas.cpp  |  Compare reader-visible histories
+p2  Q3.a  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p2  Q3.b  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p2  Q3.c  |  lifetime.cpp  |  Draw object lifetime through the marked event
+p2  Q4  |  replicas.cpp  |  Compare reader-visible histories
+
+iit-bombay / CS744 midsem review
+https://www.cse.iitb.ac.in/~mythili/teaching/cs744_autumn2017/references/midsem-review.pdf
+p1  Q1.a  |  office.cpp  |  Draw the participant handoffs
+p1  Q1.b  |  office.cpp  |  Draw the participant handoffs
+p1  Q1.c  |  office.cpp  |  Draw the participant handoffs
+p2  Q2.a  |  queue.cpp  |  Record blocked and resumed work
+p2  Q2.b  |  queue.cpp  |  Record blocked and resumed work
+p3  Q3  |  access.cpp  |  Replay permitted thread actions
+p3  Q4  |  access.cpp  |  Replay permitted thread actions
+p4  Q5.A  |  execution.cpp  |  Trace the specified execution model
+p4  Q5.B  |  execution.cpp  |  Trace the specified execution model
+p4  Q5.C  |  execution.cpp  |  Trace the specified execution model
+p4  Q5.D  |  execution.cpp  |  Trace the specified execution model
+p4  Q6.a  |  processes.cpp  |  Trace each process independently
+p4  Q6.b  |  processes.cpp  |  Trace each process independently
+p4  Q7  |  service.cpp  |  Reconstruct the workload and requested result
+p5  Q8  |  memory.cpp  |  Trace memory use
+p5  Q9  |  locality.cpp  |  Replay the supplied access history
+p5  Q10  |  service.cpp  |  Reconstruct the workload and requested result
+
+iit-bombay / Computer systems practice problems
+https://www.cse.iitb.ac.in/~mythili/decs/practice-problems.pdf
+p1  Q1.a  |  execution.cpp  |  Trace the specified execution model
+p1  Q1.b  |  execution.cpp  |  Trace the specified execution model
+p1  Q2.a  |  memory.cpp  |  Trace memory use
+p1  Q2.b  |  memory.cpp  |  Trace memory use
+p1  Q2.c  |  memory.cpp  |  Trace memory use
+p1  Q2.d  |  memory.cpp  |  Trace memory use
+p1  Q3.a  |  processes.cpp  |  Trace each process independently
+p2  Q3.c  |  processes.cpp  |  Trace each process independently
+p2  Q3.d  |  processes.cpp  |  Trace each process independently
+p2  Q4.a  |  execution.cpp  |  Trace the specified execution model
+p2  Q4.b  |  execution.cpp  |  Trace the specified execution model
+p2  Q4.c  |  execution.cpp  |  Trace the specified execution model
+p2  Q4.d  |  execution.cpp  |  Trace the specified execution model
+p2  Q5.a  |  execution.cpp  |  Trace the specified execution model
+p2  Q5.b  |  execution.cpp  |  Trace the specified execution model
+p2  Q5.c  |  execution.cpp  |  Trace the specified execution model
+p2  Q5.d  |  execution.cpp  |  Trace the specified execution model
+p2  Q6  |  processes.cpp  |  Trace each process independently
+p3  Q7  |  access.cpp  |  Replay permitted thread actions
+p3  Q8.a  |  access.cpp  |  Replay permitted thread actions
+p3  Q8.b  |  access.cpp  |  Replay permitted thread actions
+p3  Q9.a  |  access.cpp  |  Replay permitted thread actions
+p3  Q9.b  |  access.cpp  |  Replay permitted thread actions
+p3  Q9.c  |  access.cpp  |  Replay permitted thread actions
+p4  Q10.a  |  scheduling.cpp  |  Trace the service order
+p4  Q10.b  |  scheduling.cpp  |  Trace the service order
+p4  Q11.a  |  memory.cpp  |  Trace memory use
+p4  Q11.b  |  memory.cpp  |  Trace memory use
+p4  Q12.a  |  memory.cpp  |  Trace memory use
+p4  Q12.b  |  memory.cpp  |  Trace memory use
+p4  Q13  |  Read the common setup here.
+p5  Q13.a  |  memory.cpp  |  Trace memory use
+p5  Q13.b  |  memory.cpp  |  Trace memory use
+p5  Q14.a  |  memory.cpp  |  Trace memory use
+p5  Q14.b  |  memory.cpp  |  Trace memory use
+p5  Q14.c  |  memory.cpp  |  Trace memory use
+p5  Q14.d  |  memory.cpp  |  Trace memory use
+p5  Q15.a  |  memory.cpp  |  Trace memory use
+p5  Q15.b  |  memory.cpp  |  Trace memory use
+p5  Q16  |  Read the common setup here.
+p6  Q16.b  |  memory.cpp  |  Trace memory use
+p6  Q16.c  |  memory.cpp  |  Trace memory use
+p6  Q16.d  |  memory.cpp  |  Trace memory use
+p6  Q17.a  |  storage.cpp  |  Trace observable file state
+p6  Q17.b  |  storage.cpp  |  Trace observable file state
+p6  Q18.a  |  storage.cpp  |  Trace observable file state
+p6  Q18.b  |  storage.cpp  |  Trace observable file state
+p6  Q18.c  |  storage.cpp  |  Trace observable file state
+p6  Q18.d  |  storage.cpp  |  Trace observable file state
+p6  Q19  |  Read the common setup here.
+p7  Q19.b  |  storage.cpp  |  Trace observable file state
+p7  Q19.c  |  storage.cpp  |  Trace observable file state
+p7  Q19.d  |  storage.cpp  |  Trace observable file state
+p7  Q19.e  |  storage.cpp  |  Trace observable file state
+p7  Q19.f  |  storage.cpp  |  Trace observable file state
+p7  Q20.a  |  service.cpp  |  Reconstruct the workload and requested result
+p7  Q20.b  |  service.cpp  |  Reconstruct the workload and requested result
+p7  Q21.a  |  memory.cpp  |  Trace memory use
+p7  Q21.b  |  memory.cpp  |  Trace memory use
+p7  Q22.a  |  execution.cpp  |  Trace the specified execution model
+p7  Q22.b  |  execution.cpp  |  Trace the specified execution model
+p8  Q22.d  |  execution.cpp  |  Trace the specified execution model
+p8  Q23.a  |  service.cpp  |  Reconstruct the workload and requested result
+p8  Q23.b  |  service.cpp  |  Reconstruct the workload and requested result
+p8  Q24.a  |  boundary.cpp  |  Trace the application and operating system handoff
+p8  Q24.b  |  boundary.cpp  |  Trace the application and operating system handoff
+p8  Q25.a  |  sockets.cpp  |  Trace the library contract under concurrency
+p8  Q25.b  |  sockets.cpp  |  Trace the library contract under concurrency
+p9  Q26.a  |  service.cpp  |  Reconstruct the workload and requested result
+p9  Q26.b  |  service.cpp  |  Reconstruct the workload and requested result
+p9  Q26.c  |  service.cpp  |  Reconstruct the workload and requested result
+p9  Q27.a  |  service.cpp  |  Reconstruct the workload and requested result
+p9  Q27.b  |  service.cpp  |  Reconstruct the workload and requested result
+p10  Q27.d  |  service.cpp  |  Reconstruct the workload and requested result
+p10  Q27.c  |  service.cpp  |  Reconstruct the workload and requested result
+p10  Q28.a  |  service.cpp  |  Reconstruct the workload and requested result
+p10  Q28.b  |  service.cpp  |  Reconstruct the workload and requested result
+p10  Q28.c  |  service.cpp  |  Reconstruct the workload and requested result
+p11  Q29.a  |  replicas.cpp  |  Compare reader-visible histories
+p11  Q29.b  |  replicas.cpp  |  Compare reader-visible histories
+p11  Q30  |  Read the common setup here.
+p12  Q30.b  |  replicas.cpp  |  Compare reader-visible histories
+p12  Q30.c  |  replicas.cpp  |  Compare reader-visible histories
+p12  Q30.d  |  replicas.cpp  |  Compare reader-visible histories
+p12  Q30.a  |  replicas.cpp  |  Compare reader-visible histories
+p12  Q31.a  |  replicas.cpp  |  Compare reader-visible histories
+p12  Q31.b  |  replicas.cpp  |  Compare reader-visible histories
+p12  Q31.c  |  replicas.cpp  |  Compare reader-visible histories
+p12  Q32  |  Read the common setup here.
+p13  Q32.b  |  replicas.cpp  |  Compare reader-visible histories
+p13  Q32.c  |  replicas.cpp  |  Compare reader-visible histories
+p13  Q33.a  |  replicas.cpp  |  Compare reader-visible histories
+p13  Q33.b  |  replicas.cpp  |  Compare reader-visible histories
+p13  Q34  |  Read the common setup here.
+p14  Q34.a  |  web.cpp  |  Trace the application exchange
+p14  Q34.b  |  web.cpp  |  Trace the application exchange
+p14  Q34.c  |  web.cpp  |  Trace the application exchange
+p14  Q35.a  |  replicas.cpp  |  Compare reader-visible histories
+p15  Q35.b  |  replicas.cpp  |  Compare reader-visible histories
+p15  Q35.c  |  replicas.cpp  |  Compare reader-visible histories
+p15  Q36.a  |  replicas.cpp  |  Compare reader-visible histories
+p15  Q36.b  |  replicas.cpp  |  Compare reader-visible histories
+p16  Q37  |  queue.cpp  |  Record blocked and resumed work
+p16  Q38  |  Read the common setup here.
+p17  Q38.a  |  replicas.cpp  |  Compare reader-visible histories
+p17  Q38.b  |  replicas.cpp  |  Compare reader-visible histories
+p17  Q39.a  |  replicas.cpp  |  Compare reader-visible histories
+p17  Q39.b  |  replicas.cpp  |  Compare reader-visible histories
+p17  Q40  |  Read the common setup here.
+p18  Q40.a  |  replicas.cpp  |  Compare reader-visible histories
+p18  Q40.b  |  replicas.cpp  |  Compare reader-visible histories
+
+wisconsin / Fall 2008 qualifier — packet conservation
+https://ftp.cs.wisc.edu/uw/grad/exams/byexam/net/f08.pdf
+p1  Q1.a  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.b  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.c  |  transport.cpp  |  Trace delivery and recovery
+p1  Q2.a  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q2.b  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q3.a  |  inference.cpp  |  Relate observed data to the claim
+p2  Q3.b  |  inference.cpp  |  Relate observed data to the claim
+p2  Q3.c  |  inference.cpp  |  Relate observed data to the claim
+p2  Q4.a  |  wireless.cpp  |  Mark transmitters and receivers
+p2  Q4.b  |  wireless.cpp  |  Mark transmitters and receivers
+p2  Q5.a  |  overlay.cpp  |  Compare the routes and visibility
+p3  Q6.a  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6.b  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6.c  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6.d  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6.e  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6.f  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6.g  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6.h  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6.i  |  transport.cpp  |  Trace delivery and recovery
+
+virginia-tech / 2023 written qualifier
+https://people.cs.vt.edu/tijay/qual/qual.pdf
+p1  Q1.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q1.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q1.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q1.prompt4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q2.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q2.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q2.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q2.prompt4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q3.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q3.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q3.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q3.prompt4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q4.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q4.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q4.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q4.prompt4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q4.prompt5  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q5.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q5.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q5.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q5.prompt4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q5.prompt5  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q6.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q6.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q6.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q6.prompt4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q7.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q7.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q7.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q7.prompt4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q7.prompt5  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q8.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q8.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q8.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q8.prompt4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q8.prompt5  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q9.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q9.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q9.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q9.prompt4  |  research.cpp  |  Compare the paper’s claims with its evidence
+
+virginia-tech / 2022 written qualifier — programmable switch limitations and traffic analysis
+https://people.cs.vt.edu/boji/qual/sncphdqual2022.pdf
+p1  Q1.a  |  hold  |  Hold under the existing restrictions
+p1  Q1.b  |  hold  |  Hold under the existing restrictions
+p1  Q1.c  |  hold  |  Hold under the existing restrictions
+p1  Q1.d  |  hold  |  Hold under the existing restrictions
+p1  Q1.e  |  hold  |  Hold under the existing restrictions
+p1  Q2.a  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q2.b  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q2.c  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q2.d  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q2.e  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q3.a  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q3.b  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q3.c  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q3.d  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q3.e  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q4.a  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q4.b  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q4.c  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q5.d  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q5.a  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q5.b  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q5.c  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q5.e  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q6.a  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q6.b  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q6.c  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q6.d  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q7.a  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q7.b  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q7.c  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q7.d  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q7.e  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q8.a  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q8.b  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q8.c  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q8.d  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q8.e  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q9.a  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q9.b  |  research.cpp  |  Compare the paper’s claims with its evidence
+p3  Q9.c  |  research.cpp  |  Compare the paper’s claims with its evidence
+p3  Q9.e  |  research.cpp  |  Compare the paper’s claims with its evidence
+
+virginia-tech / 2016 qualifier — failure sketching and multicore systems
+https://people.cs.vt.edu/~dongyoon/qualifier/2016/SNC-Qualifying-Exam-Spring-2016.pdf
+The label gives the PDF page followed by the local prompt identifier.
+p2  Q2.1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q2.2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q2.3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q2.4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p3  Q3.1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p3  Q3.2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p3  Q3.3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p3  Q3.4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p4  Q4.1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p4  Q4.2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p4  Q4.3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p4  Q4.4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p5  Q5.1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p6  Q6.1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p7  Q7.1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p8  Q8.1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p8  Q8.2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p8  Q8.3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p9  Q9.1.a  |  research.cpp  |  Compare the paper’s claims with its evidence
+p9  Q9.1.b  |  research.cpp  |  Compare the paper’s claims with its evidence
+p9  Q9.2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p9  Q9.3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p10  Q10.1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p10  Q10.2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p10  Q10.3  |  research.cpp  |  Compare the paper’s claims with its evidence
+
+virginia-tech / 2017 qualifier — concurrency and failure recovery
+https://people.cs.vt.edu/~chjung/qulifier/2017/SNC-Qualifying-Exam-Spring-2017.pdf
+The label gives the PDF page followed by the local prompt identifier.
+p4  Q4.1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p4  Q4.2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p5  Q5.1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p5  Q5.2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p5  Q5.3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p5  Q5.4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p6  Q6.1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p6  Q6.2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p6  Q6.3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p6  Q6.4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p7  Q7.1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p7  Q7.2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p7  Q7.3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p8  Q8.1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p8  Q8.2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p8  Q8.3  |  research.cpp  |  Compare the paper’s claims with its evidence
+
+brown / CSCI 1680 May 2012 final — select Q1b Q2 Q5b
+https://cs.brown.edu/courses/csci1680/f16/content/exams/final-s12.pdf
+p1  Q1.a  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q1.i  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q1.ii  |  congestion.cpp  |  Trace sender feedback and response
+p1  Q1.b  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q1.c  |  congestion.cpp  |  Trace sender feedback and response
+p2  Q2.a  |  congestion.cpp  |  Trace sender feedback and response
+p3  Q2.b  |  congestion.cpp  |  Trace sender feedback and response
+p3  Q2.c  |  congestion.cpp  |  Trace sender feedback and response
+p4  Q3.a  |  dns.cpp  |  Trace the lookup and reply
+p4  Q3.b  |  dns.cpp  |  Trace the lookup and reply
+p5  Q3.c  |  dns.cpp  |  Trace the lookup and reply
+p5  Q3.d  |  dns.cpp  |  Trace the lookup and reply
+p5  Q3.i  |  dns.cpp  |  Trace the lookup and reply
+p5  Q3.ii  |  dns.cpp  |  Trace the lookup and reply
+p6  Q4.a  |  cache.cpp  |  Trace residency and replacement
+p6  Q4.b  |  cache.cpp  |  Trace residency and replacement
+p6  Q4.c  |  cache.cpp  |  Trace residency and replacement
+p7  Q4.d  |  cache.cpp  |  Trace residency and replacement
+p8  Q5.a  |  purge.cpp  |  Record which version each reader observes
+p8  Q5.b  |  purge.cpp  |  Record which version each reader observes
+p9  Q6.a  |  web.cpp  |  Trace the application exchange
+p9  Q6.i  |  web.cpp  |  Trace the application exchange
+p9  Q6.ii  |  web.cpp  |  Trace the application exchange
+p9  Q6.iii  |  web.cpp  |  Trace the application exchange
+p9  Q6.iv  |  web.cpp  |  Trace the application exchange
+p9  Q6.b  |  web.cpp  |  Trace the application exchange
+p10  Q7.a  |  defense.cpp  |  Review the stated protection goal
+p10  Q7.b  |  defense.cpp  |  Review the stated protection goal
+p10  Q7.c  |  defense.cpp  |  Review the stated protection goal
+p10  Q7.i  |  defense.cpp  |  Review the stated protection goal
+p10  Q7.ii  |  defense.cpp  |  Review the stated protection goal
+p10  Q7.iii  |  defense.cpp  |  Review the stated protection goal
+
+ucsd / CSE123 sample final — select multicast state problem
+https://cseweb.ucsd.edu/~varghese/TEACH/cs123/samplefinal.pdf
+p1  Q1  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2  |  multicast.cpp  |  Draw membership and forwarding
+p3  Q3  |  wireless.cpp  |  Mark transmitters and receivers
+p4  Q4  |  paths.cpp  |  Draw advertised and selected paths
+p5  Q5  |  transport.cpp  |  Trace delivery and recovery
+
+michigan / EECS489 winter 2007 final with answers — queue starvation
+https://www.eecs.umich.edu/courses/eecs489/w07/finalSoln.pdf
+p2  Q1.a  |  defense.cpp  |  Review the stated protection goal
+p2  Q1.b  |  defense.cpp  |  Review the stated protection goal
+p3  Q1.d  |  defense.cpp  |  Review the stated protection goal
+p4  Q1.f  |  defense.cpp  |  Review the stated protection goal
+p5  Q2.a  |  paths.cpp  |  Draw advertised and selected paths
+p7  Q3.a  |  transport.cpp  |  Trace delivery and recovery
+p7  Q3.b  |  transport.cpp  |  Trace delivery and recovery
+p7  Q3.c  |  transport.cpp  |  Trace delivery and recovery
+p8  Q3.d  |  transport.cpp  |  Trace delivery and recovery
+p8  Q3.e  |  transport.cpp  |  Trace delivery and recovery
+p10  Q4  |  stream.cpp  |  Trace the delivered conversation
+p11  Q5  |  wireless.cpp  |  Mark transmitters and receivers
+p13  Q6  |  Read the common setup here.
+p14  Q6.a  |  research.cpp  |  Compare the paper’s claims with its evidence
+p14  Q6.b  |  research.cpp  |  Compare the paper’s claims with its evidence
+
+iit-kharagpur / 2016 endsem
+https://facweb.iitkgp.ac.in/~niloy/COURSE/Spring%202015/Networks/PPT_2016/ComputerNetworks_EndSem.pdf
+p1  Q1.a  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q1.b  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q1.c  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q1.d  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q1.e  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q1.f  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q1.g  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q1.h  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q1.i  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q2.a  |  transport.cpp  |  Trace delivery and recovery
+p1  Q2.b  |  transport.cpp  |  Trace delivery and recovery
+p1  Q2.c  |  transport.cpp  |  Trace delivery and recovery
+p1  Q2.d  |  transport.cpp  |  Trace delivery and recovery
+p1  Q2.e  |  transport.cpp  |  Trace delivery and recovery
+p1  Q3.a  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q3.i  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q3.ii  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q3.b  |  wireless.cpp  |  Mark transmitters and receivers
+p2  Q4.a  |  transport.cpp  |  Trace delivery and recovery
+p2  Q4.i  |  transport.cpp  |  Trace delivery and recovery
+p2  Q4.ii  |  transport.cpp  |  Trace delivery and recovery
+p2  Q4.b  |  transport.cpp  |  Trace delivery and recovery
+p2  Q4.c  |  transport.cpp  |  Trace delivery and recovery
+p2  Q4.d  |  transport.cpp  |  Trace delivery and recovery
+p2  Q5.a  |  transport.cpp  |  Trace delivery and recovery
+p2  Q5.i  |  transport.cpp  |  Trace delivery and recovery
+p2  Q5.ii  |  transport.cpp  |  Trace delivery and recovery
+p2  Q5.b  |  transport.cpp  |  Trace delivery and recovery
+p3  Q5.iii  |  transport.cpp  |  Trace delivery and recovery
+p3  Q6.a  |  paths.cpp  |  Draw advertised and selected paths
+p3  Q6.i  |  paths.cpp  |  Draw advertised and selected paths
+p3  Q6.ii  |  paths.cpp  |  Draw advertised and selected paths
+p3  Q6.b  |  paths.cpp  |  Draw advertised and selected paths
+p3  Q6.c  |  paths.cpp  |  Draw advertised and selected paths
+p3  Q7.a  |  paths.cpp  |  Draw advertised and selected paths
+p4  Q7.c  |  paths.cpp  |  Draw advertised and selected paths
+p4  Q8.a  |  congestion.cpp  |  Trace sender feedback and response
+p4  Q8.b  |  congestion.cpp  |  Trace sender feedback and response
+p4  Q8.c  |  congestion.cpp  |  Trace sender feedback and response
+p4  Q8.d  |  congestion.cpp  |  Trace sender feedback and response
+
+iit-bombay / CS348 midsem 10 Sep 2012 with solutions
+https://www.cse.iitb.ac.in/~sri/cs348/cs348-midsem-solutions-2012.pdf
+p1  Q1.a  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q1.ii  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q1.i  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q1.b  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q1.c  |  service.cpp  |  Reconstruct the workload and requested result
+p1  Q1.d  |  service.cpp  |  Reconstruct the workload and requested result
+p2  Q2.a  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.b  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.c  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.d  |  transport.cpp  |  Trace delivery and recovery
+p2  Q2.e  |  transport.cpp  |  Trace delivery and recovery
+p3  Q3  |  hold  |  Hold under the existing restrictions
+p3  Q4  |  wireless.cpp  |  Mark transmitters and receivers
+p3  Q5  |  bridge.cpp  |  Trace link delivery and learning
+p4  Q6  |  paths.cpp  |  Draw advertised and selected paths
+
+iit-bombay / CS348 endsem 19 Nov 2012
+https://www.cse.iitb.ac.in/~sri/cs348/cs348-endsem-2012.pdf
+p1  Q1.a  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.b  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.c  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.d  |  transport.cpp  |  Trace delivery and recovery
+p1  Q1.e  |  transport.cpp  |  Trace delivery and recovery
+p1  Q2.a  |  transport.cpp  |  Trace delivery and recovery
+p1  Q2.b  |  transport.cpp  |  Trace delivery and recovery
+p1  Q2.c  |  transport.cpp  |  Trace delivery and recovery
+p1  Q2.d  |  transport.cpp  |  Trace delivery and recovery
+p1  Q3  |  bridge.cpp  |  Trace link delivery and learning
+p1  Q4  |  wireless.cpp  |  Mark transmitters and receivers
+p1  Q5  |  paths.cpp  |  Draw advertised and selected paths
+p1  Q6  |  wireless.cpp  |  Mark transmitters and receivers
+p2  Q7  |  wireless.cpp  |  Mark transmitters and receivers
+p2  Q8.a  |  paths.cpp  |  Draw advertised and selected paths
+p2  Q8.b  |  paths.cpp  |  Draw advertised and selected paths
+p2  Q8.c  |  paths.cpp  |  Draw advertised and selected paths
+p2  Q8.d  |  paths.cpp  |  Draw advertised and selected paths
+p2  Q8.e  |  paths.cpp  |  Draw advertised and selected paths
+
+georgia-tech / CS3251 sample midterm
+https://sites.cc.gatech.edu/fac/Russell.Clark/Classes/08/3251-fall/sample-midterm.pdf
+p2  Q1.1  |  transport.cpp  |  Trace delivery and recovery
+p2  Q1.2  |  transport.cpp  |  Trace delivery and recovery
+p3  Q2.1  |  prefixes.cpp  |  Compare forwarding outcomes
+p3  Q2.2  |  prefixes.cpp  |  Compare forwarding outcomes
+p4  Q3.1  |  sockets.cpp  |  Trace the library contract under concurrency
+p4  Q3.2  |  sockets.cpp  |  Trace the library contract under concurrency
+p5  Q4.1  |  paths.cpp  |  Draw advertised and selected paths
+p5  Q4.2  |  paths.cpp  |  Draw advertised and selected paths
+p5  Q4.3  |  paths.cpp  |  Draw advertised and selected paths
+p6  Q5.1  |  bridge.cpp  |  Trace link delivery and learning
+p6  Q5.2  |  bridge.cpp  |  Trace link delivery and learning
+
+harvard / CS61 2025 final
+https://cs61.seas.harvard.edu/site/2026/2025Final/
+web  Q1A  |  memory.cpp  |  Trace memory use
+web  Q1B  |  memory.cpp  |  Trace memory use
+web  Q1C  |  memory.cpp  |  Trace memory use
+web  Q1D  |  memory.cpp  |  Trace memory use
+web  Q1E  |  memory.cpp  |  Trace memory use
+web  Q1F  |  memory.cpp  |  Trace memory use
+web  Q1G  |  memory.cpp  |  Trace memory use
+web  Q1H  |  memory.cpp  |  Trace memory use
+web  Q1I  |  memory.cpp  |  Trace memory use
+web  Q1J  |  memory.cpp  |  Trace memory use
+web  Q1K  |  memory.cpp  |  Trace memory use
+web  Q1L  |  memory.cpp  |  Trace memory use
+web  Q1M  |  memory.cpp  |  Trace memory use
+web  Q1N  |  memory.cpp  |  Trace memory use
+web  Q2A  |  lifetime.cpp  |  Draw object lifetime through the marked event
+web  Q2B  |  lifetime.cpp  |  Draw object lifetime through the marked event
+web  Q2C  |  lifetime.cpp  |  Draw object lifetime through the marked event
+web  Q2D  |  lifetime.cpp  |  Draw object lifetime through the marked event
+web  Q2E  |  lifetime.cpp  |  Draw object lifetime through the marked event
+web  Q2F  |  lifetime.cpp  |  Draw object lifetime through the marked event
+web  Q3A  |  relay.cpp  |  Trace communication in each direction
+web  Q3B  |  relay.cpp  |  Trace communication in each direction
+web  Q3C  |  relay.cpp  |  Trace communication in each direction
+web  Q3D  |  relay.cpp  |  Trace communication in each direction
+web  Q3E  |  relay.cpp  |  Trace communication in each direction
+web  Q3F  |  relay.cpp  |  Trace communication in each direction
+web  Q4A  |  relay.cpp  |  Trace communication in each direction
+web  Q4B  |  relay.cpp  |  Trace communication in each direction
+web  Q4C  |  relay.cpp  |  Trace communication in each direction
+web  Q4D  |  relay.cpp  |  Trace communication in each direction
+web  Q4E  |  relay.cpp  |  Trace communication in each direction
+web  Q4F  |  relay.cpp  |  Trace communication in each direction
+web  Q4G  |  relay.cpp  |  Trace communication in each direction
+web  Q4H  |  relay.cpp  |  Trace communication in each direction
+web  Q4I  |  relay.cpp  |  Trace communication in each direction
+web  Q5A  |  memory.cpp  |  Trace memory use
+web  Q5B  |  memory.cpp  |  Trace memory use
+web  Q5C  |  memory.cpp  |  Trace memory use
+web  Q5D  |  memory.cpp  |  Trace memory use
+web  Q5E  |  memory.cpp  |  Trace memory use
+web  Q5F  |  memory.cpp  |  Trace memory use
+web  Q6A  |  memory.cpp  |  Trace memory use
+web  Q6B  |  memory.cpp  |  Trace memory use
+web  Q6C  |  memory.cpp  |  Trace memory use
+web  Q6D  |  memory.cpp  |  Trace memory use
+web  Q6E  |  memory.cpp  |  Trace memory use
+web  Q6F  |  memory.cpp  |  Trace memory use
+web  Q6G  |  memory.cpp  |  Trace memory use
+web  Q6H  |  memory.cpp  |  Trace memory use
+web  Q6I  |  memory.cpp  |  Trace memory use
+web  Q7A  |  office.cpp  |  Draw the participant handoffs
+web  Q7B  |  office.cpp  |  Draw the participant handoffs
+web  Q7C  |  office.cpp  |  Draw the participant handoffs
+web  Q7D  |  office.cpp  |  Draw the participant handoffs
+web  Q7E  |  office.cpp  |  Draw the participant handoffs
+web  Q8A  |  hold  |  Hold under the existing restrictions
+web  Q8B  |  access.cpp  |  Replay permitted thread actions
+web  Q8C  |  access.cpp  |  Replay permitted thread actions
+web  Q8D  |  access.cpp  |  Replay permitted thread actions
+web  Q8E  |  access.cpp  |  Replay permitted thread actions
+web  Q8F  |  access.cpp  |  Replay permitted thread actions
+web  Q8G  |  access.cpp  |  Replay permitted thread actions
+web  Q8H  |  access.cpp  |  Replay permitted thread actions
+web  Q9A  |  paper  |  Retain the exact written task
+
+virginia-tech / qual24.pdf
+https://people.cs.vt.edu/thanghoang/qual24/qual24.pdf
+p1  Q1.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q1.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q1.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q1.prompt4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q2.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q2.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q2.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p1  Q2.prompt4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q3.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q3.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q3.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q3.prompt4  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q4.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q4.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q4.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q5.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q5.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q5.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p2  Q6  |  Read the common setup here.
+p3  Q6.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p3  Q6.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p3  Q7.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p3  Q7.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p3  Q7.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p3  Q8.prompt1  |  research.cpp  |  Compare the paper’s claims with its evidence
+p3  Q8.prompt2  |  research.cpp  |  Compare the paper’s claims with its evidence
+p3  Q8.prompt3  |  research.cpp  |  Compare the paper’s claims with its evidence
+p3  Q9.prompt1  |  hold  |  Hold under the existing restrictions
+p3  Q9.prompt2  |  hold  |  Hold under the existing restrictions
+p3  Q9.prompt3  |  hold  |  Hold under the existing restrictions
