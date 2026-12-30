@@ -1,20 +1,31 @@
 # Worksheet: the removed frozen group
 
-Fill in the blanks. Answers are not in this file.
+No solution here. Read the code twice before you write.
 
-1. Which file of a group tells you if it is frozen? ______
-2. A parent P is frozen when two numbers are equal. Name both: ______ and ______
-3. A process is exiting. Which is empty first, `cgroup.procs` or the group itself? ______
-4. Fill in the table for parent P with one child C.
+## Phrases and attacks
 
-| Step | live children | frozen children |
-|---|---|---|
-| C is frozen | | |
-| C is killed, its process is still exiting | | |
-| `rmdir C` works | | |
-| The process is done | | |
+1. Phrase: "Return 0 on success, -EBUSY if a **userspace-visible** task or an online child remains."
+   - Which tasks are not visible? Name the moment a task becomes invisible.
+   - What can an invisible task still change in its group?
+   - Compare with 2019: could rmdir work with any task inside?
+2. Phrase: "**all of its own tasks are frozen**"
+   - What is the answer for a group with 0 tasks?
+   - Who asks this question, and when is it asked last?
+   - Does the one who asks know if the group still exists?
+3. Phrase: "If the dying cgroup is frozen, **decrease** frozen descendants counters"
+   - What if the group is not frozen now, but will be later?
+   - Which two numbers must be equal? Who writes each one?
 
-5. P has a second child D that is running. After the last row above, what does P say? What is true?
-6. Why was the code at process exit right in 2019?
-7. Where would you put the check "does this group still exist"? What else has to be looked at again after rmdir?
-8. Change `RemoveFrozen.tla` so that rmdir waits until the process is gone. Does TLC still find the problem?
+## Value table
+
+Parent P, child C with one process, child D that runs. Fill in every row.
+
+| Step | live children | frozen children | what P says | what is true |
+|---|---|---|---|---|
+| C is frozen, D runs | 2 | 1 | | |
+| C is killed, still exiting | | | | |
+| `rmdir C` works | | | | |
+| the process is done | | | | |
+| D freezes | | | | |
+
+Which row is the hard one? Why?

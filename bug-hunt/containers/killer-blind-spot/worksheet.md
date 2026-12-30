@@ -1,20 +1,30 @@
 # Worksheet: the memory killer's blind spot
 
-Fill in the blanks. Answers are not in this file.
+No solution here. Read the code twice before you write.
 
-1. Write a C program whose main thread ends while a worker goes on. Which call ends only the main thread? ______
-2. Start it in group `old`, move it to `new`, and write down what each file shows.
+## Phrases and attacks
 
-| File | shows |
-|---|---|
-| `old/cgroup.procs` | |
-| `new/cgroup.procs` | |
-| `new/cgroup.threads` | |
+1. Phrase: "**Ignore exiting tasks**" (cgroup_migrate_add_task)
+   - Which thread of a process can exit while the process goes on?
+   - What still points at that thread later?
+   - Which files show it, and in which group?
+2. Phrase: "if PROCS, skip over tasks which **aren't group leaders**"
+   - Is the leader always in the same group as the other threads?
+   - Who else walks with this flag? List them.
+   - What does a caller do when the walk returns nothing?
+3. Phrase: "Out of memory and **no killable processes**"
+   - Was it true?
+   - What does the page fault do next?
 
-3. Which code decides which threads move? Which threads does it skip? ______
-4. Which flag makes a walk visit main threads only? ______
-5. `new` is full. How many processes does the killer find there? What happens to the page fault? ______
-6. `old` is full. Whom can the killer pick, and why is that wrong? ______
-7. A walk over all threads would visit a process with 100 threads 100 times. Write one rule that visits it once,
-   in the right group.
-8. In `KillerScan.tla`, what does `Seen` have to equal? Which of the two sides did you change in question 7?
+## Value table
+
+Process 98: main thread 98, worker 99. Groups `old` and `new`, limit of `new` 60 MB.
+
+| Step | thread 98 is in | thread 99 is in | `old/cgroup.procs` | `new/cgroup.procs` | memory in `new` |
+|---|---|---|---|---|---|
+| start in `old` | old | old | 98 | empty | 0 |
+| 98 calls pthread_exit() | | | | | |
+| `echo 98 > new/cgroup.procs` | | | | | |
+| 99 asks for 100 MB | | | | | |
+
+Which row is the hard one? Why?

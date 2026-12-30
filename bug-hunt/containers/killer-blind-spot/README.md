@@ -1,6 +1,8 @@
 # The memory killer looks for a process where its main thread died
 
-Status: reproduced on torvalds/linux f69035c81d74 (Dec 29, 2026). A trial fix makes it stop. No report found yet.
+Status: **known, fix posted, not merged.** Zhan Xusheng posted "mm: memcontrol: don't miss processes whose leader has
+exited in OOM scans" on Oct 26, 2026. We found it on our own on Dec 30, then found that patch. It names the same cause.
+Still broken in torvalds/linux f69035c81d74 (Dec 29, 2026): reproduced here.
 The scan is from July 2019. The same blind spot in `cgroup.kill` was fixed in October 2026 (da13e0e72a73).
 
 ## What you see
@@ -67,5 +69,5 @@ A container that is started in its group and never moved does not meet it.
 
 ## Not checked
 
-- Older kernels, the linux-next tree and the mailing lists themselves. Web searches found no report.
-- The fix is a trial to prove the cause. It is not a finished patch.
+- Older kernels and the linux-next tree. The posted patch was read in the public linux-mm mirror on GitHub (pull 5637).
+- trial-fix.diff only proves the cause. The posted patch is the real one.

@@ -1,7 +1,8 @@
 # A removed group keeps counting as "frozen" in its parent
 
-Status: reproduced on torvalds/linux f69035c81d74 (Dec 29, 2026). A trial fix makes it stop. No report found yet.
-Since v7.1 (May 2026). The old side of it is from 2019.
+Status: **known, fix posted, not merged.** Shakeel Butt posted "cgroup/freezer: don't update the frozen state of removed
+cgroups" on Nov 29, 2026. We found it on our own on Dec 30, then found that patch. It names the same cause.
+Still broken in torvalds/linux f69035c81d74 (Dec 29, 2026): reproduced here. The old side of it is from 2019.
 
 ## What you see
 
@@ -78,5 +79,6 @@ With a small C program that retries rmdir: 78 of 80 tries went wrong. With `rmdi
 - Checked: the control run, a fixed kernel, two CPU counts, process sizes from 0 to 200 MB.
 - Checked: 4e381a1ef59 (Dec 2026) changed this code and is in the tested kernel. It does not cover this.
 - Not checked: real container tools, kernels between v7.1 and today, the linux-next tree.
-- Not checked: the cgroup mailing list itself. Web searches found no report.
-- The fix is a trial to prove the cause. It is not a finished patch.
+- The posted patch was read in the public linux-mm mirror on GitHub (pull 6499). The mailing list was out of reach.
+- trial-fix.diff only proves the cause. The posted patch is the real one. It also fixes the parent's missing re-check,
+  as the trial fix does.

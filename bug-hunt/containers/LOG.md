@@ -6,8 +6,11 @@ Tree: torvalds/linux f69035c81d74. Test machine: qemu, kernel built from that tr
 
 | Page | Newer change | Older reader | Years between | State |
 |---|---|---|---|---|
-| [Removed group still counts as frozen](removed-frozen-group/README.md) | 93618edf7538, May 2026 | 76f969e8948d, Apr 2019 | 7 | reproduced, no report found |
-| [Memory killer's blind spot](killer-blind-spot/README.md) | da13e0e72a73, Oct 2026 (same blind spot fixed in cgroup.kill) | f168a9a54ec3, Jul 2019 | 7 | reproduced, no report found |
+| [Removed group still counts as frozen](removed-frozen-group/README.md) | 93618edf7538, May 2026 | 76f969e8948d, Apr 2019 | 7 | reproduced. Known: patch posted Nov 29, not merged |
+| [Memory killer's blind spot](killer-blind-spot/README.md) | da13e0e72a73, Oct 2026 (same blind spot fixed in cgroup.kill) | f168a9a54ec3, Jul 2019 | 7 | reproduced. Known: patch posted Oct 26, not merged |
+
+**Lesson from both:** 4 to 9 weeks after the newer change, somebody had posted the fix. So check posted patches first.
+7392 posted memory-management patch sets are readable as pull refs of github.com/linux-mm/linux-mm.
 
 ## Ruled out, and why
 
