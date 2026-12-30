@@ -4,7 +4,7 @@ One computer. No real disk is touched.
 
 1. Get Linux f69035c81d7 and apply `test-kernel.patch` (test only, never for real use).
 2. Build it for User Mode Linux: `make ARCH=um`, with the RAID, device mapper, null_blk (memory backed) and SMP options on.
-3. Put the `linux` file here. Build the checker: `gcc -O2 -o vfy vfy.c -lpthread`.
+3. Put the `linux` file here. Build the checker: `gcc -O2 -o vfy vfy.c -lpthread; gcc -O2 -o hot hot.c -lpthread`.
 4. Run a script inside: `./run.sh ../cached-volume-loses-saves/repro.sh 3G 190`.
 
 What the patch adds:
@@ -15,6 +15,7 @@ What the patch adds:
 | null_blk: `cut` | Stops all emulated disks at one moment |
 | null_blk: `cut_keep` | Percent of unsaved pages that reach the media anyway |
 | dm-cache: `flush_first` | Trial fix, off by default |
+| RAID 5: `skip_copy_fix` | Trial fix, off by default |
 
 The first line is a fault in the emulated disk itself, in `null_insert_page()`. Anyone who tests power loss with null_blk
 misses lost overwrites. Not reported yet as far as I could find. I searched only briefly.

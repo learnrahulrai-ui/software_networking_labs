@@ -1,0 +1,11 @@
+mdadm: array /dev/md0 started.
+1
+0
+fs raw order before: skip_copy 1, queue stable_writes 1
+62542 page writes
+mismatch_cnt 3896
+all disks: quiet pages 15872, wrong 0, unreadable 0
+without disk 0: quiet pages 15872, wrong 285, unreadable 0
+SCRIPT EXIT 0
+sysrq: Power Off
+reboot: Power down

@@ -118,3 +118,36 @@ index 969d60cf65..981f2da663 100644
  	if (get_cache_mode(cache) >= CM_READ_ONLY)
  		return -EINVAL;
  
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index 29d4f57e4b..f27e89a7e1 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -7415,6 +7415,10 @@ raid5_show_skip_copy(struct mddev *mddev, char *page)
+ 	return ret;
+ }
+ 
++/* test lab: only trust pages that were told to hold still */
++static bool skip_copy_fix;
++module_param(skip_copy_fix, bool, 0644);
++
+ static ssize_t
+ raid5_store_skip_copy(struct mddev *mddev, const char *page, size_t len)
+ {
+@@ -7434,6 +7438,8 @@ raid5_store_skip_copy(struct mddev *mddev, const char *page, size_t len)
+ 	conf = mddev->private;
+ 	if (!conf)
+ 		err = -ENODEV;
++	else if (READ_ONCE(skip_copy_fix) && new && atomic_read(&mddev->openers) > 0)
++		err = -EBUSY;	/* mounted: its files do not know they must hold still */
+ 	else if (new != conf->skip_copy) {
+ 		struct request_queue *q = mddev->gendisk->queue;
+ 		struct queue_limits lim = queue_limits_start_update(q);
+@@ -7444,6 +7450,8 @@ raid5_store_skip_copy(struct mddev *mddev, const char *page, size_t len)
+ 		else
+ 			lim.features &= ~BLK_FEAT_STABLE_WRITES;
+ 		err = queue_limits_commit_update(q, &lim);
++		if (READ_ONCE(skip_copy_fix) && !err && new)
++			mapping_set_stable_writes(mddev->gendisk->part0->bd_mapping);
+ 	}
+ 	mddev_unlock_and_resume(mddev);
+ 	return err ?: len;

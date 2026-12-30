@@ -1,0 +1,3 @@
+logs, order after, delay 0: mismatch_cnt 40
+logs, order after, delay 5: mismatch_cnt 120
+logs, order before, delay 5: mismatch_cnt 0

@@ -1,0 +1,65 @@
+mdadm: array /dev/md0 started.
+1
+0
+fs ext4 order after: skip_copy 1, queue stable_writes 1
+56473 page writes
+mismatch_cnt 3680
+all disks: quiet pages 15872, wrong 0, unreadable 0
+without disk 0: quiet pages 15872, wrong 264, unreadable 0
+without disk 1: quiet pages 15872, wrong 250, unreadable 0
+without disk 2: quiet pages 15872, wrong 281, unreadable 0
+without disk 3: bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+bad: scheduling from the idle thread!
+quiet pages 15872, wrong 297, unreadable 0

@@ -7,23 +7,25 @@ Test machine: that same kernel, started as a program on one computer. Emulated d
 
 | Class | Count | Finds |
 |---|---|---|
-| Stale copy of a fact | 1 | Moved volume stops passing on saves |
+| Stale copy of a fact | 2 | Moved volume stops passing on saves. RAID 5 parity goes wrong |
 | Done taken for safe | 1 | Cached volume throws away its only safe copy |
 
 ## Survivors
 
 | Folder | Harm | State |
 |---|---|---|
+| `raid5-parity-goes-wrong/` | About 290 of 15,872 pages that nobody touched come back wrong after one disk is lost. No crash, no power cut. 0 in the controls | Reproduced. No report of the harm found, the gap itself was named in 2023. Model and worksheet done |
 | `moved-volume-loses-saves/` | 5 of 5 synced files gone after a power cut, 0 of 5 in the control | Reproduced twice. No report found. Model and worksheet done |
 | `cached-volume-loses-saves/` | 128 of 256 synced blocks gone after a power cut, 0 of 256 in the control | Reproduced twice. No report found. Model and worksheet done |
 
-Both need a power cut at a bad moment. Both use the class of harm "data lost", not "wrong data every day".
+The last two need a power cut at a bad moment. The first needs only a dead disk, which is what RAID 5 is for.
 
 ## Leads: phrase, attack, dates
 
 | Lead | Phrase that carries the belief | Lines of attack | New change | Old reader |
 |---|---|---|---|---|
 | Moved volume | "Filter flush bio's early so that bio based drivers without flush support don't have to worry" | a) who sets the flag, and when again? b) what can change below without a new table on top? | none needed, the gap is old | Sep 2010 (1e87901e189c), 16 years |
+| RAID 5 parity | "Don't copy data from bio to stripe cache" | a) who may still change the page? b) is the flag asked again, or copied? c) does a wrong parity heal? | flag became a copy taken at mount, Sep 2020 | `skip_copy`, May 2014 (d592a9969141), 6 years before |
 | Cached volume | "It would be nice if we only had to commit when a REQ_FLUSH comes through" | a) what does commit make safe? b) what did the copy make safe? c) what do the sister drivers do first? | sister fixes, Dec 2019 to Jan 2021 | cache rework, Mar 7, 2017 (b29d4986d0da) |
 
 ## Open
@@ -31,6 +33,7 @@ Both need a power cut at a bad moment. Both use the class of harm "data lost", n
 | Lead | Where it stands |
 |---|---|
 | Mirror target used by `pvmove` | Same class as the cached volume: the finished copy is not saved before LVM's list points to it. Read only, not tested |
+| btrfs files without checksums on a disk that needs pages to hold still | btrfs turns holding still off by itself. One short run, 0 mismatches |
 | `lvresize -r`, `umount` after a mounted volume was renamed and its name reused | Not started |
 | 10 promises in comments | Not started |
 
@@ -46,6 +49,7 @@ Both need a power cut at a bad moment. Both use the class of harm "data lost", n
 | dm-writecache: trim, direct write or new write while an old copy is on its way back | A block on its way back is never reused, the new write gets a new place |
 | dm-cache: trimmed area marked "don't copy", then written again | Every write path clears the mark first |
 | RAID 5 trim with the lockless bitmap | Rounded to whole stripes before the map is touched |
+| zram: shared unpacking, slot freed before the new copy is stored (Oct and Nov 2026) | Read. A failed overwrite leaves zeros instead of old data, and the write reports the error. Allowed |
 | Loop device: newest changes to sync, limits, short writes | Read. Nothing left over in the old readers |
 | Block cgroup: requests without a group (Dec 2026) | All readers handle the empty value |
 | RAID: a failed save command on one member is reported as success | Known to its authors, the comment says "disk data may be lost" |

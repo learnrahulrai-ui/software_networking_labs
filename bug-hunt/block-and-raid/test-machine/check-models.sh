@@ -2,7 +2,7 @@
 # check-models.sh path/to/tla2tools.jar : runs every model with and without its fix
 J=$(readlink -f "$1"); R=$(cd "$(dirname "$0")/.." && pwd)
 one() { # dir module name expected "constants"
- local w; w=$(mktemp -d); cp "$R/$1/model/$2.tla" "$w"; { echo "SPECIFICATION Spec"; echo "INVARIANT SyncedDataIsThere"; echo "CHECK_DEADLOCK FALSE"; printf "$5"; } > "$w/$2.cfg"
+ local w; w=$(mktemp -d); cp "$R/$1/model/$2.tla" "$w"; { echo "SPECIFICATION Spec"; echo "INVARIANT ${INV:-SyncedDataIsThere}"; echo "CHECK_DEADLOCK FALSE"; printf "$5"; } > "$w/$2.cfg"
  (cd "$w" && java -cp "$J" tlc2.TLC -workers 1 "$2.tla" > out 2>&1)
  local g=broken; grep -q "No error has been found" "$w/out" && g=holds; grep -q "is violated" "$w/out" && g=fails
  echo "$2 | $3 | want $4 | got $g | $(grep -o '[0-9]* distinct states' "$w/out" | tail -1)"; [ "$g" = fails ] && [ -n "$TRACE" ] && grep -E "^State|^/.*=" "$w/out"; rm -rf "$w"; }
@@ -15,3 +15,8 @@ one $m StaleFlag "safe disk to safe disk" holds 'CONSTANTS DiskA="safe" DiskB="s
 one $m StaleFlag "volatile disk to safe disk" holds 'CONSTANTS DiskA="volatile" DiskB="safe" TellTop=FALSE\n'
 one $m StaleFlag "safe disk to volatile disk, today" fails 'CONSTANTS DiskA="safe" DiskB="volatile" TellTop=FALSE\n'
 one $m StaleFlag "safe disk to volatile disk, top is told" holds 'CONSTANTS DiskA="safe" DiskB="volatile" TellTop=TRUE\n'
+r=raid5-parity-goes-wrong; INV=QuietCanBeRebuilt
+one $r HoldStill "known danger, nobody tells the file" fails 'CONSTANTS Reader="never" RefuseIfMounted=FALSE\n'
+one $r HoldStill "before Sep 2020, asked each time" holds 'CONSTANTS Reader="live" RefuseIfMounted=FALSE\n'
+one $r HoldStill "today, asked once at mount" fails 'CONSTANTS Reader="mount" RefuseIfMounted=FALSE\n'
+one $r HoldStill "today, refused while mounted" holds 'CONSTANTS Reader="mount" RefuseIfMounted=TRUE\n'

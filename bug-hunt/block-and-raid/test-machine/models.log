@@ -6,3 +6,7 @@ StaleFlag | safe disk to safe disk | want holds | got holds | 24 distinct states
 StaleFlag | volatile disk to safe disk | want holds | got holds | 21 distinct states
 StaleFlag | safe disk to volatile disk, today | want fails | got fails | 31 distinct states
 StaleFlag | safe disk to volatile disk, top is told | want holds | got holds | 28 distinct states
+HoldStill | known danger, nobody tells the file | want fails | got fails | 36 distinct states
+HoldStill | before Sep 2020, asked each time | want holds | got holds | 54 distinct states
+HoldStill | today, asked once at mount | want fails | got fails | 35 distinct states
+HoldStill | today, refused while mounted | want holds | got holds | 38 distinct states
