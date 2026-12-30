@@ -1,0 +1,26 @@
+AArch64 arm64-virtio-flags-rx-host-path100+none
+"as above, and the host adds packet 2 without raising an interrupt"
+{
+used=1;
+0:X0=state; 0:X1=shadow; 0:X2=flags;
+1:X0=state; 1:X1=shadow; 1:X2=flags; 1:X12=used;
+2:X2=flags; 2:X12=used;
+}
+ P0                | P1                  | P2            ;
+ MOV W6,#1         | MOV W6,#1           | MOV W0,#2     ;
+ MOV W3,#0         | LDR W3,[X0]         | STR W0,[X12]  ;
+ MOV W4,#1         | CBNZ W3,L2          | DMB ISH       ;
+ CASAL W3,W4,[X0]  | L2:                 | LDR W1,[X2]   ;
+ CBNZ W3,L1        | LDR W5,[X1]         |               ;
+ L1:               | CBNZ W5,L25         |               ;
+ LDR W5,[X1]       | L25:                |               ;
+ CBNZ W5,L24       | STR W6,[X1]         |               ;
+ L24:              | STR W6,[X2]         |               ;
+ MOV W7,#2         | LDR W9,[X1]         |               ;
+ STSET W7,[X0]     | CBZ W9,L21          |               ;
+                   | L21:                |               ;
+                   | MOV W10,#3          |               ;
+                   | CASAL W10,WZR,[X0]  |               ;
+                   | DMB ISH             |               ;
+                   | LDR W13,[X12]       |               ;
+exists (0:X3=0 /\ 0:X5=1 /\ 1:X3=3 /\ 1:X5=0 /\ 1:X9=0 /\ 1:X10=3 /\ state=0 /\ flags=1 /\ 1:X13=1 /\ 2:X1=1)

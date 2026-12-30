@@ -1,0 +1,23 @@
+AArch64 arm64-event-clobber-small+wmb
+"split ring with EVENT_IDX, cut down: the previous poll's late event_triggered=false hides the interrupt's true (shadow flag left out)"
+{
+state=3; et=1; ev=7;
+0:X0=state; 0:X2=ev; 0:X11=et;
+1:X0=state; 1:X2=ev; 1:X11=et;
+}
+ P0               | P1                 ;
+ MOV W6,#1        | STR WZR,[X11]      ;
+ STR W6,[X11]     | MOV W6,#1          ;
+ MOV W3,#0        | STR W6,[X2]        ;
+ MOV W4,#1        | MOV W15,#3         ;
+ CASAL W3,W4,[X0] | CASAL W15,WZR,[X0] ;
+ CBNZ W3,L1       | LDR W3,[X0]        ;
+ L1:              | CBNZ W3,L4         ;
+ LDR W8,[X11]     | L4:                ;
+ CBNZ W8,L2       | STR WZR,[X11]      ;
+ L2:              | MOV W9,#2          ;
+ STR WZR,[X2]     | STR W9,[X2]        ;
+ DMB ISHST        | MOV W10,#3         ;
+ MOV W7,#2        | CASAL W10,WZR,[X0] ;
+ STSET W7,[X0]    |                    ;
+exists (0:X3=0 /\ 0:X8=0 /\ 1:X15=3 /\ 1:X3=3 /\ 1:X10=3 /\ state=0 /\ ev=0)

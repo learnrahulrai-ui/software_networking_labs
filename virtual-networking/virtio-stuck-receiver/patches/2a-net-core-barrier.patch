@@ -1,0 +1,77 @@
+From 625f0cab97407232fc336bf40bf99094eccddd59 Mon Sep 17 00:00:00 2001
+From: Your Name <you@example.com>
+Date: Wed, 30 Dec 2026 09:37:23 +0000
+Subject: [PATCH net] net: order driver state before NAPI_STATE_SCHED_THREADED
+
+____napi_schedule() hands a threaded NAPI to its kthread with a plain
+set_bit(), which orders nothing. wake_up_process() has a full barrier,
+but it comes after the bit. A kthread that is still awake sees the bit
+in napi_thread_wait() first and polls at once.
+
+Some drivers write a "do not notify" mark just before __napi_schedule()
+and clear it at the end of the poll. On weakly ordered CPUs such as
+arm64, the mark can become visible after the bit, and even after the
+kthread has cleared it. The mark then stays set while NAPI is idle, and
+nothing schedules NAPI again. Commit 3eebbf8fa996 ("veth: order
+rx_notify_masked store before __napi_schedule()") fixed this in veth,
+where it was seen on arm64 servers, and noted that a barrier here would
+cover other drivers.
+
+virtio_net has the same pattern. virtqueue_napi_schedule() calls
+virtqueue_disable_cb(), which without VIRTIO_RING_F_EVENT_IDX writes
+VRING_AVAIL_F_NO_INTERRUPT to avail->flags, and then __napi_schedule():
+
+  CPU with the RX interrupt         NAPI kthread, still awake
+  -------------------------         -------------------------
+  avail->flags = NO_INTERRUPT
+  set_bit(SCHED_THREADED)
+                                    test_bit(SCHED_THREADED)
+                                    virtnet_poll()
+                                      avail->flags = 0
+                                      napi_complete_done()
+  NO_INTERRUPT lands, overwrites 0
+
+The host then sends no more interrupts and the queue stops receiving.
+virtio_can uses the same helper.
+
+Add smp_mb__before_atomic() before the set_bit(). It is only a compiler
+barrier on x86. The path without threaded NAPI does not change.
+
+An AI assistant found this by code review, starting from the veth fix.
+It was not seen on a real machine and there is no reproducer. herd7 7.58
+with the kernel memory model of this tree reaches the bad state for
+split and packed rings, with and without event index. herd7's arm64
+model reaches it too, for rings without event index and, in a cut-down
+test, with it. With the barrier, both models report Never. A test kernel
+that delayed the mark until after the kthread's poll stopped receiving
+within 3 seconds and did not recover until a socket busy-polled the
+queue. This patch was compiled for x86 and arm64, but not run on arm64.
+
+In virtio_net, kernels without commit 1eb8fc67ca41 ("virtio_net: disable
+cb when NAPI is busy-polled") need that commit as well. Without it, the
+model still reaches the bad state if the poll finds no packet, because
+the kthread can read an old copy of the driver's own flag.
+
+Fixes: 29863d41bb6e ("net: implement threaded-able napi poll loop support")
+Assisted-by: Claude
+---
+ net/core/dev.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/net/core/dev.c b/net/core/dev.c
+index c28fc8e415e..1baad854105 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -5219,6 +5219,12 @@ static inline void ____napi_schedule(struct softnet_data *sd,
+ 			if (use_backlog_threads() && thread == raw_cpu_read(backlog_napi))
+ 				goto use_local_napi;
+ 
++			/* Make the caller's earlier writes, such as a "do not
++			 * notify" mark, visible before the bit. A kthread that
++			 * is still awake sees the bit in napi_thread_wait()
++			 * without the barrier in wake_up_process().
++			 */
++			smp_mb__before_atomic();
+ 			set_bit(NAPI_STATE_SCHED_THREADED, &napi->state);
+ 			wake_up_process(thread);
+ 			return;

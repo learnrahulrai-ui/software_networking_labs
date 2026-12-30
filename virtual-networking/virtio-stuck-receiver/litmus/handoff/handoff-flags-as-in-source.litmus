@@ -1,0 +1,72 @@
+C handoff-flags-as-in-source
+
+(*
+ * busy poller turns callbacks off after handing NAPI to the kthread (no EVENT_IDX)
+ *)
+
+{
+	state=1; shadow=1; flags=1;
+}
+
+P0(atomic_t *state, int *shadow, int *flags)
+{
+	int r1;
+	int r5;
+	int r6;
+
+	WRITE_ONCE(*shadow, 0);
+	smp_mb();
+	WRITE_ONCE(*flags, 0);
+	smp_mb();
+	r1 = atomic_cmpxchg(state, 5, 1);	/* napi_complete_done() finds MISSED */
+	if (r1 == 5) {
+		atomic_or(2, state);		/* __napi_schedule(): kthread owns it now */
+		smp_mb();
+		r5 = READ_ONCE(*shadow);
+		smp_mb();
+		if (r5 == 0) {
+			WRITE_ONCE(*shadow, 1);
+			smp_mb();
+			WRITE_ONCE(*flags, 1);
+			smp_mb();
+		}
+	}
+}
+
+P1(atomic_t *state, int *shadow, int *flags)
+{
+	int r0;
+	int r1;
+
+	r0 = READ_ONCE(*flags);			/* host looks at the flag */
+	if (r0 == 0)
+		r1 = atomic_cmpxchg(state, 1, 5);	/* napi_schedule_prep(): MISSED */
+}
+
+P2(atomic_t *state, int *shadow, int *flags)
+{
+	int r0;
+	int r3;
+	int r5;
+	int r6;
+
+	r0 = atomic_read(state);		/* napi_thread_wait() */
+	smp_mb();
+	if (r0 == 3) {
+		r5 = READ_ONCE(*shadow);
+		smp_mb();
+		if (r5 == 0) {
+			WRITE_ONCE(*shadow, 1);
+			smp_mb();
+			WRITE_ONCE(*flags, 1);
+			smp_mb();
+		}
+		WRITE_ONCE(*shadow, 0);
+		smp_mb();
+		WRITE_ONCE(*flags, 0);
+		smp_mb();
+		r3 = atomic_cmpxchg(state, 3, 0);	/* napi_complete_done() */
+	}
+}
+
+exists (2:r0=3 /\ 2:r3=3 /\ state=0 /\ flags=1)

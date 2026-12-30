@@ -1,0 +1,63 @@
+C virtio-flags-rx-host+wmb
+
+(*
+ * As virtio-flags-rx, with the host adding packet 2, barrier: wmb
+ *)
+
+{
+	used=1;
+}
+
+P0(atomic_t *state, int *shadow, int *flags)
+{
+	int r0;
+	int r1;
+
+	r0 = atomic_cmpxchg(state, 0, 1);	/* napi_schedule_prep() */
+	if (r0 == 0) {
+		r1 = READ_ONCE(*shadow);
+		if (r1 == 0) {
+			WRITE_ONCE(*shadow, 1);
+			WRITE_ONCE(*flags, 1);
+		}
+		smp_wmb();
+		atomic_or(2, state);		/* set_bit(SCHED_THREADED) */
+	}
+}
+
+P1(atomic_t *state, int *shadow, int *flags, int *used)
+{
+	int r0;
+	int r1;
+	int r2;
+	int r3;
+	int r4;
+
+	r0 = atomic_read(state);		/* napi_thread_wait() */
+	if (r0 == 3) {
+		r1 = READ_ONCE(*shadow);
+		if (r1 == 0) {
+			WRITE_ONCE(*shadow, 1);
+			WRITE_ONCE(*flags, 1);
+		}
+		r2 = READ_ONCE(*shadow);	/* virtqueue_enable_cb_prepare() */
+		if (r2 == 1) {
+			WRITE_ONCE(*shadow, 0);
+			WRITE_ONCE(*flags, 0);
+		}
+		r3 = atomic_cmpxchg(state, 3, 0);	/* napi_complete_done() */
+		smp_mb();			/* virtqueue_poll() */
+		r4 = READ_ONCE(*used);
+	}
+}
+
+P2(int *used, int *flags)
+{
+	int r0;
+
+	WRITE_ONCE(*used, 2);			/* host adds packet 2 */
+	smp_mb();
+	r0 = READ_ONCE(*flags);			/* 1 means: no interrupt */
+}
+
+exists (1:r0=3 /\ 1:r4=1 /\ 2:r0=1 /\ state=0 /\ flags=1)

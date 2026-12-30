@@ -20,7 +20,7 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | `udp-two-readers/` | One reader sleeps with a packet waiting | Reproduced on 6.18.44. Usually heals |
 | `btrfs-replace-fstrim/` | 7 of 7 files lost | Known, fixed by d263246fbde. Worked example |
 
-## Still open
+## Still open (steps for each in `OPEN-LEADS.md`)
 
 | Lead | Phrase | Where it stands |
 |---|---|---|
@@ -51,4 +51,5 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | Time | What |
 |---|---|
 | 09:19 | Homework for the veth page |
-| 10:00 | This folder |
+| 10:01 | This folder |
+| 10:04 | `OPEN-LEADS.md`, and `virtual-networking/virtio-stuck-receiver/` from another hunt |

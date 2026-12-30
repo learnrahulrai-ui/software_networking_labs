@@ -1,0 +1,91 @@
+From 04e9377c1d9981d1e06a73b0ee89a78b2055c5e1 Mon Sep 17 00:00:00 2001
+From: Your Name <you@example.com>
+Date: Wed, 30 Dec 2026 09:37:23 +0000
+Subject: [PATCH net] virtio_net: leave callbacks alone after NAPI moves to its
+ kthread
+
+virtqueue_napi_complete() enables the RX callback, calls
+napi_complete_done() and disables the callback again if that returns
+false. This was right when commit fdaa767aefc1 ("virtio_net: Disable
+interrupts if napi_complete_done rescheduled napi") added it: the next
+poll could not start until the caller was done.
+
+Threaded NAPI changed that. When a busy-polling task leaves its loop,
+busy_poll_stop() calls virtnet_poll() from that task. If an interrupt
+sets NAPI_STATE_MISSED meanwhile, napi_complete_done() hands the NAPI to
+the kthread and returns false. The kthread can finish a whole poll on
+another CPU before the task disables the callback:
+
+  busy-polling task                 NAPI kthread
+  -----------------                 ------------
+  busy_poll_stop()
+    virtnet_poll()
+      virtqueue_enable_cb_prepare()
+      napi_complete_done()
+        MISSED: __napi_schedule()
+        return false
+                                    virtnet_poll()
+                                      virtqueue_disable_cb()
+                                      takes all packets
+                                      virtqueue_enable_cb_prepare()
+                                      napi_complete_done()
+      virtqueue_disable_cb()
+
+Now callbacks are off and no NAPI is scheduled. The device does not
+interrupt again, the ring fills up and the queue receives nothing.
+Sending still works and does not help. The queue comes back only when a
+task busy-polls it again or the device is reset.
+
+Leave the callback alone if NAPI is threaded and the caller is not its
+kthread. The next poll does not need it: virtnet_poll() disables the
+callback on entry since commit 1eb8fc67ca41 ("virtio_net: disable cb
+when NAPI is busy-polled"). Kernels without that commit may take extra
+interrupts during that one poll. The TX side does the same under the TX
+queue lock, which the kthread's poll also takes, so it is not affected.
+
+An AI assistant found this by code review, while checking whether the
+problem fixed by commit 3eebbf8fa996 ("veth: order rx_notify_masked
+store before __napi_schedule()") exists in virtio_net. This one is not a
+memory ordering problem and happens on x86.
+
+Reproduced on an unmodified kernel (mainline f69035c81d74), with no
+delay added, in a 4-vCPU x86_64 QEMU guest without KVM:
+
+  echo 1 > /sys/class/net/eth0/threaded
+  task Y: plain blocking UDP recv() in a loop
+  task X: the same with SO_BUSY_POLL = 50
+  host:   3000 packets/s to Y, and one to X after every 7th
+
+RX stopped for good in 10 of 15 runs, after 2 to 20 seconds, on split
+and packed rings, with and without VIRTIO_RING_F_EVENT_IDX. With this
+patch it did not stop in 12 runs of 40 seconds. Without the patch it
+also did not stop when threaded NAPI (4 runs) or busy polling (2 runs)
+was off. Taking the interface down and up, or one more busy poll,
+brought RX back. The guest CPUs shared the host CPUs with other work, so
+these times say nothing about real hardware. Not tested with KVM, on
+real hardware or with the kernel selftests.
+
+Fixes: 29863d41bb6e ("net: implement threaded-able napi poll loop support")
+Assisted-by: Claude
+---
+ drivers/net/virtio_net.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 5eef2c31596..5dbaf1f7339 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -740,7 +740,12 @@ static bool virtqueue_napi_complete(struct napi_struct *napi,
+ 			virtqueue_napi_schedule(napi, vq);
+ 		else
+ 			return true;
+-	} else {
++	} else if (!READ_ONCE(napi->thread) || napi->thread == current) {
++		/* A busy-polling task must not do this with threaded NAPI:
++		 * napi_complete_done() may have handed the NAPI to the
++		 * kthread, which can poll and enable callbacks again before
++		 * we get here. virtnet_poll() disables them on entry anyway.
++		 */
+ 		virtqueue_disable_cb(vq);
+ 	}
+ 

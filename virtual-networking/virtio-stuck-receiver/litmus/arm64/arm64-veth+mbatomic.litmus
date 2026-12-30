@@ -1,0 +1,18 @@
+AArch64 arm64-veth+mbatomic
+"control: veth rx_notify_masked"
+{
+0:X0=state; 0:X1=masked;
+1:X0=state; 1:X1=masked;
+}
+ P0                | P1                  ;
+ MOV W3,#0         | LDR W3,[X0]         ;
+ MOV W4,#1         | CBNZ W3,L2          ;
+ CASAL W3,W4,[X0]  | L2:                 ;
+ CBNZ W3,L1        | MOV W10,#3          ;
+ L1:               | CASAL W10,WZR,[X0]  ;
+ MOV W6,#1         | STR WZR,[X1]        ;
+ STR W6,[X1]       | DMB ISH             ;
+ DMB ISH           |                     ;
+ MOV W7,#2         |                     ;
+ STSET W7,[X0]     |                     ;
+exists (0:X3=0 /\ 1:X3=3 /\ 1:X10=3 /\ state=0 /\ masked=1)

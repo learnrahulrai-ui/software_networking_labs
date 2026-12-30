@@ -1,0 +1,67 @@
+C virtio-packed-event-rx-tail+none
+
+(*
+ * As above, starting at the end of the previous poll, barrier: none
+ *)
+
+{
+	state=3; shadow=1; flags=1; et=1; off=0;
+}
+
+P0(atomic_t *state, int *shadow, int *et, int *flags)
+{
+	int r0;
+	int r1;
+	int r2;
+
+	WRITE_ONCE(*et, 1);			/* vring_interrupt() */
+	r0 = atomic_cmpxchg(state, 0, 1);
+	if (r0 == 0) {
+		r1 = READ_ONCE(*shadow);
+		if (r1 != 1) {
+			WRITE_ONCE(*shadow, 1);
+			r2 = READ_ONCE(*et);
+			if (r2 == 0)
+				WRITE_ONCE(*flags, 1);
+		}
+		atomic_or(2, state);
+	}
+}
+
+P1(atomic_t *state, int *shadow, int *et, int *flags, int *off)
+{
+	int r0;
+	int r1;
+	int r2;
+	int r3;
+	int r4;
+	int r9;
+
+	WRITE_ONCE(*et, 0);			/* end of the previous poll */
+	WRITE_ONCE(*off, 1);
+	smp_wmb();
+	WRITE_ONCE(*shadow, 2);
+	WRITE_ONCE(*flags, 2);
+	r9 = atomic_cmpxchg(state, 3, 0);
+	r0 = atomic_read(state);
+	if (r0 == 3) {
+		r1 = READ_ONCE(*shadow);
+		if (r1 != 1) {
+			WRITE_ONCE(*shadow, 1);
+			r2 = READ_ONCE(*et);
+			if (r2 == 0)
+				WRITE_ONCE(*flags, 1);
+		}
+		WRITE_ONCE(*et, 0);
+		WRITE_ONCE(*off, 2);
+		smp_wmb();
+		r4 = READ_ONCE(*shadow);
+		if (r4 == 1) {
+			WRITE_ONCE(*shadow, 2);
+			WRITE_ONCE(*flags, 2);
+		}
+		r3 = atomic_cmpxchg(state, 3, 0);
+	}
+}
+
+exists (1:r9=3 /\ 1:r0=3 /\ 1:r3=3 /\ state=0 /\ ~(flags=2))

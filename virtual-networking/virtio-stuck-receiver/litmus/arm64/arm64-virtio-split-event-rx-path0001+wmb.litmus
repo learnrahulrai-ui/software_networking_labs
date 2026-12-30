@@ -1,0 +1,27 @@
+AArch64 arm64-virtio-split-event-rx-path0001+wmb
+"virtio_net receive, split ring with EVENT_IDX, one poll"
+{
+ev=1;
+0:X0=state; 0:X1=shadow; 0:X2=ev; 0:X11=et;
+1:X0=state; 1:X1=shadow; 1:X2=ev; 1:X11=et;
+}
+ P0                | P1                  ;
+ MOV W6,#1         | MOV W6,#1           ;
+ STR W6,[X11]      | LDR W3,[X0]         ;
+ MOV W3,#0         | CBNZ W3,L2          ;
+ MOV W4,#1         | L2:                 ;
+ CASAL W3,W4,[X0]  | LDR W5,[X1]         ;
+ CBNZ W3,L1        | CBNZ W5,L49         ;
+ L1:               | L49:                ;
+ LDR W5,[X1]       | STR W6,[X1]         ;
+ CBNZ W5,L47       | LDR W8,[X11]        ;
+ L47:              | CBNZ W8,L50         ;
+ STR W6,[X1]       | L50:                ;
+ LDR W8,[X11]      | STR WZR,[X11]       ;
+ CBNZ W8,L48       | STR WZR,[X1]        ;
+ L48:              | MOV W9,#2           ;
+ STR WZR,[X2]      | STR W9,[X2]         ;
+ DMB ISHST         | MOV W10,#3          ;
+ MOV W7,#2         | CASAL W10,WZR,[X0]  ;
+ STSET W7,[X0]     |                     ;
+exists (0:X3=0 /\ 0:X5=0 /\ 1:X3=3 /\ 1:X5=0 /\ 1:X10=3 /\ state=0 /\ ev=0 /\ 0:X8=0 /\ 1:X8=1)

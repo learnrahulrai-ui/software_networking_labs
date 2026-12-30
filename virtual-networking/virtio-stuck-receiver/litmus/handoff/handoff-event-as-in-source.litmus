@@ -1,0 +1,85 @@
+C handoff-event-as-in-source
+
+(*
+ * busy poller turns callbacks off after handing NAPI to the kthread (EVENT_IDX)
+ *)
+
+{
+	state=1; shadow=1; et=0; ev=0;
+}
+
+P0(atomic_t *state, int *shadow, int *et, int *ev)
+{
+	int r1;
+	int r5;
+	int r6;
+
+	WRITE_ONCE(*et, 0);
+	smp_mb();
+	WRITE_ONCE(*shadow, 0);
+	smp_mb();
+	WRITE_ONCE(*ev, 1);
+	smp_mb();
+	r1 = atomic_cmpxchg(state, 5, 1);	/* napi_complete_done() finds MISSED */
+	if (r1 == 5) {
+		atomic_or(2, state);		/* __napi_schedule(): kthread owns it now */
+		smp_mb();
+		r5 = READ_ONCE(*shadow);
+		smp_mb();
+		if (r5 == 0) {
+			WRITE_ONCE(*shadow, 1);
+			smp_mb();
+			r6 = READ_ONCE(*et);
+			smp_mb();
+			if (r6 == 0)
+				WRITE_ONCE(*ev, 0);
+			smp_mb();
+		}
+	}
+}
+
+P1(atomic_t *state, int *shadow, int *et, int *ev)
+{
+	int r0;
+	int r1;
+
+	r0 = READ_ONCE(*ev);			/* host looks at used_event */
+	if (r0 == 1) {
+		WRITE_ONCE(*et, 1);		/* vring_interrupt() */
+		smp_mb();
+		r1 = atomic_cmpxchg(state, 1, 5);	/* napi_schedule_prep(): MISSED */
+	}
+}
+
+P2(atomic_t *state, int *shadow, int *et, int *ev)
+{
+	int r0;
+	int r3;
+	int r5;
+	int r6;
+
+	r0 = atomic_read(state);		/* napi_thread_wait() */
+	smp_mb();
+	if (r0 == 3) {
+		r5 = READ_ONCE(*shadow);
+		smp_mb();
+		if (r5 == 0) {
+			WRITE_ONCE(*shadow, 1);
+			smp_mb();
+			r6 = READ_ONCE(*et);
+			smp_mb();
+			if (r6 == 0)
+				WRITE_ONCE(*ev, 0);
+			smp_mb();
+		}
+		WRITE_ONCE(*et, 0);
+		smp_mb();
+		WRITE_ONCE(*shadow, 0);
+		smp_mb();
+		WRITE_ONCE(*ev, 2);
+		smp_mb();
+		r3 = atomic_cmpxchg(state, 3, 0);	/* napi_complete_done() */
+	}
+}
+
+exists (2:r0=3 /\ 2:r3=3 /\ state=0 /\ ~(ev=2))

@@ -1,0 +1,88 @@
+herd7 7.58, built from the opam package source with Ubuntu's OCaml tools. Kernel model: tools/memory-model of f69035c81d74.
+'Sometimes' or 'Always' = the stuck state can be reached. 'Never' = it cannot.
+Numbers after it are executions found. With the fast search herd7 stops at the first hit, so 'Always 1 0' means 'reached'.
+
+## Kernel memory model, find 2 (veth is the control)
+veth+mbatomic Never 0 3
+veth+none Sometimes 1 3
+veth+wmb Never 0 3
+virtio-flags-rx+mbatomic Never 0 4
+virtio-flags-rx+none Sometimes 6 14
+virtio-flags-rx+wmb Never 0 5
+virtio-flags-rx-host+mbatomic Never 0 13
+virtio-flags-rx-host+none Sometimes 6 91
+virtio-flags-rx-host+wmb Never 0 17
+virtio-flags-rx-old+mbatomic Sometimes 1 3
+virtio-flags-rx-old+none Sometimes 2 3
+virtio-flags-rx-old+wmb Sometimes 1 3
+virtio-flags-rx-old-rmb+mbatomic Never 0 3
+virtio-flags-rx-old-rmb+none Sometimes 2 3
+virtio-flags-rx-old-rmb+wmb Never 0 3
+virtio-packed-event-rx+mbatomic Never 0 5
+virtio-packed-event-rx+none Sometimes 11 30
+virtio-packed-event-rx+wmb Never 0 7
+virtio-packed-event-rx-tail+mbatomic no result: ran out of time
+virtio-packed-event-rx-tail+none Always 1 0
+virtio-packed-event-rx-tail+wmb Never 0 0
+virtio-split-event-rx+mbatomic Never 0 5
+virtio-split-event-rx+none Sometimes 9 26
+virtio-split-event-rx+wmb Never 0 7
+virtio-split-event-rx-tail+mbatomic no result: ran out of time
+virtio-split-event-rx-tail+none Always 1 0
+virtio-split-event-rx-tail+wmb Never 0 14
+
+## Kernel memory model with a full barrier between all steps, find 1
+handoff-event-as-in-source Always 1 0
+handoff-event-fixed Never 0 7
+handoff-flags-as-in-source Sometimes 5 14
+handoff-flags-fixed Never 0 7
+
+## ARM64 model, find 2. Each path through the shadow flag is its own test; one hit is enough
+arm64-veth+mbatomic Never 0 48
+arm64-veth+none Sometimes 4 56
+arm64-veth+wmb Never 0 48
+arm64-virtio-flags-rx-host-path001+none Always 1 0
+arm64-virtio-flags-rx-host-path010+none Never 0 0
+arm64-virtio-flags-rx-host-path011+none Always 1 0
+arm64-virtio-flags-rx-host-path100+none Never 0 0
+arm64-virtio-flags-rx-host-path101+none Never 0 0
+arm64-virtio-flags-rx-host-path110+none Never 0 0
+arm64-virtio-flags-rx-host-path111+none Never 0 0
+arm64-virtio-flags-rx-path000+mbatomic Never 0 0
+arm64-virtio-flags-rx-path000+none Never 0 0
+arm64-virtio-flags-rx-path000+wmb Never 0 0
+arm64-virtio-flags-rx-path001+mbatomic Never 0 0
+arm64-virtio-flags-rx-path001+none Always 1 0
+arm64-virtio-flags-rx-path001+wmb Never 0 0
+arm64-virtio-flags-rx-path010+mbatomic Never 0 0
+arm64-virtio-flags-rx-path010+none Never 0 0
+arm64-virtio-flags-rx-path010+wmb Never 0 0
+arm64-virtio-flags-rx-path011+mbatomic Never 0 0
+arm64-virtio-flags-rx-path011+none Always 1 0
+arm64-virtio-flags-rx-path011+wmb Never 0 0
+arm64-virtio-flags-rx-path100+mbatomic Never 0 0
+arm64-virtio-flags-rx-path100+none Never 0 0
+arm64-virtio-flags-rx-path100+wmb Never 0 0
+arm64-virtio-flags-rx-path101+mbatomic Never 0 0
+arm64-virtio-flags-rx-path101+none Never 0 0
+arm64-virtio-flags-rx-path101+wmb Never 0 0
+arm64-virtio-flags-rx-path110+mbatomic Never 0 0
+arm64-virtio-flags-rx-path110+none Never 0 0
+arm64-virtio-flags-rx-path110+wmb Never 0 0
+arm64-virtio-flags-rx-path111+mbatomic Never 0 0
+arm64-virtio-flags-rx-path111+none Never 0 0
+arm64-virtio-flags-rx-path111+wmb Never 0 0
+arm64-virtio-split-event-rx-path0000+none Never 0 0
+arm64-virtio-split-event-rx-path0001+none Never 0 0
+arm64-virtio-split-event-rx-path0019+none Never 0 0
+arm64-virtio-split-event-rx-path0100+none Never 0 0
+arm64-virtio-split-event-rx-path0101+none Never 0 0
+arm64-virtio-split-event-rx-path0119+none Never 0 0
+arm64-virtio-split-event-rx-path1900+none Never 0 0
+arm64-virtio-split-event-rx-path1901+none Never 0 0
+arm64-virtio-split-event-rx-path1919+none Never 0 0
+(arm64-virtio-flags-rx-host-path000+none ran out of time; other paths of that test reach the stuck state.)
+
+## ARM64 model, cut-down test for event index
+arm64-event-clobber-small+none Always 1 0
+arm64-event-clobber-small+wmb Never 0 0

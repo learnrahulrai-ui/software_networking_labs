@@ -1,0 +1,32 @@
+C veth+none
+
+(*
+ * Control. veth rx_notify_masked, barrier: none
+ *)
+
+{}
+
+P0(atomic_t *state, int *masked)
+{
+	int r0;
+
+	r0 = atomic_cmpxchg(state, 0, 1);
+	if (r0 == 0) {
+		WRITE_ONCE(*masked, 1);
+		atomic_or(2, state);
+	}
+}
+
+P1(atomic_t *state, int *masked)
+{
+	int r0;
+	int r1;
+
+	r0 = atomic_read(state);
+	if (r0 == 3) {
+		r1 = atomic_cmpxchg(state, 3, 0);
+		smp_store_mb(*masked, 0);
+	}
+}
+
+exists (1:r0=3 /\ state=0 /\ masked=1)

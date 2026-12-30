@@ -1,0 +1,44 @@
+From a3f6baeee153de0c0bebdd1fa734dac57c499ad9 Mon Sep 17 00:00:00 2001
+From: Your Name <you@example.com>
+Date: Wed, 30 Dec 2026 09:37:24 +0000
+Subject: [PATCH net] virtio_net: order the callback disable before
+ __napi_schedule()
+
+virtqueue_napi_schedule() disables the callback and then calls
+__napi_schedule(). With threaded NAPI, ____napi_schedule() sets
+NAPI_STATE_SCHED_THREADED with set_bit(), which orders nothing. On
+weakly ordered CPUs such as arm64, a kthread that is still awake can see
+the bit, poll and enable the callback again before the earlier disable
+becomes visible. Callbacks are then off while NAPI is idle, and the
+queue stops receiving.
+
+Commit 3eebbf8fa996 ("veth: order rx_notify_masked store before
+__napi_schedule()") fixed the same problem in veth. Do the same here.
+
+An AI assistant found this by code review, starting from the veth fix.
+It was not seen on a real machine and there is no reproducer. herd7 7.58
+with the kernel memory model of this tree reaches the bad state without
+the barrier and reports Never with it. This patch was compiled for x86
+and arm64, but not run on arm64.
+
+Fixes: 29863d41bb6e ("net: implement threaded-able napi poll loop support")
+Assisted-by: Claude
+---
+ drivers/net/virtio_net.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 5eef2c31596..78dcc2221ba 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -725,6 +725,10 @@ static void virtqueue_napi_schedule(struct napi_struct *napi,
+ {
+ 	if (napi_schedule_prep(napi)) {
+ 		virtqueue_disable_cb(vq);
++		/* Order the disable before NAPI_STATE_SCHED_THREADED.
++		 * Pairs with try_cmpxchg() in napi_complete_done().
++		 */
++		smp_wmb();
+ 		__napi_schedule(napi);
+ 	}
+ }

@@ -1,0 +1,22 @@
+AArch64 arm64-virtio-flags-rx-path010+wmb
+"virtio_net receive, split or packed ring without EVENT_IDX"
+{
+0:X0=state; 0:X1=shadow; 0:X2=flags;
+1:X0=state; 1:X1=shadow; 1:X2=flags;
+}
+ P0                | P1                  ;
+ MOV W6,#1         | MOV W6,#1           ;
+ MOV W3,#0         | LDR W3,[X0]         ;
+ MOV W4,#1         | CBNZ W3,L2          ;
+ CASAL W3,W4,[X0]  | L2:                 ;
+ CBNZ W3,L1        | LDR W5,[X1]         ;
+ L1:               | CBNZ W5,L13         ;
+ LDR W5,[X1]       | L13:                ;
+ CBNZ W5,L12       | LDR W9,[X1]         ;
+ L12:              | CBZ W9,L11          ;
+ STR W6,[X1]       | L11:                ;
+ STR W6,[X2]       | MOV W10,#3          ;
+ DMB ISHST         | CASAL W10,WZR,[X0]  ;
+ MOV W7,#2         |                     ;
+ STSET W7,[X0]     |                     ;
+exists (0:X3=0 /\ 0:X5=0 /\ 1:X3=3 /\ 1:X5=1 /\ 1:X9=0 /\ 1:X10=3 /\ state=0 /\ flags=1)

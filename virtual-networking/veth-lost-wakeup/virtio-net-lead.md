@@ -1,6 +1,6 @@
 # Open lead: the same order gap in virtio_net
 
-Status: **not proven**. This page records what the source shows on December 30, 2026, and what is still to check. Do not report it as a bug from this page.
+Status: **not proven** on a real machine. Newer results, with a second bug that is reproduced, are in [virtio-stuck-receiver](../virtio-stuck-receiver/). This page records what the source shows on December 30, 2026, and what is still to check. Do not report it as a bug from this page.
 
 Source read: mainline at [f69035c81d7](https://github.com/torvalds/linux/commit/f69035c81d7), `drivers/net/virtio_net.c` and `drivers/virtio/virtio_ring.c`.
 
