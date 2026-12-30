@@ -32,7 +32,27 @@ Tree: torvalds/linux f69035c81d74. Test machine: qemu, kernel built from that tr
 One find is a crash that takes the whole machine down and any local user can set it off, so by the hunt rules it is not
 published. It was reported privately for Rahul to check and send. No reproducer or trigger is kept in this repo.
 
-## Going on now
+## Method results (no new public lead)
+
+- **Random tester, now with 3 settings.** freeze/stop/trace/move/kill; plus CPU limits (cpu.max, cpu.weight, cpu.idle),
+  affinity, scheduler policies, core-scheduling cookies and cpusets; on an SMT machine. Checked against a model
+  (a thread must make progress unless stopped, traced-stopped or in a frozen group; events.frozen and populated must
+  match; a killed process must be gone in 8 s). ~15 runs, tens of thousands of operations. No data-loss, wrong-kill or
+  stuck-forever found. One whole-machine crash found and held back (see above).
+- **Promise checks** (the broken-promise idea). Turned consistency promises in the freezer and task counts into
+  WARN_ONCE in a test kernel, then ran the testers. First runs were blind: the boot line used `quiet`, which hides
+  kernel warnings; fixed the log level. The checks then caught the known freezer rmdir miscount, and cleared once that
+  was fixed. With the freezer fixed and logging on, ~4,500 operations produced no new promise break.
+- Lesson confirmed: 4-9 weeks after a change lands, the fix tends to be posted. 7,400+ posted mm patch sets are readable
+  as pull refs of github.com/linux-mm/linux-mm; check there before claiming a find is new.
+
+## Looked at, nothing to show
+
+- memcg memory.high reclaim, last release vs today (1,779 changed lines in vmscan.c): a group that can't reclaim is
+  slow but does finish; no wrong kill, no hang.
+- Recent memory-ceiling change (cap mem_cgroup_get_max, v1 underflow): a fix is already posted in linux-mm, so not ours.
+- Namespace teardown (pid, ipc): deferred frees go through a workqueue/llist; no two-reader split found.
+
 
 - **Memory limits, v7.4 against today's tree.** 1,779 changed lines in mm/vmscan.c since v7.4, most of them merged on
   Dec 15, 2026. Question: does a small container that worked on v7.4 get killed, or hang, on the new kernel?
