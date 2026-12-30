@@ -28,3 +28,17 @@ r=lvm-raid-reshape-loses-writes; INV=ReadsAreRight
 one $r TwoTables "LVM today: load, move on, take over" fails 'CONSTANTS Last=2 LookAgain=FALSE StopFirst=FALSE\n'
 one $r TwoTables "look again when taking over" holds 'CONSTANTS Last=2 LookAgain=TRUE StopFirst=FALSE\n'
 one $r TwoTables "stop the mover before the load" holds 'CONSTANTS Last=2 LookAgain=FALSE StopFirst=TRUE\n'
+r=defrag-kills-database; INV=HealthyDiskNoAbort
+one $r TwoFinishLines "known bug, truncate before Nov 2026" fails 'CONSTANTS WaitFor="nothing"\n'
+one $r TwoFinishLines "defragment today" fails 'CONSTANTS WaitFor="extent"\n'
+one $r TwoFinishLines "wait for the whole direct write" holds 'CONSTANTS WaitFor="write"\n'
+r=old-disks-come-back-after-grow; INV=NothingGoesBack
+one $r WhoIsNewest "model check: first disk wins" fails 'CONSTANTS Rule="first" MayGrow=FALSE\n'
+one $r WhoIsNewest "mdadm today, swap without a grow" holds 'CONSTANTS Rule="mismatch" MayGrow=FALSE\n'
+one $r WhoIsNewest "mdadm today, swap and grow" fails 'CONSTANTS Rule="mismatch" MayGrow=TRUE\n'
+one $r WhoIsNewest "newer count wins, swap and grow" holds 'CONSTANTS Rule="count" MayGrow=TRUE\n'
+r=split-mirror-called-in-sync; INV=InSyncMeansEqual
+one $r TwoHalves "known bug, before Aug 2006" fails 'CONSTANTS CountsAlone=FALSE BothMayRun=FALSE Rule="count"\n'
+one $r TwoHalves "since 2006, one half ran alone" holds 'CONSTANTS CountsAlone=TRUE BothMayRun=FALSE Rule="count"\n'
+one $r TwoHalves "today, both halves ran alone" fails 'CONSTANTS CountsAlone=TRUE BothMayRun=TRUE Rule="count"\n'
+one $r TwoHalves "ask the coming half who it saw" holds 'CONSTANTS CountsAlone=TRUE BothMayRun=TRUE Rule="members"\n'

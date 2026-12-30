@@ -1,0 +1,51 @@
+== swap to bigger disks while in use
+mdadm: Marked /dev/nb0 (device 0 in /dev/md0) for replacement
+mdadm: Marked /dev/nb2 in /dev/md0 as replacement for device 0
+mdadm: hot removed /dev/nb0 from /dev/md0
+mdadm: Marked /dev/nb1 (device 1 in /dev/md0) for replacement
+mdadm: Marked /dev/nb3 in /dev/md0 as replacement for device 1
+mdadm: hot removed /dev/nb1 from /dev/md0
+mdadm: component size of /dev/md0 has been set to 130048K
+
+md0 : active raid1 nb3[3] nb2[2]
+      130048 blocks super 1.2 [2/2] [UU]
+before the restart: 40 january files, 40 june files, balance 900, 120 MB
+ARRAY /dev/md0 metadata=1.2 UUID=66a64549:62c5e868:09bade1f:afa949bf
+mdadm: stopped /dev/md0
+== restart: what udev runs for each disk, in the order the disks show up
+nb0: MD_DEVICE=md0 MD_DEVNAME=/dev/md0 MD_FOREIGN=no MD_STARTED=unsafe 
+nb1: MD_DEVICE=md0 MD_DEVNAME=/dev/md0 MD_FOREIGN=no MD_STARTED=unsafe 
+nb2: mdadm: metadata mismatch between /dev/nb2 and chosen array /dev/md0 
+nb3: mdadm: metadata mismatch between /dev/nb3 and chosen array /dev/md0 
+initramfs loop: mdadm: superblock on /dev/nullb0 doesn't match others - assembly aborted
+md0 : inactive nb1[1](S) nb0[0](S) 
+initramfs loop: mdadm: superblock on /dev/nullb0 doesn't match others - assembly aborted
+md0 : inactive nb1[1](S) nb0[0](S) 
+initramfs loop: mdadm: superblock on /dev/nullb0 doesn't match others - assembly aborted
+md0 : inactive nb1[1](S) nb0[0](S) 
+== 30 seconds later, mdadm-last-resort
+mdadm: started array /dev/md0
+md0 : active (auto-read-only) raid1 nb1[1]
+      64512 blocks super 1.2 [2/1] [_U]
+after the restart:  40 january files, 0 june files, balance 100, 56 MB
+[    4.230000] md: md0 stopped.
+[    5.390000] md/raid1:md0: active with 1 out of 2 mirrors
+[    5.390000] md0: detected capacity change from 0 to 129024
+[    5.430000] EXT4-fs (md0): recovery complete
+[    5.430000] EXT4-fs (md0): mounted filesystem b88b4af8-24e4-420e-aa49-5a60ccd1e4eb r/w with ordered data mode. Quota mode: none.
+== the user writes on and puts the 'missing' disks back
+mdadm: re-added /dev/nb2
+mdadm: re-added /dev/nb3
+md0 : active raid1 nb3[3](S) nb2[2] nb1[1]
+      64512 blocks super 1.2 [2/2] [UU]
+      
+     Array Size : 64512 KiB (63.00 MiB 66.06 MB)          Events : 35 
+     Array Size : 64512 KiB (63.00 MiB 66.06 MB)          Events : 51 
+     Array Size : 64512 KiB (63.00 MiB 66.06 MB)          Events : 51 
+     Array Size : 64512 KiB (63.00 MiB 66.06 MB)          Events : 50 
+called up to date, but 71 of 16128 blocks differ between the old disk and the new one
+mdadm: stopped /dev/md0
+== are June's files anywhere?
+11
+11
+SCRIPT EXIT 0

@@ -1,0 +1,7 @@
+defrag passes 30
+saves that worked 631 then None after 27.3 s
+new file: ok
+/dev/loop0 /mnt/vm ext4 rw,relatime 0 0
+[    1.200000] loop0: detected capacity change from 0 to 245760
+[    1.370000] EXT4-fs (loop0): mounted filesystem 5a3ef574-8ad7-40b7-8402-062205df215a r/w with ordered data mode. Quota mode: none.
+SCRIPT EXIT 0

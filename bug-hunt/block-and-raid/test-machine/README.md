@@ -18,10 +18,13 @@ What the patch adds:
 | RAID 5: `skip_copy_fix` | Trial fix, off by default |
 | RAID 10: `reshape_fix` | Trial fix, off by default |
 | LVM RAID: `reread_fix` | Trial fix, off by default |
+| btrfs: `defrag_dio_fix` | Trial fix, off by default |
+| RAID 1 and 10: `split_fix` | Trial fix, off by default |
+| NVMe: `ana_wait` | Turns the rule from before Oct 8, 2026 back on |
 
 The first line is a fault in the emulated disk itself, in `null_insert_page()`. Anyone who tests power loss with null_blk
 misses lost overwrites. Not reported yet as far as I could find. I searched only briefly.
 
 `crash-one.sh` builds a stack, writes tagged blocks with syncs, cuts power, puts it back together and checks each block.
 
-`lvfuzz.sh` does the same with LVM commands. `mdfuzz.sh` gives random `mdadm` and sysfs commands to an array while tagged blocks are written and checked. Set `LV`, `N`, `SEED`, `OPS`.
+`snapfuzz.sh` does the same with thin volumes and snapshots, `blkfuzz.sh` with loop, encrypted and compressed disks. `lvfuzz.sh` does the same with LVM commands. `mdfuzz.sh` gives random `mdadm` and sysfs commands to an array while tagged blocks are written and checked. Set `LV`, `N`, `SEED`, `OPS`.

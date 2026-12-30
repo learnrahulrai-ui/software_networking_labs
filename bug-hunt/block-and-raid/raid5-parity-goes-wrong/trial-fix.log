@@ -2,7 +2,7 @@ fix Y
 mdadm: array /dev/md0 started.
 1
 0
-/home/claude/software_networking_labs/bug-hunt/block-and-raid/raid5-parity-goes-wrong/repro.sh: line 14: echo: write error: Device or resource busy
+raid5-parity-goes-wrong/repro.sh: line 14: echo: write error: Device or resource busy
 fs ext4 order after: skip_copy 0, queue stable_writes 0
 62674 page writes
 mismatch_cnt 0

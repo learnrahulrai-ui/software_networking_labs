@@ -1,0 +1,25 @@
++-----------------------------------+
+| 10.11.14-MariaDB-0ubuntu0.24.04.1 |
++-----------------------------------+
++---------------------+----------+
+| innodb_flush_method | O_DIRECT |
++---------------------+----------+
++-----------------------+----+
+| innodb_use_native_aio | ON |
++-----------------------+----+
++---------------------------+----+
+| innodb_log_file_buffering | ON |
++---------------------------+----+
+100663296 /mnt/a/mysql/ib_logfile0
+67108864 /mnt/a/mysql/t/a.ibd
+defrag passes 40 in 13 s; server alive
+client 1 commits 80
+client 3 commits 100
+client 4 commits 80
+client 2: --------------
+insert into b2(k,v) select rand()*1e9, repeat(char(65+rand()*25),2500) from seq_1_to_40
+--------------
+
+ERROR 2013 (HY000) at line 10: 
+client 2 commits 60
+SCRIPT EXIT 1

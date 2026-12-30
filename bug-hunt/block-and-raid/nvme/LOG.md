@@ -36,4 +36,27 @@ Target file backend, block backend, freeze protection (Nov 16), write zeroes lim
 
 `../test-machine/nvfuzz.sh`: two paths to one namespace, over loop or TCP, backed by a disk or a file. While 6 writers write and check
 tagged blocks, random commands change path states, path choice, the size, remove and add a path, add and remove a second namespace.
-Results so far are in the table at the end of `../LOG.md`.
+The counts are in `../LOG.md`, under "Random command tests".
+
+Result: 32 runs, 31 clean, 0 wrong blocks. One run ended with I/O errors and repeats with its seed (8934). It led to the next part.
+
+## Handover between two paths: waited before October 2026, fails now
+
+Not a finished find: no model, no worksheet, and the change was made on purpose. Written down so that it is not lost.
+
+| Who | Belief | Where |
+|---|---|---|
+| Host, since Oct 8, 2026 (0374b39b72f) | "A path marked inaccessible can not serve anything, so it is no path. No path left: fail" | `nvme_available_path()`, `drivers/nvme/host/multipath.c` |
+| Storage that hands a disk from one controller to the other | "For a moment both are inaccessible. The host waits" | true until then |
+
+| Step | Port 1 | Port 2 | Kernel today | Rule before Oct 8 |
+|---|---|---|---|---|
+| 1. ext4 on the disk, a program saves files | optimized | inaccessible | works | works |
+| 2. handover starts | inaccessible | inaccessible | **I/O error at once, ext4 aborts its journal** | waits |
+| 3. 0.05 or 0.5 s later | inaccessible | optimized | too late | goes on, nothing lost |
+
+- 3 of 3 runs failed today. 2 of 2 were fine with the old rule, with a gap of 0.5 and 2 seconds.
+- With the state "change" in between, today's kernel waits too. So storage that uses "change" is safe. I do not know which products do not.
+- Who meets it: servers with network storage behind two controllers. Not home users.
+
+Scripts and logs: `handover/`. The old rule is `ana_wait` in `../test-machine/test-kernel.patch`.

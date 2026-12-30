@@ -1,0 +1,36 @@
+== swap to bigger disks while in use
+mdadm: Marked /dev/nb0 (device 0 in /dev/md0) for replacement
+mdadm: Marked /dev/nb2 in /dev/md0 as replacement for device 0
+mdadm: hot removed /dev/nb0 from /dev/md0
+mdadm: Marked /dev/nb1 (device 1 in /dev/md0) for replacement
+mdadm: Marked /dev/nb3 in /dev/md0 as replacement for device 1
+mdadm: hot removed /dev/nb1 from /dev/md0
+mdadm: component size of /dev/md0 has been set to 130048K
+
+md0 : active raid1 nb3[3] nb2[2]
+      130048 blocks super 1.2 [2/2] [UU]
+before the restart: 40 january files, 40 june files, balance 900, 120 MB
+ARRAY /dev/md0 metadata=1.2 UUID=4c19bffd:39a8eb96:db28491e:127ad057
+mdadm: stopped /dev/md0
+== restart: what udev runs for each disk, in the order the disks show up
+nb0: MD_DEVICE=md0 MD_DEVNAME=/dev/md0 MD_FOREIGN=no MD_STARTED=unsafe 
+nb1: MD_DEVICE=md0 MD_DEVNAME=/dev/md0 MD_FOREIGN=no MD_STARTED=unsafe 
+nb2: mdadm: metadata mismatch between /dev/nb2 and chosen array /dev/md0 
+nb3: mdadm: metadata mismatch between /dev/nb3 and chosen array /dev/md0 
+initramfs loop: mdadm: superblock on /dev/nullb0 doesn't match others - assembly aborted
+md0 : inactive nb1[1](S) nb0[0](S) 
+initramfs loop: mdadm: superblock on /dev/nullb0 doesn't match others - assembly aborted
+md0 : inactive nb1[1](S) nb0[0](S) 
+initramfs loop: mdadm: superblock on /dev/nullb0 doesn't match others - assembly aborted
+md0 : inactive nb1[1](S) nb0[0](S) 
+== 30 seconds later, mdadm-last-resort
+mdadm: started array /dev/md0
+md0 : active (auto-read-only) raid1 nb1[1]
+      64512 blocks super 1.2 [2/1] [_U]
+after the restart:  40 january files, 0 june files, balance 100, 56 MB
+[    9.950000] md: md0 stopped.
+[   10.950000] md/raid1:md0: active with 1 out of 2 mirrors
+[   10.950000] md0: detected capacity change from 0 to 129024
+[   10.990000] EXT4-fs (md0): recovery complete
+[   10.990000] EXT4-fs (md0): mounted filesystem 8bfd31e1-61e4-41f4-9c31-848b04a88813 r/w with ordered data mode. Quota mode: none.
+SCRIPT EXIT 0

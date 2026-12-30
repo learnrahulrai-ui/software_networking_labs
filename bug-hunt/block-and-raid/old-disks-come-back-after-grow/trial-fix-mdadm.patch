@@ -1,0 +1,13 @@
+diff --git a/super1.c b/super1.c
+index 7b7cb4b8..4ecd95d4 100644
+--- a/super1.c
++++ b/super1.c
+@@ -2111,7 +2111,7 @@ static int compare_super1(struct supertype *st, struct supertype *tst,
+ 	if (first->ctime      != second->ctime     ||
+ 	    first->level      != second->level     ||
+ 	    first->layout     != second->layout    ||
+-	    first->size       != second->size      ||
++	    (first->size != second->size && !getenv("SIZEFIX")) ||
+ 	    first->chunksize  != second->chunksize ||
+ 	    first->raid_disks != second->raid_disks)
+ 		return 3;

@@ -1,0 +1,5 @@
+rule from before Oct 2026: Y
+== handover: port 1 off, 0.5 s later port 2 on
+saves that worked 14870 then None after 8.0 s
+/dev/nvme0n1 /mnt/a ext4 rw,relatime 0 0
+SCRIPT EXIT 0

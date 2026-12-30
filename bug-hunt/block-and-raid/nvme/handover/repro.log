@@ -1,0 +1,5 @@
+== handover: port 1 off, 0.5 s later port 2 on
+saves that worked 5579 then [Errno 5] Input/output error after 1.9 s
+/dev/nvme0n1 /mnt/a ext4 rw,relatime 0 0
+[    3.820000] block nvme0n1: no available path - failing I/O
+SCRIPT EXIT 0

@@ -404,3 +404,91 @@ index d8c59caf0f..7aa49ca579 100644
  		pr_err("queue %d: out of commands (%d) send_list_len: %d, opcode: %d",
  			queue->idx, queue->nr_cmds, queue->send_list_len,
  			nvme_cmd->common.opcode);
+diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
+index 6de6571dc3..2177f3904d 100644
+--- a/fs/btrfs/defrag.c
++++ b/fs/btrfs/defrag.c
+@@ -4,6 +4,8 @@
+  */
+ 
+ #include <linux/sched.h>
++#include <linux/module.h>
++#include <linux/moduleparam.h>
+ #include "ctree.h"
+ #include "disk-io.h"
+ #include "transaction.h"
+@@ -1356,6 +1358,9 @@ static int defrag_one_cluster(struct btrfs_inode *inode,
+  * (Mostly for autodefrag, which sets @max_to_defrag thus we may exit early without
+  *  defragging all the range).
+  */
++static bool defrag_dio_fix;
++module_param(defrag_dio_fix, bool, 0644);
++
+ int btrfs_defrag_file(struct btrfs_inode *inode, struct file_ra_state *ra,
+ 		      struct btrfs_ioctl_defrag_range_args *range,
+ 		      u64 newer_than, unsigned long max_to_defrag)
+@@ -1441,6 +1446,8 @@ int btrfs_defrag_file(struct btrfs_inode *inode, struct file_ra_state *ra,
+ 		cluster_end = min(cluster_end, last_byte);
+ 
+ 		btrfs_inode_lock(inode, 0);
++		if (defrag_dio_fix)
++			inode_dio_wait(&inode->vfs_inode);
+ 		if (IS_SWAPFILE(&inode->vfs_inode)) {
+ 			ret = -ETXTBSY;
+ 			btrfs_inode_unlock(inode, 0);
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 73fe58cf26..e627c02f7b 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -2076,6 +2076,20 @@ static int super_1_load(struct md_rdev *rdev, struct md_rdev *refdev, int minor_
+ 	return ret;
+ }
+ 
++static bool split_fix;
++module_param(split_fix, bool, 0644);
++/* Trial only: the coming disk says that a member of this running array is gone. So it ran without it. */
++static bool sb1_ran_without_us(struct mddev *mddev, struct mdp_superblock_1 *sb)
++{
++	struct md_rdev *r;
++
++	rdev_for_each(r, mddev)
++		if (r->desc_nr >= 0 && test_bit(In_sync, &r->flags) && !test_bit(Faulty, &r->flags) &&
++		    (r->desc_nr >= le32_to_cpu(sb->max_dev) || le16_to_cpu(sb->dev_roles[r->desc_nr]) != r->raid_disk))
++			return true;
++	return false;
++}
++
+ static int super_1_validate(struct mddev *mddev, struct md_rdev *freshest, struct md_rdev *rdev)
+ {
+ 	struct mdp_superblock_1 *sb = page_address(rdev->sb_page);
+@@ -2186,6 +2200,8 @@ static int super_1_validate(struct mddev *mddev, struct md_rdev *freshest, struc
+ 		     le16_to_cpu(sb->dev_roles[rdev->desc_nr]) == MD_DISK_ROLE_JOURNAL))
+ 			if (ev1 + 1 < mddev->events)
+ 				return -EINVAL;
++	} else if (split_fix && (ev1 > mddev->events || sb1_ran_without_us(mddev, sb))) {
++		return 0;
+ 	} else if (mddev->bitmap) {
+ 		/* If adding to array with a bitmap, then we can accept an
+ 		 * older device, but not too old.
+diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
+index bd27a5355b..94aa80172e 100644
+--- a/drivers/nvme/host/multipath.c
++++ b/drivers/nvme/host/multipath.c
+@@ -514,6 +514,8 @@ static inline bool nvme_state_is_live(enum nvme_ana_state state)
+ 	return state == NVME_ANA_OPTIMIZED || state == NVME_ANA_NONOPTIMIZED;
+ }
+ 
++static bool ana_wait;
++module_param(ana_wait, bool, 0644);
+ static bool nvme_available_path(struct nvme_ns_head *head)
+ 	__must_hold_shared(&head->srcu)
+ {
+@@ -533,7 +535,7 @@ static bool nvme_available_path(struct nvme_ns_head *head)
+ 		}
+ 		switch (nvme_ctrl_state(ns->ctrl)) {
+ 		case NVME_CTRL_LIVE:
+-			if (!nvme_state_is_live(ns->ana_state) &&
++			if (!ana_wait && !nvme_state_is_live(ns->ana_state) &&
+ 			    ns->ana_state != NVME_ANA_CHANGE)
+ 				continue;
+ 			return true;

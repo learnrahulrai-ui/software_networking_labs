@@ -1,0 +1,27 @@
+== disk nb0 is swapped for nb3 and stays plugged in
+mdadm: Marked /dev/nb0 (device 0 in /dev/md0) for replacement
+mdadm: Marked /dev/nb3 in /dev/md0 as replacement for device 0
+mdadm: hot removed /dev/nb0 from /dev/md0
+== later: one more disk
+md0 : active raid5 nb4[5] nb3[4] nb2[3] nb1[1]
+      190464 blocks super 1.2 level 5, 512k chunk, algorithm 2 [4/4] [UUUU]
+before the restart: 40 january files, 40 march files, 40 june files
+ARRAY /dev/md0 metadata=1.2 UUID=1976830c:5dd40e8b:16a0e9a9:df23e3ed
+mdadm: stopped /dev/md0
+nb0: MD_DEVICE=md0 MD_DEVNAME=/dev/md0 MD_FOREIGN=no MD_STARTED=no 
+nb1: mdadm: metadata mismatch between /dev/nb1 and chosen array /dev/md0 
+nb2: mdadm: metadata mismatch between /dev/nb2 and chosen array /dev/md0 
+nb3: mdadm: metadata mismatch between /dev/nb3 and chosen array /dev/md0 
+nb4: mdadm: metadata mismatch between /dev/nb4 and chosen array /dev/md0 
+initramfs loop: mdadm: superblock on /dev/nullb0 doesn't match others - assembly aborted
+md0 : inactive nb0[0](S) 
+initramfs loop: mdadm: superblock on /dev/nullb0 doesn't match others - assembly aborted
+md0 : inactive nb0[0](S) 
+initramfs loop: mdadm: superblock on /dev/nullb0 doesn't match others - assembly aborted
+md0 : inactive nb0[0](S) 
+md0 : inactive nb0[0](S)
+      63488 blocks super 1.2
+mount: /mnt/a: can't read superblock on /dev/md0.
+       dmesg(1) may have more information after failed mount system call.
+after the restart:  0 january files, 0 march files, 0 june files
+SCRIPT EXIT 0

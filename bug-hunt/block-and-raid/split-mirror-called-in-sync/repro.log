@@ -1,0 +1,20 @@
+running on A alone:
+md0 : active raid1 nb0[0]
+      130048 blocks super 1.2 [2/1] [U_]
+nb0 events 22  nb1 events 23  
+    200 january       1 lost+found      30 on 
+== disk B comes back: add
+mdadm: re-added /dev/nb1
+md0 : active raid1 nb1[1] nb0[0]
+      130048 blocks super 1.2 [2/2] [UU]
+[    1.600000] md: md0: resync done.
+[   11.600000] md: recover of RAID array md0
+[   11.600000] md: md0: recover done.
+the two halves differ in 924 of 32512 blocks
+fsck: 5 complaints
+Problem in HTREE directory inode 2: block #2 has bad min hash
+Invalid HTREE directory inode 2 (/).  Clear HTree index? no
+Block bitmap differences:  +(3081--3095) -(24576--25025) +(30057--30490) +(32029--32253)
+files that the running half never changed but that read wrong: 16 of 200; files written on it that read wrong: 30 of 30
+mismatch_cnt 8448
+SCRIPT EXIT 0

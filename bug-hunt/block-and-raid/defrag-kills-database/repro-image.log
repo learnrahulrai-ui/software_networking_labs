@@ -1,0 +1,13 @@
+saves that worked 595 then [Errno 5] Input/output error after 6.3 s
+new file: [Errno 30] Read-only file system: '/mnt/vm/new'
+defrag passes 5
+/dev/loop0 /mnt/vm ext4 ro,relatime,emergency_ro 0 0
+[    0.890000] loop0: detected capacity change from 0 to 245760
+[    0.950000] EXT4-fs (loop0): mounted filesystem 6a8699c6-c5f5-4af2-80d0-c6d0b5a62be7 r/w with ordered data mode. Quota mode: none.
+[    7.290000] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[    7.290000] File: /mnt/a/img PID: 143 Comm: kworker/2:1
+[    7.300000] I/O error, dev loop0, sector 16896 op 0x1:(WRITE) flags 0x809800 phys_seg 1 prio class 2
+[    7.300000] Aborting journal on device loop0-8.
+[    7.310000] EXT4-fs error (device loop0): ext4_journal_check_start:101: comm python3: Detected aborted journal
+[    7.350000] EXT4-fs (loop0): Remounting filesystem read-only
+SCRIPT EXIT 0

@@ -48,6 +48,9 @@ Log: [block-and-raid/LOG.md](block-and-raid/LOG.md), [block-and-raid/nvme/LOG.md
 
 | Finding | State | Page |
 |---|---|---|
+| Mirror moved to bigger disks: after a restart the old disks are back, with the old files (mdadm) | proven, not reported | [old-disks-come-back-after-grow](block-and-raid/old-disks-come-back-after-grow/README.md) |
+| Both halves of a mirror ran alone once: adding one back makes no copy | proven, not reported | [split-mirror-called-in-sync](block-and-raid/split-mirror-called-in-sync/README.md) |
+| btrfs: defragment a folder, and MariaDB in it kills itself | proven, not reported | [defrag-kills-database](block-and-raid/defrag-kills-database/README.md) |
 | RAID 10: pause a grow, or restart in the middle, and moved blocks read wrong | proven, not reported | [raid10-paused-grow-reads-wrong-place](block-and-raid/raid10-paused-grow-reads-wrong-place/README.md) |
 | LVM RAID: a second command during a reshape fills the volume with wrong pages | proven, not reported | [lvm-raid-reshape-loses-writes](block-and-raid/lvm-raid-reshape-loses-writes/README.md) |
 | RAID 5 parity goes wrong, and untouched files come back as garbage | proven, not reported | [raid5-parity-goes-wrong](block-and-raid/raid5-parity-goes-wrong/README.md) |

@@ -1,0 +1,28 @@
+== disk nb0 is swapped for nb3 and stays plugged in
+mdadm: Marked /dev/nb0 (device 0 in /dev/md0) for replacement
+mdadm: Marked /dev/nb3 in /dev/md0 as replacement for device 0
+mdadm: hot removed /dev/nb0 from /dev/md0
+== later: one more disk
+raid_disks for /dev/md0 set to 3
+md0 : active raid1 nb4[3] nb3[2] nb1[1]
+      64512 blocks super 1.2 [3/3] [UUU]
+before the restart: 40 january files, 40 march files, 40 june files
+ARRAY /dev/md0 metadata=1.2 UUID=ce93306d:dad8262b:3b0e0a90:a0fe333e
+mdadm: stopped /dev/md0
+nb0: MD_DEVICE=md0 MD_DEVNAME=/dev/md0 MD_FOREIGN=no MD_STARTED=unsafe 
+nb1: mdadm: metadata mismatch between /dev/nb1 and chosen array /dev/md0 
+nb2: mdadm: no recognisable superblock on /dev/nb2. 
+nb3: mdadm: metadata mismatch between /dev/nb3 and chosen array /dev/md0 
+nb4: mdadm: metadata mismatch between /dev/nb4 and chosen array /dev/md0 
+initramfs loop: mdadm: superblock on /dev/nullb0 doesn't match others - assembly aborted
+md0 : inactive nb0[0](S) 
+initramfs loop: mdadm: superblock on /dev/nullb0 doesn't match others - assembly aborted
+md0 : inactive nb0[0](S) 
+initramfs loop: mdadm: superblock on /dev/nullb0 doesn't match others - assembly aborted
+md0 : inactive nb0[0](S) 
+== 30 seconds later, mdadm-last-resort
+mdadm: started array /dev/md0
+md0 : active (auto-read-only) raid1 nb0[0]
+      64512 blocks super 1.2 [2/1] [U_]
+after the restart:  40 january files, 0 march files, 0 june files
+SCRIPT EXIT 0

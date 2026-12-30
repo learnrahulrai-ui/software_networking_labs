@@ -41,7 +41,7 @@ static void* th(void*a){ unsigned r=(unsigned)(uintptr_t)a; char*buf; if(posix_m
   else if(op==1){ rc=pread(fd,buf,n*BS,s*BS)!=n*BS; if(!rc) for(int i=0;i<n;i++) chk(buf+i*BS,s+i,0,"read"); }
   else if(op==2) rc=ioctl(fd,BLKDISCARD,R)!=0; else rc=ioctl(fd,BLKZEROOUT,R)!=0;
   if(rc){ if(op==2&&errno==EOPNOTSUPP) rc=0; else { if(!stop||errno) { if(__sync_fetch_and_add(&ioerr,1)<3) printf("io error op %d block %llu n %d errno %d\n",op,(unsigned long long)s,n,errno);} stop=1; } }
-  pthread_mutex_lock(&mu); for(int i=0;i<n;i++){ if(!rc&&op!=1) setdone(s+i,vs[i]); b[s+i].busy=0; } pthread_mutex_unlock(&mu); cnt[op]++; if(bad>40) stop=1; }
+  pthread_mutex_lock(&mu); for(int i=0;i<n;i++){ if(!rc&&op!=1) setdone(s+i,vs[i]); if(rc&&op!=1) b[s+i].known=0; b[s+i].busy=0; } pthread_mutex_unlock(&mu); cnt[op]++; if(bad>40) stop=1; }
  return 0; }
 int main(int c,char**v){ if(c<4) return 2; setvbuf(stdout,0,_IOLBF,0); int run=!strcmp(v[3],"run"); cutfd=open("/sys/module/null_blk/parameters/cut",O_RDONLY); fd=open(v[1],(run?O_RDWR:O_RDONLY)|O_DIRECT); if(fd<0){perror(v[1]);return 2;} uint64_t sz=0; ioctl(fd,BLKGETSIZE64,&sz); uint64_t nb=sz/BS; int sf=open(v[2],O_RDWR|O_CREAT,0600); struct stat st; fstat(sf,&st); int fresh=st.st_size==0; if(!fresh){ H t; if(pread(sf,&t,sizeof t,0)!=sizeof t) return 2; if(t.nb<nb&&run&&getenv("GROW")){ if(ftruncate(sf,sizeof(H)+nb*sizeof(B))) return 2; t.nb=nb; if(pwrite(sf,&t,sizeof t,0)<0) return 2; } nb=t.nb; } else if(ftruncate(sf,sizeof(H)+nb*sizeof(B))) return 2;
  h=mmap(0,sizeof(H)+nb*sizeof(B),PROT_READ|PROT_WRITE,MAP_SHARED,sf,0); b=(B*)(h+1); if(fresh){ h->nb=nb; h->clock=1; }

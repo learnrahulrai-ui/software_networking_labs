@@ -1,0 +1,18 @@
+running on A alone:
+md0 : active raid10 nb0[0]
+      129024 blocks super 1.2 2 near-copies [2/1] [U_]
+nb0 events 22  nb1 events 23  
+    200 january       1 lost+found      30 on 
+== disk B comes back: add
+mdadm: re-added /dev/nb1
+md0 : active raid10 nb1[1] nb0[0]
+      129024 blocks super 1.2 2 near-copies [2/2] [UU]
+[    1.960000] md: md0: resync done.
+[   11.760000] md: recover of RAID array md0
+[   11.760000] md: md0: recover done.
+the two halves differ in 924 of 32256 blocks
+fsck: 0 complaints
+/dev/md0: 241/32256 files (0.8% non-contiguous), 6517/32256 blocks
+files that the running half never changed but that read wrong: 14 of 200; files written on it that read wrong: 17 of 30
+mismatch_cnt 8320
+SCRIPT EXIT 0

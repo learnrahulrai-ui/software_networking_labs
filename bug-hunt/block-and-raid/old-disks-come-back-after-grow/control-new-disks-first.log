@@ -1,0 +1,28 @@
+== swap to bigger disks while in use
+mdadm: Marked /dev/nb0 (device 0 in /dev/md0) for replacement
+mdadm: Marked /dev/nb2 in /dev/md0 as replacement for device 0
+mdadm: hot removed /dev/nb0 from /dev/md0
+mdadm: Marked /dev/nb1 (device 1 in /dev/md0) for replacement
+mdadm: Marked /dev/nb3 in /dev/md0 as replacement for device 1
+mdadm: hot removed /dev/nb1 from /dev/md0
+mdadm: component size of /dev/md0 has been set to 130048K
+
+md0 : active raid1 nb3[3] nb2[2]
+      130048 blocks super 1.2 [2/2] [UU]
+before the restart: 40 january files, 40 june files, balance 900, 120 MB
+ARRAY /dev/md0 metadata=1.2 UUID=b79ee853:c4a3cddd:2123996d:29a8fbbf
+mdadm: stopped /dev/md0
+== restart: what udev runs for each disk, in the order the disks show up
+nb2: MD_DEVICE=md0 MD_DEVNAME=/dev/md0 MD_FOREIGN=no MD_STARTED=unsafe 
+nb3: MD_DEVICE=md0 MD_DEVNAME=/dev/md0 MD_FOREIGN=no MD_STARTED=yes 
+nb0: mdadm: not adding /dev/nb0 to active array (without --run) /dev/md0 
+nb1: mdadm: not adding /dev/nb1 to active array (without --run) /dev/md0 
+md0 : active raid1 nb3[3] nb2[2]
+      130048 blocks super 1.2 [2/2] [UU]
+after the restart:  40 january files, 40 june files, balance 900, 120 MB
+[    5.930000] md0: detected capacity change from 260096 to 0
+[    5.930000] md: md0 stopped.
+[    6.630000] md/raid1:md0: active with 2 out of 2 mirrors
+[    6.630000] md0: detected capacity change from 0 to 260096
+[    6.810000] EXT4-fs (md0): mounted filesystem ae7ec773-88ac-4b97-9837-a4f4c3209fbd r/w with ordered data mode. Quota mode: none.
+SCRIPT EXIT 0

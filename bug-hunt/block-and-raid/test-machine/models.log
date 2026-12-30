@@ -16,3 +16,14 @@ HalfMoved | judge by progress, as RAID 5 does | want holds | got holds | 88 dist
 TwoTables | LVM today: load, move on, take over | want fails | got fails | 103 distinct states
 TwoTables | look again when taking over | want holds | got holds | 702 distinct states
 TwoTables | stop the mover before the load | want holds | got holds | 378 distinct states
+TwoFinishLines | known bug, truncate before Nov 2026 | want fails | got fails | 19 distinct states
+TwoFinishLines | defragment today | want fails | got fails | 16 distinct states
+TwoFinishLines | wait for the whole direct write | want holds | got holds | 18 distinct states
+WhoIsNewest | model check: first disk wins | want fails | got fails | 27 distinct states
+WhoIsNewest | mdadm today, swap without a grow | want holds | got holds | 28 distinct states
+WhoIsNewest | mdadm today, swap and grow | want fails | got fails | 47 distinct states
+WhoIsNewest | newer count wins, swap and grow | want holds | got holds | 48 distinct states
+TwoHalves | known bug, before Aug 2006 | want fails | got fails | 11 distinct states
+TwoHalves | since 2006, one half ran alone | want holds | got holds | 65 distinct states
+TwoHalves | today, both halves ran alone | want fails | got fails | 52 distinct states
+TwoHalves | ask the coming half who it saw | want holds | got holds | 1228 distinct states
