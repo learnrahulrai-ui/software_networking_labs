@@ -13,15 +13,18 @@ Valkey (Dec 30, 2026). Test machine: 4 processors, 15 GB, no root file system or
 
 | [With sparse checkout on, git switch, merge and pull overwrite your own new files](git-sparse-untracked/README.md) | 681c637b4a, Mar 2020 (a refusal became a warning) | e800ec9d72, Aug 2009 (the check that was put off) | 11 | reproduced on 2.27 to the newest Git, trial fix works, **probably reported in June 2026, not fixed** |
 | [HAProxy forgets a waiting request, and then every short request waits behind a long one](haproxy-lost-place/README.md) | 82cd5c13a, Sep 2020 | cda7275ef, Dec 2024 (`ready_srv`) and `may_dequeue_tasks()` | 4 | reproduced on the newest HAProxy and on 2.8, few people meet it |
+| [git stash --keep-index deletes your changes inside a submodule](git-stash-keep-index/README.md) | 556895d0c8, Oct 2019 (stash stays out of submodules) | b932f6a5e8, Jul 2019 (the inner checkout) | 0.2 | reproduced on 2.43 to the newest Git, trial fix works |
+| [git switch --recurse-submodules overwrites your new files inside a submodule](git-switch-submodule-new-file/README.md) | 6e3c1595c6, Mar 2017 (trial run, then force) | verify_absent() in unpack-trees.c, which looks at files only with `-u` | about 9 | reproduced on 2.43 and the newest Git, trial fix works |
 
 ## How many people can meet each find
 
 1. git switch with sparse checkout: everybody who uses that feature, with plain commands. The largest group here.
-2. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
+2. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
+3. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
    `git gc --prune=now`.
-3. HAProxy minconn: only with minconn and long requests.
-4. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
-5. HAProxy lost place: only with a low maxconn and long requests.
+4. HAProxy minconn: only with minconn and long requests.
+5. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
+6. HAProxy lost place: only with a low maxconn and long requests.
 
 None of these numbers is known. The order is a judgement.
 
@@ -66,10 +69,27 @@ None of these numbers is known. The order is a judgement.
 
 ## Git, random everyday commands
 
-`git-sparse-untracked/nothing-lost.py`: 90 kinds of commands and 15 kinds of edits, random settings and attributes. 385 rounds
+`random-tests/nothing-lost.py`: 90 kinds of commands and 15 kinds of edits, random settings and attributes. 385 rounds
 without sparse checkout: no typed line lost. Losses after `update-index --assume-unchanged` are left out, the manual
 warns about them.
+With submodules (`SM=1`) 41 of 172 rounds showed a loss on the newest Git. Two causes became pages, a third is the empty
+submodule folder. The rest was not explained.
+**Clean-up and worktrees:** same random commands in 2 repositories with 3 worktrees each, clean-ups with limit "now" only in
+the first one, with the autostash fix in place. 804 rounds, 6 differences. All 6 used FETCH_HEAD or AUTO_MERGE after the
+clean-up had removed their objects. No find.
+**Clean-up in a partial clone:** a server, a colleague and a partial clone. After each clean-up every object that is needed
+must be here or on the server. 254 rounds, 0 losses.
 **`gc.auto = 0` and the new default clean-up (Feb 2026):** was a hole, already repaired by 29364f1624 (May 2026).
+
+| HAProxy, all | when nothing runs, `served`, `cur_sess` and the queues are 0 (they are added and taken away in about 20 places) | | 78,212 requests with 7 balance methods, 4 servers each, servers taken down and changed all the time, clients that hang up. Then read with a debugger | **held** |
+| Git submodule.c and unpack-trees.c | "force = 1", everything was checked | Mar 2017 | random commands with submodules | **false** for new files |
+| Git builtin/stash.c | stash does not go into submodules | Oct 2019 | the same | **false** with `-k` |
+
+## rsync 4.0.0dev (341bdb10, Dec 29, 2026)
+
+Random trees, 1 to 3 copies with edits between them, 40 kinds of options (in place, sparse, hard links, fuzzy, delta,
+compression, backup, link-dest). When rsync ends with 0, the copy must equal the source. 4,007 rounds, 1 difference, and
+that one is a time on two names of one file without `-H`. No find.
 
 ## Remark on the field
 

@@ -1,0 +1,12 @@
+diff --git a/builtin/stash.c b/builtin/stash.c
+index ec1462f7a2..54251616b8 100644
+--- a/builtin/stash.c
++++ b/builtin/stash.c
+@@ -1812,6 +1812,7 @@ static int do_push_stash(const struct pathspec *ps, const char *stash_msg, int q
+ 
+ 			cp.git_cmd = 1;
+ 			strvec_pushl(&cp.args, "checkout", "--no-overlay",
++				     "--no-recurse-submodules",
+ 				     oid_to_hex(&info.i_tree), "--", NULL);
+ 			if (!ps->nr)
+ 				strvec_push(&cp.args, ":/");

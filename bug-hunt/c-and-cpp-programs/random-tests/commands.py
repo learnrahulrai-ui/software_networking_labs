@@ -5,6 +5,8 @@
 import os, random, re, shutil, subprocess, sys, time, tempfile, hashlib
 OLD, NEW, SEED, SECS = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); STEPS = int(sys.argv[5]) if len(sys.argv) > 5 else 40
 FILES = ["a", "b", "d/c", "d/e", "d/f/g", "x.txt", "y.txt", "n1", "n2", "d/n3"]
+if os.environ.get("SM"): FILES += ["sm/l1", "sm/l2", "sm/sub/l3", "sm/lnew", "sm/mine", "sm/sub/mine2"]
+if os.environ.get("DF"): FILES += ["n1/z", "a/q", "d/e/w", "k/m/o", "k/m", "k", "D/c"]
 def env(gd, t, extra={}):
     e = {"PATH": gd + ":/usr/bin:/bin", "HOME": "/nonexistent", "GIT_EXEC_PATH": gd, "GIT_TEMPLATE_DIR": gd + "/templates/blt", "GIT_CONFIG_NOSYSTEM": "1",
          "GIT_AUTHOR_NAME": "a", "GIT_AUTHOR_EMAIL": "a@x", "GIT_COMMITTER_NAME": "c", "GIT_COMMITTER_EMAIL": "c@x", "GIT_EDITOR": "true",
@@ -33,11 +35,14 @@ def state(d, gd):
     s["busy"] = sorted(x for x in ("rebase-merge", "rebase-apply", "MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "MERGE_AUTOSTASH", "sequencer", "index.lock") if os.path.exists(f"{d}/.git/{x}"))
     return s
 def lines(R, n): return "".join(f"line {R.randrange(40)}\n" for _ in range(n))
+def mk(p):
+    try: os.makedirs(p, exist_ok=True)
+    except OSError: pass
 def edit(R, ds):
     f = R.choice(FILES); k = R.choice(["change", "change", "change", "append", "insert", "delline", "new", "rm", "chmod", "crlf", "size0", "same", "link", "mvfile", "blank"])
     seed = R.random()
     for d in ds:
-        r = random.Random(seed); p = f"{d}/{f}"; os.makedirs(os.path.dirname(p), exist_ok=True) if not os.path.isfile(os.path.dirname(p)) else None
+        r = random.Random(seed); p = f"{d}/{f}"; mk(os.path.dirname(p))
         if not os.path.isdir(os.path.dirname(p)): continue
         if os.path.isdir(p) and not os.path.islink(p): continue
         old = open(p, "rb").read().decode("latin1") if os.path.isfile(p) else None
@@ -56,7 +61,7 @@ def edit(R, ds):
         elif k2 == "same": open(p, "w", newline="", encoding="latin1").write(old)
         elif k2 == "mvfile":
             q = f"{d}/{r.choice(FILES)}"
-            if os.path.isdir(os.path.dirname(q)) and not os.path.isdir(q): os.rename(p, q)
+            if os.path.isdir(os.path.dirname(q)) and not os.path.isdir(q) and not os.path.isdir(p): os.rename(p, q)
         else:
             i = r.randrange(len(L) + 1)
             if k2 == "change" and L: L[r.randrange(len(L))] = lines(r, 1)
@@ -78,7 +83,7 @@ def command(R):
          ["reset", "-q"], ["reset", "-q", "--hard"], ["reset", "-q", "--keep", "HEAD~1"], ["reset", "-q", "--merge", b], ["reset", "-q", "--soft", "HEAD~1"], ["reset", "-q", "--", f], ["reset", "-q", "--mixed", "HEAD~1"],
          ["restore", f], ["restore", "--staged", f], ["restore", "--staged", "--worktree", f], ["restore", "--source", b, f], ["restore", "--source", b, "--staged", "--worktree", "d"], ["rm", "-q", f], ["rm", "-q", "--cached", f], ["rm", "-qf", f], ["mv", f, g], ["mv", "-f", f, g], ["clean", "-qfd"], ["clean", "-qfdx", "d"],
          ["checkout", "--ours", "--", f], ["checkout", "--theirs", "--", f], ["checkout", "-q", "--conflict=merge", "--", f], ["commit", "-q", "--fixup", "HEAD"], ["gc", "-q"], ["maintenance", "run", "--auto", "--quiet"], ["repack", "-adq"],
-         ["update-index", "--refresh"], ["update-index", "--assume-unchanged", f], ["update-index", "--no-assume-unchanged", f], ["update-index", "--really-refresh"], ["read-tree", "-mu", "HEAD"], ["apply-diff", b], ["apply-diff-index", b], ["am", b], ["add-p", f], ["reset-p", f], ["stash-p", f], ["checkout-p", f], ["sparse", R.choice(["d", "d/f", "off"])], ["wt", b]]
+         ["update-index", "--refresh"], ["update-index", "--assume-unchanged", f], ["update-index", "--no-assume-unchanged", f], ["update-index", "--really-refresh"], ["read-tree", "-mu", "HEAD"], ["apply-diff", b], ["apply-diff-index", b], ["am", b], ["add-p", f], ["reset-p", f], ["stash-p", f], ["checkout-p", f], ["sparse", R.choice(["d", "d/f", "off"])], ["wt", b], ["pull", "-q", "--rebase", "--autostash", ".", b], ["pull", "-q", "--no-rebase", ".", b], ["pull", "-q", "--ff-only", ".", b], ["switch", "-q", "--orphan", "o"], ["mv", "d", "k"], ["mv", "k", "d"], ["commit", "-qm", "all", "-i", f], ["merge", "-q", "--squash", "--autostash", b], ["merge", "-q", "-s", "ours", "--autostash", b], ["merge", "-q", "--no-commit", "--no-ff", "--autostash", b], ["checkout", "-q", "--detach"], ["rebase", "-q", "--autostash", "--onto", b, "HEAD~1"], ["rebase", "-q", "--autostash", "--root"], ["rebase", "-q", "--autostash", "-x", "false", "HEAD~1"], ["rebase", "-q", "--autostash", "--keep-base", b], ["cherry-pick", "--quit"], ["revert", "--quit"], ["stash", "push", "-q", "-u", "--", f], ["stash", "push", "-q", "-a"], ["stash", "branch", "s" + str(R.randrange(99))], ["stash", "store-x"], ["reset", "-q", "--keep", b], ["checkout", "-q", "-B", b]]
     while 1:
         x = R.choice(C)
         if x[0] in os.environ.get("SKIP", "").split(",") or "--assume-unchanged" in x: continue

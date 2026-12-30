@@ -1,0 +1,20 @@
+diff --git a/submodule.c b/submodule.c
+index a74d1925aa..f5134fceba 100644
+--- a/submodule.c
++++ b/submodule.c
+@@ -2208,10 +2208,13 @@ int submodule_move_head(const char *path, const char *super_prefix,
+ 	strvec_pushf(&cp.args, "--super-prefix=%s%s/",
+ 		     (super_prefix ? super_prefix : ""), path);
+ 
++	/*
++	 * Without "-u" read-tree does not look at the working tree, and
++	 * a dry run would miss untracked files that are in the way.
++	 */
+ 	if (flags & SUBMODULE_MOVE_HEAD_DRY_RUN)
+ 		strvec_push(&cp.args, "-n");
+-	else
+-		strvec_push(&cp.args, "-u");
++	strvec_push(&cp.args, "-u");
+ 
+ 	if (flags & SUBMODULE_MOVE_HEAD_FORCE)
+ 		strvec_push(&cp.args, "--reset");

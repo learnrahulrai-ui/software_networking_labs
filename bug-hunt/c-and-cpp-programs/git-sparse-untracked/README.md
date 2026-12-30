@@ -64,9 +64,18 @@ anything.** On Dec 24, 2026 the code is unchanged in master, next and seen. So a
 ## Run it
 
 - `switch.sh <folder of a built git, or - for the installed one>`: the table above, 10 lines, a few seconds.
-- `nothing-lost.py <folder of a built git> <first seed> <seconds>`: how it was found. Random everyday commands, every typed line
+- `../random-tests/nothing-lost.py <folder of a built git> <first seed> <seconds>`: how it was found. Random everyday commands, every typed line
   is unique, and after each safe command every line must still be somewhere.
-  Without sparse checkout: 385 rounds of up to 50 steps, 0 losses. With it: a loss in 1 of 100 rounds.
+  `SPARSE=1` in front turns sparse checkout on from the start.
+
+| Random commands, up to 50 steps a round | rounds | a new file of the user was overwritten |
+|---|---|---|
+| newest Git, no sparse checkout | 385 | 0 |
+| newest Git, sparse checkout on | 327 | about 24 |
+| the same rounds with trial-fix.diff | 314 | 0 |
+
+"About", because 2 of the 26 losses in that run are of another kind: a staged version that was replaced by a later one.
+In one round with the fix the test found the [autostash bug](../git-autostash-cleanup/README.md) by itself.
 
 | Git | sparse checkout on: my file is kept |
 |---|---|
@@ -84,6 +93,8 @@ anything.** On Dec 24, 2026 the code is unchanged in master, next and seen. So a
 
 ## Checked and not checked
 
+- One neighbour is known to the Git developers: when a tracked file is replaced by a folder with new files, `git stash`
+  deletes these files. t3903 has it as a known breakage ("stash file to directory").
 - With trial-fix.diff 23 files of Git's own tests pass, 1,075 tests, all the sparse ones among them. No test of today
   covers this case, so a report needs a new test in t1011 or t1091.
 - The rest of the test suite was not run.
