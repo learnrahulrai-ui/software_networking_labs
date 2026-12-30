@@ -23,7 +23,7 @@ def seg(): return l('lvs --noheadings -o segtype,lv_attr,stripes,copy_percent vg
 n=0
 def op():
     global n; n+=1; s=seg(); t=s[0] if s else '?'
-    k=R.choice(E.get('OPS','pvmove pvmove conv conv conv snap cache wcache uncache extend sync refresh rename meta pool').split())
+    k=R.choice(E.get('OPS','pvmove pvmove conv conv conv snap cache wcache uncache extend sync refresh rate rate integ wm cset meta pool').split())
     if k=='pvmove':
         a,b=R.sample(D,2); return l(f'pvmove -i1 {a} {b}' if R.random()<.5 else f'pvmove -i1 {a}',40)
     if k=='conv' and T0!='thin':
@@ -37,6 +37,10 @@ def op():
     if k=='extend': return l('lvextend -y -q -L +4M vg/x')
     if k=='sync' and 'raid' in t: return l('lvchange -y -q --syncaction '+R.choice(['check','repair'])+' vg/x')
     if k=='refresh': return l('lvchange -y -q --refresh vg/x')
+    if k=='rate' and 'raid' in t: return l('lvchange -y -q --'+R.choice(['max','min'])+f'recoveryrate {R.choice([1000,8000,50000,200000])} vg/x')
+    if k=='integ' and 'raid' in t: return l('lvconvert -y -q --raidintegrity '+R.choice('yn')+' vg/x',40)
+    if k=='wm' and t=='raid1': return l(f'lvchange -y -q --writemostly {R.choice(D)}:t vg/x')
+    if k=='cset' and t=='cache': return l('lvchange -y -q --cachesettings migration_threshold='+R.choice(['0','2048','16384'])+' vg/x')
     if k=='pool' and T0=='thin': return l('lvextend -y -q -L +8M vg/pool')
     if k=='meta': return sh('dmsetup suspend vg-x; sleep 0.1; dmsetup resume vg-x')
     return None

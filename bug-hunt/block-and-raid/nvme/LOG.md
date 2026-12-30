@@ -31,3 +31,9 @@ Ruled out for now.
 ## Read, nothing found
 
 Target file backend, block backend, freeze protection (Nov 16), write zeroes limit (Nov 18), I/O charged to a cgroup (Dec 17).
+
+## Random multipath tests
+
+`../test-machine/nvfuzz.sh`: two paths to one namespace, over loop or TCP, backed by a disk or a file. While 6 writers write and check
+tagged blocks, random commands change path states, path choice, the size, remove and add a path, add and remove a second namespace.
+Results so far are in the table at the end of `../LOG.md`.

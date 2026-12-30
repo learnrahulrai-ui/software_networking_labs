@@ -1,11 +1,12 @@
 . $LAB/lib.sh
+cp $LAB/vfy /dev/shm/vfy
 [ -n "$FIX" ] && { echo Y > /sys/module/raid10/parameters/reshape_fix; echo "fix $(cat /sys/module/raid10/parameters/reshape_fix)"; }
 # env: LV N SEED SECS BM
 ND=${ND:-8}; for i in $(seq 0 $((ND-1))); do nb nb$i ${SZ:-64} 0 2>/dev/null; done
 python3 - <<'P'
 import os,random,subprocess,time,sys
 E=os.environ; lv=E.get('LV','5'); n=int(E.get('N','4')); seed=int(E.get('SEED','1')); secs=float(E.get('SECS','35')); bm=E.get('BM','internal')
-R=random.Random(seed); S='/sys/block/md0/md/'; V=''+os.environ["LAB"]+'/vfy'
+R=random.Random(seed); S='/sys/block/md0/md/'; V='/dev/shm/vfy'
 def sh(c,t=25):
     try: p=subprocess.run(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=t,text=True); return p.returncode,p.stdout.strip()
     except subprocess.TimeoutExpired: return 99,'TIMEOUT'
@@ -77,9 +78,24 @@ def op():
     if k=='layout' and lv in('5','6') and act=='idle' and deg==0:
         cs=int(rd('chunk_size').split()[0])//1024; return sh(f'mdadm --grow /dev/md0 -c {R.choice([32,64,128])} --backup-file=/tmp/bk{time.time()}')
     return 'skip'
-bad=0
+bad=0; nextr=time.time()+R.uniform(5,9) if E.get('RST') else 1e18
+if E.get('RST'): open('/sys/module/md_mod/parameters/start_ro','w').write(R.choice('01'))
 while time.time()-T<secs:
     if v.poll() is not None: break
+    if time.time()>nextr:
+        st=rd('sync_action'); open('/tmp/stop','w').write('1'); v.wait(15); o=open('/tmp/vfy.log').read(); m0=list(members())
+        if 'bad=0' not in o or 'ioerr=0' not in o: print('BAD live before restart',o[:400]); 
+        a=sh('mdadm --stop /dev/md0'); mem=[f'/dev/{d}' for d in m0]; ro=R.random()<.3
+        if R.random()<.5: b=sh(f"mdadm --assemble {'--readonly' if ro else ''} /dev/md0 "+' '.join(mem)+' '+' '.join('--backup-file='+f'/tmp/{x}' for x in os.listdir('/tmp') if x.startswith('bk'))[:200])
+        else: b=[sh(f'mdadm -I {d}') for d in mem][-1]
+        if not os.path.exists('/dev/md0'):
+            x=[y for y in os.listdir('/dev') if y.startswith('md') and y!='md' and not y.endswith('p1')]; print('nodes',x,b)
+            if x: sh(f'mdadm --stop /dev/{x[0]}'); b=sh('mdadm --assemble --run /dev/md0 '+' '.join(mem))
+        time.sleep(.2); print(f'{time.time()-T:5.1f} RESTART during {st}:',a[0],str(b)[:120],'|',rd('array_state'),rd('sync_action'),rd('degraded'),rd('raid_disks'),rd('reshape_position'))
+        if not os.path.exists(S+'array_state') or rd('array_state') in('inactive','clear'): print('BAD does not come back',b,open('/proc/mdstat').read()); print(sh('dmesg | tail -15')[1]); sys.exit(1)
+        c=sh(f'{V} /dev/md0 /tmp/state check'); 
+        if c[0]: print('BAD after restart',c[1][-500:]); break
+        sh('mdadm --readwrite /dev/md0'); os.unlink('/tmp/stop'); wr('sync_speed_min','200000'); wr('sync_speed_max',R.choice(['8000','400000'])); seed+=1; v=start(); nextr=time.time()+R.uniform(4,9)
     b=len(ops); 
     try: r=op()
     except Exception as e: r=('EXC',str(e))

@@ -51,7 +51,6 @@ No number is known for any of them, and none hits most Linux users. What can be 
 |---|---|
 | Mirror target used by `pvmove` | Same class as the cached volume: the finished copy is not saved before LVM's list points to it. Read only, not tested |
 | btrfs files without checksums on a disk that needs pages to hold still | btrfs turns holding still off by itself. One short run, 0 mismatches |
-| 10 promises in comments | Not started. One outside the code already failed: "perfectly safe" to pause a reshape (2014), false for RAID 10 |
 
 ## Ruled out or already known
 
@@ -92,6 +91,10 @@ Every synced block was read back after each cut.
 
 Two early mismatches were faults in my checker: it counted a sync that returned after the cut, and it did not learn the
 state of blocks next to an unreadable one. Both fixed.
+
+## Promises in comments
+
+10 promises turned into warnings, 6 were false, 4 of those damage data. See `BROKEN-PROMISES.md`.
 
 ## Test tool fault found on the way
 
