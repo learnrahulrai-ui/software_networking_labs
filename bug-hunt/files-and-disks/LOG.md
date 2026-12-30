@@ -8,10 +8,11 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | Class | Count | Finds |
 |---|---|---|
 | Stale decision | 5, closed | RAID: an old disk comes back and is believed. ext4: a save right after defragmenting is lost. Containers on ext4: the first save to an image file is lost. Containers on btrfs: a file nobody wrote to is empty. btrfs: a frozen file system turns read-only |
+| No owner | 1 | btrfs folder shared over NFS: client, NFS server and btrfs each believe that another one saves |
 | Deadlock | 1 | ext4 with quotas and a backup freeze. Page held back, see below |
 | Lost wake-up | 1 | UDP: one thread sleeps while a packet waits. Weak harm |
 | Memory ordering | 0 here | closed. The virtio_net lead is in `virtual-networking/` |
-| No owner, two owners, starvation, unfairness, broken packet order, two controllers fighting, broken backpressure, priority inversion, batch stall | 0 | |
+| Two owners, starvation, unfairness, broken packet order, two controllers fighting, broken backpressure, priority inversion, batch stall | 0 | |
 
 ## Survivors
 
@@ -21,6 +22,7 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | `ext4-defrag-loses-saves/` | A confirmed save is gone after a power cut. PostgreSQL lost confirmed orders in 6 of 6 | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. No report found |
 | `container-first-save-lost/` | In a container, a confirmed save to a file from the image is gone after a power cut | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. No report found |
 | `container-empty-file-btrfs/` | In a container, a file from the image has 0 bytes after a power cut. A `chmod` is enough. An SQLite database of 520192 bytes went to 0 | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. No report found |
+| `nfs-on-btrfs-nobody-saves/` | Over NFS from a btrfs or f2fs server, confirmed renames, deletes and new folders of the last seconds are gone after the server loses power | Proven on f69035c81d7, and once on Ubuntu 6.8.0-163. Trial fix works. No report found |
 | `btrfs-frozen-replace/` | Read-only until mounted again. No data lost | Proven on f69035c81d7 and 6.18.44. Rare |
 | `udp-two-readers/` | One reader sleeps with a packet waiting | Reproduced on 6.18.44. Usually heals |
 | `btrfs-replace-fstrim/` | 7 of 7 files lost | Known, fixed by d263246fbde. Worked example |
@@ -45,9 +47,11 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | Place | What was seen |
 |---|---|
 | ext4 with `-O fast_commit` (not the default) | One deleted file still open, one `fsync` of another file, power cut: the disk does not mount, not even read-only. `e2fsck -p` repairs it and the saved text is there. 6.18.44 and f69035c81d7. Without `fast_commit`: fine |
+| f2fs, power cut during a direct write that makes a file longer: end of a file | The old size is back, but the new blocks stay behind the end. A later write further on makes them visible where zeros should be. Same tester seed, 2 of 3 runs |
+| f2fs, power cut after `fsync` of a file with a hole punched into it: recovery | Once: the file came back longer than it was saved (3358720 instead of 2035712 bytes). Not looked into |
 | ext4 with `buffered_iomap` (new, off by default): end of a file | Old bytes past the end of a file appear inside it when a direct write makes the file longer. Seen live, 3 of 6. Needs a power cut during an earlier shortening |
 
-## Promises in comments (target 10 read, now 16)
+## Promises in comments (target 10 read, now 17)
 
 The question for each: what would make this sentence a lie?
 
@@ -57,6 +61,7 @@ The question for each: what would make this sentence a lie?
 | `ext4_fc_replay_inode()` | "we just wrote the inode on disk, this SHOULD succeed" | **False** for a deleted file that is still open. See above |
 | overlayfs documentation, 2026 | "fsync on a file also persists the parent directory changes" | True for `fsync()`. **False** for `fdatasync()`, `O_DSYNC` and `msync()` on ext4. `container-first-save-lost/` |
 | overlayfs documentation, 2026 | "if a copy up is observed after a crash, the observed data is not zeroes" | **False** on btrfs, where the copy is a clone and its save is skipped. `container-empty-file-btrfs/` |
+| `nfs_fsync_dir()`, NFS client | "All directory operations under NFS are synchronous, so fsync() is a dummy operation" | **False** when the server's disk is btrfs or f2fs. `nfs-on-btrfs-nobody-saves/` |
 | jbd2, freed data | freed blocks are not used again before the commit | Read, holds |
 | btrfs quota groups | "no one else can modify tree blocks" | Read, holds |
 | btrfs tree log and super block | order of the two writes | Read, holds |
@@ -80,8 +85,8 @@ Since 10:30 it also takes a copy of the disk at one instant (a power cut) and ch
 |---|---|---|
 | btrfs | 25 | clean. Two false alarms: the second disk was not scanned before the mount |
 | XFS | 34 | clean. Two false alarms: summary counters are repaired at the next mount |
-| f2fs | 3 | clean |
-| ext4 | 54 | 1 hang (held back above), 1 disk that did not mount (`fast_commit`, above), 1 false alarm (a remount during a freeze). 5 runs with a wrong or lost block: these led to `ext4-defrag-loses-saves/` |
+| f2fs | 20 | 17 clean, 2 cases at the end of a file, see the table above |
+| ext4 | 54 | 1 hang (held back above), 1 disk that did not mount (`fast_commit`, above), 1 false alarm (a remount during a freeze). 5 runs with a wrong or lost block: these led to `ext4-defrag-loses-saves/`. With its trial fix: 14 more runs, no lost block |
 
 On 6.18.44, btrfs with quotas, balance and snapshots stops within seconds: known, fixed by cacf3583229.
 
@@ -115,4 +120,5 @@ On 6.18.44, btrfs with quotas, balance and snapshots stops within seconds: known
 | 14:58 | RAID on every level, `btrfs-frozen-replace/`, promises, tester results. 11:00 to 14:00 were missed: the hunt was paused |
 | 15:23 | `ext4-defrag-loses-saves/` |
 | 15:34 | `container-first-save-lost/` |
-| 15:49 | `container-empty-file-btrfs/` |
+| 15:47 | `container-empty-file-btrfs/` |
+| 20:00 | `nfs-on-btrfs-nobody-saves/`, end of this hunt. 16:00 to 19:00 were missed: the hunt was paused from 16:02 to 19:54 |

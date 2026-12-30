@@ -1,0 +1,1 @@
+sh /tests/nfsmods 2>&1 | grep -v exists; D=/tmp/d; mkdir -p $D; mount /dev/vda $D || mount -t btrfs /dev/vda $D; echo "RESULT $(uname -r) $(grep ' /tmp/d ' /proc/mounts | cut -d' ' -f3): a=$(cat $D/share/a), files: $(ls $D/share | tr '\n' ' ')"

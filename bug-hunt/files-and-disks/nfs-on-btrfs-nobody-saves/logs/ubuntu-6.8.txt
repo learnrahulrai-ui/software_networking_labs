@@ -1,0 +1,4 @@
+client sees after the save: NEW a b2 newfolder 
+client sees after the save: NEW a b2 newfolder 
+RESULT 6.8.0-163-generic btrfs: a=OLD, files: a a~ b c 
+RESULT 6.8.0-163-generic ext4: a=NEW, files: a b2 newfolder 

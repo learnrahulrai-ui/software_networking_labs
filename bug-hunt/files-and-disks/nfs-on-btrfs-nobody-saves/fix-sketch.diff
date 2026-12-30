@@ -1,0 +1,38 @@
+diff --git a/fs/btrfs/export.c b/fs/btrfs/export.c
+index 230d9326b68..73bb2615c20 100644
+--- a/fs/btrfs/export.c
++++ b/fs/btrfs/export.c
+@@ -8,6 +8,7 @@
+ #include "export.h"
+ #include "accessors.h"
+ #include "super.h"
++#include "transaction.h"
+ 
+ #define BTRFS_FID_SIZE_NON_CONNECTABLE (offsetof(struct btrfs_fid, \
+ 						 parent_objectid) / 4)
+@@ -298,10 +299,25 @@ static int btrfs_get_name(struct dentry *parent, char *name,
+ 	return 0;
+ }
+ 
++/*
++ * nfsd is about to tell the client that this change is on disk. btrfs has no
++ * ->write_inode(), so the generic fallback does nothing: do it here.
++ */
++static int btrfs_nfs_commit_metadata(struct inode *inode)
++{
++	struct btrfs_trans_handle *trans;
++
++	trans = btrfs_attach_transaction_barrier(BTRFS_I(inode)->root);
++	if (IS_ERR(trans))
++		return PTR_ERR(trans) == -ENOENT ? 0 : PTR_ERR(trans);
++	return btrfs_commit_transaction(trans);
++}
++
+ const struct export_operations btrfs_export_ops = {
+ 	.encode_fh	= btrfs_encode_fh,
+ 	.fh_to_dentry	= btrfs_fh_to_dentry,
+ 	.fh_to_parent	= btrfs_fh_to_parent,
+ 	.get_parent	= btrfs_get_parent,
+ 	.get_name	= btrfs_get_name,
++	.commit_metadata = btrfs_nfs_commit_metadata,
+ };

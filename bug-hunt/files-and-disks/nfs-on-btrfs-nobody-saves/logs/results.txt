@@ -1,0 +1,92 @@
+== newest kernel, f69035c81d7, folder shared over NFS 4.2
+7.4.0 btrfs nfs   careful save: new file, fsync, rename, fsync folder: lost 5 of 5
+7.4.0 btrfs nfs   mail delivery: tmp/ to new/, fsync both folders: lost 5 of 5
+7.4.0 btrfs nfs   rename: lost 5 of 5
+7.4.0 btrfs nfs   new folder: lost 5 of 5
+7.4.0 btrfs nfs   new file, fsync: lost 0 of 5
+7.4.0 btrfs nfs   delete a file: lost 5 of 5
+7.4.0 btrfs nfs   second name: lost 5 of 5
+7.4.0 btrfs nfs   chmod, fsync: lost 5 of 5
+7.4.0 btrfs nfs   SQLite commit, synchronous=EXTRA: lost 5 of 5
+7.4.0 btrfs nfs   careful save: new file, fsync, rename, fsync folder: lost 5 of 5
+7.4.0 btrfs nfs   mail delivery: tmp/ to new/, fsync both folders: lost 5 of 5
+7.4.0 btrfs nfs   rename: lost 5 of 5
+7.4.0 btrfs nfs   new folder: lost 5 of 5
+7.4.0 btrfs nfs   new file, fsync: lost 0 of 5
+7.4.0 btrfs nfs   delete a file: lost 5 of 5
+7.4.0 btrfs nfs   second name: lost 5 of 5
+7.4.0 btrfs nfs   chmod, fsync: lost 5 of 5
+7.4.0 f2fs  nfs   careful save: new file, fsync, rename, fsync folder: lost 5 of 5
+7.4.0 f2fs  nfs   mail delivery: tmp/ to new/, fsync both folders: lost 5 of 5
+7.4.0 f2fs  nfs   rename: lost 5 of 5
+7.4.0 f2fs  nfs   new folder: lost 5 of 5
+7.4.0 f2fs  nfs   new file, fsync: lost 0 of 5
+7.4.0 f2fs  nfs   delete a file: lost 5 of 5
+7.4.0 f2fs  nfs   second name: lost 5 of 5
+7.4.0 f2fs  nfs   chmod, fsync: lost 5 of 5
+7.4.0 ext4  nfs   careful save: new file, fsync, rename, fsync folder: lost 0 of 5
+7.4.0 ext4  nfs   mail delivery: tmp/ to new/, fsync both folders: lost 0 of 5
+7.4.0 ext4  nfs   rename: lost 0 of 5
+7.4.0 ext4  nfs   new folder: lost 0 of 5
+7.4.0 ext4  nfs   new file, fsync: lost 0 of 5
+7.4.0 ext4  nfs   delete a file: lost 0 of 5
+7.4.0 ext4  nfs   second name: lost 0 of 5
+7.4.0 ext4  nfs   chmod, fsync: lost 0 of 5
+7.4.0 xfs   nfs   careful save: new file, fsync, rename, fsync folder: lost 0 of 5
+7.4.0 xfs   nfs   mail delivery: tmp/ to new/, fsync both folders: lost 0 of 5
+7.4.0 xfs   nfs   rename: lost 0 of 5
+7.4.0 xfs   nfs   new folder: lost 0 of 5
+7.4.0 xfs   nfs   new file, fsync: lost 0 of 5
+7.4.0 xfs   nfs   delete a file: lost 0 of 5
+7.4.0 xfs   nfs   second name: lost 0 of 5
+7.4.0 xfs   nfs   chmod, fsync: lost 0 of 5
+7.4.0 btrfs nfs   SQLite commit, synchronous=EXTRA: lost 8 of 8
+7.4.0 btrfs nfs   SQLite commit, default settings: lost 8 of 8
+7.4.0 ext4  nfs   SQLite commit, synchronous=EXTRA: lost 0 of 8
+7.4.0 ext4  nfs   SQLite commit, default settings: lost 0 of 8
+== the same steps on the disk itself, no NFS
+7.4.0 btrfs local careful save: new file, fsync, rename, fsync folder: lost 0 of 5
+7.4.0 btrfs local mail delivery: tmp/ to new/, fsync both folders: lost 0 of 5
+7.4.0 btrfs local rename: lost 0 of 5
+7.4.0 btrfs local new folder: lost 0 of 5
+7.4.0 btrfs local new file, fsync: lost 0 of 5
+7.4.0 btrfs local delete a file: lost 0 of 5
+7.4.0 btrfs local second name: lost 0 of 5
+7.4.0 btrfs local chmod, fsync: lost 0 of 5
+7.4.0 btrfs local SQLite commit, synchronous=EXTRA: lost 0 of 5
+7.4.0 btrfs local careful save: new file, fsync, rename, fsync folder: lost 0 of 3
+7.4.0 btrfs local mail delivery: tmp/ to new/, fsync both folders: lost 0 of 3
+7.4.0 btrfs local rename: lost 0 of 3
+7.4.0 btrfs local new folder: lost 0 of 3
+7.4.0 btrfs local new file, fsync: lost 0 of 3
+7.4.0 btrfs local delete a file: lost 0 of 3
+7.4.0 btrfs local second name: lost 0 of 3
+7.4.0 btrfs local chmod, fsync: lost 0 of 3
+7.4.0 f2fs  local careful save: new file, fsync, rename, fsync folder: lost 0 of 3
+7.4.0 f2fs  local mail delivery: tmp/ to new/, fsync both folders: lost 0 of 3
+7.4.0 f2fs  local rename: lost 0 of 3
+7.4.0 f2fs  local new folder: lost 0 of 3
+7.4.0 f2fs  local new file, fsync: lost 0 of 3
+7.4.0 f2fs  local delete a file: lost 0 of 3
+7.4.0 f2fs  local second name: lost 0 of 3
+7.4.0 f2fs  local chmod, fsync: lost 0 of 3
+7.4.0 btrfs local SQLite commit, synchronous=EXTRA: lost 0 of 8
+7.4.0 btrfs local SQLite commit, default settings: lost 8 of 8
+== btrfs over NFS with the trial fix
+7.4.0 btrfs nfs   careful save: new file, fsync, rename, fsync folder: lost 0 of 5
+7.4.0 btrfs nfs   mail delivery: tmp/ to new/, fsync both folders: lost 0 of 5
+7.4.0 btrfs nfs   rename: lost 0 of 5
+7.4.0 btrfs nfs   new folder: lost 0 of 5
+7.4.0 btrfs nfs   new file, fsync: lost 0 of 5
+7.4.0 btrfs nfs   delete a file: lost 0 of 5
+7.4.0 btrfs nfs   second name: lost 0 of 5
+7.4.0 btrfs nfs   chmod, fsync: lost 0 of 5
+7.4.0 btrfs nfs   SQLite commit, synchronous=EXTRA: lost 0 of 5
+7.4.0 btrfs nfs   careful save: new file, fsync, rename, fsync folder: lost 0 of 5
+7.4.0 btrfs nfs   mail delivery: tmp/ to new/, fsync both folders: lost 0 of 5
+7.4.0 btrfs nfs   rename: lost 0 of 5
+7.4.0 btrfs nfs   new folder: lost 0 of 5
+7.4.0 btrfs nfs   new file, fsync: lost 0 of 5
+7.4.0 btrfs nfs   delete a file: lost 0 of 5
+7.4.0 btrfs nfs   second name: lost 0 of 5
+7.4.0 btrfs nfs   chmod, fsync: lost 0 of 5

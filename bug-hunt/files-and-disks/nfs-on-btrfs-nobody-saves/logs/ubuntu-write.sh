@@ -1,0 +1,5 @@
+sh /tests/nfsmods 2>&1 | grep -v exists; for a in ifconfig mv ln rmdir; do ln -sf busybox /bin/$a; done; ifconfig lo 127.0.0.1 up; D=/tmp/d; M=/tmp/m; mkdir -p $D $M; mount -t $FS0 /dev/vda $D || mount /dev/vda $D; S=$D/share; mkdir -p $S; echo OLD > $S/a; echo OLD > $S/b; echo OLD > $S/c; sync
+mkdir -p /var/lib/nfs/v4recovery /var/lib/nfs/sm; touch /var/lib/nfs/etab /var/lib/nfs/rmtab; : > /etc/exports; mount -t nfsd nfsd /proc/fs/nfsd; echo 10 > /proc/fs/nfsd/nfsv4leasetime; echo 10 > /proc/fs/nfsd/nfsv4gracetime
+rpc.mountd -N 3 2>/dev/null; exportfs -i -o rw,sync,no_root_squash,no_subtree_check,insecure,fsid=0 127.0.0.1:$D; echo "+4 +4.1 +4.2" > /proc/fs/nfsd/versions; rpc.nfsd -N 3 --no-udp 4 2>&1; nfsmnt $M; ls $M/share; sleep 12
+echo NEW > $M/share/a~; fsync $M/share/a~; sync -d $S >/dev/null 2>&1; busybox sync; sleep 1
+mv $M/share/a~ $M/share/a; mv $M/share/b $M/share/b2; rm $M/share/c; mkdir $M/share/newfolder; fsync $M/share; echo "client sees after the save: $(cat $M/share/a) $(ls $M/share | tr '\n' ' ')"; echo "POWER CUT"; echo b > /proc/sysrq-trigger; sleep 5
