@@ -1,0 +1,21 @@
+diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
+index c147ad155b7..0b84ba62d9d 100644
+--- a/fs/overlayfs/copy_up.c
++++ b/fs/overlayfs/copy_up.c
+@@ -281,7 +281,7 @@ static int ovl_copy_up_file(struct ovl_fs *ofs, struct dentry *dentry,
+ 	/* Try to use clone_file_range to clone up within the same fs */
+ 	cloned = vfs_clone_file_range(old_file, 0, new_file, 0, len, 0);
+ 	if (cloned == len)
+-		goto out_fput;
++		goto out_fsync;
+ 
+ 	/* Couldn't clone, so now we try to copy the data */
+ 	error = rw_verify_area(READ, old_file, &old_pos, len);
+@@ -355,6 +355,7 @@ static int ovl_copy_up_file(struct ovl_fs *ofs, struct dentry *dentry,
+ 
+ 		len -= bytes;
+ 	}
++out_fsync:
+ 	/* call fsync once, either now or later along with metadata */
+ 	if (!error && ovl_should_sync(ofs) && datasync)
+ 		error = vfs_fsync(new_file, 0);

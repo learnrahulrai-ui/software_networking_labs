@@ -1,0 +1,6 @@
+RESULT 6.8.0-163-generic: app.conf is empty in 10 of 10 folders. hosts (saved) is fine in 10 of 10. left-alone.conf is fine in 10 of 10
+-rw-------    1 0        0                0 Dec 30 15:44 app.conf
+-rw-r--r--    1 0        0               14 Dec 30 15:44 hosts
+RESULT 6.8.0-163-generic: app.conf is empty in 10 of 10 folders. hosts (saved) is fine in 10 of 10. left-alone.conf is fine in 10 of 10
+-rw-------    1 0        0                0 Dec 30 15:44 app.conf
+-rw-r--r--    1 0        0               14 Dec 30 15:44 hosts

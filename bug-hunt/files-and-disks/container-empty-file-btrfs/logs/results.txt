@@ -1,0 +1,37 @@
+== newest kernel, f69035c81d7
+7.4.0 btrfs chmod   then editor : file destroyed in 10 of 10 power cuts (app.conf: 0 bytes left of 2040)
+7.4.0 btrfs chown   then folder : file destroyed in 10 of 10 power cuts (app.conf: 0 bytes left of 2040)
+7.4.0 btrfs touch   then editor : file destroyed in 10 of 10 power cuts (app.conf: 0 bytes left of 2040)
+7.4.0 btrfs rename  then folder : file destroyed in 10 of 10 power cuts (app.conf.bak: 0 bytes left of 2040)
+7.4.0 btrfs link    then folder : file destroyed in 10 of 10 power cuts (app.conf: 0 bytes left of 2040)
+7.4.0-224 btrfs rename  then folder  : file from the image destroyed in 10 of 10 power cuts  app.conf.bak: 0 bytes left of 2040
+7.4.0-224 btrfs link    then folder  : file from the image destroyed in 10 of 10 power cuts  app.conf: 0 bytes left of 2040
+7.4.0-224 btrfs openrw  then editor  : file from the image destroyed in 10 of 10 power cuts  app.conf: 0 bytes left of 2040
+7.4.0-224 xfs   chmod   then editor  : file from the image destroyed in 0 of 10 power cuts  
+7.4.0-224 xfs   rename  then folder  : file from the image destroyed in 0 of 10 power cuts  
+7.4.0-224 xfs   link    then folder  : file from the image destroyed in 0 of 10 power cuts  
+7.4.0-224 ext4  chmod   then editor  : file from the image destroyed in 0 of 10 power cuts  
+7.4.0-224 ext4  rename  then folder  : file from the image destroyed in 0 of 10 power cuts  
+7.4.0 btrfs openrw  then editor : file destroyed in 10 of 10 power cuts (app.conf: 0 bytes left of 2040)
+7.4.0 btrfs nothing then editor : file destroyed in 0 of 10 power cuts 
+7.4.0 btrfs chmod   then nothing: file destroyed in 0 of 10 power cuts 
+7.4.0 btrfs chmod   then newfile: file destroyed in 0 of 10 power cuts 
+7.4.0 xfs   chmod   then editor : file destroyed in 0 of 5 power cuts 
+7.4.0 sqlite wal container: wrong after 8 of 8 power cuts. Last try: 520192 bytes before, 0 after, wanted 1001 rows, SQLite says: no such table: t
+7.4.0 sqlite wal plain: wrong after 0 of 8 power cuts. Last try: 520192 bytes before, 520192 after, wanted 1001 rows, SQLite says: 1001 rows
+7.4.0 sqlite delete plain: wrong after 8 of 8 power cuts. Last try: 520192 bytes before, 520192 after, wanted 1001 rows, SQLite says: 1000 rows
+sqlite delete container              : database wrong in 8 of 8 power cuts. last try: file 520192 bytes before, 520192 after, SQLite says: 1000 rows
+sqlite wal    container ,fsync=strict: database wrong in 0 of 8 power cuts. last try: file 520192 bytes before, 520192 after, SQLite says: 1001 rows
+== same kernel with the trial fix
+7.4.0 btrfs chmod   then editor : file destroyed in 0 of 10 power cuts 
+7.4.0 btrfs chown   then folder : file destroyed in 0 of 10 power cuts 
+7.4.0 btrfs touch   then editor : file destroyed in 0 of 10 power cuts 
+7.4.0 btrfs rename  then folder : file destroyed in 0 of 10 power cuts 
+7.4.0 btrfs link    then folder : file destroyed in 0 of 10 power cuts 
+sqlite wal    container              : database wrong in 0 of 8 power cuts. last try: file 520192 bytes before, 520192 after, SQLite says: 1001 rows
+7.4.0-224 btrfs chown   then folder  : file from the image destroyed in 0 of 10 power cuts  
+7.4.0-224 btrfs touch   then editor  : file from the image destroyed in 0 of 10 power cuts  
+7.4.0-224 btrfs chmod   then editor  : file from the image destroyed in 0 of 10 power cuts  
+7.4.0-224 btrfs rename  then folder  : file from the image destroyed in 0 of 10 power cuts  
+7.4.0-224 btrfs link    then folder  : file from the image destroyed in 0 of 10 power cuts  
+7.4.0-224 btrfs openrw  then editor  : file from the image destroyed in 0 of 10 power cuts  
