@@ -38,6 +38,13 @@ dockerd is never told. Read only, nothing was run.
 - **conmon stops watching for memory kills:** already fixed on Oct 30, 2026 (17210cbe21f1).
 - **conmon treats a dead cgroup as an error:** already accepts both codes since Nov 30, 2026.
 
+- **A stuck file system in a container freezes systemd (PID 1):** reproduced on kernel 7.4.0 (f69035c81d7), but known. A
+  container app holds an fd to a FUSE/NFS mount that never answers flush; on exit the task hangs past exit_signals() and
+  pins a dying css; systemd's next cgroup realize calls cgroup_subtree_control_write -> cgroup_lock_and_drain_offline and
+  waits there, so `systemctl` stops answering. c367ce5b31f (Sep 2026) made that wait interruptible and its own message
+  says "the indefinite wait in the exit path remains a separate problem". So it is acknowledged upstream, and it is a
+  single kernel bug, not a border between two projects. Left to the kernel thread.
+
 ## Projects' rules on AI help
 
 - conmon: no sentence against it in its [AGENTS.md](https://github.com/containers/conmon/blob/main/AGENTS.md). A person signs off.
