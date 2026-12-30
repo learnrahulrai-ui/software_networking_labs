@@ -7,7 +7,7 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 
 | Class | Count | Finds |
 |---|---|---|
-| Stale decision | 2 | RAID: an old disk comes back and is believed. btrfs: a frozen file system turns read-only |
+| Stale decision | 3 | RAID: an old disk comes back and is believed. ext4: a save right after defragmenting is lost. btrfs: a frozen file system turns read-only |
 | Deadlock | 1 | ext4 with quotas and a backup freeze. Page held back, see below |
 | Lost wake-up | 1 | UDP: one thread sleeps while a packet waits. Weak harm |
 | Memory ordering | 0 here | closed. The virtio_net lead is in `virtual-networking/` |
@@ -18,6 +18,7 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | Folder | Harm | State |
 |---|---|---|
 | `raid-old-disk-returns/` | Mirror holds old data, says all good | Proven on f69035c81d7 and Ubuntu 6.8.0-163. No report found |
+| `ext4-defrag-loses-saves/` | A confirmed save is gone after a power cut. PostgreSQL lost confirmed orders in 6 of 6 | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. No report found |
 | `btrfs-frozen-replace/` | Read-only until mounted again. No data lost | Proven on f69035c81d7 and 6.18.44. Rare |
 | `udp-two-readers/` | One reader sleeps with a packet waiting | Reproduced on 6.18.44. Usually heals |
 | `btrfs-replace-fstrim/` | 7 of 7 files lost | Known, fixed by d263246fbde. Worked example |
@@ -42,6 +43,7 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | Place | What was seen |
 |---|---|
 | ext4 with `-O fast_commit` (not the default) | One deleted file still open, one `fsync` of another file, power cut: the disk does not mount, not even read-only. `e2fsck -p` repairs it and the saved text is there. 6.18.44 and f69035c81d7. Without `fast_commit`: fine |
+| ext4 with `buffered_iomap` (new, off by default): end of a file | Old bytes past the end of a file appear inside it when a direct write makes the file longer. Seen live, 3 of 6. Needs a power cut during an earlier shortening |
 
 ## Promises in comments (target 10 read, now 14)
 
@@ -75,7 +77,7 @@ Since 10:30 it also takes a copy of the disk at one instant (a power cut) and ch
 | btrfs | 25 | clean. Two false alarms: the second disk was not scanned before the mount |
 | XFS | 34 | clean. Two false alarms: summary counters are repaired at the next mount |
 | f2fs | 3 | clean |
-| ext4 | 54 | 1 hang (held back above), 1 disk that did not mount (`fast_commit`, above), 1 false alarm (a remount during a freeze). 5 runs with a wrong or lost block, not understood yet |
+| ext4 | 54 | 1 hang (held back above), 1 disk that did not mount (`fast_commit`, above), 1 false alarm (a remount during a freeze). 5 runs with a wrong or lost block: these led to `ext4-defrag-loses-saves/` |
 
 On 6.18.44, btrfs with quotas, balance and snapshots stops within seconds: known, fixed by cacf3583229.
 
@@ -107,3 +109,4 @@ On 6.18.44, btrfs with quotas, balance and snapshots stops within seconds: known
 | 10:01 | This folder |
 | 10:04 | `OPEN-LEADS.md`, and `virtual-networking/virtio-stuck-receiver/` from another hunt |
 | 15:00 | RAID on every level, `btrfs-frozen-replace/`, promises, tester results. 11:00 to 14:00 were missed: the hunt was paused |
+| 15:30 | `ext4-defrag-loses-saves/` |

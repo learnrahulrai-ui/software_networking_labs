@@ -1,0 +1,20 @@
+diff --git a/fs/ext4/move_extent.c b/fs/ext4/move_extent.c
+index 15f4126c5c5..c584664f9e4 100644
+--- a/fs/ext4/move_extent.c
++++ b/fs/ext4/move_extent.c
+@@ -362,6 +362,15 @@ static int mext_move_extent(struct mext_data *mext, u64 *m_len)
+ 				   orig_map->m_len, 1, &ret);
+ 	ext4_double_up_write_data_sem(orig_inode, donor_inode);
+ 
++	/*
++	 * The blocks of both files changed place in this transaction. Tell
++	 * fsync(), fdatasync() and O_DSYNC writes to wait for it.
++	 */
++	if (*m_len) {
++		ext4_update_inode_fsync_trans(handle, orig_inode, 1);
++		ext4_update_inode_fsync_trans(handle, donor_inode, 1);
++	}
++
+ 	/* A short-length swap cannot occur after a successful swap extent. */
+ 	if (WARN_ON_ONCE(!ret && (*m_len != orig_map->m_len)))
+ 		ret = -EIO;

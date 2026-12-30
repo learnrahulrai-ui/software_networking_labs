@@ -1,0 +1,7 @@
+--- 6.8.0-163-generic DEFRAG
+moved 64 blocks
+saved: fdatasync() returned success
+RESULT: the saved block is LOST, the old one is back
+--- 6.8.0-163-generic NONE
+saved: fdatasync() returned success
+RESULT: the saved block is there

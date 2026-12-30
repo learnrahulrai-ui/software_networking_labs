@@ -1,0 +1,7 @@
+=== 7.4.0-22496-gf69035c81d74
+RESULT fdatasync none   [-] wait 0: saved write lost in 0 of 10 power cuts
+RESULT odsync    none   [-] wait 0: saved write lost in 0 of 10 power cuts
+RESULT direct    none   [-] wait 0: saved write lost in 0 of 10 power cuts
+the saved block now reads b'oooooooo', size 327680
+RESULT fdatasync defrag [nodelalloc] wait 0: saved write lost in 10 of 10 power cuts
+(the test kernel itself crashed here, an old problem of User-Mode Linux, not of ext4)

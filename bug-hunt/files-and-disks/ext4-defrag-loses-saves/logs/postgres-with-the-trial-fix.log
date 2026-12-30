@@ -1,0 +1,20 @@
+=== 7.4.0-22496-gf69035c81d74-dirty
+fdatasync on on
+log file in use 0006 pieces 16 -> 1 same file still in use True
+RESULT postgres defrag: orders that PostgreSQL said were committed: 515, after the power cut: 515, missing 0
+fdatasync on on
+log file in use 0009 pieces 6 -> 1 same file still in use True
+RESULT postgres defrag: orders that PostgreSQL said were committed: 522, after the power cut: 522, missing 0
+fdatasync on on
+log file in use 0006 pieces 16 -> 1 same file still in use True
+RESULT postgres defrag: orders that PostgreSQL said were committed: 509, after the power cut: 509, missing 0
+=== 7.4.0-22496-gf69035c81d74-dirty
+fdatasync on on
+log file in use 0008 pieces 6 -> 1 same file still in use True
+RESULT postgres defrag: orders that PostgreSQL said were committed: 508, after the power cut: 508, missing 0
+fdatasync on on
+log file in use 0006 pieces 16 -> 1 same file still in use True
+RESULT postgres defrag: orders that PostgreSQL said were committed: 507, after the power cut: 507, missing 0
+fdatasync on on
+log file in use 0006 pieces 16 -> 1 same file still in use True
+RESULT postgres defrag: orders that PostgreSQL said were committed: 512, after the power cut: 512, missing 0

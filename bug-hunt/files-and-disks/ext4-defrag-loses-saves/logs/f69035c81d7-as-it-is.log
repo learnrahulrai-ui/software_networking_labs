@@ -1,0 +1,8 @@
+=== 7.4.0-22496-gf69035c81d74
+the saved block now reads b'oooooooo', size 327680
+RESULT fdatasync defrag [-] wait 0: saved write lost in 10 of 10 power cuts
+the saved block now reads b'oooooooo', size 327680
+RESULT odsync    defrag [-] wait 0: saved write lost in 10 of 10 power cuts
+the saved block now reads b'oooooooo', size 327680
+RESULT direct    defrag [-] wait 0: saved write lost in 10 of 10 power cuts
+RESULT fsync     defrag [-] wait 0: saved write lost in 0 of 10 power cuts
