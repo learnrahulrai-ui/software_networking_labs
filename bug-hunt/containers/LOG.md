@@ -57,3 +57,10 @@ published. It was reported privately for Rahul to check and send. No reproducer 
 - **Memory limits, v7.4 against today's tree.** 1,779 changed lines in mm/vmscan.c since v7.4, most of them merged on
   Dec 15, 2026. Question: does a small container that worked on v7.4 get killed, or hang, on the new kernel?
 - **10 promises** from the code, turned into checks.
+
+## Hourly log
+
+- 10:40–15:12 UTC: idle. The first hour's pass was thorough (3 finds, below); the session paused and its background
+  process was later interrupted when the environment restarted. No new hunting in these hours. All safe results were
+  already on this branch; the scheduler crash stayed private. Disk and build artifacts survived the restart.
+- 15:12 UTC refresh: resuming. Honest entry for the gap, then a bounded single-machine run and one new static check.
