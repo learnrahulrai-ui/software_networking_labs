@@ -1,7 +1,9 @@
 # Hunt log: C, C++ and assembly programs outside the Linux kernel (Dec 30, 2026)
 
+Work stopped twice, from 10:49 to 14:51 and from 16:02 to 19:55 UTC. So about 2.5 hours of the 10 were used.
+
 Trees read: git b8df996a24, OpenZFS 767f518aa, RocksDB 06b5bfac6, PostgreSQL c2d4d393e6, HAProxy c76e1c4c0,
-Valkey (Dec 30, 2026). Test machine: 4 processors, 15 GB, no root file system or service of anyone touched.
+Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026). Test machine: 4 processors, 15 GB, no root file system or service of anyone touched.
 
 ## Found
 
@@ -15,16 +17,19 @@ Valkey (Dec 30, 2026). Test machine: 4 processors, 15 GB, no root file system or
 | [HAProxy forgets a waiting request, and then every short request waits behind a long one](haproxy-lost-place/README.md) | 82cd5c13a, Sep 2020 | cda7275ef, Dec 2024 (`ready_srv`) and `may_dequeue_tasks()` | 4 | reproduced on the newest HAProxy and on 2.8, few people meet it |
 | [git stash --keep-index deletes your changes inside a submodule](git-stash-keep-index/README.md) | 556895d0c8, Oct 2019 (stash stays out of submodules) | b932f6a5e8, Jul 2019 (the inner checkout) | 0.2 | reproduced on 2.43 to the newest Git, trial fix works |
 | [git switch --recurse-submodules overwrites your new files inside a submodule](git-switch-submodule-new-file/README.md) | 6e3c1595c6, Mar 2017 (trial run, then force) | verify_absent() in unpack-trees.c, which looks at files only with `-u` | about 9 | reproduced on 2.43 and the newest Git, trial fix works |
+| [apt history-undo and history-rollback go the wrong way](apt-history-undo/README.md), 2 bugs | a65dca5d5, Oct 2025 (undo, redo, rollback) | 97be52d43, May 2011 (what a "Reinstall" line and an "Upgrade" line mean) | 14 | reproduced on Ubuntu 26.04 LTS and on 3.3.9, trial fix works |
 
 ## How many people can meet each find
 
-1. git switch with sparse checkout: everybody who uses that feature, with plain commands. The largest group here.
-2. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
-3. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
+1. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
+   or an upgrade. Default settings. The largest group here.
+2. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
+3. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
+4. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
    `git gc --prune=now`.
-4. HAProxy minconn: only with minconn and long requests.
-5. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
-6. HAProxy lost place: only with a low maxconn and long requests.
+5. HAProxy minconn: only with minconn and long requests.
+6. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
+7. HAProxy lost place: only with a low maxconn and long requests.
 
 None of these numbers is known. The order is a judgement.
 
@@ -56,6 +61,15 @@ None of these numbers is known. The order is a judgement.
   and cursors that go back and forth. No wrong result.
 - **HAProxy: `option abortonclose` in a backend, or in TCP mode, no longer does anything (c809944c1 and 9b49089c2,
   Dec 15, 2026), and no warning is printed.** Said openly in the commits, so not a find.
+- **DuckDB: a transaction with DELETE, ADD COLUMN and CREATE INDEX on the new column ends in "FATAL Error", and the database is unusable
+  until it is opened again.** Found by random commands, but known: issue 27615, open since Oct 21, 2026.
+- **PostgreSQL: pg_dump brings back a default value that was removed.** Real, but few people meet it, so no page. Tables `a`, `b` (inherits
+  a) and `c` (inherits b). `a.price` has the default 10. `alter table b alter price drop default` removes it in b and c. After dump
+  and restore, new rows in c get 10, without a message. Cause: `flagInhAttrs()` compares c only with b, and b's "SET DEFAULT NULL"
+  comes in the dump after c was made. Script: `random-tests/postgres-three-levels.sh`. The next-door case with generated columns is
+  under repair there (bug 19773).
+- **PostgreSQL: a dump with an identity column in a child table fails when the parent's column has a default.** The restore says "already has a
+  default value". An error, not silent, and a rare setup.
 
 ## Promises in the code
 
@@ -66,6 +80,19 @@ None of these numbers is known. The order is a judgement.
 | HAProxy backend.c, assign_server_and_queue | "another stream will be running, and will dequeue us eventually" | Dec 2024 | 1 long request, 2 quick clients | **false**, waits for the long one |
 | Git unpack-trees.c, unpack_trees | "is not an error, but just a warning" | Mar 2020 | random commands, no typed line may get lost | **false** for one of the two calls |
 | Git odb/source-files.c | "Geometric repacking uses cruft packs, so we don't have to prune separately" | 2025 | stash commit of a stopped rebase, 2 clean-ups | **false** for the rebase files |
+| PostgreSQL pg_dump, flagInhAttrs() | a child without the default of its parent gets "SET DEFAULT NULL" in the dump | Feb 2023 and older | 1,552 random databases, dump, restore, dump, compare | **false** with 3 levels |
+| apt private-history.cc, InvertChange() | the turned entry is the opposite of the step | Oct 2025 | random packages and commands with the real dpkg, compare before and after | **false** for reinstall and upgrade |
+
+That makes 10, as planned: 9 false, 1 held. None comes from OpenZFS or RocksDB.
+
+## Other random tests
+
+- `random-tests/apt-commands.py`: random package archives, random apt commands, real dpkg in a small root. Checks: nothing broken,
+  autoremove takes no needed or manual package, held packages stay, the log tells what happened, undo brings back the state before.
+  Only undo failed.
+- `random-tests/postgres-dump.py`: see above.
+- `random-tests/duckdb-storage.py`: the same random commands on a file with checkpoints and in memory. More than 600 rounds, 1 difference
+  (the known issue above).
 
 ## Git, random everyday commands
 

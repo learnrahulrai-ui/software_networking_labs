@@ -1,0 +1,32 @@
+--- a/apt-private/private-history.cc
++++ b/apt-private/private-history.cc
+@@ -43,8 +43,10 @@
+    switch (kind)
+    {
+    case Kind::Install:
+-   case Kind::Reinstall:
+       return Kind::Remove;
++   case Kind::Reinstall:
++      // The package was there before, in the same version.
++      return Kind::Reinstall;
+    case Kind::Upgrade:
+       return Kind::Downgrade;
+    case Kind::Downgrade:
+@@ -358,12 +360,15 @@
+ 	 return true;
+       }
+ 
++      // An upgrade or downgrade goes from the current to the candidate version.
++      bool const hasTarget = change.kind == Kind::Upgrade || change.kind == Kind::Downgrade;
++      auto const &target = hasTarget ? change.candidateVersion : change.currentVersion;
+       auto ver = pkg.VersionList();
+       for (; not ver.end(); ++ver)
+-	 if (strcmp(ver.VerStr(), change.currentVersion.data()) == 0)
++	 if (target == ver.VerStr())
+ 	    break;
+       if (ver.end())
+-	 return _error->Error(_("Could not find given version %s of %s"), change.currentVersion.data(),
++	 return _error->Error(_("Could not find given version %s of %s"), target.data(),
+ 			      change.package.data());
+       InstallAction(ver);
+       return true;
