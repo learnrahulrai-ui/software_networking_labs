@@ -43,6 +43,7 @@ Log: [block-and-raid/LOG.md](block-and-raid/LOG.md), [block-and-raid/nvme/LOG.md
 
 | Finding | State | Page |
 |---|---|---|
+| RAID 5 parity goes wrong, and untouched files come back as garbage | proven, not reported | [raid5-parity-goes-wrong](block-and-raid/raid5-parity-goes-wrong/README.md) |
 | A cached volume throws away its only safe copy on a power cut | proven, not reported | [cached-volume-loses-saves](block-and-raid/cached-volume-loses-saves/README.md) |
 | A moved volume stops passing on "save now" | proven, not reported | [moved-volume-loses-saves](block-and-raid/moved-volume-loses-saves/README.md) |
 
@@ -73,6 +74,7 @@ Log: [c-and-cpp-programs/LOG.md](c-and-cpp-programs/LOG.md)
 |---|---|---|
 | Git's clean-up deletes the work that --autostash put aside | proven, not reported | [git-autostash-cleanup](c-and-cpp-programs/git-autostash-cleanup/README.md) |
 | Git 2.98's rescue option saves nothing from a cut pack | proven, not reported | [git-unpack-recover](c-and-cpp-programs/git-unpack-recover/README.md) |
+| HAProxy keeps requests queued and then answers 503 while its servers have free places | proven, not reported | [haproxy-minconn-queue](c-and-cpp-programs/haproxy-minconn-queue/README.md) |
 
 ## What could not be checked from here
 
@@ -80,3 +82,5 @@ Log: [c-and-cpp-programs/LOG.md](c-and-cpp-programs/LOG.md)
   page says what it could and could not check.
 - The reproducer for the virtio_net find is held back, because it stalls a receive queue on an unfixed kernel. It is
   available on request. Everything else here is safe to run on a test machine you own.
+- One more find is held back and not on this branch: a whole-machine crash that any local user could set off. By the
+  hunt rules a thing that crashes a machine is reported, not published. It is noted in the containers log.
