@@ -27,6 +27,11 @@ Tree: torvalds/linux f69035c81d74. Test machine: qemu, kernel built from that tr
 - **A thread stays asleep after its group is thawed, or runs in a frozen group:** 9 clean runs of the
   [random tester](random-tester/README.md). Going on with longer runs.
 
+## Held back (not published here)
+
+One find is a crash that takes the whole machine down and any local user can set it off, so by the hunt rules it is not
+published. It was reported privately for Rahul to check and send. No reproducer or trigger is kept in this repo.
+
 ## Going on now
 
 - **Memory limits, v7.4 against today's tree.** 1,779 changed lines in mm/vmscan.c since v7.4, most of them merged on
