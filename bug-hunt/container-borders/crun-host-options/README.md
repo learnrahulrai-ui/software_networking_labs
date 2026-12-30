@@ -30,6 +30,14 @@ The kernel keeps one set of options for the whole machine, so the new mount clea
 
 A container with its own cgroup view (Podman's default) changes nothing. That is the control run.
 
+## Why a private cgroup namespace is safe
+
+The kernel applies these flags only from the init cgroup namespace: `apply_cgroup_root_flags()` runs its body
+`if (current->nsproxy->cgroup_ns == &init_cgroup_ns)`. A container with its own cgroup namespace is not in it, so its
+cgroup2 mount cannot change the machine-wide flags. The bug is only the host-cgroup-namespace path, where the runtime
+is still in the init namespace. This is also why LXC, which mounts cgroup2 inside the container's own cgroup namespace
+by default (`src/lxc/cgroups/cgfsng.c`, `__cgroupfs_mount` via `fsopen`), does not hit it in its default setup.
+
 ## Who meets it
 
 `podman run --cgroupns=host` as root, and privileged Kubernetes containers on CRI-O with crun. Podman passes no cgroup2
