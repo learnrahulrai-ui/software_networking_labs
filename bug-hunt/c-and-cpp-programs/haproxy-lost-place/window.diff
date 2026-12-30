@@ -1,0 +1,7 @@
+--- a/src/backend.c
++++ b/src/backend.c
+@@ assign_server_and_queue(), test build only: makes the gap 50 microseconds wide
+ 	case SRV_STATUS_FULL:
++		usleep(50);
+ 		/* queue this stream into the proxy's queue */
+ 		p = pendconn_add(s);

@@ -1,0 +1,28 @@
+diff --git a/src/backend.c b/src/backend.c
+index dd588ca41..db39a1f62 100644
+--- a/src/backend.c
++++ b/src/backend.c
+@@ -1172,6 +1172,23 @@ int assign_server_and_queue(struct stream *s)
+ 				}
+ 			}
+ 
++			/* This stream saw all servers full before it was
++			 * queued. That may be over now, and nobody else will
++			 * notice it before the next stream ends, which can
++			 * take hours:
++			 *  - a server may have finished its last stream after
++			 *    our check and before we were in the queue ;
++			 *  - the limit of a server with a minconn follows the
++			 *    number of connections on the backend, and this
++			 *    stream has just raised it.
++			 * So look once more, now that we are visible.
++			 */
++			__ha_barrier_full();
++			list_for_each_entry(srv, &s->be->servers, el_px) {
++				if (may_dequeue_tasks(srv, s->be))
++					process_srv_queue(srv);
++			}
++
+ 			return SRV_STATUS_QUEUED;
+ 		}
+ 		else

@@ -1,0 +1,30 @@
+diff --git a/unpack-trees.c b/unpack-trees.c
+index 689b517ad3..106afaeacf 100644
+--- a/unpack-trees.c
++++ b/unpack-trees.c
+@@ -2111,12 +2111,22 @@ int unpack_trees(unsigned len, struct tree_desc *t, struct unpack_trees_options
+ 			 * correct CE_NEW_SKIP_WORKTREE
+ 			 */
+ 			if (ce->ce_flags & CE_ADDED &&
+-			    verify_absent(ce, WARNING_SPARSE_ORPHANED_NOT_OVERWRITTEN, o))
+-				ret = 1;
++			    verify_absent(ce, ERROR_WOULD_LOSE_UNTRACKED_OVERWRITTEN, o)) {
++				/*
++				 * The path is wanted in the working tree, and
++				 * an untracked file is there. Unlike below, this
++				 * is an error, or check_updates() overwrites it.
++				 */
++				if (!o->internal.show_all_errors)
++					goto return_failed;
++				ret = -1;
++			}
+ 
+-			if (apply_sparse_checkout(&o->internal.result, ce, o))
++			if (apply_sparse_checkout(&o->internal.result, ce, o) && !ret)
+ 				ret = 1;
+ 		}
++		if (ret < 0)
++			goto return_failed;
+ 		if (ret == 1) {
+ 			/*
+ 			 * Inability to sparsify or de-sparsify individual

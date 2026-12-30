@@ -11,6 +11,20 @@ Valkey (Dec 30, 2026). Test machine: 4 processors, 15 GB, no root file system or
 | [Git 2.98's rescue option saves nothing from a cut pack](git-unpack-recover/README.md) | e928a32355, Nov 2026 | 3b67d2917a, Sep 2006 (`-r`) | 20 | reproduced, first bad commit found, trial fix works |
 | [HAProxy keeps requests waiting, then answers 503, while its servers have free places](haproxy-minconn-queue/README.md) | 82cd5c13a, Sep 2020 (skip the search when the queue is not empty) | f76e6cad8, May 2006 (minconn, a limit that grows with the load) | 14 | reproduced on the newest HAProxy and on 2.8, trial fix works |
 
+| [With sparse checkout on, git switch, merge and pull overwrite your own new files](git-sparse-untracked/README.md) | 681c637b4a, Mar 2020 (a refusal became a warning) | e800ec9d72, Aug 2009 (the check that was put off) | 11 | reproduced on 2.27 to the newest Git, trial fix works, **probably reported in June 2026, not fixed** |
+| [HAProxy forgets a waiting request, and then every short request waits behind a long one](haproxy-lost-place/README.md) | 82cd5c13a, Sep 2020 | cda7275ef, Dec 2024 (`ready_srv`) and `may_dequeue_tasks()` | 4 | reproduced on the newest HAProxy and on 2.8, few people meet it |
+
+## How many people can meet each find
+
+1. git switch with sparse checkout: everybody who uses that feature, with plain commands. The largest group here.
+2. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
+   `git gc --prune=now`.
+3. HAProxy minconn: only with minconn and long requests.
+4. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
+5. HAProxy lost place: only with a low maxconn and long requests.
+
+None of these numbers is known. The order is a judgement.
+
 ## Ruled out or dropped, and why
 
 - **OpenZFS: a scrub covers only the times that one disk missed, but is written down as a full scrub.** Real, but known:
@@ -46,6 +60,16 @@ Valkey (Dec 30, 2026). Test machine: 4 processors, 15 GB, no root file system or
 |---|---|---|---|---|
 | HAProxy backend.c, assign_server | "if there's some queue on the backend, we know it's because all servers are full" | Sep 2020 | 20 long requests with minconn, HAProxy's own count of free places | **false**, 18 free |
 | HAProxy backend.c, srv_redispatch_connect | looking at the queue again is "not needed for backend queues, already handled" (5541d4995) | Jul 2024 | the same | **false**, same find |
+| HAProxy backend.c, assign_server_and_queue | "another stream will be running, and will dequeue us eventually" | Dec 2024 | 1 long request, 2 quick clients | **false**, waits for the long one |
+| Git unpack-trees.c, unpack_trees | "is not an error, but just a warning" | Mar 2020 | random commands, no typed line may get lost | **false** for one of the two calls |
+| Git odb/source-files.c | "Geometric repacking uses cruft packs, so we don't have to prune separately" | 2025 | stash commit of a stopped rebase, 2 clean-ups | **false** for the rebase files |
+
+## Git, random everyday commands
+
+`git-sparse-untracked/nothing-lost.py`: 90 kinds of commands and 15 kinds of edits, random settings and attributes. 385 rounds
+without sparse checkout: no typed line lost. Losses after `update-index --assume-unchanged` are left out, the manual
+warns about them.
+**`gc.auto = 0` and the new default clean-up (Feb 2026):** was a hole, already repaired by 29364f1624 (May 2026).
 
 ## Remark on the field
 
