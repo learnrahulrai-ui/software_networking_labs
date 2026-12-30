@@ -22,3 +22,13 @@ Tree: torvalds/linux f69035c81d74. Test machine: qemu, kernel built from that tr
   read (move, cleanup, replace). No hole found.
 - **A CPU-limited task is lost when it changes group or class while throttled:** read `enqueue_throttled_task`,
   `dequeue_throttled_task` and the limbo list. Every path takes the task off the list or runs it. No hole found.
+- **A core dump is cut short when its group is frozen:** known. fs/coredump.c says so itself ("Only SIGKILL and the freezers
+  set it after zap_threads()") and marks the dump as truncated.
+- **A thread stays asleep after its group is thawed, or runs in a frozen group:** 9 clean runs of the
+  [random tester](random-tester/README.md). Going on with longer runs.
+
+## Going on now
+
+- **Memory limits, v7.4 against today's tree.** 1,779 changed lines in mm/vmscan.c since v7.4, most of them merged on
+  Dec 15, 2026. Question: does a small container that worked on v7.4 get killed, or hang, on the new kernel?
+- **10 promises** from the code, turned into checks.
