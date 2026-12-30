@@ -109,6 +109,7 @@ The script is a small model, not the kernel's memory checker. It reorders writes
 2. The receiver thread is asleep at step 4. Which later step can no longer come before the mark is visible, and why?
 3. Put `smp_wmb()` before the write of true instead of after it. Fill in the table again.
 4. The ring holds 256 packets and one more arrives. What differs with and without a qdisc?
+5. [homework/](homework/) measures the late write on x86-64: fill [worksheet.md](homework/worksheet.md) by hand, then the three TODO blocks in [veth_order.cpp](homework/veth_order.cpp). It compiles before you fill them.
 
 ## Limits
 
