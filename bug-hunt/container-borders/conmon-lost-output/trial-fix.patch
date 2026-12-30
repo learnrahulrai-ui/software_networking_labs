@@ -1,0 +1,90 @@
+diff --git a/src/conn_sock.c b/src/conn_sock.c
+index 7ec69fb..a1c6cbc 100644
+--- a/src/conn_sock.c
++++ b/src/conn_sock.c
+@@ -1,6 +1,7 @@
+ #define _GNU_SOURCE
+ 
+ #include "conn_sock.h"
++#include <poll.h>
+ #include "ctr_exit.h"
+ #include "globals.h"
+ #include "utils.h"
+@@ -312,6 +313,20 @@ void schedule_main_stdin_write(void)
+ 	schedule_local_sock_write(&local_mainfd_stdin);
+ }
+ 
++/* Return the fd of an attached client that has no room for a message, or -1. */
++int busy_remote_console(int timeout_ms)
++{
++	if (local_mainfd_stdin.readers == NULL)
++		return -1;
++	for (guint i = 0; i < local_mainfd_stdin.readers->len; i++) {
++		struct remote_sock_s *r = g_ptr_array_index(local_mainfd_stdin.readers, i);
++		struct pollfd p = {.fd = r->fd, .events = POLLOUT};
++		if (r->writable && r->fd >= 0 && poll(&p, 1, timeout_ms) == 0)
++			return r->fd;
++	}
++	return -1;
++}
++
+ void write_back_to_remote_consoles(char *buf, int len)
+ {
+ 	if (local_mainfd_stdin.readers == NULL)
+diff --git a/src/conn_sock.h b/src/conn_sock.h
+index 5b21387..39de9b9 100644
+--- a/src/conn_sock.h
++++ b/src/conn_sock.h
+@@ -52,6 +52,7 @@ char *setup_attach_socket(void);
+ void setup_notify_socket(char *);
+ void schedule_main_stdin_write(void);
+ void write_back_to_remote_consoles(char *buf, int len);
++int busy_remote_console(int timeout_ms);
+ void close_all_readers(void);
+ 
+ #endif // CONN_SOCK_H
+diff --git a/src/ctr_stdio.c b/src/ctr_stdio.c
+index 4c46f1c..0ade7c3 100644
+--- a/src/ctr_stdio.c
++++ b/src/ctr_stdio.c
+@@ -15,8 +15,24 @@ static void drain_log_buffers(stdpipe_t pipe);
+ static gboolean tty_hup_timeout_cb(G_GNUC_UNUSED gpointer user_data);
+ 
+ 
++/* The slow client has room again: go back to reading the container. */
++static gboolean resume_stdio_cb(G_GNUC_UNUSED int fd, G_GNUC_UNUSED GIOCondition condition, gpointer user_data)
++{
++	int src = GPOINTER_TO_INT(user_data) == STDOUT_PIPE ? mainfd_stdout : mainfd_stderr;
++	if (src >= 0)
++		g_unix_fd_add(src, G_IO_IN, stdio_cb, user_data);
++	return G_SOURCE_REMOVE;
++}
++
+ gboolean stdio_cb(int fd, GIOCondition condition, gpointer user_data)
+ {
++	int busy = (condition & G_IO_IN) ? busy_remote_console(0) : -1;
++	if (busy >= 0) {
++		/* Leave the data in the container's pipe until the client reads. */
++		g_unix_fd_add(busy, G_IO_OUT | G_IO_HUP | G_IO_ERR, resume_stdio_cb, user_data);
++		return G_SOURCE_REMOVE;
++	}
++
+ 	stdpipe_t pipe = GPOINTER_TO_INT(user_data);
+ 	gboolean read_eof = FALSE;
+ 	gboolean has_input = (condition & G_IO_IN) != 0;
+@@ -88,13 +104,13 @@ void drain_stdio(void)
+ {
+ 	if (mainfd_stdout != -1) {
+ 		g_unix_set_fd_nonblocking(mainfd_stdout, TRUE, NULL);
+-		while (read_stdio(mainfd_stdout, STDOUT_PIPE, NULL))
++		while ((busy_remote_console(10000), true) && read_stdio(mainfd_stdout, STDOUT_PIPE, NULL))
+ 			;
+ 	}
+ 	drain_log_buffers(STDOUT_PIPE);
+ 	if (mainfd_stderr != -1) {
+ 		g_unix_set_fd_nonblocking(mainfd_stderr, TRUE, NULL);
+-		while (read_stdio(mainfd_stderr, STDERR_PIPE, NULL))
++		while ((busy_remote_console(10000), true) && read_stdio(mainfd_stderr, STDERR_PIPE, NULL))
+ 			;
+ 	}
+ 	drain_log_buffers(STDERR_PIPE);
