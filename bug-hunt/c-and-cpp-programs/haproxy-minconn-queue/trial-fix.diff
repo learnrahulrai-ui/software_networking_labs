@@ -1,0 +1,23 @@
+diff --git a/src/backend.c b/src/backend.c
+index dd588ca41..58974d599 100644
+--- a/src/backend.c
++++ b/src/backend.c
+@@ -1172,6 +1172,18 @@ int assign_server_and_queue(struct stream *s)
+ 				}
+ 			}
+ 
++			/* A server with a minconn has a limit which follows
++			 * the number of connections on the backend. This
++			 * stream was counted there, so it may have raised the
++			 * limit while no stream has ended. Nobody else will
++			 * notice it, so let such servers take the queue now.
++			 */
++			list_for_each_entry(srv, &s->be->servers, el_px) {
++				if (srv->minconn != srv->maxconn &&
++				    may_dequeue_tasks(srv, s->be))
++					process_srv_queue(srv);
++			}
++
+ 			return SRV_STATUS_QUEUED;
+ 		}
+ 		else

@@ -89,4 +89,5 @@ rejected. So the report has to be written and understood by the person who sends
 - The Git mailing list archive refuses automated reading, so an older report there may exist. Checked instead: a web
   search, the branches next and seen, and the pull requests at gitgitgadget/git. A GitHub project (loft, pull request
   1218) skips `git gc` while a merge or rebase is stopped, for this reason. It names no report to Git.
-- Git's own test suite was not run with the trial fix.
+- Of Git's own tests, 10 files were run with both trial fixes: t3420, t5304, t5310, t5329, t5351, t6500, t7600, t7700,
+  t7703 and t7704. All 572 tests pass. The rest of the suite was not run.

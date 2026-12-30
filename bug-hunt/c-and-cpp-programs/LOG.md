@@ -1,7 +1,7 @@
 # Hunt log: C, C++ and assembly programs outside the Linux kernel (Dec 30, 2026)
 
 Trees read: git b8df996a24, OpenZFS 767f518aa, RocksDB 06b5bfac6, PostgreSQL c2d4d393e6, HAProxy c76e1c4c0,
-Valkey (newest). Test machine: 4 processors, 15 GB, no root file system or service of anyone touched.
+Valkey (Dec 30, 2026). Test machine: 4 processors, 15 GB, no root file system or service of anyone touched.
 
 ## Found
 
@@ -9,6 +9,7 @@ Valkey (newest). Test machine: 4 processors, 15 GB, no root file system or servi
 |---|---|---|---|---|
 | [Git's clean-up deletes the work that --autostash put aside](git-autostash-cleanup/README.md) | 452b12c2e0, Feb 2026 (cruft way by default) | a03b55530a, Apr 2020 (MERGE_AUTOSTASH) and bc7f5db896, Feb 2024 | 2 to 6 | reproduced on the newest Git, trial fix works |
 | [Git 2.98's rescue option saves nothing from a cut pack](git-unpack-recover/README.md) | e928a32355, Nov 2026 | 3b67d2917a, Sep 2006 (`-r`) | 20 | reproduced, first bad commit found, trial fix works |
+| [HAProxy keeps requests waiting, then answers 503, while its servers have free places](haproxy-minconn-queue/README.md) | 82cd5c13a, Sep 2020 (skip the search when the queue is not empty) | f76e6cad8, May 2006 (minconn, a limit that grows with the load) | 14 | reproduced on the newest HAProxy and on 2.8, trial fix works |
 
 ## Ruled out or dropped, and why
 
@@ -25,6 +26,26 @@ Valkey (newest). Test machine: 4 processors, 15 GB, no root file system or servi
 - **Git: transfer.connectivityCheck=incremental (43157175b5, Oct 2026).** Off by default, not followed further.
 - **Git: `git repack --drop-filtered` believes that every object of a partial clone can be fetched again.** Not true once
   the server has deleted it. The manual says so between the lines, and one has to type the option. Not followed.
+
+- **Valkey: a replica gets a different result of `SORT ... BY ... GET ... STORE` during the new forkless full sync.**
+  Real, but known: issue 5393 and pull request 5394, open since Nov 13, 2026. SORT names only 2 of the keys it reads.
+- **Valkey: forkless save to a file.** Oracle: note the digest of every key, start the save, run about 500 commands of
+  100 kinds during it, load the file in a second server, compare. 6 runs, 570 saves, 0 differences.
+- **PostgreSQL: VACUUM FULL or REPACK says "missing chunk number 0 for toast value".** Explained and shown with one
+  fixed order of steps: a row deleted by a subtransaction, its long value by the parent, a third transaction between
+  them. Known (bugs 18351 and 19519), and only an error: no data is lost.
+- **PostgreSQL: a snapshot older than REPACK (CONCURRENTLY) sees an empty table.** The manual says so.
+- **PostgreSQL: the new index scan interface (batches).** 3 runs of 45 seconds with VACUUM, REINDEX CONCURRENTLY, REPACK
+  and cursors that go back and forth. No wrong result.
+- **HAProxy: `option abortonclose` in a backend, or in TCP mode, no longer does anything (c809944c1 and 9b49089c2,
+  Dec 15, 2026), and no warning is printed.** Said openly in the commits, so not a find.
+
+## Promises in the code
+
+| Program | Promise | Written | Checked how | Result |
+|---|---|---|---|---|
+| HAProxy backend.c, assign_server | "if there's some queue on the backend, we know it's because all servers are full" | Sep 2020 | 20 long requests with minconn, HAProxy's own count of free places | **false**, 18 free |
+| HAProxy backend.c, srv_redispatch_connect | looking at the queue again is "not needed for backend queues, already handled" (5541d4995) | Jul 2024 | the same | **false**, same find |
 
 ## Remark on the field
 

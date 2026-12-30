@@ -66,4 +66,5 @@ rejected.
 
 - The Git mailing list archive refuses automated reading. Checked instead: a web search, the branches next and seen, and
   the pull requests at gitgitgadget/git.
-- Git's own test suite was not run with the trial fix.
+- Of Git's own tests, 10 files (572 tests, t5351 for unpack-objects among them) pass with the trial fix. The rest of the
+  suite was not run.
