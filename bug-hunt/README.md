@@ -44,6 +44,8 @@ Log: [block-and-raid/LOG.md](block-and-raid/LOG.md), [block-and-raid/nvme/LOG.md
 
 | Finding | State | Page |
 |---|---|---|
+| RAID 10: pause a grow, or restart in the middle, and moved blocks read wrong | proven, not reported | [raid10-paused-grow-reads-wrong-place](block-and-raid/raid10-paused-grow-reads-wrong-place/README.md) |
+| LVM RAID: a second command during a reshape fills the volume with wrong pages | proven, not reported | [lvm-raid-reshape-loses-writes](block-and-raid/lvm-raid-reshape-loses-writes/README.md) |
 | RAID 5 parity goes wrong, and untouched files come back as garbage | proven, not reported | [raid5-parity-goes-wrong](block-and-raid/raid5-parity-goes-wrong/README.md) |
 | A cached volume throws away its only safe copy on a power cut | proven, not reported | [cached-volume-loses-saves](block-and-raid/cached-volume-loses-saves/README.md) |
 | A moved volume stops passing on "save now" | proven, not reported | [moved-volume-loses-saves](block-and-raid/moved-volume-loses-saves/README.md) |
