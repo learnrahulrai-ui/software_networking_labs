@@ -52,6 +52,12 @@ dockerd is never told. Read only, nothing was run.
 - **pidfs field/ppid reporting changes (Oct-Dec 2026) vs a C runtime reading PIDFD_GET_INFO:** the kernel keeps old
   callers working by size; no C reader found that breaks. No harm.
 
+- **systemd daemon-reload disturbs a crun container's delegated controllers or limits:** no. Tested on systemd 255: a
+  crun `--systemd-cgroup` container pinned with cpuset plus memory and pids limits keeps all of them, and the scope's
+  `cgroup.subtree_control` keeps every controller, across both `daemon-reload` and a scope property change. `Delegate=yes`
+  gives the scope all controllers and systemd preserves enabled controllers in a delegated unit, so the Dec 2026
+  controller-realize changes (428bfb93, e0a97859), which concern non-delegated slices, do not reach it.
+
 ## Projects' rules on AI help
 
 - conmon: no sentence against it in its [AGENTS.md](https://github.com/containers/conmon/blob/main/AGENTS.md). A person signs off.
