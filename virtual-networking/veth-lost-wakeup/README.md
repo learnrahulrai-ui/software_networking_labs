@@ -90,6 +90,7 @@ Each half looks correct when read alone: the sender claims before it marks, and 
 
 - `virtual-networking/tun-backpressure-race` covers the other shape: each side writes one value and then reads the other's, and needs a full barrier.
 - `advanced-networking/runtime-investigations/diagrams/03-publish-order.svg` shows the shape on this page: write data, then write the signal. No exercise uses it yet.
+- [virtio-net-lead.md](virtio-net-lead.md) follows the same two writes in `virtio_net`. It is an open lead, not a proven bug.
 
 ## Check it
 
