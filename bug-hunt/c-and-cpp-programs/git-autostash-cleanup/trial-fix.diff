@@ -1,0 +1,95 @@
+--- a/reachable.c
++++ b/reachable.c
+@@ -51,8 +51,11 @@
+ 	strbuf_release(&buf);
+ }
+ 
+-/* Mark objects recorded in rebase state files as reachable. */
+-static void add_rebase_files(struct rev_info *revs)
++/*
++ * Mark objects recorded only in the state files of an unfinished rebase
++ * or merge as reachable.
++ */
++void add_in_progress_objects(struct rev_info *revs)
+ {
+ 	struct strbuf buf = STRBUF_INIT;
+ 	size_t len;
+@@ -63,6 +66,7 @@
+ 		"rebase-merge/orig-head",
+ 	};
+ 	struct worktree **worktrees = get_worktrees(the_repository);
++	struct object_id oid;
+ 
+ 	for (struct worktree **wt = worktrees; *wt; wt++) {
+ 		char *wt_gitdir = get_worktree_git_dir(*wt);
+@@ -77,6 +81,13 @@
+ 			add_one_file(buf.buf, revs);
+ 		}
+ 
++		/* "git merge --autostash" keeps its stash in a root ref. */
++		if (!refs_read_ref(get_worktree_ref_store(*wt),
++				   "MERGE_AUTOSTASH", &oid))
++			add_pending_object(revs,
++					   parse_object_or_die(the_repository,
++							       &oid, NULL), "");
++
+ 		free(wt_gitdir);
+ 	}
+ 	strbuf_release(&buf);
+@@ -324,8 +335,8 @@
+ 	refs_head_ref(get_main_ref_store(the_repository), add_one_ref, revs);
+ 	other_head_refs(the_repository, add_one_ref, revs);
+ 
+-	/* rebase autostash and orig-head */
+-	add_rebase_files(revs);
++	/* autostash and orig-head of an unfinished rebase or merge */
++	add_in_progress_objects(revs);
+ 
+ 	/* Add all reflog info */
+ 	if (mark_reflog)
+--- a/reachable.h
++++ b/reachable.h
+@@ -13,6 +13,7 @@
+ 					   timestamp_t timestamp,
+ 					   report_recent_object_fn cb,
+ 					   int ignore_in_core_kept_packs);
++void add_in_progress_objects(struct rev_info *revs);
+ void mark_reachable_objects(struct rev_info *revs, int mark_reflog,
+ 			    timestamp_t mark_recent, struct progress *);
+ 
+--- a/builtin/pack-objects.c
++++ b/builtin/pack-objects.c
+@@ -4943,7 +4943,8 @@
+ 	return result;
+ }
+ 
+-static void get_object_list(struct rev_info *revs, struct strvec *argv)
++static void get_object_list(struct rev_info *revs, struct strvec *argv,
++			    int include_in_progress)
+ {
+ 	struct setup_revision_opt s_r_opt = {
+ 		.allow_exclude_promisor_objects = 1,
+@@ -4990,6 +4991,9 @@
+ 
+ 	cfg->warn_on_object_refname_ambiguity = save_warning;
+ 
++	if (include_in_progress)
++		add_in_progress_objects(revs);
++
+ 	if (use_bitmap_index && !get_object_list_from_bitmap(revs))
+ 		return;
+ 
+@@ -5532,7 +5536,12 @@
+ 			revs.include_check = is_not_in_promisor_pack;
+ 			revs.include_check_obj = is_not_in_promisor_pack_obj;
+ 		}
+-		get_object_list(&revs, &rp);
++		/*
++		 * "git repack" asks for everything that is still in use.
++		 * That includes what an unfinished rebase or merge holds.
++		 */
++		get_object_list(&revs, &rp, rev_list_all && rev_list_reflog &&
++				rev_list_index);
+ 		release_revisions(&revs);
+ 	}
+ 	cleanup_preferred_base();
