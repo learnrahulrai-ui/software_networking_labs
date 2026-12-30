@@ -72,10 +72,10 @@ Since 10:30 it also takes a copy of the disk at one instant (a power cut) and ch
 
 | File system | Runs on f69035c81d7 | Result |
 |---|---|---|
-| btrfs | 20 | clean. Two false alarms: the second disk was not scanned before the mount |
-| XFS | 20 | clean. Two false alarms: summary counters are repaired at the next mount |
-| f2fs | 5 | clean |
-| ext4 | 40 | 1 hang (held back above). 4 runs with a wrong or lost block, not understood yet |
+| btrfs | 25 | clean. Two false alarms: the second disk was not scanned before the mount |
+| XFS | 34 | clean. Two false alarms: summary counters are repaired at the next mount |
+| f2fs | 3 | clean |
+| ext4 | 54 | 1 hang (held back above), 1 disk that did not mount (`fast_commit`, above), 1 false alarm (a remount during a freeze). 5 runs with a wrong or lost block, not understood yet |
 
 On 6.18.44, btrfs with quotas, balance and snapshots stops within seconds: known, fixed by cacf3583229.
 
