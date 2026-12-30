@@ -1,0 +1,56 @@
+=== uname 7.4.0-22496-gf69035c81d74 test c7
+[    2.722748] md/raid1:md0: not clean -- starting background reconstruction
+[    2.722783] md/raid1:md0: active with 2 out of 2 mirrors
+[    2.730399] md0: detected capacity change from 0 to 260096
+mdadm: array /dev/md0 started.
+[    2.734601] md: resync of RAID array md0
+[    3.108907] md: md0: resync done.
+--- 5.74 created
+md0 : active raid1 vdb[1] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+5.81 wrote 1 MiB of 1 at 2 MiB
+### 5.82 B drops out
+[    5.899966] md/raid1:md0: Disk failure on vdb, disabling device.
+[    5.899966] md/raid1:md0: Operation continuing on 1 devices.
+mdadm: hot removed /dev/vdb from /dev/md0
+5.96 wrote 1 MiB of 2 at 2 MiB
+### 5.97 spare C starts to rebuild
+mdadm: added /dev/vdc
+[    6.100214] md: recover of RAID array md0
+--- 14.07 rebuilding
+md0 : active raid1 vdc[2] vda[0]
+      130048 blocks super 1.2 [2/1] [U_]
+      [==========>..........]  recovery = 50.1% (65536/130048) finish=0.1min speed=8192K/sec
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+### 14.09 C is taken out half way
+[   14.171661] md/raid1:md0: Disk failure on vdc, disabling device.
+[   14.171661] md/raid1:md0: Operation continuing on 1 devices.
+[   14.235891] md: md0: recover interrupted.
+mdadm: hot removed /dev/vdc from /dev/md0
+### 15.20 B is plugged back
+          Events : 54
+  Events Cleared : 18
+          Bitmap : 127 bits (chunks), 2 dirty (1.6%)
+         Events : 18
+mdadm: re-added /dev/vdb
+[   15.468834] md: recover of RAID array md0
+[   15.745742] md: md0: recover done.
+--- 17.45 B back
+md0 : active raid1 vdb[1] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+[   17.499547] sh (90): drop_caches: 3
+disk A holds 2, disk B holds 2
+[   17.573700] md: check of RAID array md0
+[   17.810681] md: md0: check done.
+mismatch count: 0
+[   19.639821] md/raid1:md0: Disk failure on vda, disabling device.
+[   19.639821] md/raid1:md0: Operation continuing on 1 devices.
+--- 19.62 only B
+md0 : active raid1 vdb[1] vda[0](F)
+      130048 blocks super 1.2 [2/1] [_U]
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+RESULT bitmap=internal: the array should hold 2, it holds 2
+=== test script ended
+[   19.690934] reboot: Power down

@@ -1,0 +1,16 @@
+fstrim runs during copy: trim
+Performing full device TRIM /dev/loop1 (2.00GiB) ...
+replace exit code 0
+fstrim ran 15 times
+Started on 30.Dec 09:26:37, finished on 30.Dec 09:26:44, 0 write errs, 0 uncorr. read errs
+sha256sum: f4: Input/output error
+f4: FAILED open or read
+sha256sum: f5: Input/output error
+f5: FAILED open or read
+sha256sum: f6: Input/output error
+f6: FAILED open or read
+sha256sum: f7: Input/output error
+f7: FAILED open or read
+sha256sum: WARNING: 7 listed files could not be read
+bad files: 7 of 7
+finished

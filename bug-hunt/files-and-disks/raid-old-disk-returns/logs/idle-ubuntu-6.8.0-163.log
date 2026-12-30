@@ -1,0 +1,59 @@
+=== uname 6.8.0-163-generic test c4b
+[    3.417300] md/raid1:md0: not clean -- starting background reconstruction
+[    3.417487] md/raid1:md0: active with 2 out of 2 mirrors
+[    3.432655] md0: detected capacity change from 0 to 260096
+mdadm: array /dev/md0 started.
+[    3.435915] md: resync of RAID array md0
+[    3.957421] md: md0: resync done.
+--- created
+md0 : active raid1 vdb[1] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 65536KB chunk
+wrote 1 MiB of 1 at 1 MiB
+### B is taken out
+[    7.582423] md/raid1:md0: Disk failure on vdb, disabling device.
+[    7.582423] md/raid1:md0: Operation continuing on 1 devices.
+mdadm: hot removed /dev/vdb from /dev/md0
+wrote 1 MiB of 2 at 1 MiB
+### C takes its place
+mdadm: added /dev/vdc
+[    7.768444] md: recovery of RAID array md0
+[    8.185259] md: md0: recovery done.
+--- C in
+md0 : active raid1 vdc[2] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 65536KB chunk
+### wait for the bitmap to go clean
+          State : clean
+         Events : 17
+   Array State : AA ('A' == active, '.' == missing, 'R' == replacing)
+          State : clean
+         Events : 41
+   Array State : AA ('A' == active, '.' == missing, 'R' == replacing)
+### C is taken out
+[   55.987412] md/raid1:md0: Disk failure on vdc, disabling device.
+[   55.987412] md/raid1:md0: Operation continuing on 1 devices.
+mdadm: hot removed /dev/vdc from /dev/md0
+--- one disk
+md0 : active raid1 vda[0]
+      130048 blocks super 1.2 [2/1] [U_]
+      bitmap: 0/1 pages [0KB], 65536KB chunk
+### B comes back
+mdadm: re-added /dev/vdb
+[   56.135697] md: recovery of RAID array md0
+[   56.140985] md: md0: recovery done.
+--- B back
+md0 : active raid1 vdb[1] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 0/1 pages [0KB], 65536KB chunk
+### only B is left
+[   59.214679] md/raid1:md0: Disk failure on vda, disabling device.
+[   59.214679] md/raid1:md0: Operation continuing on 1 devices.
+--- only B
+md0 : active raid1 vdb[1] vda[0](F)
+      130048 blocks super 1.2 [2/1] [_U]
+      bitmap: 0/1 pages [0KB], 65536KB chunk
+[   59.250806] sh (92): drop_caches: 3
+RESULT bitmap=internal: the array should hold the last value written (2 or 3), it holds 1
+=== test script ended
+[   60.336373] reboot: Power down

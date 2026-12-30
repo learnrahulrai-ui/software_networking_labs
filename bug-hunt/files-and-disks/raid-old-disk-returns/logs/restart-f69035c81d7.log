@@ -1,0 +1,67 @@
+=== uname 7.4.0-22496-gf69035c81d74 test c8
+[    2.311791] md/raid1:md0: not clean -- starting background reconstruction
+[    2.311808] md/raid1:md0: active with 2 out of 2 mirrors
+[    2.317178] md0: detected capacity change from 0 to 260096
+mdadm: array /dev/md0 started.
+[    2.318884] md: resync of RAID array md0
+[    2.530694] md: md0: resync done.
+--- 5.32 created
+md0 : active raid1 vdb[1] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+5.36 wrote 1 MiB of 1 at 2 MiB
+### 5.37 B drops out
+[    5.440917] md/raid1:md0: Disk failure on vdb, disabling device.
+[    5.440917] md/raid1:md0: Operation continuing on 1 devices.
+mdadm: hot removed /dev/vdb from /dev/md0
+5.49 wrote 1 MiB of 2 at 2 MiB
+### 5.50 spare C starts to rebuild
+mdadm: added /dev/vdc
+[    5.639815] md: recover of RAID array md0
+--- 13.61 rebuilding
+md0 : active raid1 vdc[2] vda[0]
+      130048 blocks super 1.2 [2/1] [U_]
+      [==========>..........]  recovery = 50.1% (65536/130048) finish=0.1min speed=8192K/sec
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+### 13.62 C is taken out half way
+[   13.698485] md/raid1:md0: Disk failure on vdc, disabling device.
+[   13.698485] md/raid1:md0: Operation continuing on 1 devices.
+[   13.795539] md: md0: recover interrupted.
+mdadm: hot removed /dev/vdc from /dev/md0
+### 14.73 machine is restarted with only A in it
+[   14.814519] md0: detected capacity change from 260096 to 0
+[   14.814584] md: md0 stopped.
+mdadm: stopped /dev/md0
+[   14.914587] md/raid1:md0: active with 1 out of 2 mirrors
+[   14.916315] md0: detected capacity change from 0 to 260096
+mdadm: /dev/md0 has been started with 1 drive (out of 2).
+--- 16.90 after restart
+md0 : active raid1 vda[0]
+      130048 blocks super 1.2 [2/1] [U_]
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+### 16.91 B is plugged back
+          Events : 60
+  Events Cleared : 18
+          Bitmap : 127 bits (chunks), 1 dirty (0.8%)
+         Events : 18
+mdadm: re-added /dev/vdb
+[   17.120385] md: recover of RAID array md0
+[   17.126470] md: md0: recover done.
+--- 19.10 B back
+md0 : active raid1 vdb[1] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+[   19.149248] sh (91): drop_caches: 3
+disk A holds 2, disk B holds 1
+[   19.228595] md: check of RAID array md0
+[   19.472983] md: md0: check done.
+mismatch count: 2048
+[   21.302990] md/raid1:md0: Disk failure on vda, disabling device.
+[   21.302990] md/raid1:md0: Operation continuing on 1 devices.
+--- 21.28 only B
+md0 : active raid1 vdb[1] vda[0](F)
+      130048 blocks super 1.2 [2/1] [_U]
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+RESULT bitmap=internal: the array should hold 2, it holds 1
+=== test script ended
+[   21.349849] reboot: Power down

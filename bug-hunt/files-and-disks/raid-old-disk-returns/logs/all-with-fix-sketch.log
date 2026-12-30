@@ -1,0 +1,257 @@
+=== uname 7.4.0-22496-gf69035c81d74-dirty test c8
+[    3.051613] md/raid1:md0: not clean -- starting background reconstruction
+[    3.051629] md/raid1:md0: active with 2 out of 2 mirrors
+mdadm: array /dev/md0 started.
+[    3.059674] md0: detected capacity change from 0 to 260096
+[    3.061911] md: resync of RAID array md0
+[    3.624126] md: md0: resync done.
+--- 6.10 created
+md0 : active raid1 vdb[1] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+6.15 wrote 1 MiB of 1 at 2 MiB
+### 6.16 B drops out
+[    6.195383] md/raid1:md0: Disk failure on vdb, disabling device.
+[    6.195383] md/raid1:md0: Operation continuing on 1 devices.
+mdadm: hot removed /dev/vdb from /dev/md0
+6.30 wrote 1 MiB of 2 at 2 MiB
+### 6.31 spare C starts to rebuild
+mdadm: added /dev/vdc
+[    6.399102] md: recover of RAID array md0
+--- 14.41 rebuilding
+md0 : active raid1 vdc[2] vda[0]
+      130048 blocks super 1.2 [2/1] [U_]
+      [==========>..........]  recovery = 50.1% (65792/130048) finish=0.1min speed=8224K/sec
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+### 14.43 C is taken out half way
+[   14.468638] md/raid1:md0: Disk failure on vdc, disabling device.
+[   14.468638] md/raid1:md0: Operation continuing on 1 devices.
+[   14.562418] md: md0: recover interrupted.
+mdadm: hot removed /dev/vdc from /dev/md0
+### 15.58 machine is restarted with only A in it
+[   15.639091] md0: detected capacity change from 260096 to 0
+[   15.639348] md: md0 stopped.
+mdadm: stopped /dev/md0
+[   15.785221] md/raid1:md0: active with 1 out of 2 mirrors
+[   15.788642] md0: detected capacity change from 0 to 260096
+mdadm: /dev/md0 has been started with 1 drive (out of 2).
+--- 17.83 after restart
+md0 : active raid1 vda[0]
+      130048 blocks super 1.2 [2/1] [U_]
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+### 17.84 B is plugged back
+          Events : 61
+  Events Cleared : 38
+          Bitmap : 127 bits (chunks), 1 dirty (0.8%)
+         Events : 18
+mdadm: --re-add for /dev/vdb to /dev/md0 is not possible
+mdadm: added /dev/vdb
+[   18.095319] md: recover of RAID array md0
+[   18.320581] md: md0: recover done.
+--- 20.12 B back
+md0 : active raid1 vdb[2] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+[   20.127597] sh (93): drop_caches: 3
+disk A holds 2, disk B holds 2
+[   20.203051] md: check of RAID array md0
+[   20.433769] md: md0: check done.
+mismatch count: 0
+[   22.264136] md/raid1:md0: Disk failure on vda, disabling device.
+[   22.264136] md/raid1:md0: Operation continuing on 1 devices.
+--- 22.28 only B
+md0 : active raid1 vdb[2] vda[0](F)
+      130048 blocks super 1.2 [2/1] [_U]
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+RESULT bitmap=internal: the array should hold 2, it holds 2
+=== test script ended
+[   22.307203] reboot: Power down
+=== uname 7.4.0-22496-gf69035c81d74-dirty test c4b
+[    3.928098] md/raid1:md0: not clean -- starting background reconstruction
+[    3.928114] md/raid1:md0: active with 2 out of 2 mirrors
+[    3.933381] md0: detected capacity change from 0 to 260096
+mdadm: array /dev/md0 started.
+[    3.935190] md: resync of RAID array md0
+[    4.203143] md: md0: resync done.
+--- created
+md0 : active raid1 vdb[1] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 65536KB chunk
+wrote 1 MiB of 1 at 1 MiB
+### B is taken out
+[    8.048164] md/raid1:md0: Disk failure on vdb, disabling device.
+[    8.048164] md/raid1:md0: Operation continuing on 1 devices.
+mdadm: hot removed /dev/vdb from /dev/md0
+wrote 1 MiB of 2 at 1 MiB
+### C takes its place
+mdadm: added /dev/vdc
+[    8.215404] md: recover of RAID array md0
+[    8.395236] md: md0: recover done.
+--- C in
+md0 : active raid1 vdc[2] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 65536KB chunk
+### wait for the bitmap to go clean
+          State : clean
+         Events : 17
+   Array State : AA ('A' == active, '.' == missing, 'R' == replacing)
+          State : clean
+         Events : 41
+   Array State : AA ('A' == active, '.' == missing, 'R' == replacing)
+### C is taken out
+[   56.410716] md/raid1:md0: Disk failure on vdc, disabling device.
+[   56.410716] md/raid1:md0: Operation continuing on 1 devices.
+mdadm: hot removed /dev/vdc from /dev/md0
+--- one disk
+md0 : active raid1 vda[0]
+      130048 blocks super 1.2 [2/1] [U_]
+      bitmap: 0/1 pages [0KB], 65536KB chunk
+### B comes back
+mdadm: --re-add for /dev/vdb to /dev/md0 is not possible
+mdadm: added /dev/vdb
+[   56.636732] md: recover of RAID array md0
+[   56.848599] md: md0: recover done.
+--- B back
+md0 : active raid1 vdb[2] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 0/1 pages [0KB], 65536KB chunk
+### only B is left
+[   59.696575] md/raid1:md0: Disk failure on vda, disabling device.
+[   59.696575] md/raid1:md0: Operation continuing on 1 devices.
+--- only B
+md0 : active raid1 vdb[2] vda[0](F)
+      130048 blocks super 1.2 [2/1] [_U]
+      bitmap: 0/1 pages [0KB], 65536KB chunk
+[   59.718742] sh (90): drop_caches: 3
+RESULT bitmap=internal: the array should hold the last value written (2 or 3), it holds 2
+=== test script ended
+[   59.746295] reboot: Power down
+=== uname 7.4.0-22496-gf69035c81d74-dirty test c4s
+mdadm: Experimental lockless bitmap, use at your own risk!
+[    3.923640] md/raid1:md0: not clean -- starting background reconstruction
+[    3.923656] md/raid1:md0: active with 2 out of 2 mirrors
+mdadm: array /dev/md0 started.
+[    3.939108] md0: detected capacity change from 0 to 260096
+[    3.945098] md: resync of RAID array md0
+[    3.949603] md: md0: resync done.
+--- created
+md0 : active raid1 vdb[1] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 32/32 pages [128KB], 0B chunk
+bitmap states:
+unwritten 2032
+clean 0
+dirty 0
+need sync 0
+syncing 0
+need sync unwritten 0
+syncing unwritten 0
+clean unwritten 0
+wrote 1 MiB of 1 at 1 MiB
+### B is taken out
+[    8.064887] md/raid1:md0: Disk failure on vdb, disabling device.
+[    8.064887] md/raid1:md0: Operation continuing on 1 devices.
+mdadm: hot removed /dev/vdb from /dev/md0
+wrote 1 MiB of 2 at 1 MiB
+### C takes its place
+mdadm: added /dev/vdc
+[    8.241903] md: recover of RAID array md0
+[    8.303357] md: md0: recover done.
+--- C in
+md0 : active raid1 vdc[2] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 32/32 pages [128KB], 0B chunk
+### wait for the bitmap to go clean
+bitmap states:
+unwritten 1520
+clean 512
+dirty 0
+need sync 0
+syncing 0
+need sync unwritten 0
+syncing unwritten 0
+clean unwritten 0
+wrote 1 MiB of 3 at 1 MiB
+bitmap states:
+unwritten 1520
+clean 512
+dirty 0
+need sync 0
+syncing 0
+need sync unwritten 0
+syncing unwritten 0
+clean unwritten 0
+          State : clean
+         Events : 2
+   Array State : AA ('A' == active, '.' == missing, 'R' == replacing)
+          State : clean
+         Events : 14
+   Array State : AA ('A' == active, '.' == missing, 'R' == replacing)
+### C is taken out
+[   87.475252] md/raid1:md0: Disk failure on vdc, disabling device.
+[   87.475252] md/raid1:md0: Operation continuing on 1 devices.
+mdadm: hot removed /dev/vdc from /dev/md0
+--- one disk
+md0 : active raid1 vda[0]
+      130048 blocks super 1.2 [2/1] [U_]
+      bitmap: 32/32 pages [128KB], 0B chunk
+bitmap states:
+unwritten 1520
+clean 512
+dirty 0
+need sync 0
+syncing 0
+need sync unwritten 0
+syncing unwritten 0
+clean unwritten 0
+### B comes back
+mdadm: --re-add for /dev/vdb to /dev/md0 is not possible
+mdadm: added /dev/vdb
+[   87.670892] md: recover of RAID array md0
+[   87.720879] md: md0: recover done.
+--- B back
+md0 : active raid1 vdb[2] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 32/32 pages [128KB], 0B chunk
+bitmap states:
+unwritten 1520
+clean 512
+dirty 0
+need sync 0
+syncing 0
+need sync unwritten 0
+syncing unwritten 0
+clean unwritten 0
+### only B is left
+[   90.728770] md/raid1:md0: Disk failure on vda, disabling device.
+[   90.728770] md/raid1:md0: Operation continuing on 1 devices.
+--- only B
+md0 : active raid1 vdb[2] vda[0](F)
+      130048 blocks super 1.2 [2/1] [_U]
+      bitmap: 32/32 pages [128KB], 0B chunk
+[   90.747494] sh (93): drop_caches: 3
+RESULT bitmap=lockless: the array should hold 3, it holds 3
+=== test script ended
+[   90.772640] reboot: Power down
+=== uname 7.4.0-22496-gf69035c81d74-dirty test plain
+[    3.286776] md/raid1:md0: not clean -- starting background reconstruction
+[    3.286796] md/raid1:md0: active with 2 out of 2 mirrors
+[    3.299817] md0: detected capacity change from 0 to 260096
+mdadm: array /dev/md0 started.
+[    3.304661] md: resync of RAID array md0
+[    3.758485] md: md0: resync done.
+[    6.440375] md/raid1:md0: Disk failure on vdb, disabling device.
+[    6.440375] md/raid1:md0: Operation continuing on 1 devices.
+mdadm: hot removed /dev/vdb from /dev/md0
+mdadm: re-added /dev/vdb
+[    6.564935] md: recover of RAID array md0
+[    6.567600] md: md0: recover done.
+md0 : active raid1 vdb[1] vda[0]
+      130048 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 1024KB chunk
+[    8.631025] md/raid1:md0: Disk failure on vda, disabling device.
+[    8.631025] md/raid1:md0: Operation continuing on 1 devices.
+[    8.644376] sh (94): drop_caches: 3
+RESULT plain re-add: should hold 2, holds 2
+=== test script ended
+[    8.671038] reboot: Power down

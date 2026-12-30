@@ -1,0 +1,36 @@
+diff --git a/drivers/md/md-bitmap.c b/drivers/md/md-bitmap.c
+index 4ba934de186..33b0c82bf5b 100644
+--- a/drivers/md/md-bitmap.c
++++ b/drivers/md/md-bitmap.c
+@@ -1849,6 +1849,13 @@ static void __bitmap_end_sync(struct bitmap *bitmap, sector_t offset,
+ 		if (!NEEDED(*bmc) && aborted)
+ 			*bmc |= NEEDED_MASK;
+ 		else {
++			/* a finished rebuild drops this mark too, so a disk
++			 * that left before now can no longer rely on it
++			 */
++			if (bitmap->events_cleared < bitmap->mddev->events) {
++				bitmap->events_cleared = bitmap->mddev->events;
++				bitmap->need_sync = 1;
++			}
+ 			if (*bmc <= 2) {
+ 				md_bitmap_set_pending(&bitmap->counts, offset);
+ 				bitmap->allclean = 0;
+diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
+index 1c9fcc746ec..e1c645708f1 100644
+--- a/drivers/md/md-llbitmap.c
++++ b/drivers/md/md-llbitmap.c
+@@ -1375,6 +1375,13 @@ static void md_llbitmap_daemon_fn(struct work_struct *work)
+ 			continue;
+ 		}
+ 
++		/* a disk may have failed while we waited for its writes */
++		if (llbitmap->mddev->degraded) {
++			llbitmap_resume(llbitmap, idx);
++			break;
++		}
++		if (llbitmap->events_cleared < llbitmap->mddev->events)
++			llbitmap->events_cleared = llbitmap->mddev->events;
+ 		llbitmap_state_machine(llbitmap, start, end, BitmapActionDaemon);
+ 		llbitmap_resume(llbitmap, idx);
+ 	}

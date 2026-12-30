@@ -1,0 +1,13 @@
+fstrim runs during copy: plain
+Performing full device TRIM /dev/loop1 (2.00GiB) ...
+replace exit code 0
+Started on 30.Dec 09:26:24, finished on 30.Dec 09:26:31, 0 write errs, 0 uncorr. read errs
+f1: OK
+f2: OK
+f3: OK
+f4: OK
+f5: OK
+f6: OK
+f7: OK
+bad files: 0 of 7
+finished
