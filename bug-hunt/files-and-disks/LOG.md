@@ -7,7 +7,8 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 
 | Class | Count | Finds |
 |---|---|---|
-| Stale decision | 1 | RAID: an old disk comes back and is believed |
+| Stale decision | 2 | RAID: an old disk comes back and is believed. btrfs: a frozen file system turns read-only |
+| Deadlock | 1 | ext4 with quotas and a backup freeze. Page held back, see below |
 | Lost wake-up | 1 | UDP: one thread sleeps while a packet waits. Weak harm |
 | Memory ordering | 0 here | closed. The virtio_net lead is in `virtual-networking/` |
 | No owner, two owners, starvation, unfairness, broken packet order, two controllers fighting, broken backpressure, priority inversion, batch stall | 0 | |
@@ -17,6 +18,7 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | Folder | Harm | State |
 |---|---|---|
 | `raid-old-disk-returns/` | Mirror holds old data, says all good | Proven on f69035c81d7 and Ubuntu 6.8.0-163. No report found |
+| `btrfs-frozen-replace/` | Read-only until mounted again. No data lost | Proven on f69035c81d7 and 6.18.44. Rare |
 | `udp-two-readers/` | One reader sleeps with a packet waiting | Reproduced on 6.18.44. Usually heals |
 | `btrfs-replace-fstrim/` | 7 of 7 files lost | Known, fixed by d263246fbde. Worked example |
 
@@ -28,6 +30,54 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | ext4 `buffered_iomap`: synced direct write after the file was grown | "observable only to callers that read i_disksize directly" (Oct 9, 2026) | The write returns before the new size is on disk if one other block is slower. First run: data kept. Needs a slow block to show. The mount option is off by default |
 | vhost_net busy poll | `vhost_enable_notify()` result not used | Guest refills its buffers, the kick is lost, receive waits for the next send. Needs busy poll on and an old ring format |
 | Shared disk tags, two disks | "wake one waiter per freed tag" | The woken waiter is over its share and sleeps again. The wake is not passed on. Heals by itself |
+
+## Held back
+
+| What | Why |
+|---|---|
+| ext4 with quotas: after a backup freeze the disk can stay frozen for good | Proven on f69035c81d7, modelled, no report found. Its test hangs a machine, so it is not published here |
+
+## Real, but on the ban list (recovery path), so not counted
+
+| Place | What was seen |
+|---|---|
+| ext4 with `-O fast_commit` (not the default) | One deleted file still open, one `fsync` of another file, power cut: the disk does not mount, not even read-only. `e2fsck -p` repairs it and the saved text is there. 6.18.44 and f69035c81d7. Without `fast_commit`: fine |
+
+## Promises in comments (target 10 read, now 14)
+
+The question for each: what would make this sentence a lie?
+
+| Place | Sentence, shortened | Result |
+|---|---|---|
+| `btrfs_unfreeze()`, Sep 2022 | "since the fs is frozen, no one can modify the fs yet" | **False.** `btrfs-frozen-replace/` |
+| `ext4_fc_replay_inode()` | "we just wrote the inode on disk, this SHOULD succeed" | **False** for a deleted file that is still open. See above |
+| jbd2, freed data | freed blocks are not used again before the commit | Read, holds |
+| btrfs quota groups | "no one else can modify tree blocks" | Read, holds |
+| btrfs tree log and super block | order of the two writes | Read, holds |
+| btrfs relocation | extent size does not change | Read, holds |
+| io_uring buffer groups | "nobody else can use them" | Read, holds |
+| f2fs clean-up | block still belongs to the file | Read, holds |
+| page cache, freeze during a fault | writer is counted | Read, holds |
+| writeback, `I_WB_SWITCH` (two sentences) | inode stays with its writer | Read, holds |
+| XFS exchange range | both files are quiet | Read, holds |
+| XFS inode cluster buffer | buffer stays in memory | Read, holds |
+| jbd2, invalidate | buffer is not in the running step | Read, holds |
+
+"Read" means code reading only. No test kernel was needed for those.
+
+## Random tester
+
+One small newest kernel per run. Random writes, renames, clones, plus admin jobs, checked byte by byte.
+Since 10:30 it also takes a copy of the disk at one instant (a power cut) and checks that saved data is there.
+
+| File system | Runs on f69035c81d7 | Result |
+|---|---|---|
+| btrfs | 20 | clean. Two false alarms: the second disk was not scanned before the mount |
+| XFS | 20 | clean. Two false alarms: summary counters are repaired at the next mount |
+| f2fs | 5 | clean |
+| ext4 | 40 | 1 hang (held back above). 4 runs with a wrong or lost block, not understood yet |
+
+On 6.18.44, btrfs with quotas, balance and snapshots stops within seconds: known, fixed by cacf3583229.
 
 ## Ruled out, with the reason
 
@@ -44,6 +94,9 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | Pipe readers and writers | Each one woken wakes the next |
 | Journal wait for a full transaction | Everyone is woken, not one |
 | Buffer lock with mixed waiters | Only a longer wait, no loss |
+| NVMe, two paths to one disk: a request finds no path and is parked just after the wake-up | Real gap since 2019 (504db087aacc closed it in one of the places). The scan after each reconnect wakes the list again, so it heals. Also a reset path |
+| f2fs swap file that is moved while in use | The clean-up may unpin a file after 2048 failed tries, and the swap code would not know. But the last piece stays in the open segment, so the clean-up never picks it. 6 runs at 92 to 99 % full: 0 tries |
+| btrfs direct write over several old pieces (540d40cd02e, Dec 14, 2026) | Checks for preallocated pieces first, and holds the lock |
 | btrfs map of the new disk: scrub, balance, resize | They can't run beside a replace |
 
 ## Pushed
@@ -53,3 +106,4 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | 09:19 | Homework for the veth page |
 | 10:01 | This folder |
 | 10:04 | `OPEN-LEADS.md`, and `virtual-networking/virtio-stuck-receiver/` from another hunt |
+| 15:00 | RAID on every level, `btrfs-frozen-replace/`, promises, tester results. 11:00 to 14:00 were missed: the hunt was paused |

@@ -35,6 +35,7 @@ Log: [files-and-disks/LOG.md](files-and-disks/LOG.md)
 | Finding | State | Page |
 |---|---|---|
 | An old RAID disk comes back and is believed (mirror holds old data, says all good) | proven, not reported | [raid-old-disk-returns](files-and-disks/raid-old-disk-returns/README.md) |
+| btrfs: a disk replacement started during a backup freeze turns the file system read-only | proven, not reported (rare, no data lost) | [btrfs-frozen-replace](files-and-disks/btrfs-frozen-replace/README.md) |
 | btrfs: replacing a disk while fstrim runs loses files | known, fixed (commit d263246fbde) | [btrfs-replace-fstrim](files-and-disks/btrfs-replace-fstrim/README.md) |
 
 ## RAID, volumes and block layer

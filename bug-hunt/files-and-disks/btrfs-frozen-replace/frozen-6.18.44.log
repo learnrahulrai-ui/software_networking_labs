@@ -1,0 +1,9 @@
+kernel 6.18.44-fc-v5796
+ERROR: ioctl(DEV_REPLACE_START) failed on "./fr.GWoy2j/mnt": Read-only file system
+
+Never started
+mounted now as: ro
+./freeze_replace.sh: line 22: ./fr.GWoy2j/mnt/new: Read-only file system
+a new file can NOT be written
+[ 4003.953755] BTRFS: error (device loop0) in btrfs_unfreeze:2380: errno=-22 unknown (super block on devid 0 got modified unexpectedly)
+[ 4003.956424] BTRFS info (device loop0 state E): forced readonly

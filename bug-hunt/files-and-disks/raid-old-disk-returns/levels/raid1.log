@@ -1,0 +1,8 @@
+=== 7.4.0-22496-gf69035c81d74
+recovery = 55.5%
+mdadm: /dev/md0 has been started with 1 drive (out of 2).
+mdadm: re-added /dev/loop1
+md0 : active raid1 loop1[1] loop0[0]
+      132096 blocks super 1.2 [2/2] [UU]
+RESULT raid1: 20971520 of 20971520 bytes read back wrong, mismatch_cnt 40960
+=== end rc=0

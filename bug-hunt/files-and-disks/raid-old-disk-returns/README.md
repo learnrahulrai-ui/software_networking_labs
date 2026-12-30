@@ -86,6 +86,22 @@ A 50 % rebuild, because a full one is mostly safe (next part).
 **The new lockless bitmap** (`--bitmap=lockless`, marked experimental) never raises the number at all.
 There, attack 1 goes wrong even with writes in between. `logs/lockless-*.log`
 
+## Every RAID level
+
+Same steps, 20 MiB written while the disk was away, spare taken out at 55 %, restart, disk back.
+
+| Level | Disks | State shown | Read back wrong | `mismatch_cnt` |
+|---|---|---|---|---|
+| RAID 1 | 2 | `[UU]` | **20 of 20 MiB** | 40960 |
+| RAID 5 | 3 | `[UUU]` | **6.5 of 20 MiB** | 13312 |
+| RAID 6 | 4 | `[UUUU]` | **5 of 20 MiB** | 15352 |
+| RAID 10 | 4 | `[UUUU]` | 0, the good copy was read | 20480 |
+
+RAID 1 and 10 can answer from either copy, so the next read may differ.
+RAID 5 has no second copy to choose. It returns the old data.
+
+Script and logs: `levels/`.
+
 ## Who meets it
 
 Any mirror with the ordinary bitmap. `mdadm` asks for one when you make a mirror and recommends yes.
@@ -140,8 +156,7 @@ Ubuntu's kernel has raid1 as a module: set `RAID1_KO=/path/to/raid1.ko` for `mak
 
 ## Checked, and not checked
 
-- Checked: code read on f69035c81d7. Five test runs with a control beside each. Only RAID 1 was run.
-- Not run: RAID 5, 6 and 10. They share the 2005 check and the same bitmap code.
+- Checked: code read on f69035c81d7. Test runs on RAID 1, 5, 6 and 10, with a control beside the RAID 1 runs.
 - Searched: the web and two mail archives, for events_cleared, re-add and old data.
   lore.kernel.org refused access, so the full RAID mailing list was not searched.
 - Near neighbour, fixed in August 2026: 47f1441b281d, RAID 10 wiped marks while another disk was

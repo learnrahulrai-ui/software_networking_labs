@@ -1,0 +1,8 @@
+=== 7.4.0-22496-gf69035c81d74
+recovery = 55.6%
+mdadm: /dev/md0 has been started with 3 drives (out of 4).
+mdadm: re-added /dev/loop1
+md0 : active raid6 loop1[1] loop0[0] loop3[3] loop2[2]
+      262144 blocks super 1.2 level 6, 512k chunk, algorithm 2 [4/4] [UUUU]
+RESULT raid6: 5242880 of 20971520 bytes read back wrong, mismatch_cnt 15352
+=== end rc=0
