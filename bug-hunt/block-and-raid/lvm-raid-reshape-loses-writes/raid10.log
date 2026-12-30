@@ -1,0 +1,18 @@
+$ lvconvert -y -q --stripes 3 vg/x
+     Logical volume vg/x successfully converted.
+reshape at   10.00   %
+$ lvchange -y -q --maxrecoveryrate 9000 vg/x
+     Logical volume vg/x changed.
+   7000 synced page writes
+reshape done
+database pages: 23040, damaged: 0 (old version 0, page of somebody else 0, junk 0)
+fsck exit 0 (0 questions)
+   [    5.080000] md: recover of RAID array mdX
+   [    5.100000] md: mdX: recover done.
+   [    6.090000] md: reshape of RAID array mdX
+   [    8.170000] md: mdX: reshape interrupted.
+   [    8.500000] md: reshape of RAID array mdX
+   [   17.990000] md: mdX: reshape done.
+   [   18.060000] md: resync of RAID array mdX
+   [   18.060000] md: mdX: resync done.
+SCRIPT EXIT 0

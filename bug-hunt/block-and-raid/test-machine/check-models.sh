@@ -24,3 +24,7 @@ r=raid10-paused-grow-reads-wrong-place; INV=ReadsAreRight
 one $r HalfMoved "model check: always the old place" fails 'CONSTANTS Last=2 Judge="none" Restart=FALSE\n'
 one $r HalfMoved "RAID 10 today, a pause" fails 'CONSTANTS Last=2 Judge="worker" Restart=FALSE\n'
 one $r HalfMoved "judge by progress, as RAID 5 does" holds 'CONSTANTS Last=2 Judge="progress" Restart=TRUE\n'
+r=lvm-raid-reshape-loses-writes; INV=ReadsAreRight
+one $r TwoTables "LVM today: load, move on, take over" fails 'CONSTANTS Last=2 LookAgain=FALSE StopFirst=FALSE\n'
+one $r TwoTables "look again when taking over" holds 'CONSTANTS Last=2 LookAgain=TRUE StopFirst=FALSE\n'
+one $r TwoTables "stop the mover before the load" holds 'CONSTANTS Last=2 LookAgain=FALSE StopFirst=TRUE\n'

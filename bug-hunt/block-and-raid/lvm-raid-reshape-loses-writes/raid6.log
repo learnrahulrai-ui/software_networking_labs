@@ -1,0 +1,17 @@
+$ lvconvert -y -q --stripes 4 vg/x
+     Logical volume vg/x successfully converted.
+reshape at   23.12   %
+$ lvchange -y -q --maxrecoveryrate 9000 vg/x
+     Logical volume vg/x changed.
+   350 synced page writes
+reshape done
+database pages: 23040, damaged: 1356 (old version 1, page of somebody else 1355, junk 0)
+fsck exit 0 (0 questions)
+   [    0.250000] md: Skipping autodetection of RAID arrays. (raid=autodetect will force)
+   [    2.420000] md: resync of RAID array mdX
+   [    3.600000] md: mdX: resync done.
+   [    9.780000] md: reshape of RAID array mdX
+   [   12.840000] md: mdX: reshape interrupted.
+   [   13.150000] md: reshape of RAID array mdX
+   [   16.470000] md: mdX: reshape done.
+SCRIPT EXIT 0

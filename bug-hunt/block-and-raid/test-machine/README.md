@@ -17,10 +17,11 @@ What the patch adds:
 | dm-cache: `flush_first` | Trial fix, off by default |
 | RAID 5: `skip_copy_fix` | Trial fix, off by default |
 | RAID 10: `reshape_fix` | Trial fix, off by default |
+| LVM RAID: `reread_fix` | Trial fix, off by default |
 
 The first line is a fault in the emulated disk itself, in `null_insert_page()`. Anyone who tests power loss with null_blk
 misses lost overwrites. Not reported yet as far as I could find. I searched only briefly.
 
 `crash-one.sh` builds a stack, writes tagged blocks with syncs, cuts power, puts it back together and checks each block.
 
-`mdfuzz.sh` gives random `mdadm` and sysfs commands to an array while tagged blocks are written and checked. Set `LV`, `N`, `SEED`, `OPS`.
+`lvfuzz.sh` does the same with LVM commands. `mdfuzz.sh` gives random `mdadm` and sysfs commands to an array while tagged blocks are written and checked. Set `LV`, `N`, `SEED`, `OPS`.

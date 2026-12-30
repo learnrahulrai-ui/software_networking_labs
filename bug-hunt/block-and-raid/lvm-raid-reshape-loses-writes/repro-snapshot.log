@@ -1,0 +1,30 @@
+$ lvconvert -y -q --stripes 3 vg/x
+     Logical volume vg/x successfully converted.
+reshape at   16.56   %
+$ lvcreate -y -q -s -L 60M -n s vg/x
+     device-mapper: resume ioctl on  (251:11) failed: Invalid argument
+     Unable to resume vg-s (251:11).
+     device-mapper: resume ioctl on  (251:6) failed: Invalid argument
+     Unable to resume vg-x (251:6).
+     Problem reactivating logical volume vg/x.
+     Aborting. Manual intervention required.
+     Releasing activation in critical section.
+     Releasing activation in critical section.
+     libdevmapper exiting with 1 device(s) still suspended.
+$ lvremove -y -q vg/s
+     Attempted to decrement suspended device counter below zero.
+     Attempted to decrement suspended device counter below zero.
+     Logical volume "s" successfully removed.
+   300 synced page writes
+reshape done
+database pages: 23040, damaged: 2115 (old version 0, page of somebody else 2115, junk 0)
+fsck exit 0 (0 questions)
+   [    8.810000] md: reshape of RAID array mdX
+   [   12.320000] md: mdX: reshape interrupted.
+   [   12.540000] device-mapper: table: 251:11: dm-9 too small for target: start=0, len=393216, dev_size=245760
+   [   12.540000] md: reshape of RAID array mdX
+   [   12.810000] device-mapper: table: 251:6: dm-9 too small for target: start=0, len=393216, dev_size=245760
+   [   13.030000] md: reshape of RAID array mdX
+   [   13.180000] md: mdX: reshape interrupted.
+   [   17.710000] md: mdX: reshape done.
+SCRIPT EXIT 0

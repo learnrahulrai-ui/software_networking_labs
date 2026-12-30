@@ -118,6 +118,70 @@ index 969d60cf65..981f2da663 100644
  	if (get_cache_mode(cache) >= CM_READ_ONLY)
  		return -EINVAL;
  
+diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
+index 9da706dc9c..e75c9664ab 100644
+--- a/drivers/md/dm-raid.c
++++ b/drivers/md/dm-raid.c
+@@ -4051,6 +4051,44 @@ static int rs_start_reshape(struct raid_set *rs)
+ 	return r;
+ }
+ 
++/*
++ * test lab: the table that was live until now may have moved the reshape on
++ * after this table read the superblocks. Look again before going live.
++ */
++static bool reread_fix;
++module_param(reread_fix, bool, 0644);
++static int rs_reread_reshape_position(struct raid_set *rs)
++{
++	struct mddev *mddev = &rs->md;
++	struct md_rdev *rdev;
++
++	rdev_for_each(rdev, mddev) {
++		struct dm_raid_superblock *sb;
++		sector_t pos;
++
++		if (test_bit(Journal, &rdev->flags) || !rdev->meta_bdev ||
++		    !test_bit(In_sync, &rdev->flags))
++			continue;
++		if (read_disk_sb(rdev, rdev->sb_size, true))
++			continue;
++		sb = page_address(rdev->sb_page);
++		pos = le64_to_cpu(sb->reshape_position);
++		if (pos == mddev->reshape_position)
++			return 0;
++		if (pos == MaxSector || !mddev->pers->update_reshape_pos) {
++			DMERR("reshape went on since this table was loaded, load it again");
++			return -ESTALE;
++		}
++		DMINFO("reshape position %llu -> %llu since table load",
++		       (unsigned long long)mddev->reshape_position,
++		       (unsigned long long)pos);
++		mddev->reshape_position = pos;
++		mddev->pers->update_reshape_pos(mddev);
++		return 0;
++	}
++	return 0;
++}
++
+ static int raid_preresume(struct dm_target *ti)
+ {
+ 	int r;
+@@ -4061,6 +4099,14 @@ static int raid_preresume(struct dm_target *ti)
+ 	if (test_and_set_bit(RT_FLAG_RS_PRERESUMED, &rs->runtime_flags))
+ 		return 0;
+ 
++	if (READ_ONCE(reread_fix) && rs_is_reshaping(rs)) {
++		r = rs_reread_reshape_position(rs);
++		if (r) {
++			clear_bit(RT_FLAG_RS_PRERESUMED, &rs->runtime_flags);
++			return r;
++		}
++	}
++
+ 	/* If different and no explicit grow request, expose MD array size as of superblock. */
+ 	if (!test_bit(RT_FLAG_RS_GROW, &rs->runtime_flags) &&
+ 	    rs->array_sectors != mddev->array_sectors)
 diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
 index 8a3bfd0421..7edb58a602 100644
 --- a/drivers/md/raid10.c
@@ -191,7 +255,7 @@ index 8a3bfd0421..7edb58a602 100644
  						&conf->bio_split);
  	if (!bio) {
 diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 29d4f57e4b..f27e89a7e1 100644
+index 29d4f57e4b..03db119811 100644
 --- a/drivers/md/raid5.c
 +++ b/drivers/md/raid5.c
 @@ -7415,6 +7415,10 @@ raid5_show_skip_copy(struct mddev *mddev, char *page)
@@ -223,3 +287,45 @@ index 29d4f57e4b..f27e89a7e1 100644
  	}
  	mddev_unlock_and_resume(mddev);
  	return err ?: len;
+@@ -9389,6 +9397,17 @@ static sector_t raid5_bitmap_array_sectors(struct mddev *mddev, bool previous)
+ 	return raid5_size(mddev, mddev->dev_sectors, conf->raid_disks);
+ }
+ 
++/* test lab: only dm-raid calls this, before the array goes live */
++static void raid5_update_reshape_pos(struct mddev *mddev)
++{
++	struct r5conf *conf = mddev->private;
++
++	spin_lock_irq(&conf->device_lock);
++	conf->reshape_progress = mddev->reshape_position;
++	conf->reshape_safe = mddev->reshape_position;
++	spin_unlock_irq(&conf->device_lock);
++}
++
+ static struct md_personality raid6_personality =
+ {
+ 	.head = {
+@@ -9412,6 +9431,7 @@ static struct md_personality raid6_personality =
+ 	.size		= raid5_size,
+ 	.check_reshape	= raid6_check_reshape,
+ 	.start_reshape  = raid5_start_reshape,
++	.update_reshape_pos = raid5_update_reshape_pos,
+ 	.finish_reshape = raid5_finish_reshape,
+ 	.quiesce	= raid5_quiesce,
+ 	.takeover	= raid6_takeover,
+@@ -9445,6 +9465,7 @@ static struct md_personality raid5_personality =
+ 	.size		= raid5_size,
+ 	.check_reshape	= raid5_check_reshape,
+ 	.start_reshape  = raid5_start_reshape,
++	.update_reshape_pos = raid5_update_reshape_pos,
+ 	.finish_reshape = raid5_finish_reshape,
+ 	.quiesce	= raid5_quiesce,
+ 	.takeover	= raid5_takeover,
+@@ -9479,6 +9500,7 @@ static struct md_personality raid4_personality =
+ 	.size		= raid5_size,
+ 	.check_reshape	= raid5_check_reshape,
+ 	.start_reshape  = raid5_start_reshape,
++	.update_reshape_pos = raid5_update_reshape_pos,
+ 	.finish_reshape = raid5_finish_reshape,
+ 	.quiesce	= raid5_quiesce,
+ 	.takeover	= raid4_takeover,

@@ -13,3 +13,6 @@ HoldStill | today, refused while mounted | want holds | got holds | 38 distinct 
 HalfMoved | model check: always the old place | want fails | got fails | 7 distinct states
 HalfMoved | RAID 10 today, a pause | want fails | got fails | 20 distinct states
 HalfMoved | judge by progress, as RAID 5 does | want holds | got holds | 88 distinct states
+TwoTables | LVM today: load, move on, take over | want fails | got fails | 103 distinct states
+TwoTables | look again when taking over | want holds | got holds | 702 distinct states
+TwoTables | stop the mover before the load | want holds | got holds | 378 distinct states
