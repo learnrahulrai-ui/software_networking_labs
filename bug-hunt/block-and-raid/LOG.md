@@ -8,23 +8,26 @@ Test machine: that same kernel, started as a program on one computer. Emulated d
 | Class | Count | Finds |
 |---|---|---|
 | Stale copy of a fact | 2 | Moved volume stops passing on saves. RAID 5 parity goes wrong |
+| Asking the worker, not the work | 1 | Paused RAID 10 grow reads the wrong place |
 | Done taken for safe | 1 | Cached volume throws away its only safe copy |
 
 ## Survivors
 
 | Folder | Harm | State |
 |---|---|---|
+| `raid10-paused-grow-reads-wrong-place/` | Pause a grow: every moved block reads wrong, writes destroy others. Restart in the middle: the file system is not found | Reproduced every time. No report found. Model, worksheet and trial fix done |
 | `raid5-parity-goes-wrong/` | About 290 of 15,872 pages that nobody touched come back wrong after one disk is lost. No crash, no power cut. 0 in the controls | Reproduced. No report of the harm found, the gap itself was named in 2023. Model and worksheet done |
 | `moved-volume-loses-saves/` | 5 of 5 synced files gone after a power cut, 0 of 5 in the control | Reproduced twice. No report found. Model and worksheet done |
 | `cached-volume-loses-saves/` | 128 of 256 synced blocks gone after a power cut, 0 of 256 in the control | Reproduced twice. No report found. Model and worksheet done |
 
-The last two need a power cut at a bad moment. The first needs only a dead disk, which is what RAID 5 is for.
+The last two need a power cut at a bad moment. The RAID 5 one needs a dead disk. The RAID 10 one needs nothing but a pause or a restart.
 
 ## Leads: phrase, attack, dates
 
 | Lead | Phrase that carries the belief | Lines of attack | New change | Old reader |
 |---|---|---|---|---|
 | Moved volume | "Filter flush bio's early so that bio based drivers without flush support don't have to worry" | a) who sets the flag, and when again? b) what can change below without a new table on top? | none needed, the gap is old | Sep 2010 (1e87901e189c), 16 years |
+| RAID 10 grow | `!test_bit(MD_RECOVERY_RESHAPE)` means "use the old offset" | a) who clears the flag? b) what is half done then? c) what does RAID 5 ask? | found by a random command test, `idle` during a grow | RAID 10 reshape, 2012 (3ea7daa5d7fd) |
 | RAID 5 parity | "Don't copy data from bio to stripe cache" | a) who may still change the page? b) is the flag asked again, or copied? c) does a wrong parity heal? | flag became a copy taken at mount, Sep 2020 | `skip_copy`, May 2014 (d592a9969141), 6 years before |
 | Cached volume | "It would be nice if we only had to commit when a REQ_FLUSH comes through" | a) what does commit make safe? b) what did the copy make safe? c) what do the sister drivers do first? | sister fixes, Dec 2019 to Jan 2021 | cache rework, Mar 7, 2017 (b29d4986d0da) |
 
@@ -35,7 +38,8 @@ The last two need a power cut at a bad moment. The first needs only a dead disk,
 | Mirror target used by `pvmove` | Same class as the cached volume: the finished copy is not saved before LVM's list points to it. Read only, not tested |
 | btrfs files without checksums on a disk that needs pages to hold still | btrfs turns holding still off by itself. One short run, 0 mismatches |
 | `lvresize -r`, `umount` after a mounted volume was renamed and its name reused | Not started |
-| 10 promises in comments | Not started |
+| 10 promises in comments | Not started. One outside the code already failed: "perfectly safe" to pause a reshape (2014), false for RAID 10 |
+| RAID 5: read while a grow is paused | One run hung. Being looked at |
 
 ## Ruled out or already known
 

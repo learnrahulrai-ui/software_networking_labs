@@ -10,3 +10,6 @@ HoldStill | known danger, nobody tells the file | want fails | got fails | 36 di
 HoldStill | before Sep 2020, asked each time | want holds | got holds | 54 distinct states
 HoldStill | today, asked once at mount | want fails | got fails | 35 distinct states
 HoldStill | today, refused while mounted | want holds | got holds | 38 distinct states
+HalfMoved | model check: always the old place | want fails | got fails | 7 distinct states
+HalfMoved | RAID 10 today, a pause | want fails | got fails | 20 distinct states
+HalfMoved | judge by progress, as RAID 5 does | want holds | got holds | 88 distinct states

@@ -1,0 +1,20 @@
+chunk 524288
+offsets 4096 4096
+before: 60 of 60 files good
+offsets 4096 3072 frozen
+37
+13.52 paused at 601856
+19.98 grow done
+wrong reads during the grow: 109
+13.52 read: f1: FAILED
+13.55 read: f10: FAILED
+13.56 read: f11: FAILED
+18.80 read: f1: FAILED
+19.96 read: f1: FAILED
+after: 59 of 60 files good
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/dev/md0: 74/101376 files (0.0% non-contiguous), 73575/101376 blocks
+[   12.640000] md: md0: reshape interrupted.
+SCRIPT EXIT 0

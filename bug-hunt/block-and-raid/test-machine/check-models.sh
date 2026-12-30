@@ -20,3 +20,7 @@ one $r HoldStill "known danger, nobody tells the file" fails 'CONSTANTS Reader="
 one $r HoldStill "before Sep 2020, asked each time" holds 'CONSTANTS Reader="live" RefuseIfMounted=FALSE\n'
 one $r HoldStill "today, asked once at mount" fails 'CONSTANTS Reader="mount" RefuseIfMounted=FALSE\n'
 one $r HoldStill "today, refused while mounted" holds 'CONSTANTS Reader="mount" RefuseIfMounted=TRUE\n'
+r=raid10-paused-grow-reads-wrong-place; INV=ReadsAreRight
+one $r HalfMoved "model check: always the old place" fails 'CONSTANTS Last=2 Judge="none" Restart=FALSE\n'
+one $r HalfMoved "RAID 10 today, a pause" fails 'CONSTANTS Last=2 Judge="worker" Restart=FALSE\n'
+one $r HalfMoved "judge by progress, as RAID 5 does" holds 'CONSTANTS Last=2 Judge="progress" Restart=TRUE\n'

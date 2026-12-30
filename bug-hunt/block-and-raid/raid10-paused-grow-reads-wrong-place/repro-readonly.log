@@ -1,0 +1,20 @@
+before: 20480 blocks, wrong 0 []
+pos 37376 action reshape completed 37376 / 163840
+md_update_sb: can't update sb for read-only array md0
+mdadm: /dev/md0 has been started with 5 drives.
+read-only: readonly idle 37376
+readonly: 20480 blocks, wrong 4672 [(0, 32), (1, 33), (2, 34)]
+   after: pos 58880 action reshape completed 58880 / 163840
+during: 20480 blocks, wrong 0 []
+idle
+none
+end: 20480 blocks, wrong 0 []
+[    5.990000] md/raid10:md0: active with 5 out of 5 devices
+[    5.990000] md0: detected capacity change from 0 to 163840
+[    5.990000] md_update_sb: can't update sb for read-only array md0
+[    7.040000] md: reshape of RAID array md0
+[    8.150000] md: md0: reshape done.
+[    8.210000] md0: detected capacity change from 163840 to 204800
+[    8.250000] md: resync of RAID array md0
+[    8.250000] md: md0: resync done.
+SCRIPT EXIT 0

@@ -1,0 +1,31 @@
+chunk 524288
+offsets 4096 4096
+before: 60 of 60 files good
+mdadm: stopped /dev/md0
+mdadm: /dev/nb0 attached to /dev/md/0, not enough to start (1).
+mdadm: /dev/nb1 attached to /dev/md/0, not enough to start (2).
+mdadm: /dev/nb2 attached to /dev/md/0, not enough to start (3).
+mdadm: /dev/nb3 attached to /dev/md/0, not enough to start safely.
+mdadm: /dev/nb4 attached to /dev/md/0, which has been started.
+state read-auto, position 739328
+F2FS-fs (md0): Can't find valid F2FS filesystem in 1st superblock
+F2FS-fs (md0): Can't find valid F2FS filesystem in 2nd superblock
+mount: /mnt/m: wrong fs type, bad option, bad superblock on /dev/md0, missing codepage or helper program, or other error.
+       dmesg(1) may have more information after failed mount system call.
+mount says 32
+0
+[   14.470000] md/raid10:md0: active with 5 out of 5 devices
+[   14.470000] md0: detected capacity change from 0 to 811008
+[   14.600000] F2FS-fs (md0): Magic Mismatch, valid(0xf2f52010) - read(0x0)
+[   14.600000] F2FS-fs (md0): Can't find valid F2FS filesystem in 1st superblock
+[   14.600000] F2FS-fs (md0): Can't find valid F2FS filesystem in 2nd superblock
+40.01 grow done
+wrong reads during the grow: 0
+after: 0 of 60 files good
+umount: /mnt/m: not mounted.
+    e2fsck -b 8193 <device>
+ or
+    e2fsck -b 32768 <device>
+
+[   13.620000] md: md0: reshape interrupted.
+SCRIPT EXIT 0

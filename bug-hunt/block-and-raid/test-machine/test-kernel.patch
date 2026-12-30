@@ -118,6 +118,78 @@ index 969d60cf65..981f2da663 100644
  	if (get_cache_mode(cache) >= CM_READ_ONLY)
  		return -EINVAL;
  
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 8a3bfd0421..7edb58a602 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -1064,10 +1064,25 @@ static void unfreeze_array(struct r10conf *conf)
+ 	write_sequnlock_irq(&conf->resync_lock);
+ }
+ 
++/*
++ * test lab: a reshape that is paused, or not started again yet, is still half
++ * done. reshape_progress knows that, MD_RECOVERY_RESHAPE does not.
++ */
++static bool reshape_fix;
++module_param(reshape_fix, bool, 0644);
++static bool r10_half_reshaped(struct mddev *mddev)
++{
++	struct r10conf *conf = mddev->private;
++
++	if (READ_ONCE(reshape_fix))
++		return conf->reshape_progress != MaxSector;
++	return test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery);
++}
++
+ static sector_t choose_data_offset(struct r10bio *r10_bio,
+ 				   struct md_rdev *rdev)
+ {
+-	if (!test_bit(MD_RECOVERY_RESHAPE, &rdev->mddev->recovery) ||
++	if (!r10_half_reshaped(rdev->mddev) ||
+ 	    test_bit(R10BIO_Previous, &r10_bio->state))
+ 		return rdev->data_offset;
+ 	else
+@@ -1344,7 +1359,7 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
+ 	sectors = r10_bio->sectors;
+ 	regular_request_wait(mddev, conf, bio, sectors);
+ 
+-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
++	if (r10_half_reshaped(mddev) &&
+ 	    (mddev->reshape_backwards
+ 	     ? (bio->bi_iter.bi_sector < conf->reshape_safe &&
+ 		bio->bi_iter.bi_sector + sectors > conf->reshape_progress)
+@@ -1582,7 +1597,7 @@ static int raid10_handle_discard(struct mddev *mddev, struct bio *bio)
+ 	unsigned int end_disk_index;
+ 	unsigned int remainder;
+ 
+-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
++	if (r10_half_reshaped(mddev))
+ 		return -EAGAIN;
+ 
+ 	wait_barrier(conf);
+@@ -1591,7 +1606,7 @@ static int raid10_handle_discard(struct mddev *mddev, struct bio *bio)
+ 	 * Check reshape again to avoid reshape happens after checking
+ 	 * MD_RECOVERY_RESHAPE and before wait_barrier
+ 	 */
+-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
++	if (r10_half_reshaped(mddev))
+ 		goto out;
+ 
+ 	if (geo->near_copies)
+@@ -1857,6 +1872,13 @@ static bool raid10_make_request(struct mddev *mddev, struct bio *bio)
+ 			(bio->bi_iter.bi_sector &
+ 			 (chunk_sects - 1));
+ 
++	if (READ_ONCE(reshape_fix)) {
++		sector_t done = READ_ONCE(conf->reshape_progress);
++
++		if (done != MaxSector && bio->bi_iter.bi_sector < done &&
++		    bio->bi_iter.bi_sector + sectors > done)
++			sectors = done - bio->bi_iter.bi_sector;
++	}
+ 	bio = mddev_bio_split_at_reshape_offset(mddev, bio, &sectors,
+ 						&conf->bio_split);
+ 	if (!bio) {
 diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
 index 29d4f57e4b..f27e89a7e1 100644
 --- a/drivers/md/raid5.c

@@ -1,0 +1,28 @@
+fix Y
+chunk 524288
+offsets 4096 4096
+before: 60 of 60 files good
+mdadm: stopped /dev/md0
+mdadm: /dev/nb0 attached to /dev/md/0, not enough to start (1).
+mdadm: /dev/nb1 attached to /dev/md/0, not enough to start (2).
+mdadm: /dev/nb2 attached to /dev/md/0, not enough to start (3).
+mdadm: /dev/nb3 attached to /dev/md/0, not enough to start safely.
+mdadm: /dev/nb4 attached to /dev/md/0, which has been started.
+state read-auto, position 739328
+/dev/md0: UUID="20ae0ad3-2cc2-4d67-be8e-b7a8c070e2f2" BLOCK_SIZE="4096" TYPE="ext4"
+mount says 0
+0
+[   16.040000] md/raid10:md0: active with 5 out of 5 devices
+[   16.040000] md0: detected capacity change from 0 to 811008
+[   16.140000] md: reshape of RAID array md0
+[   16.140000] EXT4-fs (md0): mounted filesystem 20ae0ad3-2cc2-4d67-be8e-b7a8c070e2f2 r/w with ordered data mode. Quota mode: none.
+[   16.160000] md: md0: reshape done.
+18.32 grow done
+wrong reads during the grow: 0
+after: 60 of 60 files good
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/dev/md0: 71/101376 files (0.0% non-contiguous), 72039/101376 blocks
+[   15.190000] md: md0: reshape interrupted.
+SCRIPT EXIT 0

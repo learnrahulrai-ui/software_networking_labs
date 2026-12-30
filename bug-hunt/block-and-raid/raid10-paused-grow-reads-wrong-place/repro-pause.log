@@ -1,0 +1,20 @@
+before: 20480 blocks, wrong 0 []
+pos 37376 action reshape completed 37376 / 163840
+offsets 2048 1920
+paused: pos 37376 frozen
+paused: 20480 blocks, wrong 4704 [(0, 32), (1, 33), (2, 34)]
+same first 1 MB written again while paused
+   after: pos 58880 action reshape completed 58880 / 163840
+during: 20480 blocks, wrong 256 [(48, 0), (49, 1), (50, 2)]
+idle
+none
+end: 20480 blocks, wrong 256 [(48, 0), (49, 1), (50, 2)]
+[    1.220000] md0: detected capacity change from 0 to 163840
+[    3.070000] md: reshape of RAID array md0
+[    4.850000] md: md0: reshape interrupted.
+[    5.940000] md: reshape of RAID array md0
+[    7.200000] md: md0: reshape done.
+[    7.320000] md0: detected capacity change from 163840 to 204800
+[    7.360000] md: resync of RAID array md0
+[    7.360000] md: md0: resync done.
+SCRIPT EXIT 0
