@@ -29,6 +29,11 @@ No save command reached the slow disk after step 1. Reading alone caused the los
 
 Control: slow disk without volatile memory, same steps, 128 demoted, 256 of 256 good.
 
+Trial fix: tell both disks to save before every list commit. Same steps, 128 or more demoted, power cut: 256 of 256 good.
+It is a sketch (`../test-machine/test-kernel.patch`, option `flush_first`), not a finished patch. Its price is one more save per commit.
+
+A second bug run gave the same picture: 159 demoted, 159 of 256 lost.
+
 ## Who meets it
 
 - LVM cache in writeback mode (`--cachemode writeback`, not the default) and a slow disk with its write cache on, which is normal for hard disks.
@@ -40,6 +45,22 @@ Control: slow disk without volatile memory, same steps, 128 demoted, 256 of 256 
 - Real disks. The emulated one keeps its memory until told, a real one does not.
 - Older kernels.
 - A 2015 dm-devel thread on failure in writeback mode exists. The archive could not be read, so it may discuss this.
-- No model yet.
+
+## Dates
+
+- The copy and forget steps have their present form since the rework of the cache target, Mar 7, 2017 (b29d4986d0da).
+- The same gap was closed in thin and clone in Dec 2019. That is 2 years 9 months after the rework, and 7 years ago now.
+- I checked the date, not whether the gap is older than the rework.
+
+## Model
+
+`model/CopyForget.tla`, run with `../test-machine/check-models.sh`.
+
+| Case | Expected | Result |
+|---|---|---|
+| Known bug: thin before Dec 2019 | fails | fails in 4 states |
+| Known bug with its fix | holds | holds |
+| Cached volume today | fails | fails in 5 states |
+| Cached volume, save before commit | holds | holds |
 
 Run: `../test-machine/run.sh repro.sh 3G 190` and the same for `control.sh`.

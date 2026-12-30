@@ -1,0 +1,48 @@
+db_root: cannot open: /etc/target
+Failed to initialize ubd device 0 :Couldn't determine size of device's file
+nba -> /dev/nba cache write back
+nbc -> /dev/nbc cache write through
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  Logical volume vg/data is now cached.
+  WARNING: This metadata update is NOT backed up.
+vg-data: 0 409600 cache 251:2 251:1 251:3 128 2 metadata2 writeback smq 0
+   demotions 0 promotions 256 dirty 256 used 256/384
+NEW written and synced: 256 blocks
+   demotions 0 promotions 256 dirty 256 used 256/384
+idle for 6 s
+   demotions 0 promotions 256 dirty 0 used 256/384
+   demotions 0 promotions 384 dirty 0 used 384/384
+   demotions 0 promotions 384 dirty 0 used 384/384
+   demotions 0 promotions 384 dirty 0 used 384/384
+   demotions 0 promotions 384 dirty 0 used 384/384
+   demotions 0 promotions 384 dirty 0 used 384/384
+   demotions 0 promotions 384 dirty 0 used 384/384
+   demotions 172 promotions 512 dirty 0 used 340/384
+   demotions 172 promotions 512 dirty 0 used 340/384
+   demotions 172 promotions 512 dirty 0 used 340/384
+   demotions 172 promotions 512 dirty 0 used 340/384
+   demotions 172 promotions 512 dirty 0 used 340/384
+   demotions 172 promotions 512 dirty 0 used 340/384
+   demotions 172 promotions 512 dirty 0 used 340/384
+   demotions 172 promotions 512 dirty 0 used 340/384
+   demotions 172 promotions 512 dirty 0 used 340/384
+   demotions 172 promotions 512 dirty 0 used 340/384
+   demotions 172 promotions 512 dirty 0 used 340/384
+   demotions 172 promotions 512 dirty 0 used 340/384
+   flushes at the slow disk: 111
+device-mapper: cache: 251:0: metadata operation 'dm_cache_commit' failed: error = -5
+device-mapper: cache: 251:0: aborting current metadata transaction
+device-mapper: cache: 251:0: failed to abort metadata transaction
+device-mapper: cache: 251:0: unable to read needs_check flag, setting failure mode.
+device-mapper: cache: 251:0: failed to set 'needs_check' flag in metadata
+device-mapper: cache: 251:0: unable to read needs_check flag, setting failure mode.
+device-mapper: cache: 251:0: unable to read needs_check flag, setting failure mode.
+device-mapper: cache: 251:0: could not write cache metadata
+No devices found
+  1 logical volume(s) in volume group "vg" now active
+after the power cut, 256 synced blocks read back as: {'NEW': 256}
+SCRIPT EXIT 0
+sysrq: Power Off
+reboot: Power down

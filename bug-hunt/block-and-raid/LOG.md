@@ -14,8 +14,8 @@ Test machine: that same kernel, started as a program on one computer. Emulated d
 
 | Folder | Harm | State |
 |---|---|---|
-| `moved-volume-loses-saves/` | 5 of 5 synced files gone after a power cut, 0 of 5 in the control | Reproduced. No report found. No model yet |
-| `cached-volume-loses-saves/` | 128 of 256 synced blocks gone after a power cut, 0 of 256 in the control | Reproduced. No report found. No model yet |
+| `moved-volume-loses-saves/` | 5 of 5 synced files gone after a power cut, 0 of 5 in the control | Reproduced twice. No report found. Model and worksheet done |
+| `cached-volume-loses-saves/` | 128 of 256 synced blocks gone after a power cut, 0 of 256 in the control | Reproduced twice. No report found. Model and worksheet done |
 
 Both need a power cut at a bad moment. Both use the class of harm "data lost", not "wrong data every day".
 
@@ -23,15 +23,14 @@ Both need a power cut at a bad moment. Both use the class of harm "data lost", n
 
 | Lead | Phrase that carries the belief | Lines of attack | New change | Old reader |
 |---|---|---|---|---|
-| Moved volume | "Filter flush bio's early so that bio based drivers without flush support don't have to worry" | a) who sets the flag, and when again? b) what can change below without a new table on top? | none needed, the gap is old | not dated yet |
-| Cached volume | "It would be nice if we only had to commit when a REQ_FLUSH comes through" | a) what does commit make safe? b) what did the copy make safe? c) what do the sister drivers do first? | sister fixes, Dec 2019 to Jan 2021 | cache code before that, not dated yet |
+| Moved volume | "Filter flush bio's early so that bio based drivers without flush support don't have to worry" | a) who sets the flag, and when again? b) what can change below without a new table on top? | none needed, the gap is old | Sep 2010 (1e87901e189c), 16 years |
+| Cached volume | "It would be nice if we only had to commit when a REQ_FLUSH comes through" | a) what does commit make safe? b) what did the copy make safe? c) what do the sister drivers do first? | sister fixes, Dec 2019 to Jan 2021 | cache rework, Mar 7, 2017 (b29d4986d0da) |
 
 ## Open
 
 | Lead | Where it stands |
 |---|---|
 | Mirror target used by `pvmove` | Same class as the cached volume: the finished copy is not saved before LVM's list points to it. Read only, not tested |
-| Power cuts on RAID 1, 5, 6, 10, LVM RAID and dm-integrity | Mismatches seen. My checker counts a sync that "succeeds" after the cut, so they may be my own mistake. Being checked |
 | `lvresize -r`, `umount` after a mounted volume was renamed and its name reused | Not started |
 | 10 promises in comments | Not started |
 
@@ -43,6 +42,7 @@ Both need a power cut at a bad moment. Both use the class of harm "data lost", n
 | bcache: written back, not saved, marked clean | Known. Patches posted 2019, 2025, 2026 |
 | dm-snapshot merge | Saves before it commits, since Jan 2021 |
 | dm-thin, dm-clone, dm-writecache | Save before they commit. 5 power cuts on thin, 6 on writecache, 6 on clone: no loss |
+| Power cuts on 19 stacks | See the table below. No loss of a synced block |
 | dm-writecache: trim, direct write or new write while an old copy is on its way back | A block on its way back is never reused, the new write gets a new place |
 | dm-cache: trimmed area marked "don't copy", then written again | Every write path clears the mark first |
 | RAID 5 trim with the lockless bitmap | Rounded to whole stripes before the map is touched |
@@ -51,6 +51,25 @@ Both need a power cut at a bad moment. Both use the class of harm "data lost", n
 | RAID: a failed save command on one member is reported as success | Known to its authors, the comment says "disk data may be lost" |
 
 NVMe has its own log in `nvme/`.
+
+## Power cuts, 19 stacks
+
+Random writes, reads and syncs from 8 threads. Power cut at a random moment, half of the unsaved pages kept. 6 to 14 rounds each.
+Every synced block was read back after each cut.
+
+| Stack | Synced blocks lost |
+|---|---|
+| Plain disk | 0 |
+| RAID 1, with and without bitmap | 0 |
+| RAID 5, with bitmap, without, with partial parity log | 0 |
+| RAID 6, RAID 10 | 0 |
+| LVM RAID 1, 5, 10 | 0 |
+| Thin, snapshot, clone, writecache | 0 |
+| Cache, write-through and writeback | 0. These short runs never demote, so they can not show the find above |
+| Integrity, journal, bitmap and direct mode | 0 |
+
+Two early mismatches were faults in my checker: it counted a sync that returned after the cut, and it did not learn the
+state of blocks next to an unreadable one. Both fixed.
 
 ## Test tool fault found on the way
 

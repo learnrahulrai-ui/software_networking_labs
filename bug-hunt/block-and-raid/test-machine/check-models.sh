@@ -1,0 +1,17 @@
+#!/bin/bash
+# check-models.sh path/to/tla2tools.jar : runs every model with and without its fix
+J=$(readlink -f "$1"); R=$(cd "$(dirname "$0")/.." && pwd)
+one() { # dir module name expected "constants"
+ local w; w=$(mktemp -d); cp "$R/$1/model/$2.tla" "$w"; { echo "SPECIFICATION Spec"; echo "INVARIANT SyncedDataIsThere"; echo "CHECK_DEADLOCK FALSE"; printf "$5"; } > "$w/$2.cfg"
+ (cd "$w" && java -cp "$J" tlc2.TLC -workers 1 "$2.tla" > out 2>&1)
+ local g=broken; grep -q "No error has been found" "$w/out" && g=holds; grep -q "is violated" "$w/out" && g=fails
+ echo "$2 | $3 | want $4 | got $g | $(grep -o '[0-9]* distinct states' "$w/out" | tail -1)"; [ "$g" = fails ] && [ -n "$TRACE" ] && grep -E "^State|^/.*=" "$w/out"; rm -rf "$w"; }
+c=cached-volume-loses-saves; m=moved-volume-loses-saves
+one $c CopyForget "known bug, thin before Dec 2019" fails 'CONSTANTS Mode="thin" SaveFirst=FALSE\n'
+one $c CopyForget "known bug, with its fix" holds 'CONSTANTS Mode="thin" SaveFirst=TRUE\n'
+one $c CopyForget "cached volume today" fails 'CONSTANTS Mode="cache" SaveFirst=FALSE\n'
+one $c CopyForget "cached volume, save first" holds 'CONSTANTS Mode="cache" SaveFirst=TRUE\n'
+one $m StaleFlag "safe disk to safe disk" holds 'CONSTANTS DiskA="safe" DiskB="safe" TellTop=FALSE\n'
+one $m StaleFlag "volatile disk to safe disk" holds 'CONSTANTS DiskA="volatile" DiskB="safe" TellTop=FALSE\n'
+one $m StaleFlag "safe disk to volatile disk, today" fails 'CONSTANTS DiskA="safe" DiskB="volatile" TellTop=FALSE\n'
+one $m StaleFlag "safe disk to volatile disk, top is told" holds 'CONSTANTS DiskA="safe" DiskB="volatile" TellTop=TRUE\n'

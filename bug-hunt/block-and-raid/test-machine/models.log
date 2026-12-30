@@ -1,0 +1,8 @@
+CopyForget | known bug, thin before Dec 2019 | want fails | got fails | 7 distinct states
+CopyForget | known bug, with its fix | want holds | got holds | 7 distinct states
+CopyForget | cached volume today | want fails | got fails | 12 distinct states
+CopyForget | cached volume, save first | want holds | got holds | 12 distinct states
+StaleFlag | safe disk to safe disk | want holds | got holds | 24 distinct states
+StaleFlag | volatile disk to safe disk | want holds | got holds | 21 distinct states
+StaleFlag | safe disk to volatile disk, today | want fails | got fails | 31 distinct states
+StaleFlag | safe disk to volatile disk, top is told | want holds | got holds | 28 distinct states

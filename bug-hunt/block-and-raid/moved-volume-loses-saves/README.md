@@ -42,7 +42,22 @@ Control: the same, but the encrypted volume's table is loaded again after step 2
 
 - Real disks. The emulated disk never writes its memory out by itself, a real one does.
 - `cryptsetup`. The encrypted volume was made with `dmsetup`, the table type is the same.
-- When the gap began. That limits do not travel upward may be known to developers in general. I found no report of lost saves.
-- No model yet.
+- That limits do not travel upward may be known to developers in general. I found no report of lost saves.
+
+## Dates
+
+- The place that drops save commands asks the top device's flag since Sep 2010 (1e87901e189c, "block: filter flush bio's in __generic_make_request()"). 16 years ago.
+
+## Model
+
+`model/StaleFlag.tla`, run with `../test-machine/check-models.sh`. No known fixed bug of this exact shape was at hand, so the
+two directions that must be safe serve as the check on the model.
+
+| Case | Expected | Result |
+|---|---|---|
+| Safe disk to safe disk | holds | holds |
+| Volatile disk to safe disk | holds | holds |
+| Safe disk to volatile disk, today | fails | fails in 5 states |
+| Same, and the upper volume is told | holds | holds |
 
 Run: `../test-machine/run.sh repro.sh` and `../test-machine/run.sh control.sh`.
