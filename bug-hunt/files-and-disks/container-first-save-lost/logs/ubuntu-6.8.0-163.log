@@ -1,0 +1,4 @@
+=== uname 6.8.0-163-generic test ovlsave
+6.8.0-163-generic fdatasync: RESULT: the file says "OLD TEXT": the save is LOST
+6.8.0-163-generic odsync: RESULT: the file says "OLD TEXT": the save is LOST
+6.8.0-163-generic fsync: RESULT: the file says "NEW SAVE": the save is there

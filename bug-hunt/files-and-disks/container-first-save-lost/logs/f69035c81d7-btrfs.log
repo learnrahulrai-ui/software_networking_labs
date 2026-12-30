@@ -1,0 +1,5 @@
+=== 7.4.0-22496-gf69035c81d74
+RESULT btrfs ovl   fdatasync : lost in 0 of 10 power cuts  
+RESULT btrfs ovl   odsync    : lost in 0 of 10 power cuts  
+RESULT btrfs ovl   msync     : lost in 0 of 10 power cuts  
+RESULT btrfs ovl   fsync     : lost in 0 of 10 power cuts  

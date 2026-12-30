@@ -1,0 +1,20 @@
+diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+index f4f73fa2428..b5465039fad 100644
+--- a/fs/ext4/namei.c
++++ b/fs/ext4/namei.c
+@@ -3316,8 +3316,14 @@ int __ext4_link(struct inode *dir, struct inode *inode,
+ 		/* this can happen only for tmpfile being
+ 		 * linked the first time
+ 		 */
+-		if (inode->i_nlink == 1)
++		if (inode->i_nlink == 1) {
+ 			ext4_orphan_del(handle, inode);
++			/*
++			 * Without its first name nobody can find the data
++			 * again, so fdatasync() has to wait for it too.
++			 */
++			ext4_update_inode_fsync_trans(handle, inode, 1);
++		}
+ 		if (dentry)
+ 			ext4_fc_track_link(handle, inode, dentry);
+ 	} else {

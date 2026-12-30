@@ -1,0 +1,12 @@
+RESULT sqlite journal_mode=delete synchronous=extra container: committed change lost in 0 of 8
+RESULT sqlite journal_mode=delete synchronous=extra plain: committed change lost in 0 of 8
+RESULT sqlite journal_mode=delete synchronous=full container: committed change lost in 8 of 8
+RESULT sqlite journal_mode=delete synchronous=full plain: committed change lost in 8 of 8
+RESULT sqlite journal_mode=truncate synchronous=full container: committed change lost in 8 of 8
+RESULT sqlite journal_mode=truncate synchronous=full plain: committed change lost in 8 of 8
+RESULT sqlite journal_mode=wal synchronous=full container: committed change lost in 0 of 8
+RESULT sqlite journal_mode=wal synchronous=full plain: committed change lost in 0 of 8
+RESULT sqlite journal_mode=persist synchronous=full container: committed change lost in 8 of 8
+RESULT sqlite journal_mode=persist synchronous=full plain: committed change lost in 8 of 8
+RESULT sqlite journal_mode=memory synchronous=full container: committed change lost in 8 of 8
+RESULT sqlite journal_mode=memory synchronous=full plain: committed change lost in 8 of 8

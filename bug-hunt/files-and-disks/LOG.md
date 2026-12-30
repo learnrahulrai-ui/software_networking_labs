@@ -7,7 +7,7 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 
 | Class | Count | Finds |
 |---|---|---|
-| Stale decision | 3 | RAID: an old disk comes back and is believed. ext4: a save right after defragmenting is lost. btrfs: a frozen file system turns read-only |
+| Stale decision | 4 | RAID: an old disk comes back and is believed. ext4: a save right after defragmenting is lost. Containers on ext4: the first save to an image file is lost. btrfs: a frozen file system turns read-only |
 | Deadlock | 1 | ext4 with quotas and a backup freeze. Page held back, see below |
 | Lost wake-up | 1 | UDP: one thread sleeps while a packet waits. Weak harm |
 | Memory ordering | 0 here | closed. The virtio_net lead is in `virtual-networking/` |
@@ -19,6 +19,7 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 |---|---|---|
 | `raid-old-disk-returns/` | Mirror holds old data, says all good | Proven on f69035c81d7 and Ubuntu 6.8.0-163. No report found |
 | `ext4-defrag-loses-saves/` | A confirmed save is gone after a power cut. PostgreSQL lost confirmed orders in 6 of 6 | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. No report found |
+| `container-first-save-lost/` | In a container, a confirmed save to a file from the image is gone after a power cut | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. No report found |
 | `btrfs-frozen-replace/` | Read-only until mounted again. No data lost | Proven on f69035c81d7 and 6.18.44. Rare |
 | `udp-two-readers/` | One reader sleeps with a packet waiting | Reproduced on 6.18.44. Usually heals |
 | `btrfs-replace-fstrim/` | 7 of 7 files lost | Known, fixed by d263246fbde. Worked example |
@@ -45,7 +46,7 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | ext4 with `-O fast_commit` (not the default) | One deleted file still open, one `fsync` of another file, power cut: the disk does not mount, not even read-only. `e2fsck -p` repairs it and the saved text is there. 6.18.44 and f69035c81d7. Without `fast_commit`: fine |
 | ext4 with `buffered_iomap` (new, off by default): end of a file | Old bytes past the end of a file appear inside it when a direct write makes the file longer. Seen live, 3 of 6. Needs a power cut during an earlier shortening |
 
-## Promises in comments (target 10 read, now 14)
+## Promises in comments (target 10 read, now 15)
 
 The question for each: what would make this sentence a lie?
 
@@ -53,6 +54,7 @@ The question for each: what would make this sentence a lie?
 |---|---|---|
 | `btrfs_unfreeze()`, Sep 2022 | "since the fs is frozen, no one can modify the fs yet" | **False.** `btrfs-frozen-replace/` |
 | `ext4_fc_replay_inode()` | "we just wrote the inode on disk, this SHOULD succeed" | **False** for a deleted file that is still open. See above |
+| overlayfs documentation, 2026 | "fsync on a file also persists the parent directory changes" | True for `fsync()`. **False** for `fdatasync()`, `O_DSYNC` and `msync()` on ext4. `container-first-save-lost/` |
 | jbd2, freed data | freed blocks are not used again before the commit | Read, holds |
 | btrfs quota groups | "no one else can modify tree blocks" | Read, holds |
 | btrfs tree log and super block | order of the two writes | Read, holds |
@@ -110,3 +112,4 @@ On 6.18.44, btrfs with quotas, balance and snapshots stops within seconds: known
 | 10:04 | `OPEN-LEADS.md`, and `virtual-networking/virtio-stuck-receiver/` from another hunt |
 | 15:00 | RAID on every level, `btrfs-frozen-replace/`, promises, tester results. 11:00 to 14:00 were missed: the hunt was paused |
 | 15:30 | `ext4-defrag-loses-saves/` |
+| 15:40 | `container-first-save-lost/` |

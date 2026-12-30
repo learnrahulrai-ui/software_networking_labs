@@ -1,0 +1,6 @@
+=== 7.4.0-22496-gf69035c81d74-dirty
+RESULT ext4  ovl   fdatasync : lost in 0 of 10 power cuts  
+RESULT ext4  ovl   odsync    : lost in 0 of 10 power cuts  
+RESULT ext4  ovl   msync     : lost in 0 of 10 power cuts  
+RESULT ext4  ovl   fsync     : lost in 0 of 10 power cuts  
+RESULT ext4  plain fdatasync : lost in 0 of 10 power cuts  

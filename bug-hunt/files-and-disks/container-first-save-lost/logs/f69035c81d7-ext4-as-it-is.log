@@ -1,0 +1,8 @@
+=== 7.4.0-22496-gf69035c81d74
+RESULT ext4  ovl   fdatasync : lost in 10 of 10 power cuts  reads b'the old text th' length 26000, want b'NEW TEXT, SAVED' length 26000
+RESULT ext4  ovl   odsync    : lost in 10 of 10 power cuts  reads b'the old text th' length 26000, want b'NEW TEXT, SAVED' length 26000
+RESULT ext4  ovl   msync     : lost in 10 of 10 power cuts  reads b'the old text th' length 26000, want b'NEW TEXT, SAVED' length 26000
+RESULT ext4  ovl   fsync     : lost in 0 of 10 power cuts  
+RESULT ext4  plain fdatasync : lost in 0 of 10 power cuts  
+RESULT ext4  plain odsync    : lost in 0 of 10 power cuts  
+RESULT ext4  plain msync     : lost in 0 of 10 power cuts  
