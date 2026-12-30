@@ -45,6 +45,13 @@ dockerd is never told. Read only, nothing was run.
   says "the indefinite wait in the exit path remains a separate problem". So it is acknowledged upstream, and it is a
   single kernel bug, not a border between two projects. Left to the kernel thread.
 
+- **conmon control-FIFO parsing (#733, #738, #739, Dec 2026):** read in full. A chain of self-contained fixes to conmon's
+  own buffer, not a mismatch between two projects' beliefs about shared state. No border bug.
+- **fuse-overlayfs diverging from kernel overlayfs semantics:** out of scope. fuse-overlayfs was rewritten in Rust in May
+  2026 (528270c removed the C implementation), so any fix would not be in C.
+- **pidfs field/ppid reporting changes (Oct-Dec 2026) vs a C runtime reading PIDFD_GET_INFO:** the kernel keeps old
+  callers working by size; no C reader found that breaks. No harm.
+
 ## Projects' rules on AI help
 
 - conmon: no sentence against it in its [AGENTS.md](https://github.com/containers/conmon/blob/main/AGENTS.md). A person signs off.

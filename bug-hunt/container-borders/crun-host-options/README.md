@@ -5,7 +5,7 @@ The kernel keeps one set of options for the whole machine, so the new mount clea
 
 - **Where:** crun, `src/libcrun/linux.c`, `do_mount_cgroup_v2()`. C code.
 - **Other side:** kernel, `kernel/cgroup/cgroup.c`, `apply_cgroup_root_flags()`.
-- **Read and run at:** crun 00f4f33 (December 26, 2026), kernel 6.8, systemd 255. Newest kernel source read: same code.
+- **Read and run at:** crun 00f4f33 (December 26, 2026), systemd 255. Run on kernel 6.8 and on a freshly built mainline kernel 7.4.0 (f69035c81d7): the options are cleared on both. The kernel code (`apply_cgroup_root_flags`) is unchanged on mainline.
 - **State:** reproduced on crun main.
 - **Known?** The fault is known in others: runc fixed it in 1.6.1 (pull requests 5267 and 5641), youki has a fix posted on
   December 30, 2026, CRI-O has an open pull request (10454). No report found in crun on December 30, 2026.
