@@ -1,0 +1,40 @@
+nba -> /dev/nba cache write through
+nbb -> /dev/nbb cache write back
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+before
+   vg-data: write through
+   luks: write through
+  /dev/nba: Moved: 100.00%
+after move
+   vg-data: write back
+   luks: write through
+everything so far is on the disk itself
+flushes seen by the disk: 1
+flushes seen by the disk: 1
+files written and synced
+Buffer I/O error on dev dm-1, logical block 0, lost async page write
+Buffer I/O error on dev dm-1, logical block 1, lost async page write
+Buffer I/O error on dev dm-1, logical block 14, lost async page write
+Aborting journal on device dm-1-8.
+Buffer I/O error on dev dm-1, logical block 20, lost sync page write
+Buffer I/O error on dev dm-1, logical block 15, lost async page write
+JBD2: I/O error when updating journal superblock for dm-1-8.
+Buffer I/O error on dev dm-1, logical block 30, lost async page write
+EXT4-fs (dm-1): previous I/O error to superblock detected
+Buffer I/O error on dev dm-1, logical block 0, lost sync page write
+EXT4-fs (dm-1): I/O error while writing superblock
+No devices found
+  1 logical volume(s) in volume group "vg" now active
+cmp: /mnt/a/f1: No such file or directory
+cmp: /mnt/a/f2: No such file or directory
+cmp: /mnt/a/f3: No such file or directory
+cmp: /mnt/a/f4: No such file or directory
+cmp: /mnt/a/f5: No such file or directory
+total 20
+drwxr-xr-x 3 root root  4096 Dec 30 10:04 .
+drwxrwxrwt 3 root root    60 Dec 30 10:04 ..
+drwx------ 2 root root 16384 Dec 30 10:04 lost+found
+SCRIPT EXIT 0
+sysrq: Power Off
+reboot: Power down
