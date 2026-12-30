@@ -11,3 +11,4 @@ This repository contains the labs for the Software Networking course at Politecn
 - [Advanced networking examination archive and research course](advanced-networking/README.md)
 - [Userspace networking courses, exam archive and hard practical sequence](userspace-networking/README.md)
 - [TUN/TAP backpressure stop/wake race lab](virtual-networking/tun-backpressure-race/README.md)
+- [veth lost wake-up on ARM64](virtual-networking/veth-lost-wakeup/README.md)
