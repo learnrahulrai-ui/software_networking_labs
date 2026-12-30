@@ -1,0 +1,40 @@
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index d2f747b0c561..54451b82c8d1 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -1443,6 +1443,22 @@ static void invalidate_reclaim_iterators(struct mem_cgroup *dead_memcg)
+ 						dead_memcg);
+ }
+ 
++/*
++ * Visit a process once, through its first thread which still has the mm. An
++ * exited leader can't stand for the process: it stays behind when the live
++ * threads are moved to another cgroup.
++ */
++static bool memcg_scan_visits(struct task_struct *task)
++{
++	struct task_struct *t;
++
++	guard(rcu)();
++	for_each_thread(task, t)
++		if (READ_ONCE(t->mm))
++			return t == task;
++	return thread_group_leader(task);
++}
++
+ /**
+  * mem_cgroup_scan_tasks - iterate over tasks of a memory cgroup hierarchy
+  * @memcg: hierarchy root
+@@ -1473,9 +1489,10 @@ void mem_cgroup_scan_tasks(struct mem_cgroup *memcg,
+ 		 * torn down. Keep it visible so oom_evaluate_task() can
+ 		 * back off while there's still memory to free.
+ 		 */
+-		css_task_iter_start(&iter->css, CSS_TASK_ITER_PROCS |
+-				    CSS_TASK_ITER_WITH_DEAD, &it);
++		css_task_iter_start(&iter->css, CSS_TASK_ITER_WITH_DEAD, &it);
+ 		while (!ret && (task = css_task_iter_next(&it))) {
++			if (!memcg_scan_visits(task))
++				continue;
+ 			ret = fn(task, arg);
+ 			/* Avoid potential softlockup warning */
+ 			cond_resched();

@@ -1,0 +1,28 @@
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index d10e455d352e..b512fb5d081f 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -6640,6 +6640,8 @@ static int cgroup_destroy_locked(struct cgroup *cgrp)
+ 		if (test_bit(CGRP_FROZEN, &cgrp->flags))
+ 			tcgrp->freezer.nr_frozen_descendants--;
+ 	}
++	/* @cgrp may have been the last one which kept @parent from frozen */
++	cgroup_update_frozen(parent);
+ 	spin_unlock_irq(&css_set_lock);
+ 
+ 	cgroup1_check_for_release(parent);
+@@ -7470,8 +7472,13 @@ static void do_cgroup_task_dead(struct task_struct *tsk)
+ 		dec_dl_tasks_cs(tsk);
+ 
+ 	WARN_ON_ONCE(cgroup_task_frozen(tsk));
++	/*
++	 * A removed cgroup is no longer counted by its ancestors, see
++	 * cgroup_destroy_locked(). Its state must not reach them any more.
++	 */
+ 	if (unlikely(!(tsk->flags & PF_KTHREAD) &&
+-		     test_bit(CGRP_FREEZE, &task_dfl_cgroup(tsk)->flags)))
++		     test_bit(CGRP_FREEZE, &task_dfl_cgroup(tsk)->flags) &&
++		     !cgroup_is_dead(task_dfl_cgroup(tsk))))
+ 		cgroup_update_frozen(task_dfl_cgroup(tsk));
+ 
+ 	spin_unlock_irqrestore(&css_set_lock, flags);
