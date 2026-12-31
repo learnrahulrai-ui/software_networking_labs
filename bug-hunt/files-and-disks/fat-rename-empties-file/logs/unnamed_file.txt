@@ -1,0 +1,3 @@
+newest kernel, unnamed file: RESULT tmp: after the power cut {'missing': 14, '0 bytes': 6}
+newest kernel, ordinary file: RESULT name: after the power cut {'whole': 20}
+with the trial fix, unnamed file: RESULT tmp: after the power cut {'whole': 20}

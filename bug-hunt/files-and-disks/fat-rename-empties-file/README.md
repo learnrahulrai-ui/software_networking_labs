@@ -86,6 +86,28 @@ mounted, `fsync(new folder)` finds nothing on its own list and saves nothing.
     in such a folder, then fsync(folder):  careful save lost 20 of 20, rename not saved 20 of 20
     with the trial fix:                    0 of 40
 
+## A new change from December 11, 2026 repeats the belief
+
+`ff7e4b7fa04` "fat: support O_TMPFILE on vfat": a program can now write a file without a name on FAT and give it a name at the end.
+It is in the tree after 7.4 and in no release yet. Its text says it does "what vfat_rename() does for a new name: add the directory entry,
+attach the inode at its position and let the inode write fill in the start cluster and the size". So it has the same gap.
+
+    write 105000 bytes without a name, fsync(file), give it a name, fsync(folder), power cut
+
+| | whole | 0 bytes | missing |
+|---|---|---|---|
+| newest kernel, no name first | **0 of 20** | 6 | 14 |
+| newest kernel, ordinary new file | 20 of 20 | 0 | 0 |
+| no name first, with the trial fix | 20 of 20 | 0 | 0 |
+
+- The folder was made after the mount and then saved with a full `sync`. Its first block (512 bytes, 16 lines) still belongs to the folder above.
+  2 lines are `.` and `..`, the next 14 files are the 14 missing ones. That is the second hole, and a full `sync` does not close it.
+- The other 6 have their line in the folder's second block. That block is saved, with size 0.
+
+**Against this:** the change was made for systemd's boot loader installer. Today's systemd code saves the file once more **after** it gets its name
+(`link_tmpfile_at()`), so it is safe. Older kernels refused such files on FAT, and programs went through a rename, with the first hole.
+So this adds no new danger to them. It is a second place to fix, and it can be fixed before anybody has it.
+
 ## Who meets it
 
     a stick, a file renamed on it or downloaded to it     bad for about 30 seconds, from second 20 to 50
@@ -110,7 +132,7 @@ mounted, `fsync(new folder)` finds nothing on its own list and saves nothing.
 ## Trial fix
 
 `fix-sketch.diff`, two small parts: the rename fills in the new line itself, before the block can go to the disk, and the save of a folder
-also writes the list of the folder above. 0 wrong of 200. A sketch, not a patch: `msdos` mounts have their own rename and need the same.
+also writes the list of the folder above. 0 wrong of 220. A sketch, not a patch: `msdos` mounts have their own rename and need the same.
 
 What a program can do today: `fsync` the file again after the rename. Then its line is right.
 
@@ -121,6 +143,7 @@ Needs root, python3, dmsetup, `mkfs.vfat`. A scratch disk file in `/tmp/cut`, no
     sudo python3 power_cut.py flush 5
     sudo python3 plain_rename.py flush 1.5
     sudo python3 download.py flush 10
+    sudo python3 unnamed_file.py 20 tmp      # needs a kernel newer than 7.4
 
 With a real stick you don't care about: copy a file, wait a minute, `mv a b`, `python3 -c "import os; os.fsync(os.open('.', 0))"`,
 pull it out, plug it in, `ls -l`.

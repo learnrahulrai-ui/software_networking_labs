@@ -140,3 +140,4 @@ On 6.18.44, btrfs with quotas, balance and snapshots stops within seconds: known
 | Dec 31, 04:56 | Second round, until 11:35. `smb-folder-save-is-empty/`, `btrfs-ignores-dirsync/` |
 | Dec 31, 05:28 | `fat-rename-empties-file/` |
 | Dec 31, 05:40 | Correction of the FAT page: credit to the systemd report, "proves it" taken back, the 2019 mail thread added |
+| Dec 31, 05:50 | FAT page: a change from Dec 11 (files without a name) has the same gap, 20 of 20 finished saves lost, 0 of 20 with the trial fix. Today's systemd is safe there. Random tests: renames, links and folder saves on ext4, XFS, btrfs, f2fs, exFAT, NTFS, about 1,100 power cuts, 0 wrong; two NFS clients and the server on the same files, 15,358 calls, 0 wrong |
