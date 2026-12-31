@@ -104,6 +104,15 @@ None of these numbers is known. The order is a judgement.
 - **netplan 1.2 with NetworkManager:** about 12,000 random settings. Only rare mixtures lose something, for example `pmf=3` with wpa-psk.
 - **dnf5 5.4.0:** 391 rounds. Undo and rollback bring the packages back. Only the reason ("Dependency") becomes "User".
 - **GnuCash 5.14:** 2,101 random books, XML to SQLite and back. Only a text that is exactly "null" gets lost.
+- **Rhythmbox 3.4.9 (Ubuntu 26.04): change only the title of a song, and other details are gone.** MP3: lyrics, second artist, second genre,
+  conductor, loudness values, own tags, rating, and the day of the date (1999-05-06 becomes 1999). FLAC and OGG: second artist and second genre.
+  M4A: own tags, second artist. It writes back only what it understood. Real, everyday, but **known**: Rhythmbox issue 211,
+  "Keeps only the first metadata tag when retagging, loses the rest". No page.
+- **Inkscape 1.4.3: flip or rotate a drawing in which an object is selected together with a group that holds a clone of it.** The clone is turned
+  twice and lands in the wrong place. Moving works. The code handles a clone that is selected itself, not one inside a selected group.
+  Similar old reports exist (Launchpad 802053), so no page.
+- **Inkscape 1.4.3: ungroup a clipped group with a text in it.** Shapes keep the clip, the text loses it, so hidden letters show up.
+  The text has no size yet at the moment when the code asks "does it stick out of the clip?". Few drawings, no page.
 - **SQLite's own tools, newest source (3.56.0, Dec 30, 2026):** `sqldiff --primarykey` writes `WHERE k=NULL` for a row whose key column is
   empty. That matches no row, so the row stays. Without the option it is right. Rare, no page.
 - **systemd 259 (Ubuntu 26.04): a timer like `OnCalendar=*-*-* 02/12:00` (02:00 and 14:00) or `02/6:00` finds no next time on the day when
@@ -123,6 +132,10 @@ None of these numbers is known. The order is a judgement.
 
 ## Dec 31: held under random commands, no find
 
+- **GnuCash 5.14:** about 15,250 random books (accounts, transactions, splits, voiding, reversing), saved as XML, as SQLite and from one to the other,
+  then opened again: the same each time. Budgets, scheduled transactions and invoices were not part of it.
+- **Inkscape 1.4.3:** saving, grouping, group and ungroup, duplicate and delete, unlinking clones: about 3,000 random steps, the picture stayed the same.
+- **GNOME Calendar:** deleting 2 events in a row, and closing the window right after a delete: both are deleted.
 - **SQLite's shell and tools:** .dump, .clone, .backup, .recover, .mode insert, VACUUM INTO, sqldiff and sqlite3_rsync on about 9,770 random
   databases: the copy was the same each time, apart from the `sqldiff` case above.
 
