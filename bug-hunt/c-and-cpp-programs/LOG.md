@@ -101,6 +101,12 @@ None of these numbers is known. The order is a judgement.
 
 ## Dec 31: real, but few people meet them or they are known. No page
 
+- **Engrampa 1.28.2 (MATE's archive manager, Ubuntu 26.04): add 1 file to a `.tar.zst` archive, and everything that was in it is gone.** Known cause, repair
+  waiting. `engrampa --add-to=backup.tar.zst new.txt` turned an archive of 6,156 bytes into 17 bytes, which are only the new file. Reason: a list in the
+  code says `.xst` instead of `.zst`, so the archive counts as 1 packed file, and adding replaces that file. Reported as issue 561 (Oct 2026), repair in pull
+  request 568 (open since Dec 16, 2026). Both speak only of opening and unpacking, not of the lost files. Shown by command only: its window did not
+  start here. All other kinds of archives were right.
+
 - **qimgv 1.0.2 (Ubuntu 26.04): turn a photo and save it, and the date, the place and all other details of the photo are gone.** With real keys. A small
   viewer, so no page here. Not searched for reports.
 - **eog and eom say "The image has been modified by an external application" after their own save.** Known (xviewer 60). No harm.
@@ -171,6 +177,13 @@ None of these numbers is known. The order is a judgement.
   the code says "This silently changes the recurrence" and "TODO: Handle recurrences we cannot represent".
 
 ## Dec 31: held under random commands, no find
+
+- **DB Browser for SQLite (newest source, Dec 31, 2026):** it reads the text of a table and writes it again when you change the table. About 136,000 random
+  tables, with indexes, the same 14 changes to the data on the old and the new table. 253 differed. The ones looked at were all tables with 2 rules that
+  say different things on a double value (`ON CONFLICT IGNORE` on one, none on the other), where the order of the rules changed. Rare, so no page. The
+  old fault "changing a table empties the tables that point to it" (issue 1481) is repaired.
+- **Archive manager (file-roller 44.6):** 168 random archives (zip, 7z, tar with 5 kinds of packing), strange file names, some files added a second time:
+  the same files came out. **Engrampa 1.28.2:** about 160, the same, apart from `.tar.zst` above and a tab in a file name.
 
 - **Turning photos and saving**, all kinds of orientation marks, several turns and saves: gThumb 3.12 and Gwenview 25.12 always saved what was on the
   screen. eog and eom do so for normal photos.

@@ -61,7 +61,7 @@ quarter turn and then a mirror **top to bottom**.
 - eom's newest source: same lines, read, not built. Linux Mint itself: its viewer was built on Ubuntu.
 - "Save as" and saving several photos at the end.
 - Which phones write 2, 4, 5 or 7.
-- **Earlier reports:** 11 searches in the trackers of xviewer and eom on GitHub and 3 web searches. The near ones, read: xviewer 56 and eom 202 (open since
+- **Earlier reports:** 11 searches in the trackers of xviewer and eom on GitHub and 4 web searches. The near ones, read: xviewer 56 and eom 202 (open since
   2018 and 2019) are about a thin strip at the edge after a flip, in photos whose size is no multiple of 16. xviewer 168 is about saving several
   photos. GNOME bug 632290 (2010) repaired "turn, then flip" for photos without a mark. None is about this. The tracker of eog (gitlab.gnome.org) can't be
   opened from here.
