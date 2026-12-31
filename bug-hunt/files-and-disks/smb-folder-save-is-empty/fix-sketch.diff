@@ -1,0 +1,57 @@
+diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
+index d1c12eab3df..5e25c52ff5d 100644
+--- a/fs/smb/client/cifsfs.c
++++ b/fs/smb/client/cifsfs.c
+@@ -1766,15 +1766,47 @@ ssize_t cifs_file_copychunk_range(unsigned int xid,
+ }
+ 
+ /*
+- * Directory operations under CIFS/SMB2/SMB3 are synchronous, so fsync()
+- * is a dummy operation.
++ * The server answers a create, rename or delete when it is done in its
++ * memory, not when it is on its disk. Ask for that with a FLUSH of the folder.
+  */
+ static int cifs_dir_fsync(struct file *file, loff_t start, loff_t end, int datasync)
+ {
+-	cifs_dbg(FYI, "Sync directory - name: %pD datasync: 0x%x\n",
+-		 file, datasync);
++	struct cifs_sb_info *cifs_sb = CIFS_SB(file_inode(file)->i_sb);
++	struct cifs_open_parms oparms;
++	struct TCP_Server_Info *server;
++	struct cifs_fid fid = {};
++	struct tcon_link *tlink;
++	const char *full_path;
++	unsigned int xid;
++	__u32 oplock = 0;
++	void *page;
++	int rc;
+ 
+-	return 0;
++	tlink = cifs_sb_tlink(cifs_sb);
++	if (IS_ERR(tlink))
++		return PTR_ERR(tlink);
++	xid = get_xid();
++	page = alloc_dentry_path();
++	server = tlink_tcon(tlink)->ses->server;
++	full_path = build_path_from_dentry(file->f_path.dentry, page);
++	if (IS_ERR(full_path)) {
++		rc = PTR_ERR(full_path);
++		goto out;
++	}
++	oparms = CIFS_OPARMS(cifs_sb, tlink_tcon(tlink), full_path,
++			     FILE_READ_ATTRIBUTES | FILE_WRITE_DATA /* same bit as FILE_ADD_FILE */,
++			     FILE_OPEN, CREATE_NOT_FILE, ACL_NO_MODE);
++	oparms.fid = &fid;
++	rc = server->ops->open(xid, &oparms, &oplock, NULL);
++	if (!rc) {
++		rc = server->ops->flush(xid, tlink_tcon(tlink), &fid);
++		server->ops->close(xid, tlink_tcon(tlink), &fid);
++	}
++out:
++	free_dentry_path(page);
++	free_xid(xid);
++	cifs_put_tlink(tlink);
++	return rc;
+ }
+ 
+ static ssize_t cifs_copy_file_range(struct file *src_file, loff_t off,

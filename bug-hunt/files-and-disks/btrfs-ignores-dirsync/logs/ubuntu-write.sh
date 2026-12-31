@@ -1,0 +1,2 @@
+sh /tests/nfsmods 2>&1 | grep -v exists; for a in mv ln; do ln -sf busybox /bin/$a; done; D=/tmp/d; mkdir -p $D; mount -o dirsync /dev/vda $D || mount -t btrfs -o dirsync /dev/vda $D; grep " /tmp/d " /proc/mounts; for i in 1 2 3 4 5; do echo OLD > $D/f$i; echo NEW > $D/t$i; echo x > $D/g$i; done; sync; sleep 1
+for i in 1 2 3 4 5; do mv $D/t$i $D/f$i; rm $D/g$i; mkdir $D/n$i; done; echo "before the cut: $(cat $D/f1) $(ls $D | tr '\n' ' ')"; echo "POWER CUT"; echo b > /proc/sysrq-trigger; sleep 5

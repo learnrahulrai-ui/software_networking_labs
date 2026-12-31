@@ -1,0 +1,5 @@
+try 1: SAVED 1, client reads NEW; server's disk: f1=OLD, deleted g1 still there
+try 2: SAVED 2, client reads NEW; server's disk: f2=OLD, deleted g2 still there
+try 3: SAVED 3, client reads NEW; server's disk: f3=OLD, deleted g3 still there
+try 4: SAVED 4, client reads NEW; server's disk: f4=OLD, deleted g4 still there
+try 5: SAVED 5, client reads NEW; server's disk: f5=OLD, deleted g5 still there

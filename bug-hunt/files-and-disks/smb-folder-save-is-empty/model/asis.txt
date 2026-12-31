@@ -1,0 +1,47 @@
+TLC2 Version 2026.12.27.014309 (rev: 52a6ba2)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module NobodySaves
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module NobodySaves
+Starting... (2026-12-31 04:47:24)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-31 04:47:24.
+Error: Invariant SavedMeansSaved is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ mem = "old"
+/\ told = FALSE
+/\ pc = "start"
+/\ disk = "old"
+
+State 2: <Rename line 12, col 11 to line 12, col 89 of module NobodySaves>
+/\ mem = "new"
+/\ told = FALSE
+/\ pc = "server asks"
+/\ disk = "old"
+
+State 3: <Hook line 13, col 9 to line 14, col 34 of module NobodySaves>
+/\ mem = "new"
+/\ told = FALSE
+/\ pc = "answered"
+/\ disk = "old"
+
+State 4: <SaveFolder line 15, col 15 to line 16, col 46 of module NobodySaves>
+/\ mem = "new"
+/\ told = TRUE
+/\ pc = "end"
+/\ disk = "old"
+
+6 states generated, 5 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 01s at (2026-12-31 04:47:25)
+Trace exploration spec path: ./NobodySaves_TTrace_1798692443.tla

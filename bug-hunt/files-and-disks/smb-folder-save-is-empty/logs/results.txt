@@ -1,0 +1,44 @@
+== newest kernel, f69035c81d7, share on Samba 4.19.5, client and server on one machine
+7.4.0 ext4  samba careful save: new file, fsync, rename, fsync folder: lost 5 of 5
+7.4.0 ext4  samba mail delivery: tmp/ to new/, fsync both folders: lost 5 of 5
+7.4.0 ext4  samba rename: lost 5 of 5
+7.4.0 ext4  samba new folder: lost 5 of 5
+7.4.0 ext4  samba new file, fsync: lost 0 of 5
+7.4.0 ext4  samba delete a file: lost 5 of 5
+7.4.0 ext4  samba second name: lost 5 of 5
+7.4.0 xfs   samba careful save: new file, fsync, rename, fsync folder: lost 5 of 5
+7.4.0 xfs   samba mail delivery: tmp/ to new/, fsync both folders: lost 5 of 5
+7.4.0 xfs   samba rename: lost 5 of 5
+7.4.0 xfs   samba new folder: lost 5 of 5
+7.4.0 xfs   samba new file, fsync: lost 0 of 5
+7.4.0 xfs   samba delete a file: lost 5 of 5
+7.4.0 xfs   samba second name: lost 5 of 5
+7.4.0 btrfs samba careful save: new file, fsync, rename, fsync folder: lost 5 of 5
+7.4.0 btrfs samba mail delivery: tmp/ to new/, fsync both folders: lost 5 of 5
+7.4.0 btrfs samba rename: lost 5 of 5
+7.4.0 btrfs samba new folder: lost 5 of 5
+7.4.0 btrfs samba new file, fsync: lost 0 of 5
+7.4.0 btrfs samba delete a file: lost 5 of 5
+7.4.0 btrfs samba second name: lost 5 of 5
+== client with the trial fix
+7.4.0 ext4  samba careful save: new file, fsync, rename, fsync folder: lost 0 of 5
+7.4.0 ext4  samba mail delivery: tmp/ to new/, fsync both folders: lost 0 of 5
+7.4.0 ext4  samba rename: lost 0 of 5
+7.4.0 ext4  samba new folder: lost 0 of 5
+7.4.0 ext4  samba new file, fsync: lost 0 of 5
+7.4.0 ext4  samba delete a file: lost 0 of 5
+7.4.0 ext4  samba second name: lost 0 of 5
+7.4.0 xfs   samba careful save: new file, fsync, rename, fsync folder: lost 0 of 5
+7.4.0 xfs   samba mail delivery: tmp/ to new/, fsync both folders: lost 0 of 5
+7.4.0 xfs   samba rename: lost 0 of 5
+7.4.0 xfs   samba new folder: lost 0 of 5
+7.4.0 xfs   samba new file, fsync: lost 0 of 5
+7.4.0 xfs   samba delete a file: lost 0 of 5
+7.4.0 xfs   samba second name: lost 0 of 5
+7.4.0 btrfs samba careful save: new file, fsync, rename, fsync folder: lost 0 of 5
+7.4.0 btrfs samba mail delivery: tmp/ to new/, fsync both folders: lost 0 of 5
+7.4.0 btrfs samba rename: lost 0 of 5
+7.4.0 btrfs samba new folder: lost 0 of 5
+7.4.0 btrfs samba new file, fsync: lost 0 of 5
+7.4.0 btrfs samba delete a file: lost 0 of 5
+7.4.0 btrfs samba second name: lost 0 of 5

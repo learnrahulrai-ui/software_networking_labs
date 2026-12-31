@@ -1,0 +1,81 @@
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 9e3dea620e0..88fb890f85d 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -4516,6 +4516,22 @@ static struct btrfs_trans_handle *__unlink_start_trans(struct btrfs_inode *dir)
+ 						   BTRFS_UNLINK_METADATA_UNITS);
+ }
+ 
++/*
++ * The user asked for every name change to be on disk when the call returns
++ * (mount -o sync, mount -o dirsync, chattr +S, chattr +D).
++ */
++static int btrfs_dirsync(struct inode *dir, int ret)
++{
++	struct btrfs_trans_handle *trans;
++
++	if (ret || !IS_DIRSYNC(dir))
++		return ret;
++	trans = btrfs_attach_transaction_barrier(BTRFS_I(dir)->root);
++	if (IS_ERR(trans))
++		return PTR_ERR(trans) == -ENOENT ? 0 : PTR_ERR(trans);
++	return btrfs_commit_transaction(trans);
++}
++
+ static int btrfs_unlink(struct inode *dir, struct dentry *dentry)
+ {
+ 	struct btrfs_trans_handle *trans;
+@@ -4554,7 +4570,7 @@ static int btrfs_unlink(struct inode *dir, struct dentry *dentry)
+ 	btrfs_btree_balance_dirty(BTRFS_I(dir)->root->fs_info);
+ fscrypt_free:
+ 	fscrypt_free_filename(&fname);
+-	return ret;
++	return btrfs_dirsync(dir, ret);
+ }
+ 
+ static int btrfs_unlink_subvol(struct btrfs_trans_handle *trans,
+@@ -4957,7 +4973,7 @@ static int btrfs_rmdir(struct inode *vfs_dir, struct dentry *dentry)
+ 	btrfs_btree_balance_dirty(fs_info);
+ 	fscrypt_free_filename(&fname);
+ 
+-	return ret;
++	return btrfs_dirsync(vfs_dir, ret);
+ }
+ 
+ static bool is_inside_block(u64 bytenr, u64 blockstart, u32 blocksize)
+@@ -7064,7 +7080,7 @@ static int btrfs_create_common(struct inode *dir, struct dentry *dentry,
+ out_inode:
+ 	if (ret)
+ 		iput(inode);
+-	return ret;
++	return btrfs_dirsync(dir, ret);
+ }
+ 
+ static int btrfs_mknod(const struct mnt_idmap *idmap, struct inode *dir,
+@@ -7175,7 +7191,7 @@ static int btrfs_link(struct dentry *old_dentry, struct inode *dir,
+ 	if (trans)
+ 		btrfs_end_transaction(trans);
+ 	btrfs_btree_balance_dirty(fs_info);
+-	return ret;
++	return btrfs_dirsync(dir, ret);
+ }
+ 
+ static struct dentry *btrfs_mkdir(const struct mnt_idmap *idmap, struct inode *dir,
+@@ -8924,7 +8940,7 @@ static int btrfs_rename2(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 
+ 	btrfs_btree_balance_dirty(BTRFS_I(new_dir)->root->fs_info);
+ 
+-	return ret;
++	return btrfs_dirsync(new_dir, ret);
+ }
+ 
+ struct btrfs_delalloc_work {
+@@ -9196,7 +9212,7 @@ static int btrfs_symlink(const struct mnt_idmap *idmap, struct inode *dir,
+ out_inode:
+ 	if (ret)
+ 		iput(inode);
+-	return ret;
++	return btrfs_dirsync(dir, ret);
+ }
+ 
+ static struct btrfs_trans_handle *insert_prealloc_file_extent(

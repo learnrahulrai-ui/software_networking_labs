@@ -39,6 +39,8 @@ Log: [files-and-disks/LOG.md](files-and-disks/LOG.md)
 | Containers on ext4: the first save to a file from the image is lost in a power cut | proven, not reported | [container-first-save-lost](files-and-disks/container-first-save-lost/README.md) |
 | Containers on btrfs: `chmod` a file from the image, and a power cut leaves it empty (an SQLite database too) | proven, not reported | [container-empty-file-btrfs](files-and-disks/container-empty-file-btrfs/README.md) |
 | btrfs folder shared over NFS: confirmed renames and deletes are gone after the server loses power | proven, not reported | [nfs-on-btrfs-nobody-saves](files-and-disks/nfs-on-btrfs-nobody-saves/README.md) |
+| Linux client of an SMB share: a rename or delete is called saved while it is only in the server's memory | proven, objected to in 2018, still there | [smb-folder-save-is-empty](files-and-disks/smb-folder-save-is-empty/README.md) |
+| btrfs: the mount options `dirsync` and `sync` are accepted and do nothing for renames, deletes and new names | proven, not reported | [btrfs-ignores-dirsync](files-and-disks/btrfs-ignores-dirsync/README.md) |
 | btrfs: a disk replacement started during a backup freeze turns the file system read-only | proven, not reported (rare, no data lost) | [btrfs-frozen-replace](files-and-disks/btrfs-frozen-replace/README.md) |
 | btrfs: replacing a disk while fstrim runs loses files | known, fixed (commit d263246fbde) | [btrfs-replace-fstrim](files-and-disks/btrfs-replace-fstrim/README.md) |
 

@@ -8,7 +8,7 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | Class | Count | Finds |
 |---|---|---|
 | Stale decision | 5, closed | RAID: an old disk comes back and is believed. ext4: a save right after defragmenting is lost. Containers on ext4: the first save to an image file is lost. Containers on btrfs: a file nobody wrote to is empty. btrfs: a frozen file system turns read-only |
-| No owner | 1 | btrfs folder shared over NFS: client, NFS server and btrfs each believe that another one saves |
+| No owner | 3 | btrfs folder shared over NFS: client, NFS server and btrfs each believe that another one saves. SMB client: the folder save is not passed on. btrfs: the `dirsync` wish is stored and never read |
 | Deadlock | 1 | ext4 with quotas and a backup freeze. Page held back, see below |
 | Lost wake-up | 1 | UDP: one thread sleeps while a packet waits. Weak harm |
 | Memory ordering | 0 here | closed. The virtio_net lead is in `virtual-networking/` |
@@ -23,6 +23,8 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | `container-first-save-lost/` | In a container, a confirmed save to a file from the image is gone after a power cut | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. No report found |
 | `container-empty-file-btrfs/` | In a container, a file from the image has 0 bytes after a power cut. A `chmod` is enough. An SQLite database of 520192 bytes went to 0 | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. No report found |
 | `nfs-on-btrfs-nobody-saves/` | Over NFS from a btrfs or f2fs server, confirmed renames, deletes and new folders of the last seconds are gone after the server loses power | Proven on f69035c81d7, and once on Ubuntu 6.8.0-163. Trial fix works. No report found |
+| `smb-folder-save-is-empty/` | A Linux client of an SMB share is told "saved" for a rename or delete that is only in the server's memory | Proven on f69035c81d7 with Samba and ksmbd, and with Ubuntu 6.8.0-163 as the client of a second machine. Trial fix works. **A Samba developer objected in 2018**, the change went in anyway |
+| `btrfs-ignores-dirsync/` | `-o dirsync`, `-o sync` and `chattr +D` are accepted and do nothing for names | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. Weak point: mount(8) warns that some file systems don't support it |
 | `btrfs-frozen-replace/` | Read-only until mounted again. No data lost | Proven on f69035c81d7 and 6.18.44. Rare |
 | `udp-two-readers/` | One reader sleeps with a packet waiting | Reproduced on 6.18.44. Usually heals |
 | `btrfs-replace-fstrim/` | 7 of 7 files lost | Known, fixed by d263246fbde. Worked example |
@@ -51,7 +53,7 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | f2fs, power cut after `fsync` of a file with a hole punched into it: recovery | Once: the file came back longer than it was saved (3358720 instead of 2035712 bytes). Not looked into |
 | ext4 with `buffered_iomap` (new, off by default): end of a file | Old bytes past the end of a file appear inside it when a direct write makes the file longer. Seen live, 3 of 6. Needs a power cut during an earlier shortening |
 
-## Promises in comments (target 10 read, now 17)
+## Promises in comments (target 10 read, now 19)
 
 The question for each: what would make this sentence a lie?
 
@@ -62,6 +64,8 @@ The question for each: what would make this sentence a lie?
 | overlayfs documentation, 2026 | "fsync on a file also persists the parent directory changes" | True for `fsync()`. **False** for `fdatasync()`, `O_DSYNC` and `msync()` on ext4. `container-first-save-lost/` |
 | overlayfs documentation, 2026 | "if a copy up is observed after a crash, the observed data is not zeroes" | **False** on btrfs, where the copy is a clone and its save is skipped. `container-empty-file-btrfs/` |
 | `nfs_fsync_dir()`, NFS client | "All directory operations under NFS are synchronous, so fsync() is a dummy operation" | **False** when the server's disk is btrfs or f2fs. `nfs-on-btrfs-nobody-saves/` |
+| `cifs_dir_fsync()`, SMB client | "Directory operations under CIFS/SMB2/SMB3 are synchronous" | **False** with Samba and ksmbd. `smb-folder-save-is-empty/` |
+| btrfs manual, attribute `D` | "synchronous directory updates" | **False**, no code reads it. `btrfs-ignores-dirsync/` |
 | jbd2, freed data | freed blocks are not used again before the commit | Read, holds |
 | btrfs quota groups | "no one else can modify tree blocks" | Read, holds |
 | btrfs tree log and super block | order of the two writes | Read, holds |
@@ -122,3 +126,4 @@ On 6.18.44, btrfs with quotas, balance and snapshots stops within seconds: known
 | 15:34 | `container-first-save-lost/` |
 | 15:47 | `container-empty-file-btrfs/` |
 | 20:00 | `nfs-on-btrfs-nobody-saves/`, end of this hunt. 16:00 to 19:00 were missed: the hunt was paused from 16:02 to 19:54 |
+| Dec 31, 05:00 | Second round, until 11:35. `smb-folder-save-is-empty/`, `btrfs-ignores-dirsync/` |
