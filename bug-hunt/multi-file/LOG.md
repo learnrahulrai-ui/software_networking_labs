@@ -70,3 +70,25 @@ Each line below is one idea that was dropped, and the rule that killed it. "Know
 - xrdp (reach a Linux desktop from Windows): 23% of its real fixes touch 3 or more files, the best rate I measured. But its shared drives are being swept by helpers this very week (4028, 4031, 4033).
 - VirtualBox File Manager with random folders: my test machine is too slow for it (its login gives up after 30 seconds), so it stays unrun.
 - Remmina (reach other computers): change a profile while its connection is open, and closing the connection puts the old settings back. Found by reading, but others reported it this very month (3661, 3698, with fixes 2868 and 2869).
+- Gerbera (shows home films on the TV): a quarter of its fixes touch 3 or more files, but its import and rename troubles are reported from every side, and Ubuntu's version is a year behind.
+- GnuCash (home accounts): its bug list can't be reached from here. Not opened.
+- Giada 1.6.1 (loops on stage), its newest release: a reopened song has forgotten which hardware knobs move which effect, and a channel's "play what I recorded" button is off. Real and big, but one file that sees both sides can fix each, the code's own notes point at them, and the version before was right.
+- Giada 1.6.1: "Trim" in the sound editor softens the edges instead of cutting. One wrong word. A copied channel forgets its pitch and speed: one line. Names of MIDI channels from songs made before 1.4 vanish: one line.
+- Mumble (voice chat): read what the server tells people who join and who change something. Nothing is lost.
+- Snapcast (music in several rooms): 30% of its fixes touch 3 or more files, but those are clean-ups, not bugs. Dropped.
+- HomeBank (home accounts, in C): its bug list lives on Launchpad, which can't be reached from here. Not opened.
+- Tiled (game maps): rename a part of a self-made type, and every object loses its value. Exactly my kind (many files), but reported in 2023 and 2024 (3682, 4011).
+- Money Manager EX: saved reports remember accounts, payees and categories by name, so a rename empties them. No earlier report in 9 searches, but one file that writes and reads them could keep numbers instead, as it already does for tags.
+- Qtractor: rename a sound channel, do tracks and sends still find it. Read: it updates all of them.
+- HandBrake 1.12's new sound filters, one of which changes the number of speakers. Read: every encoder asks for the new number.
+- Cockatrice (card games online): what does a player who joins late or comes back not get told. Nearly all is passed on, and a bot plus the makers repaired exactly this area from August to December 2026.
+- Transmission, Windows and Qt window: "Open Folder" looks in the wrong place while a download sits in the folder for unfinished ones. My kind (the engine knows, the window is never told, 5 files), but a sister program by the same author repaired exactly this on December 3, 2026.
+- PokerTH (online poker): bots and the makers repair the messages between server and players every week.
+- LibreOffice: a setting lost between saving and opening would touch 3 or more files, but its bug list turns my reader away and its rules of November 24, 2026 forbid bug reports written with AI.
+- mpc-qt (video player): switch shuffle on and off and your own order of the playlist is gone. New by its complete bug list, but one file fixes it (read, not run).
+- Quassel (group chat with a core that stays online): messages of ignored people light up a chat again after a restart. Exactly my kind (database, core and windows), but reported in 2018 and repaired in 0.14. Everything else you see live is stored whole (read).
+- KiCad 10, circuit board part: about 1,000 settings set one by one through its own Python, saved, opened again, compared. Lost: the lock on a point, on an alignment target and on a footprint's text. New small bugs, writer and reader only (2 files).
+- KiCad 10: a sheet that is left out by default but fitted in one design variant stays left out for that variant on the board. New by reading, one line in one file.
+- KiCad 10: the board editor's own parts list ignores the chosen variant. One file.
+- KiCad 10: what you change in a variant on the board never travels back to the drawing. Two files (the part between them already carries it).
+- KiCad 10, design variants in general: every gap I found (rule areas, "exclude from board", changes that never travel back from the board) already has a report from this year; about 90 reports on this one feature.
