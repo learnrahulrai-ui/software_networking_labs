@@ -69,7 +69,7 @@ counted how often people use Delete Cells. The wrong number gives no sign.
 
 - 7 cases by `sum.py` in 2 versions, 18,240 random ones in 26.2.7.
 - The model (`StaleSum.tla`): today's rule breaks after 1 delete, the fixed one holds in 1,016 states, "never ask" is caught.
-- 5 web searches: nothing about this. A list of 133 LibreOffice bugs that somebody published on GitHub on Dec 30 and 31, 2026 does not have it.
+- 4 web searches: nothing about this. A list of 133 LibreOffice bugs that somebody published on GitHub on Dec 30 and 31, 2026 does not have it.
 
 ## Not checked
 
