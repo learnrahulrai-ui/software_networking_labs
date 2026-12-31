@@ -1,0 +1,108 @@
+--- a/app/core/gimpdrawable.c
++++ b/app/core/gimpdrawable.c
+@@ -802,29 +802,16 @@
+                                  TRUE);
+   g_object_unref (new_buffer);
+ 
+-  /* Since filter masks are channels, resizing the drawable will cause them
+-   * to move based on the new top-left coordinate. We need to correct the offset
+-   * after resizing. */
++  /* The masks of the filters lie in image coordinates, so they stay as they
++   * are. Only the distance to the new top-left corner has to be set again.
++   */
+   for (list = GIMP_LIST (GIMP_DRAWABLE (item)->private->filter_stack)->queue->tail;
+        list;
+        list = g_list_previous (list))
+     {
+-      if (GIMP_IS_DRAWABLE_FILTER (list->data))
+-        {
+-          GimpDrawableFilter *filter = list->data;
+-          GimpChannel        *mask;
+-          gboolean            push_undo;
+-
+-          push_undo = (gimp_item_is_attached (item) &&
+-                       drawable->private->push_resize_undo);
+-
+-          mask = GIMP_CHANNEL (gimp_drawable_filter_get_mask (filter));
+-          if (! gimp_channel_is_empty (mask))
+-            gimp_item_translate (GIMP_ITEM (mask),
+-                                 offset_x,
+-                                 offset_y,
+-                                 push_undo);
+-        }
++      if (GIMP_IS_DRAWABLE_FILTER (list->data) &&
++          gimp_drawable_filter_get_mask (list->data))
++        gimp_drawable_filter_sync_mask (list->data);
+     }
+ }
+ 
+--- a/app/core/gimplayer.c
++++ b/app/core/gimplayer.c
+@@ -46,6 +46,8 @@
+ #include "gimpcontainer.h"
+ #include "gimpdrawable-filters.h"
+ #include "gimpdrawable-floating-selection.h"
++#include "gimpdrawablefilter.h"
++#include "gimpdrawablefiltermask.h"
+ #include "gimperror.h"
+ #include "gimpgrouplayer.h"
+ #include "gimpimage-undo-push.h"
+@@ -1231,6 +1233,29 @@
+ 
+       gimp_viewable_invalidate_preview (GIMP_VIEWABLE (layer->mask));
+     }
++
++  /* The mask of an effect lies in image coordinates. Move it with the layer,
++   * because duplicating, saving and exporting read it that way.
++   */
++  for (GList *list = GIMP_LIST (gimp_drawable_get_filters (GIMP_DRAWABLE (layer)))->queue->head;
++       list;
++       list = g_list_next (list))
++    {
++      GimpDrawableFilterMask *mask;
++
++      if (! GIMP_IS_DRAWABLE_FILTER (list->data))
++        continue;
++
++      mask = gimp_drawable_filter_get_mask (list->data);
++
++      if (mask && ! gimp_channel_is_empty (GIMP_CHANNEL (mask)))
++        {
++          gimp_item_translate (GIMP_ITEM (mask),
++                               SIGNED_ROUND (offset_x), SIGNED_ROUND (offset_y),
++                               FALSE);
++          gimp_drawable_filter_sync_mask (list->data);
++        }
++    }
+ }
+ 
+ static void
+--- a/app/core/gimpdrawablefilter.c
++++ b/app/core/gimpdrawablefilter.c
+@@ -174,7 +174,6 @@
+ static void       gimp_drawable_filter_sync_mode             (GimpDrawableFilter   *filter);
+ static void       gimp_drawable_filter_sync_affect           (GimpDrawableFilter   *filter);
+ static void       gimp_drawable_filter_sync_format           (GimpDrawableFilter   *filter);
+-static void       gimp_drawable_filter_sync_mask             (GimpDrawableFilter   *filter);
+ 
+ static gboolean   gimp_drawable_filter_is_added              (GimpDrawableFilter   *filter);
+ static gboolean   gimp_drawable_filter_is_active             (GimpDrawableFilter   *filter);
+@@ -2143,7 +2142,7 @@
+     gimp_drawable_filter_update_drawable (filter, NULL);
+ }
+ 
+-static void
++void
+ gimp_drawable_filter_sync_mask (GimpDrawableFilter *filter)
+ {
+   GimpImage   *image = gimp_item_get_image (GIMP_ITEM (filter->drawable));
+--- a/app/core/gimpdrawablefilter.h
++++ b/app/core/gimpdrawablefilter.h
+@@ -149,6 +149,7 @@
+                                                 gboolean                 cancellable);
+ void       gimp_drawable_filter_abort          (GimpDrawableFilter      *filter);
+ 
++void       gimp_drawable_filter_sync_mask      (GimpDrawableFilter      *filter);
+ void       gimp_drawable_filter_layer_mask_freeze
+                                                (GimpDrawableFilter      *filter);
+ void       gimp_drawable_filter_refresh_crop   (GimpDrawableFilter      *filter,

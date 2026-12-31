@@ -20,21 +20,23 @@ Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026).
 | [apt history-undo and history-rollback go the wrong way](apt-history-undo/README.md), 2 bugs | a65dca5d5, Oct 2025 (undo, redo, rollback) | 97be52d43, May 2011 (what a "Reinstall" line and an "Upgrade" line mean) | 14 | reproduced on Ubuntu 26.04 LTS and on 3.3.9, trial fix works |
 | [FFmpeg's lossless JPEG-LS turns lossy with -pred plane or median](ffmpeg-jpegls-pred/README.md), low reach | 2862b6378, Nov 2015 (each codec gets its own `pred`) | the encoder, which reads the number as the allowed error | 0 | reproduced on the newest and on 6.1.1, trial fix works |
 | [Change the artist of an MKV file in VLC, save, and the old artist is still there](taglib-mkv-old-artist/README.md) | d47d28f0f, Aug 2025 (TagLib 2.2 writes MKV tags) | `getTag()` of the same change, which also takes tags without a level | 0 | reproduced with Ubuntu 26.04's own VLC and on the newest TagLib, trial fix works |
+| [GIMP: the screen shows a blurred part, the exported file does not](gimp-effect-moves/README.md) | 88084d0b, Jun 2026 (corrects the mask for the screen) | export, save and duplicate, which read the mask as image positions | 0 | reproduced with Ubuntu 26.04's GIMP 3.2.2 and on the newest code, trial fix works. GIMP takes no AI-made text or code |
 
 ## How many people can meet each find
 
-1. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
+1. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
+2. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
    or an upgrade. Default settings. The largest group here.
-2. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
+3. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
    or MKA file made by ffmpeg, for example in VLC. Default settings.
-3. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
-4. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
-5. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
+4. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
+5. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
+6. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
    `git gc --prune=now`.
-6. HAProxy minconn: only with minconn and long requests.
-7. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
-8. HAProxy lost place: only with a low maxconn and long requests.
-9. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
+7. HAProxy minconn: only with minconn and long requests.
+8. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
+9. HAProxy lost place: only with a low maxconn and long requests.
+10. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
 
 None of these numbers is known. The order is a judgement.
 
@@ -97,6 +99,12 @@ None of these numbers is known. The order is a judgement.
 - **netplan 1.2 with NetworkManager:** about 12,000 random settings. Only rare mixtures lose something, for example `pmf=3` with wpa-psk.
 - **dnf5 5.4.0:** 391 rounds. Undo and rollback bring the packages back. Only the reason ("Dependency") becomes "User".
 - **GnuCash 5.14:** 2,101 random books, XML to SQLite and back. Only a text that is exactly "null" gets lost.
+- **TagLib: a cover hides the other tags.** A WAV file with only the old INFO tags, or an MP3 with only APE tags. After adding a cover, the list of
+  properties is empty, and the next change of 1 field wipes title, artist and album. `TagUnion::properties()` takes the first tag that is
+  not empty, and a cover alone counts. Newest code. No report found. No everyday program found that writes only a cover, so no page.
+- **KeePassXC, merge of 2 copies:** an entry was moved (or put into the recycle bin) in one copy and changed later in the other. After merging both
+  ways the 2 copies stay different: the move is forgotten. 2.7.10, same code in the newest. In about 125 rounds no password was lost.
+- **GIMP 3.2.2: effects and masks on vector layers are gone after saving.** Repaired on Aug 12, 2026, still so in Ubuntu 26.04.
 - **FFmpeg, ALAC with 7.1 sound:** the file gets 6.1, 1 channel is mixed away. FFmpeg prints it, and people have written about it since 2015.
 
 ## Dec 31: held under random commands, no find
@@ -108,6 +116,9 @@ None of these numbers is known. The order is a judgement.
 | util-linux: hardlink, fallocate -d, sfdisk --move-data | the content stays the same | about 700 |
 | mbsync 1.5.1 with Dovecot 2.4.2 | no mail lost on either side | 793 |
 | shadow: useradd, usermod, groupmod, userdel | the 4 files agree with each other | 971 |
+| fdupes 2.4.0, jdupes 1.31.1, rmlint 2.10.2 | after deleting doubles, each content still exists once | 533 |
+| Transmission 4.1.1 | add, rename, move, "remove with data": no file of anybody else is touched | 359 rounds, 2,389 steps |
+| libical 3.0.20 and 4.1, time zones | same local time as the system, 418 zones, 2025 to 2040 | 16,720 times, only St. John's in 2038 is wrong |
 | jq 1.8.2 | numbers with 19 digits stay as they are | 80 commands |
 | FFmpeg, flac, tta, wavpack, ffv1, utvideo, magicyuv, png, x264 lossless | the decoded picture or sound is the same | about 4,000 |
 
