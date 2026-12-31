@@ -75,7 +75,8 @@ counted how often people use Delete Cells. The wrong number gives no sign.
 
 - **bugs.documentfoundation.org and ask.libreoffice.org turned the reader away**, so the project's own reports were not searched. Do that first.
 - Not clicked with the mouse. The scripts call the same command as the menu (`.uno:DeleteCell`).
-- When the fault began. The first version that has it is not known.
+- When the fault began. The first version that has it was not tried. From the history: the mark "a number changed" is from Jul 18, 2013
+  (53e899b5638), and the answer that `shrinkRange()` gives today from Jun 27, 2017 (a962f1465a8). 24.2.7 is the oldest one tried.
 
 ## Rules of the project
 

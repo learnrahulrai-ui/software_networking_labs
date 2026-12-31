@@ -1,0 +1,89 @@
+--- a/src/gui/event-editor/gcal-event-editor-dialog.c
++++ b/src/gui/event-editor/gcal-event-editor-dialog.c
+@@ -188,6 +188,55 @@
+   adw_dialog_close (ADW_DIALOG (self));
+ }
+ 
++/*
++ * A deleted occurrence is kept as an exact point in time. When the whole
++ * series gets a new time, those points have to get it too, or the deleted
++ * occurrences come back.
++ */
++static void
++move_exception_dates (GcalEvent *template_event,
++                      GDateTime *old_start,
++                      GDateTime *new_start)
++{
++  ECalComponent *component = gcal_event_get_component (template_event);
++  GSList *exdates = e_cal_component_get_exdates (component);
++
++  for (GSList *l = exdates; l != NULL; l = l->next)
++    {
++      g_autoptr (GDateTime) utc = NULL;
++      g_autoptr (GDateTime) local = NULL;
++      g_autoptr (GDateTime) moved = NULL;
++      ECalComponentDateTime *dt = l->data;
++      ICalTime *value = e_cal_component_datetime_get_value (dt);
++      ICalTimezone *zone = i_cal_time_get_timezone (value);
++
++      if (i_cal_time_is_date (value) || gcal_event_get_all_day (template_event))
++        continue;
++
++      utc = g_date_time_new_from_unix_utc (i_cal_time_as_timet_with_zone (value, zone ? zone : i_cal_timezone_get_utc_timezone ()));
++      local = g_date_time_to_timezone (utc, g_date_time_get_timezone (old_start));
++
++      /* Only touch the ones that really named an occurrence of the old series */
++      if (g_date_time_get_hour (local) != g_date_time_get_hour (old_start) ||
++          g_date_time_get_minute (local) != g_date_time_get_minute (old_start))
++        continue;
++
++      moved = g_date_time_new (g_date_time_get_timezone (new_start),
++                               g_date_time_get_year (local),
++                               g_date_time_get_month (local),
++                               g_date_time_get_day_of_month (local),
++                               g_date_time_get_hour (new_start),
++                               g_date_time_get_minute (new_start),
++                               g_date_time_get_seconds (new_start));
++
++      e_cal_component_datetime_take_value (dt, i_cal_time_new_from_timet_with_zone (g_date_time_to_unix (moved), FALSE, i_cal_timezone_get_utc_timezone ()));
++      e_cal_component_datetime_set_tzid (dt, "UTC");
++    }
++
++  e_cal_component_set_exdates (component, exdates);
++  g_slist_free_full (exdates, e_cal_component_datetime_free);
++}
++
+ static void
+ apply_event_properties_to_template_event (GcalEvent *template_event,
+                                           GcalEvent *event)
+@@ -215,10 +264,17 @@
+                                 is_all_day ? 0 : g_date_time_get_second (event_start_date));
+ 
+   if (is_all_day)
+-    end_date = g_date_time_add_days (start_date, 1);
++    {
++      GTimeSpan length = g_date_time_difference (event_end_date, event_start_date);
++
++      /* An all day event can last many days */
++      end_date = g_date_time_add_days (start_date, MAX (1, (length + G_TIME_SPAN_DAY / 2) / G_TIME_SPAN_DAY));
++    }
+   else
+     end_date = g_date_time_add (start_date, g_date_time_difference (event_end_date, event_start_date));
+ 
++  move_exception_dates (template_event, template_start_date, start_date);
++
+   gcal_event_set_summary (template_event, gcal_event_get_summary (event));
+   gcal_event_set_location (template_event, gcal_event_get_location (event));
+   gcal_event_set_description (template_event, gcal_event_get_description (event));
+@@ -471,6 +527,11 @@
+       break;
+ 
+     case GCAL_RECURRENCE_MOD_THIS_AND_FUTURE:
++      move_exception_dates (self->edited_event,
++                            gcal_event_get_date_start (self->event),
++                            gcal_event_get_date_start (self->edited_event));
++      G_GNUC_FALLTHROUGH;
++
+     case GCAL_RECURRENCE_MOD_THIS_ONLY:
+       gcal_manager_update_event (manager, self->edited_event, mod_type);
+       break;

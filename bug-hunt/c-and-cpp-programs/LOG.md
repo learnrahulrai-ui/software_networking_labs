@@ -21,24 +21,27 @@ Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026).
 | [FFmpeg's lossless JPEG-LS turns lossy with -pred plane or median](ffmpeg-jpegls-pred/README.md), low reach | 2862b6378, Nov 2015 (each codec gets its own `pred`) | the encoder, which reads the number as the allowed error | 0 | reproduced on the newest and on 6.1.1, trial fix works |
 | [Change the artist of an MKV file in VLC, save, and the old artist is still there](taglib-mkv-old-artist/README.md) | d47d28f0f, Aug 2025 (TagLib 2.2 writes MKV tags) | `getTag()` of the same change, which also takes tags without a level | 0 | reproduced with Ubuntu 26.04's own VLC and on the newest TagLib, trial fix works |
 | [GIMP: the screen shows a blurred part, the exported file does not](gimp-effect-moves/README.md) | 88084d0b, Jun 2026 (corrects the mask for the screen) | export, save and duplicate, which read the mask as image positions | 0 | reproduced with Ubuntu 26.04's GIMP 3.2.2 and on the newest code, trial fix works. GIMP takes no AI-made text or code |
-| [LibreOffice Calc: delete a cell inside a sum, and the total stays wrong](libreoffice-stale-sum/README.md) | `shrinkRange()`: "partially overlapping, bail out" | the question "did a number change?", which looks only at the block that moves | not known | reproduced on 26.2.7 and 24.2.7, same lines in the newest source, fix written but not built. Reports must be written by a person |
+| [LibreOffice Calc: delete a cell inside a sum, and the total stays wrong](libreoffice-stale-sum/README.md) | `shrinkRange()`: "partially overlapping, bail out" | the question "did a number change?", which looks only at the block that moves | 53e899b5638, Jul 2013 against a962f1465a8, Jun 2017: 4 | reproduced on 26.2.7 and 24.2.7, same lines in the newest source, fix written but not built. Reports must be written by a person |
+| [GNOME Calendar: a repeating 3 day trip becomes 1 day, and deleted lessons come back](gnome-calendar-all-events/README.md), 2 bugs | d8e22b56, Sep 2025 (All Events: the end is the start plus 1 day) | the edit window, the views and the file, where an all day event can last many days | 0 | reproduced with mouse and keyboard in Ubuntu 26.04's 50.0 and in the newest source, trial fix works. GNOME Calendar takes nothing written by an AI |
 
 ## How many people can meet each find
 
 1. LibreOffice Calc: everybody who uses Delete Cells inside a table with totals. Default settings, every time.
-2. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
-3. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
+2. GNOME Calendar: everybody who renames "All Events" of a repeating all day event of 2 or more days, and everybody who moves a repeating
+   meeting to a new time after 1 day of it was deleted. Default settings, every time. Birthdays of 1 day are safe.
+3. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
+4. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
    or an upgrade. Default settings.
-4. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
+5. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
    or MKA file made by ffmpeg, for example in VLC. Default settings.
-5. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
-6. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
-7. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
+6. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
+7. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
+8. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
    `git gc --prune=now`.
-8. HAProxy minconn: only with minconn and long requests.
-9. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
-10. HAProxy lost place: only with a low maxconn and long requests.
-11. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
+9. HAProxy minconn: only with minconn and long requests.
+10. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
+11. HAProxy lost place: only with a low maxconn and long requests.
+12. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
 
 None of these numbers is known. The order is a judgement.
 
@@ -101,6 +104,8 @@ None of these numbers is known. The order is a judgement.
 - **netplan 1.2 with NetworkManager:** about 12,000 random settings. Only rare mixtures lose something, for example `pmf=3` with wpa-psk.
 - **dnf5 5.4.0:** 391 rounds. Undo and rollback bring the packages back. Only the reason ("Dependency") becomes "User".
 - **GnuCash 5.14:** 2,101 random books, XML to SQLite and back. Only a text that is exactly "null" gets lost.
+- **SQLite's own tools, newest source (3.56.0, Dec 30, 2026):** `sqldiff --primarykey` writes `WHERE k=NULL` for a row whose key column is
+  empty. That matches no row, so the row stays. Without the option it is right. Rare, no page.
 - **systemd 259 (Ubuntu 26.04): a timer like `OnCalendar=*-*-* 02/12:00` (02:00 and 14:00) or `02/6:00` finds no next time on the day when
   clocks go forward.** `systemd-analyze calendar` says "Infinite loop in calendar calculation". By reading `timer_enter_waiting()`, the timer
   then counts as elapsed and does not run again until it is started anew. Seen for Europe/Berlin on Mar 28, 2027 and New York on Mar 14, 2027.
@@ -117,6 +122,9 @@ None of these numbers is known. The order is a judgement.
 - **FFmpeg, ALAC with 7.1 sound:** the file gets 6.1, 1 channel is mixed away. FFmpeg prints it, and people have written about it since 2015.
 
 ## Dec 31: held under random commands, no find
+
+- **SQLite's shell and tools:** .dump, .clone, .backup, .recover, .mode insert, VACUUM INTO, sqldiff and sqlite3_rsync on about 9,770 random
+  databases: the copy was the same each time, apart from the `sqldiff` case above.
 
 | Program | Checked | Rounds |
 |---|---|---|
