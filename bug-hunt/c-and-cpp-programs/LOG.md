@@ -143,8 +143,23 @@ None of these numbers is known. The order is a judgement.
   All of it needs the last paragraph or DOCX, so no page. LibreOffice has many old reports about moved paragraphs, and its tracker can't be opened from here.
 - **GNOME Text Editor 50:** a Latin-1 file is opened, a character that Latin-1 does not have is typed: saving fails, with a message. Loud, so no find. The rare character
   U+2029 (paragraph separator) is saved as a zero byte. Few people have it in a file.
+- **libical 3.0.20 (Ubuntu 26.04): "every 2 weeks" in the wrong week when the rule says that weeks start on Saturday.** From Tue, Jan 14, 2025,
+  `FREQ=WEEKLY;INTERVAL=2;BYDAY=SU,TU;WKST=SA` should give Jan 14, 26, 28. libical gives Jan 19, 21, and even the first day is missing. **Repaired** in the
+  newest libical 4.1, where 14,144 random rules gave the right days.
+- **Joining PDF files: a hidden layer becomes visible.** `pdfunite`, `qpdf --empty --pages` and `mutool merge` copy the pages, but not the list that says which
+  layers are off (pdfunite takes the list of the first file only). **Known:** qpdf issue 672, poppler issue 398 by its title. `mutool merge` also drops the text that was filled into a form.
+  `pdfunite cover.pdf form.pdf out.pdf` writes a list of form fields that points to wrong objects, but poppler and MuPDF still show the text.
+- **PostgreSQL 20devel, pg_dump:** a table with 2 parents, and `ALTER TABLE ONLY parent ... SET STORAGE` on 1 of them: the restore stops with "storage parameter conflict". Loud and rare.
+- **Archive manager (file-roller 44.8), code read only:** deleting or renaming one of 2 hard-linked files in a tar file leaves the other one pointing to a name that is gone. Few people have hard links in an archive. Not tried.
 
 ## Dec 31: held under random commands, no find
+
+- **PostgreSQL 20devel, pg_dump and restore:** about 1,600 random databases (partitions, inheritance, NOT NULL with names, virtual columns, constraints that are not enforced):
+  the copy had the same content, apart from the case above and names of constraints.
+- **KDE's KCalendarCore 6.24:** 15,000 random repeat rules, the same days as python-dateutil, apart from "the last day of the year" written as BYYEARDAY=-1, which gives nothing.
+- **Papers 50.2:** text boxes and drawing on a PDF page, also on a page that is turned by 90 degrees: the saved file looks the same as the screen.
+- **LibreOffice Writer, fillable PDF:** check box, list, date and text come out with the right value.
+- **Audacity 3.7.7:** about 30 rounds of cutting and pasting, undo gave the first sound back. The test did not run steadily, so this says little.
 
 - **Printing, cups-filters 2.0.1 with libcupsfilters 2.1.1:** about 5,900 random jobs (copies, both sides, 2 to 9 pages on a sheet, page ranges, odd and even pages,
   reverse order): every page came out, in the right order. Mirrored pages could not be read by the test.

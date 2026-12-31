@@ -66,6 +66,8 @@ So it is every time, as soon as somebody changes an answer. Somebody who never c
 - Papers is the document viewer of Ubuntu 26.04. Nothing has to be switched on.
 - Most forms ask each question once. These are safe. How many forms repeat a box was **not** measured. People do have forms with repeated fields:
   Evince issue 262 ("Evince should auto-complete multi-pages pdf form immediately") and KDE bug 344776 are about repeated text fields.
+- Forms made with LibreOffice Writer do not have the problem: Writer gives each box its own field (tried with 26.2). Acrobat can copy a field to
+  other pages under the same name, that is where such forms come from.
 - Repeated text fields are right today: about 4,000 random forms were filled and read back without a difference.
 
 ## Checked
