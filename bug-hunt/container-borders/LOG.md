@@ -58,6 +58,11 @@ dockerd is never told. Read only, nothing was run.
   gives the scope all controllers and systemd preserves enabled controllers in a delegated unit, so the Dec 2026
   controller-realize changes (428bfb93, e0a97859), which concern non-delegated slices, do not reach it.
 
+- **conmon drops EXTEND_TIMEOUT_USEC from a container's sd_notify, so systemd kills a slow container:** intended, not a
+  bug. In containers/conmon#461 (Nov 2023) giuseppe and alexlarsson judged that a rogue container could use
+  EXTEND_TIMEOUT_USEC to prolong itself, and rhatdan decided to exclude it from the forward allowlist. A deliberate
+  security boundary, so the drop is by design. (A real gap for an honest slow service, but the project chose it knowingly.)
+
 ## Projects' rules on AI help
 
 - conmon: no sentence against it in its [AGENTS.md](https://github.com/containers/conmon/blob/main/AGENTS.md). A person signs off.
