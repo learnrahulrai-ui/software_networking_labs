@@ -8,7 +8,7 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | Class | Count | Finds |
 |---|---|---|
 | Stale decision | 5, closed | RAID: an old disk comes back and is believed. ext4: a save right after defragmenting is lost. Containers on ext4: the first save to an image file is lost. Containers on btrfs: a file nobody wrote to is empty. btrfs: a frozen file system turns read-only |
-| No owner | 3 | btrfs folder shared over NFS: client, NFS server and btrfs each believe that another one saves. SMB client: the folder save is not passed on. btrfs: the `dirsync` wish is stored and never read |
+| No owner | 5, closed | btrfs folder shared over NFS: client, NFS server and btrfs each believe that another one saves. SMB client: the folder save is not passed on. btrfs: the `dirsync` wish is stored and never read. FAT32: after a rename nobody fills in the new line, and a new folder's first block is on the wrong list (counted as 2) |
 | Deadlock | 1 | ext4 with quotas and a backup freeze. Page held back, see below |
 | Lost wake-up | 1 | UDP: one thread sleeps while a packet waits. Weak harm |
 | Memory ordering | 0 here | closed. The virtio_net lead is in `virtual-networking/` |
@@ -23,6 +23,7 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | `container-first-save-lost/` | In a container, a confirmed save to a file from the image is gone after a power cut | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. No report found |
 | `container-empty-file-btrfs/` | In a container, a file from the image has 0 bytes after a power cut. A `chmod` is enough. An SQLite database of 520192 bytes went to 0 | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. No report found |
 | `nfs-on-btrfs-nobody-saves/` | Over NFS from a btrfs or f2fs server, confirmed renames, deletes and new folders of the last seconds are gone after the server loses power | Proven on f69035c81d7, and once on Ubuntu 6.8.0-163. Trial fix works. No report found |
+| `fat-rename-empties-file/` | FAT32: a renamed file has 0 bytes after a power cut, the old name is gone. Worst when the program saves the folder, but also without | Proven on f69035c81d7 and Ubuntu 6.8.0-163. Trial fix works. systemd has an open report of a victim (Dec 18, 2026) without a proven cause. No kernel report found |
 | `smb-folder-save-is-empty/` | A Linux client of an SMB share is told "saved" for a rename or delete that is only in the server's memory | Proven on f69035c81d7 with Samba and ksmbd, and with Ubuntu 6.8.0-163 as the client of a second machine. Trial fix works. **A Samba developer objected in 2018**, the change went in anyway |
 | `btrfs-ignores-dirsync/` | `-o dirsync`, `-o sync` and `chattr +D` are accepted and do nothing for names | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. Weak point: mount(8) warns that some file systems don't support it |
 | `btrfs-frozen-replace/` | Read-only until mounted again. No data lost | Proven on f69035c81d7 and 6.18.44. Rare |
@@ -48,6 +49,8 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 
 | Place | What was seen |
 |---|---|
+| NFS server on ext4, XFS and btrfs: clearing part of a 4096 byte block | `fallocate` punch of 500 bytes, `fsync`, power cut on the server: the old bytes are back, 5 of 5. The server saves the inode, not the block it cleared. Whole blocks are fine. Found by random calls, 13 to 17 power cuts were enough |
+| UDF: new folder, `fsync` of the folder above | The new folder is gone after a power cut, 4 of 4. Rare format, not looked into |
 | ext4 with `-O fast_commit` (not the default) | One deleted file still open, one `fsync` of another file, power cut: the disk does not mount, not even read-only. `e2fsck -p` repairs it and the saved text is there. 6.18.44 and f69035c81d7. Without `fast_commit`: fine |
 | f2fs, power cut during a direct write that makes a file longer: end of a file | The old size is back, but the new blocks stay behind the end. A later write further on makes them visible where zeros should be. Same tester seed, 2 of 3 runs |
 | f2fs, power cut after `fsync` of a file with a hole punched into it: recovery | Once: the file came back longer than it was saved (3358720 instead of 2035712 bytes). Not looked into |
@@ -92,6 +95,14 @@ Since 10:30 it also takes a copy of the disk at one instant (a power cut) and ch
 | f2fs | 20 | 17 clean, 2 cases at the end of a file, see the table above |
 | ext4 | 54 | 1 hang (held back above), 1 disk that did not mount (`fast_commit`, above), 1 false alarm (a remount during a freeze). 5 runs with a wrong or lost block: these led to `ext4-defrag-loses-saves/`. With its trial fix: 14 more runs, no lost block |
 
+Second round, random calls on a network share, compared with the server's disk after a power cut:
+
+| Share | Power cuts | Result |
+|---|---|---|
+| NFS 4.2 on ext4 and XFS, without punching and shortening | 452 | clean |
+| SMB (Samba) on ext4 and XFS, client with the folder fix | 582 | clean |
+| container layers, other options (`metacopy`, `redirect_dir`, `index`) on XFS, f2fs, btrfs | 399 | clean |
+
 On 6.18.44, btrfs with quotas, balance and snapshots stops within seconds: known, fixed by cacf3583229.
 
 ## Ruled out, with the reason
@@ -126,4 +137,5 @@ On 6.18.44, btrfs with quotas, balance and snapshots stops within seconds: known
 | 15:34 | `container-first-save-lost/` |
 | 15:47 | `container-empty-file-btrfs/` |
 | 20:00 | `nfs-on-btrfs-nobody-saves/`, end of this hunt. 16:00 to 19:00 were missed: the hunt was paused from 16:02 to 19:54 |
-| Dec 31, 05:00 | Second round, until 11:35. `smb-folder-save-is-empty/`, `btrfs-ignores-dirsync/` |
+| Dec 31, 04:56 | Second round, until 11:35. `smb-folder-save-is-empty/`, `btrfs-ignores-dirsync/` |
+| Dec 31, 05:28 | `fat-rename-empties-file/` |

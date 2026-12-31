@@ -1,0 +1,1 @@
+insmod /mod/nls_iso8859-1.ko 2>/dev/null; D=/tmp/d; mkdir -p $D; mount -t vfat /dev/vda $D; a=0; b=0; for i in 1 2 3 4 5; do [ "$(cat $D/$i/f)" = NEW ] || a=$((a+1)); [ -s $D/$i/b ] || [ -s $D/$i/a ] || b=$((b+1)); done; echo "RESULT $(uname -r) vfat: confirmed new version gone in $a of 5 folders, renamed file empty and old name gone in $b of 5"; ls -la $D/1

@@ -1,0 +1,2 @@
+insmod /mod/nls_iso8859-1.ko 2>/dev/null; for a in mv; do ln -sf busybox /bin/$a; done; D=/tmp/d; mkdir -p $D; mount -t vfat /dev/vda $D; for i in 1 2 3 4 5; do mkdir $D/$i; echo OLD > $D/$i/f; seq 1 9000 > $D/$i/a; done; sync; umount $D; mount -t vfat /dev/vda $D
+for i in 1 2 3 4 5; do echo NEW > $D/$i/t; fsync $D/$i/t; mv $D/$i/t $D/$i/f; mv $D/$i/a $D/$i/b; fsync $D/$i; done; echo "before the cut: $(cat $D/1/f), b has $(wc -c < $D/1/b) bytes"; echo "POWER CUT"; echo b > /proc/sysrq-trigger; sleep 5

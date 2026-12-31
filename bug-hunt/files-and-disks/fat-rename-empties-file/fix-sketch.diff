@@ -1,0 +1,109 @@
+diff --git a/fs/fat/fat.h b/fs/fat/fat.h
+index cc706d89d1b..dea240b1143 100644
+--- a/fs/fat/fat.h
++++ b/fs/fat/fat.h
+@@ -418,6 +418,7 @@ extern int fat_file_fsync(struct file *file, loff_t start, loff_t end,
+ 
+ /* fat/inode.c */
+ extern int fat_block_truncate_page(struct inode *inode, loff_t from);
++int fat_fill_entry(struct inode *inode, struct inode *dir);
+ extern void fat_attach(struct inode *inode, loff_t i_pos);
+ extern void fat_detach(struct inode *inode);
+ extern struct inode *fat_iget(struct super_block *sb, loff_t i_pos);
+diff --git a/fs/fat/file.c b/fs/fat/file.c
+index 7ebd72c45a4..b05a3a87fb1 100644
+--- a/fs/fat/file.c
++++ b/fs/fat/file.c
+@@ -198,6 +198,19 @@ int fat_file_fsync(struct file *filp, loff_t start, loff_t end, int datasync)
+ 	if (err)
+ 		return err;
+ 
++	/*
++	 * The first block of a folder that was made since the mount is on the
++	 * list of the folder above, see fat_alloc_new_dir().
++	 */
++	if (S_ISDIR(inode->i_mode)) {
++		struct dentry *parent = dget_parent(filp->f_path.dentry);
++
++		err = mmb_sync(&MSDOS_I(d_inode(parent))->i_metadata_bhs);
++		dput(parent);
++		if (err)
++			return err;
++	}
++
+ 	err = mmb_sync(&MSDOS_I(fat_inode)->i_metadata_bhs);
+ 	if (err)
+ 		return err;
+diff --git a/fs/fat/inode.c b/fs/fat/inode.c
+index b139af19ca4..f6787df8232 100644
+--- a/fs/fat/inode.c
++++ b/fs/fat/inode.c
+@@ -665,7 +665,7 @@ int fat_tmpfile(const struct mnt_idmap *idmap, struct inode *dir,
+ }
+ EXPORT_SYMBOL_GPL(fat_tmpfile);
+ 
+-static int __fat_write_inode(struct inode *inode);
++static int __fat_write_inode(struct inode *inode, struct inode *dir);
+ 
+ static int fat_sync_inode_metadata(struct inode *inode,
+ 				   struct writeback_control *wbc)
+@@ -933,7 +933,10 @@ static int fat_statfs(struct dentry *dentry, struct kstatfs *buf)
+ 	return 0;
+ }
+ 
+-static int __fat_write_inode(struct inode *inode)
++/*
++ * @dir: set after a rename. The entry then belongs to that folder's save, too.
++ */
++static int __fat_write_inode(struct inode *inode, struct inode *dir)
+ {
+ 	struct super_block *sb = inode->i_sb;
+ 	struct msdos_sb_info *sbi = MSDOS_SB(sb);
+@@ -988,12 +991,22 @@ static int __fat_write_inode(struct inode *inode)
+ 				  &raw_entry->cdate, &raw_entry->ctime_cs);
+ 	}
+ 	spin_unlock(&sbi->inode_hash_lock);
+-	mark_buffer_dirty(bh);
++	if (dir)
++		mmb_mark_buffer_dirty(bh, &MSDOS_I(dir)->i_metadata_bhs);
++	else
++		mark_buffer_dirty(bh);
+ 	brelse(bh);
+ 	set_inode_metadata_writeback(inode);
+ 	return 0;
+ }
+ 
++/* The file has a new entry in @dir: fill in its size and first cluster now. */
++int fat_fill_entry(struct inode *inode, struct inode *dir)
++{
++	return __fat_write_inode(inode, dir);
++}
++EXPORT_SYMBOL_GPL(fat_fill_entry);
++
+ static int fat_write_inode(struct inode *inode, struct writeback_control *wbc)
+ {
+ 	int err;
+@@ -1005,7 +1018,7 @@ static int fat_write_inode(struct inode *inode, struct writeback_control *wbc)
+ 		err = fat_clusters_flush(sb);
+ 		mutex_unlock(&MSDOS_SB(sb)->s_lock);
+ 	} else
+-		err = __fat_write_inode(inode);
++		err = __fat_write_inode(inode, NULL);
+ 
+ 	return err;
+ }
+diff --git a/fs/fat/namei_vfat.c b/fs/fat/namei_vfat.c
+index f17f5a2aaed..82bd9803ef5 100644
+--- a/fs/fat/namei_vfat.c
++++ b/fs/fat/namei_vfat.c
+@@ -912,6 +912,10 @@ static int vfat_get_dotdot_de(struct inode *inode, struct buffer_head **bh,
+ 
+ static int vfat_sync_ipos(struct inode *dir, struct inode *inode)
+ {
++	int err = fat_fill_entry(inode, dir);
++
++	if (err)
++		return err;
+ 	mark_inode_dirty(inode);
+ 	if (IS_DIRSYNC(dir))
+ 		return sync_inode_metadata(inode, 1);

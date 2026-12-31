@@ -1,0 +1,59 @@
+== newest kernel, f69035c81d7
+7.4.0 vfat [rw] folder from before: new file, fsync, rename over the old one, fsync folder: wrong 10 of 10   f=b'OLD', f~=None
+7.4.0 vfat [rw] folder from before: rename a to b, fsync folder: wrong 10 of 10   a: gone, b: 0 bytes WRONG of 39000
+7.4.0 vfat [rw] folder from before: move a to another folder, fsync both folders: wrong 10 of 10   a: gone, other/a: 0 bytes WRONG of 39000
+7.4.0 vfat [rw] folder from before: delete a, fsync folder: wrong 0 of 10   gone
+7.4.0 vfat [rw] folder from before: new folder, fsync folder: wrong 0 of 10   
+7.4.0 vfat [rw] folder from new: new file, fsync, rename over the old one, fsync folder: wrong 10 of 10   f=b'OLD', f~=b'NEW'
+7.4.0 vfat [rw] folder from new: rename a to b, fsync folder: wrong 10 of 10   a: 39000 bytes, b: gone of 39000
+7.4.0 vfat [rw] folder from new: move a to another folder, fsync both folders: wrong 10 of 10   a: gone, other/a: 0 bytes WRONG of 39000
+7.4.0 vfat [rw] folder from new: delete a, fsync folder: wrong 10 of 10   0 bytes WRONG
+7.4.0 vfat [rw] folder from new: new folder, fsync folder: wrong 10 of 10   
+7.4.0 vfat [flush] folder from before: new file, fsync, rename over the old one, fsync folder: wrong 10 of 10   f=b'OLD', f~=None
+7.4.0 vfat [flush] folder from before: rename a to b, fsync folder: wrong 10 of 10   a: gone, b: 0 bytes WRONG of 39000
+7.4.0 vfat [flush] folder from before: move a to another folder, fsync both folders: wrong 10 of 10   a: gone, other/a: 0 bytes WRONG of 39000
+7.4.0 vfat [flush] folder from before: delete a, fsync folder: wrong 0 of 10   gone
+7.4.0 vfat [flush] folder from before: new folder, fsync folder: wrong 0 of 10   
+7.4.0 vfat [flush] folder from new: new file, fsync, rename over the old one, fsync folder: wrong 10 of 10   f=b'OLD', f~=None
+7.4.0 vfat [flush] folder from new: rename a to b, fsync folder: wrong 10 of 10   a: 39000 bytes, b: gone of 39000
+7.4.0 vfat [flush] folder from new: move a to another folder, fsync both folders: wrong 10 of 10   a: gone, other/a: 0 bytes WRONG of 39000
+7.4.0 vfat [flush] folder from new: delete a, fsync folder: wrong 0 of 10   gone
+7.4.0 vfat [flush] folder from new: new folder, fsync folder: wrong 10 of 10   
+== with the trial fix
+7.4.0 vfat [rw] folder from before: new file, fsync, rename over the old one, fsync folder: wrong 0 of 10   f=b'NEW', f~=None
+7.4.0 vfat [rw] folder from before: rename a to b, fsync folder: wrong 0 of 10   a: gone, b: 39000 bytes of 39000
+7.4.0 vfat [rw] folder from before: move a to another folder, fsync both folders: wrong 0 of 10   a: gone, other/a: 39000 bytes of 39000
+7.4.0 vfat [rw] folder from before: delete a, fsync folder: wrong 0 of 10   gone
+7.4.0 vfat [rw] folder from before: new folder, fsync folder: wrong 0 of 10   
+7.4.0 vfat [rw] folder from new: new file, fsync, rename over the old one, fsync folder: wrong 0 of 10   f=b'NEW', f~=None
+7.4.0 vfat [rw] folder from new: rename a to b, fsync folder: wrong 0 of 10   a: gone, b: 39000 bytes of 39000
+7.4.0 vfat [rw] folder from new: move a to another folder, fsync both folders: wrong 0 of 10   a: gone, other/a: 39000 bytes of 39000
+7.4.0 vfat [rw] folder from new: delete a, fsync folder: wrong 0 of 10   gone
+7.4.0 vfat [rw] folder from new: new folder, fsync folder: wrong 0 of 10   
+7.4.0 vfat [flush] folder from before: new file, fsync, rename over the old one, fsync folder: wrong 0 of 10   f=b'NEW', f~=None
+7.4.0 vfat [flush] folder from before: rename a to b, fsync folder: wrong 0 of 10   a: gone, b: 39000 bytes of 39000
+7.4.0 vfat [flush] folder from before: move a to another folder, fsync both folders: wrong 0 of 10   a: gone, other/a: 39000 bytes of 39000
+7.4.0 vfat [flush] folder from before: delete a, fsync folder: wrong 0 of 10   gone
+7.4.0 vfat [flush] folder from before: new folder, fsync folder: wrong 0 of 10   
+7.4.0 vfat [flush] folder from new: new file, fsync, rename over the old one, fsync folder: wrong 0 of 10   f=b'NEW', f~=None
+7.4.0 vfat [flush] folder from new: rename a to b, fsync folder: wrong 0 of 10   a: gone, b: 39000 bytes of 39000
+7.4.0 vfat [flush] folder from new: move a to another folder, fsync both folders: wrong 0 of 10   a: gone, other/a: 39000 bytes of 39000
+7.4.0 vfat [flush] folder from new: delete a, fsync folder: wrong 0 of 10   gone
+7.4.0 vfat [flush] folder from new: new folder, fsync folder: wrong 0 of 10   
+== plain renames, 1.5 s apart, nobody asks for a save
+[rw] stick pulled   9.8 s after the first mv: 0 of 6 files lost   e.g. ok {'a': 39000}
+[rw] stick pulled  31.2 s after the first mv: 5 of 6 files lost   e.g. ok {'b': 39000}
+[flush] stick pulled   9.7 s after the first mv: 0 of 6 files lost   e.g. ok {'a': 39000}
+[flush] stick pulled  31.5 s after the first mv: 5 of 6 files lost   e.g. ok {'b': 39000}
+[rw] stick pulled   3.8 s after the first mv: 0 of 6 files lost   e.g. ok {'a': 39000}
+[rw] stick pulled  31.2 s after the first mv: 5 of 6 files lost   e.g. ok {'b': 39000}
+with the trial fix:
+[rw] stick pulled   9.7 s after the first mv: 0 of 6 files lost   e.g. ok {'a': 39000}
+[rw] stick pulled  31.6 s after the first mv: 0 of 6 files lost   e.g. ok {'b': 39000}
+== a download to a stick
+[rw] 6600000 bytes written in 10.0 s, then renamed. On the stick, seconds after the rename: 2 s: {} | 22 s: {'x': 'whole'}
+[flush] 6600000 bytes written in 10.0 s, then renamed. On the stick, seconds after the rename: 2 s: {'x.part': 'whole'} | 22 s: {'x': '0 bytes'} | 52 s: {'x': 'whole'}
+[rw] 6600000 bytes written in 10.0 s and fsync, then renamed. On the stick, seconds after the rename: 2 s: {'x.part': 'whole'} | 22 s: {'x': '0 bytes'} | 53 s: {'x': 'whole'}
+[flush] 6800000 bytes written in 10.0 s and fsync, then renamed. On the stick, seconds after the rename: 2 s: {'x.part': 'whole'} | 21 s: {'x': '0 bytes'} | 51 s: {'x': 'whole'}
+with the trial fix:
+[flush] 6800000 bytes written in 10.0 s, then renamed. On the stick, seconds after the rename: 2 s: {'x.part': 'whole'} | 22 s: {'x': 'whole'}

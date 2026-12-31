@@ -1,0 +1,123 @@
+# FAT32: rename a file, lose power, and the file has 0 bytes
+
+**Status:** reproduced every time on Linux f69035c81d7 (Dec 29, 2026) and Ubuntu's 6.8.0-163. The same code is in 2.6.32 (2009).
+
+**People already meet it.** systemd issue 45507, Dec 18, 2026: after a finished system update and a power cut, the new boot file on the
+FAT boot partition had 0 bytes. The report says the cause is "not yet proven". This page proves it and shows the place in the kernel.
+Several small projects wrote a workaround for themselves this year ("sync the file again after the rename on FAT").
+I found no report to the kernel and no fix in the newest tree. Checked: two web searches, the systemd issue, one of the workarounds.
+lore.kernel.org refused access. Not sent.
+
+**Harm:** the only copy of a file is destroyed. The old name is gone, the new name is empty. Also when the program did everything right
+and was told "saved".
+
+**Class:** no owner (4 and 5 of 5, class closed). There are two holes in one place, see below.
+
+**Setup:** nothing special. FAT32 (`vfat`): most USB sticks, memory cards, the EFI boot partition of nearly every PC, `/boot` on a Raspberry Pi.
+
+## The two beliefs
+
+FAT has no inodes on the disk. The **folder's line** holds the name, the size and the first block of the file, side by side.
+
+| Who | It believes |
+|---|---|
+| The rename, `vfat_rename()` | I write the new line with the name. Size and first block belong to the **file**. It fills them in at its next save (`mark_inode_dirty()`) |
+| `fsync()` of the folder | I save the **folder's** lines. All of them are up to date |
+| `fsync()` of the file, before the rename | I filled in the **old** line. Done |
+
+Each is right alone. After the rename nobody fills the new line before it goes to the disk. It says: size 0, no first block.
+
+## Steps
+
+`a` holds 39000 bytes and was saved long ago. The user does `mv a b`, a careful program also saves the folder.
+
+| Step | Who | Line `a` in memory | Line `b` in memory | Lines on the disk | After a power cut |
+|---|---|---|---|---|---|
+| 1 | before | 39000 bytes | none | `a`: 39000 | whole |
+| 2 | rename writes the new line, deletes the old one | deleted | **0 bytes** | `a`: 39000 | whole |
+| 3 | `fsync(folder)`, or the kernel writes old blocks by itself | deleted | **0 bytes** | **`b`: 0 bytes** | **gone** |
+| 4 | up to 30 seconds later the file fills in its line | deleted | 39000 | `b`: 0 bytes | gone |
+| 5 | up to 30 seconds after that the folder's block is written again | deleted | 39000 | `b`: 39000 | whole |
+
+**The hard step is 3:** the careful program makes it worse. Without `fsync(folder)` the file is safe until second 20 to 30.
+With it, the file is gone at once.
+
+## Result
+
+Each try: one step, a save of the folder, the disk as it is at that instant, mount, read.
+
+| Step, then `fsync(folder)` | newest | After the power cut | with the trial fix |
+|---|---|---|---|
+| rename `a` to `b` | file destroyed **20 of 20** | `a` gone, `b` 0 bytes of 39000 | 0 of 20 |
+| move `a` to another folder, both folders saved | file destroyed **40 of 40** | `a` gone, `other/a` 0 bytes | 0 of 40 |
+| new file, `fsync`, rename over the old one | confirmed save lost **20 of 20** | old text, the new file is gone | 0 of 20 |
+| delete, new folder | right, 40 of 40 | | 0 wrong of 40 |
+
+Mounted normally and with `flush`, the option desktops use for sticks: the same.
+Ubuntu 6.8.0-163, a virtual machine reset in one instant: 5 of 5 renamed files empty, 5 of 5 confirmed saves lost.
+exFAT, NTFS, ext4, XFS: 0 lost in the same test.
+
+**Nobody asks for a save.** A program writes `x.part` for 10 seconds, closes it and renames it to `x`, the way browsers download.
+
+| Seconds after the rename | On the stick (`flush`) | with the trial fix |
+|---|---|---|
+| 2 | `x.part`, whole | `x.part`, whole |
+| 22 to 52 | **`x`, 0 bytes** | `x`, whole |
+| after 52 | `x`, whole | `x`, whole |
+
+Pull the stick out in those 30 seconds and the download is gone. Two more runs, with an `fsync` before the rename: the same 30 seconds.
+Mounted without `flush` and without that `fsync`, the file was never empty in this test.
+Six plain `mv`, 1.5 seconds apart: 5 of 6 files were empty on the stick from second 31 on.
+
+## The second hole: a folder made since the stick was plugged in
+
+`fat_alloc_new_dir()` puts the first block of a **new** folder on the save list of the folder **above** it. As long as the disk stays
+mounted, `fsync(new folder)` finds nothing on its own list and saves nothing.
+
+    in such a folder, then fsync(folder):  careful save lost 20 of 20, rename not saved 20 of 20
+    with the trial fix:                    0 of 40
+
+## Who meets it
+
+    a stick, a file renamed on it or downloaded to it     bad for about 30 seconds, from second 20 to 50
+    pulled out without "eject" 1 time in 10, at a random  30 / 120 = 1 in 4 of those pulls hits it
+      moment in the first 2 minutes
+    so                                                    1 in 40 such uses. My guess for "1 in 10", not measured
+
+- Boot partition: it needs a power cut within a minute after an update. Rare for one PC, but the PC may then not start.
+- "Eject" and `sync` save everything. People who use them are safe.
+- A file is safe again when it was saved once more **after** the rename.
+
+## Model
+
+`model/FatRename.tla`: one rename, the file's turn, the folder's save, the kernel's own writes, a power cut at any moment.
+
+| Config | States | Result |
+|---|---|---|
+| `asis.cfg` | 4 | the file is under no name whole, 3 steps |
+| `asis-saved.cfg` | 4 | "saved", but `b` is empty, 3 steps |
+| `fixed.cfg` | 4 | both rules hold |
+
+## Trial fix
+
+`fix-sketch.diff`, two small parts: the rename fills in the new line itself, before the block can go to the disk, and the save of a folder
+also writes the list of the folder above. 0 wrong of 200. A sketch, not a patch: `msdos` mounts have their own rename and need the same.
+
+What a program can do today: `fsync` the file again after the rename. Then its line is right.
+
+## Run it
+
+Needs root, python3, dmsetup, `mkfs.vfat`. A scratch disk file in `/tmp/cut`, no real stick.
+
+    sudo python3 power_cut.py flush 5
+    sudo python3 plain_rename.py flush 1.5
+    sudo python3 download.py flush 10
+
+With a real stick you don't care about: copy a file, wait a minute, `mv a b`, `python3 -c "import os; os.fsync(os.open('.', 0))"`,
+pull it out, plug it in, `ls -l`.
+
+## Your turn (no answers here)
+
+1. In the steps table, swap steps 3 and 4. What is on the disk after a power cut? Which of the two orders does the kernel promise?
+2. ext4 keeps size and place in the inode, not in the folder. Which cell of the table can't go wrong there?
+3. A new file `n` with `fsync(n)` and nothing else: is its line complete? Compare with the table for "the file, before the rename".
