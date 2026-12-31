@@ -104,6 +104,10 @@ None of these numbers is known. The order is a judgement.
 - **netplan 1.2 with NetworkManager:** about 12,000 random settings. Only rare mixtures lose something, for example `pmf=3` with wpa-psk.
 - **dnf5 5.4.0:** 391 rounds. Undo and rollback bring the packages back. Only the reason ("Dependency") becomes "User".
 - **GnuCash 5.14:** 2,101 random books, XML to SQLite and back. Only a text that is exactly "null" gets lost.
+- **LibreOffice Calc: multiply the visible rows of a filtered list with Paste Special, and the hidden rows change too (30 becomes 900).** Only a
+  script or macro gets there. By hand, Calc greys out Paste for such a selection or says "Insert into multiple selection not possible".
+  `ScDocument::MixDocument()` works on the whole range, the paste before it only on the visible rows. Same in 24.2.7, 26.2.7 and the newest
+  source. No page, because hardly anybody meets it. The script is `random-tests/dec31/libreoffice-filter-paste.py`.
 - **Rhythmbox 3.4.9 (Ubuntu 26.04): change only the title of a song, and other details are gone.** MP3: lyrics, second artist, second genre,
   conductor, loudness values, own tags, rating, and the day of the date (1999-05-06 becomes 1999). FLAC and OGG: second artist and second genre.
   M4A: own tags, second artist. It writes back only what it understood. Real, everyday, but **known**: Rhythmbox issue 211,
