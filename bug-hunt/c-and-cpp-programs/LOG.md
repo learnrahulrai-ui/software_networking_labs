@@ -101,6 +101,13 @@ None of these numbers is known. The order is a judgement.
 - **netplan 1.2 with NetworkManager:** about 12,000 random settings. Only rare mixtures lose something, for example `pmf=3` with wpa-psk.
 - **dnf5 5.4.0:** 391 rounds. Undo and rollback bring the packages back. Only the reason ("Dependency") becomes "User".
 - **GnuCash 5.14:** 2,101 random books, XML to SQLite and back. Only a text that is exactly "null" gets lost.
+- **systemd 259 (Ubuntu 26.04): a timer like `OnCalendar=*-*-* 02/12:00` (02:00 and 14:00) or `02/6:00` finds no next time on the day when
+  clocks go forward.** `systemd-analyze calendar` says "Infinite loop in calendar calculation". By reading `timer_enter_waiting()`, the timer
+  then counts as elapsed and does not run again until it is started anew. Seen for Europe/Berlin on Mar 28, 2027 and New York on Mar 14, 2027.
+  **Known and repaired** in systemd on Nov 20, 2026 (pull request 43956), so no page. Ubuntu 26.04 still has it. In India the clock never
+  changes, so nothing happens there. The newest systemd was built and gave the right times in 12,000 random tries, apart from the hour that
+  comes twice in autumn (known, issue 8647).
+- **LibreOffice 26.2, LET:** in an English LibreOffice `=LET(q;A1;q+1)` typed with `;` gives #NAME?, while other functions take the `;`. With `,` it works.
 - **TagLib: a cover hides the other tags.** A WAV file with only the old INFO tags, or an MP3 with only APE tags. After adding a cover, the list of
   properties is empty, and the next change of 1 field wipes title, artist and album. `TagUnion::properties()` takes the first tag that is
   not empty, and a cover alone counts. Newest code. No report found. No everyday program found that writes only a cover, so no page.
