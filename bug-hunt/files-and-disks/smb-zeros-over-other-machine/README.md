@@ -1,7 +1,7 @@
 # Two machines, one SMB share: my small write turns the other machine's text into zeros
 
 **Status:** reproduced every time on Linux f69035c81d7 (Dec 29, 2026) and with two separate machines running **Ubuntu's 7.0.0-56**, one of
-the kernels that Ubuntu 24.04 offers as an update, and 6.11.0-29. Ubuntu's 6.8.0-163: right every time.
+the kernels that Ubuntu 24.04 offers as an update, and 6.11.0-29, 6.14.0-37 and 6.17.0-42. Ubuntu's 6.8.0-163: right every time.
 A trial fix of one `if` gives 0 wrong.
 
 **Harm:** machine B adds 9000 bytes to a file and closes it. Then machine A changes 100 other bytes. Up to 4 KB of what **B** wrote are now zeros,
@@ -60,8 +60,8 @@ If A **reads** the file between 3 and 4, everything is right: a read throws the 
 
 | What the programs do | pause | newest, Samba | newest, ksmbd | newest, NFS | trial fix |
 |---|---|---|---|---|---|
-| A writes 5000, B adds 9000, A changes 100 bytes | 0.01 to 0.7 s, six pauses | **wrong 60 of 60** | **45 of 45** | 0 of 60 | 0 of 24 |
-| the same | none | 5 of 25 | **15 of 15** | 0 of 10 | 0 of 4 |
+| A writes 5000, B adds 9000, A changes 100 bytes | 0.01 to 0.7 s, six pauses | **wrong 60 of 60** | **60 of 60** | 0 of 60 | 0 of 24 |
+| the same | none | 5 of 25 | **25 of 25** | 0 of 10 | 0 of 4 |
 | the same | 1.1 s | 0 of 25 | 0 of 15 | 0 of 10 | 0 of 4 |
 | open, seek to the end, add 900 bytes, close. 12 times, in turn | 0.05 s | **4 of 4** files | **4 of 4** | | 0 of 4 |
 | the same **with a file lock** around it | 0 and 0.05 s | **8 of 8** | **4 of 4** | | 0 of 8 |
@@ -71,11 +71,11 @@ In the 12 record files 808 or 1212 of 10,800 bytes are zeros: one hole each time
 
 `two_machines.py`, two virtual machines with the same Ubuntu kernel, Samba on the host:
 
-| | 6.8.0-163 | 6.11.0-29 | 7.0.0-56 |
-|---|---|---|---|
-| A writes 5000, B adds 9000, A changes 100, pause 0, 0.1 and 0.5 s | right, 15 of 15 | **wrong, 15 of 15** | **wrong, 15 of 15** |
-| the same, 1.5 s | right, 5 of 5 | right, 5 of 5 | right, 5 of 5 |
-| 12 records in turn, pause 0 and 0.1 s | right, 6 of 6 | **wrong, 6 of 6**, 8412 of 10,800 bytes are zeros | **wrong, 6 of 6**, 1212 zeros |
+| | 6.8.0-163 | 6.11.0-29 | 6.14.0-37 | 6.17.0-42 | 7.0.0-56 |
+|---|---|---|---|---|---|
+| A writes 5000, B adds 9000, A changes 100, pause 0, 0.1 and 0.5 s | right, 15 of 15 | **wrong, 15 of 15** | **wrong, 15 of 15** | **wrong, 15 of 15** | **wrong, 15 of 15** |
+| the same, 1.5 s | right, 5 of 5 | right, 5 of 5 | right, 5 of 5 | right, 5 of 5 | right, 5 of 5 |
+| 12 records in turn, pause 0 and 0.1 s | right, 6 of 6 | **wrong, 6 of 6**, 8412 of 10,800 bytes are zeros | the same, 6 of 6 | the same, 6 of 6 | **wrong, 6 of 6**, 1212 zeros |
 
 So it came between 6.8 and 6.11. In 6.10 the SMB client began to use the shared code with the zero point.
 

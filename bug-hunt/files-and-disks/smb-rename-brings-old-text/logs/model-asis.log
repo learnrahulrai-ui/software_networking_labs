@@ -1,0 +1,78 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=36481 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+TLC2 Version 2026.12.27.014309 (rev: 52a6ba2)
+(Use the -nowarning option to disable this warning.)
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module OldPages
+Starting... (2026-12-31 07:21:10)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-31 07:21:10.
+Error: Invariant ReadsWhatTheServerHas is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ seen = 0
+/\ mark = FALSE
+/\ name = "f"
+/\ step = "B"
+/\ known = "f"
+/\ srv = 1
+/\ pages = 1
+
+State 2: <BSaves line 12, col 12 to line 12, col 87 of module OldPages>
+/\ seen = 0
+/\ mark = FALSE
+/\ name = "f"
+/\ step = "B"
+/\ known = "f"
+/\ srv = 2
+/\ pages = 1
+
+State 3: <BRenames line 13, col 13 to line 13, col 104 of module OldPages>
+/\ seen = 0
+/\ mark = FALSE
+/\ name = "g"
+/\ step = "B"
+/\ known = "f"
+/\ srv = 2
+/\ pages = 1
+
+State 4: <BDone line 14, col 12 to line 14, col 104 of module OldPages>
+/\ seen = 0
+/\ mark = FALSE
+/\ name = "g"
+/\ step = "A finds the name"
+/\ known = "f"
+/\ srv = 2
+/\ pages = 1
+
+State 5: <NewName line 19, col 14 to line 20, col 94 of module OldPages>
+/\ seen = 0
+/\ mark = TRUE
+/\ name = "g"
+/\ step = "A opens"
+/\ known = "g"
+/\ srv = 2
+/\ pages = 1
+
+State 6: <AOpens line 21, col 11 to line 22, col 105 of module OldPages>
+/\ seen = 0
+/\ mark = TRUE
+/\ name = "g"
+/\ step = "A reads"
+/\ known = "g"
+/\ srv = 2
+/\ pages = 1
+
+State 7: <AReads line 24, col 11 to line 25, col 49 of module OldPages>
+/\ seen = 1
+/\ mark = TRUE
+/\ name = "g"
+/\ step = "end"
+/\ known = "g"
+/\ srv = 2
+/\ pages = 1
+
+24 states generated, 20 distinct states found, 2 states left on queue.
+The depth of the complete state graph search is 7.
+Finished in 00s at (2026-12-31 07:21:10)
+Trace exploration spec path: ./OldPages_TTrace_1798701670.tla

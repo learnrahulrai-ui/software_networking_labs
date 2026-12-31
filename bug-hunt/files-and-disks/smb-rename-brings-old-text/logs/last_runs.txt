@@ -1,0 +1,108 @@
+== newest kernel, Samba
+RESULT samba cat, file renamed                    A reads: THE OLD TEXT and 14 zero bytes 10 of 10
+RESULT samba cat, file moved to another folder    A reads: THE OLD TEXT and 14 zero bytes 10 of 10
+RESULT samba sed -i, file renamed                 then the server has: THE OLD TEXT and 14 zero bytes 10 of 10
+RESULT samba cat, log file gets 600 lines, rotated A reads: THE OLD TEXT and 12600 zero bytes 10 of 10
+RESULT samba control: cat, no rename              A reads: the new text 10 of 10
+RESULT samba control: cat, renamed, not edited    A reads: right 10 of 10
+RESULT samba control: ls -l first, then cat       A reads: the new text 10 of 10
+RESULT samba cat, the folder renamed              A reads: the new text 10 of 10
+RESULT samba cat, file renamed, once more         A reads: the new text 10 of 10
+kernel log: [  309.820000] CIFS: VFS: Autodisabling the use of server inode numbers on \\10.9.1.1\share
+== newest kernel, ksmbd
+RESULT ksmbd cat, file renamed                    A reads: THE OLD TEXT and 14 zero bytes 10 of 10
+RESULT ksmbd cat, file moved to another folder    A reads: THE OLD TEXT and 14 zero bytes 10 of 10
+RESULT ksmbd sed -i, file renamed                 then the server has: THE OLD TEXT and 14 zero bytes 10 of 10
+RESULT ksmbd cat, log file gets 600 lines, rotated A reads: THE OLD TEXT and 12600 zero bytes 10 of 10
+RESULT ksmbd control: cat, no rename              A reads: the new text 10 of 10
+RESULT ksmbd control: cat, renamed, not edited    A reads: right 10 of 10
+RESULT ksmbd control: ls -l first, then cat       A reads: the new text 10 of 10
+RESULT ksmbd cat, the folder renamed              A reads: the new text 10 of 10
+RESULT ksmbd cat, file renamed, once more         A reads: the new text 10 of 10
+kernel log: [  309.360000] CIFS: VFS: Autodisabling the use of server inode numbers on \\10.9.1.1\share
+== newest kernel, NFS
+RESULT nfs cat, file renamed                    A reads: the new text 10 of 10
+RESULT nfs cat, file moved to another folder    A reads: the new text 10 of 10
+RESULT nfs sed -i, file renamed                 then the server has: the new text 10 of 10
+RESULT nfs cat, log file gets 600 lines, rotated A reads: the new text 10 of 10
+RESULT nfs control: cat, no rename              A reads: the new text 10 of 10
+RESULT nfs control: cat, renamed, not edited    A reads: right 10 of 10
+RESULT nfs control: ls -l first, then cat       A reads: the new text 10 of 10
+RESULT nfs cat, the folder renamed              A reads: the new text 10 of 10
+RESULT nfs cat, file renamed, once more         A reads: the new text 10 of 10
+kernel log: 
+== trial fix, Samba
+RESULT samba cat, file renamed                    A reads: the new text 10 of 10
+RESULT samba cat, file moved to another folder    A reads: the new text 10 of 10
+RESULT samba sed -i, file renamed                 then the server has: the new text 10 of 10
+RESULT samba cat, log file gets 600 lines, rotated A reads: the new text 10 of 10
+RESULT samba control: cat, no rename              A reads: the new text 10 of 10
+RESULT samba control: cat, renamed, not edited    A reads: right 10 of 10
+RESULT samba control: ls -l first, then cat       A reads: the new text 10 of 10
+RESULT samba cat, the folder renamed              A reads: the new text 10 of 10
+RESULT samba cat, file renamed, once more         A reads: the new text 10 of 10
+kernel log: [  308.920000] CIFS: VFS: Autodisabling the use of server inode numbers on \\10.9.1.1\share
+== trial fix, ksmbd
+RESULT ksmbd cat, file renamed                    A reads: the new text 10 of 10
+RESULT ksmbd cat, file moved to another folder    A reads: the new text 10 of 10
+RESULT ksmbd sed -i, file renamed                 then the server has: the new text 10 of 10
+RESULT ksmbd cat, log file gets 600 lines, rotated A reads: the new text 10 of 10
+RESULT ksmbd control: cat, no rename              A reads: the new text 10 of 10
+RESULT ksmbd control: cat, renamed, not edited    A reads: right 10 of 10
+RESULT ksmbd control: ls -l first, then cat       A reads: the new text 10 of 10
+RESULT ksmbd cat, the folder renamed              A reads: the new text 10 of 10
+RESULT ksmbd cat, file renamed, once more         A reads: the new text 10 of 10
+kernel log: [  309.260000] CIFS: VFS: Autodisabling the use of server inode numbers on \\10.9.1.1\share
+== Samba, actimeo=0
+RESULT samba cat, file renamed                    A reads: THE OLD TEXT and 14 zero bytes 4 of 4
+RESULT samba cat, file moved to another folder    A reads: THE OLD TEXT and 14 zero bytes 4 of 4
+RESULT samba cat, log file gets 600 lines, rotated A reads: THE OLD TEXT and 12600 zero bytes 4 of 4
+RESULT samba control: cat, no rename              A reads: the new text 4 of 4
+RESULT samba control: cat, renamed, not edited    A reads: right 4 of 4
+RESULT samba cat, the folder renamed              A reads: the new text 4 of 4
+RESULT samba cat, file renamed, once more         A reads: the new text 4 of 4
+kernel log: [   94.530000] CIFS: VFS: Autodisabling the use of server inode numbers on \\10.9.1.1\share
+== Samba, cache=none
+RESULT samba cat, file renamed                    A reads: the new text 4 of 4
+RESULT samba cat, file moved to another folder    A reads: the new text 4 of 4
+RESULT samba cat, log file gets 600 lines, rotated A reads: the new text 4 of 4
+RESULT samba control: cat, no rename              A reads: the new text 4 of 4
+RESULT samba control: cat, renamed, not edited    A reads: right 4 of 4
+RESULT samba cat, the folder renamed              A reads: the new text 4 of 4
+RESULT samba cat, file renamed, once more         A reads: the new text 4 of 4
+kernel log: [   94.560000] CIFS: VFS: Autodisabling the use of server inode numbers on \\10.9.1.1\share
+== Samba, noserverino
+RESULT samba cat, file renamed                    A reads: the new text 4 of 4
+RESULT samba cat, file moved to another folder    A reads: the new text 4 of 4
+RESULT samba cat, log file gets 600 lines, rotated A reads: the new text 4 of 4
+RESULT samba control: cat, no rename              A reads: the new text 4 of 4
+RESULT samba control: cat, renamed, not edited    A reads: right 4 of 4
+RESULT samba cat, the folder renamed              A reads: the new text 4 of 4
+RESULT samba cat, file renamed, once more         A reads: the new text 4 of 4
+kernel log: 
+== Samba, B's steps on the server's own disk
+RESULT samba cat, file renamed                    A reads: the new text 5 of 5
+RESULT samba cat, file moved to another folder    A reads: the new text 5 of 5
+RESULT samba sed -i, file renamed                 then the server has: the new text 5 of 5
+RESULT samba cat, log file gets 600 lines, rotated A reads: the new text 5 of 5
+RESULT samba control: cat, no rename              A reads: the new text 5 of 5
+RESULT samba control: cat, renamed, not edited    A reads: right 5 of 5
+RESULT samba control: ls -l first, then cat       A reads: the new text 5 of 5
+RESULT samba cat, the folder renamed              A reads: the new text 5 of 5
+RESULT samba cat, file renamed, once more         A reads: the new text 5 of 5
+kernel log: [  157.400000] CIFS: VFS: Autodisabling the use of server inode numbers on \\10.9.1.1\share
+== ksmbd, B's steps on the server's own disk
+RESULT ksmbd cat, file renamed                    A reads: THE OLD TEXT and 14 zero bytes 5 of 5
+RESULT ksmbd cat, file moved to another folder    A reads: THE OLD TEXT and 14 zero bytes 5 of 5
+RESULT ksmbd sed -i, file renamed                 then the server has: THE OLD TEXT and 14 zero bytes 5 of 5
+RESULT ksmbd cat, log file gets 600 lines, rotated A reads: THE OLD TEXT and 12600 zero bytes 5 of 5
+RESULT ksmbd control: cat, no rename              A reads: the new text 5 of 5
+RESULT ksmbd control: cat, renamed, not edited    A reads: right 5 of 5
+RESULT ksmbd control: ls -l first, then cat       A reads: the new text 5 of 5
+RESULT ksmbd cat, the folder renamed              A reads: the new text 5 of 5
+RESULT ksmbd cat, file renamed, once more         A reads: the new text 5 of 5
+kernel log: [  156.670000] CIFS: VFS: Autodisabling the use of server inode numbers on \\10.9.1.1\share
+== by hand, Samba
+RESULT by hand: 1000 then ['1000', '2000']
+RESULT by hand: 1000 then ['1000', '2000']
+RESULT by hand: 1000 then ['1000', '2000']

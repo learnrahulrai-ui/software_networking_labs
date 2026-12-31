@@ -1,0 +1,40 @@
+diff --git a/fs/smb/client/dir.c b/fs/smb/client/dir.c
+index 7633551c4ef..4c06d3a5350 100644
+--- a/fs/smb/client/dir.c
++++ b/fs/smb/client/dir.c
+@@ -648,6 +648,15 @@ int cifs_atomic_open(struct inode *dir, struct dentry *direntry,
+ 			file->f_op = &cifs_file_direct_ops;
+ 	}
+ 
++	/* cifs_do_create() may have marked the cached pages of an old inode */
++	rc = cifs_revalidate_mapping(file_inode(file));
++	if (rc) {
++		if (server->ops->close)
++			server->ops->close(xid, tcon, &fid);
++		cifs_del_pending_open(&open);
++		goto out;
++	}
++
+ 	file_info = cifs_new_fileinfo(&fid, file, tlink, oplock, buf.symlink_target);
+ 	if (file_info == NULL) {
+ 		if (server->ops->close)
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 15183235154..3d343df98e6 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -1687,6 +1687,15 @@ int cifs_open(struct inode *inode, struct file *file)
+ 		}
+ 	}
+ 
++	/* lookup or cifs_nt_open() may have marked the cached pages as old */
++	rc = cifs_revalidate_mapping(inode);
++	if (rc) {
++		if (server->ops->close)
++			server->ops->close(xid, tcon, &fid);
++		cifs_del_pending_open(&open);
++		goto out;
++	}
++
+ 	cfile = cifs_new_fileinfo(&fid, file, tlink, oplock, data.symlink_target);
+ 	if (cfile == NULL) {
+ 		if (server->ops->close)

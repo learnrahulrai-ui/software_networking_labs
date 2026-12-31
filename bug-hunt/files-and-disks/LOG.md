@@ -7,12 +7,13 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 
 | Class | Count | Finds |
 |---|---|---|
-| Stale decision | 5, closed | RAID: an old disk comes back and is believed. ext4: a save right after defragmenting is lost. Containers on ext4: the first save to an image file is lost. Containers on btrfs: a file nobody wrote to is empty. btrfs: a frozen file system turns read-only |
-| No owner | 5, closed | btrfs folder shared over NFS: client, NFS server and btrfs each believe that another one saves. SMB client: the folder save is not passed on. btrfs: the `dirsync` wish is stored and never read. FAT32: after a rename nobody fills in the new line, and a new folder's first block is on the wrong list (counted as 2) |
+| Stale decision | 5, closed | RAID: an old disk comes back and is believed. ext4: a save right after defragmenting is lost. Containers on ext4: the first save to an image file is lost. Containers on btrfs: a file nobody wrote to is empty. SMB client: a small write zeroes the other machine's new text (in place of `btrfs-frozen-replace/`) |
+| No owner | 5, closed | btrfs folder shared over NFS: client, NFS server and btrfs each believe that another one saves. SMB client: the folder save is not passed on. SMB client: old pages are marked as old and nobody throws them away (in place of `btrfs-ignores-dirsync/`). FAT32: after a rename nobody fills in the new line, and a new folder's first block is on the wrong list (counted as 2) |
 | Deadlock | 1 | ext4 with quotas and a backup freeze. Page held back, see below |
 | Lost wake-up | 1 | UDP: one thread sleeps while a packet waits. Weak harm |
 | Memory ordering | 0 here | closed. The virtio_net lead is in `virtual-networking/` |
-| Two owners, starvation, unfairness, broken packet order, two controllers fighting, broken backpressure, priority inversion, batch stall | 0 | |
+| Two owners | 1 | SMB client: the lock is handed over before the old holder's data is on the server |
+| Starvation, unfairness, broken packet order, two controllers fighting, broken backpressure, priority inversion, batch stall | 0 | |
 
 ## Survivors
 
@@ -24,6 +25,9 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | `container-empty-file-btrfs/` | In a container, a file from the image has 0 bytes after a power cut. A `chmod` is enough. An SQLite database of 520192 bytes went to 0 | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. No report found |
 | `nfs-on-btrfs-nobody-saves/` | Over NFS from a btrfs or f2fs server, confirmed renames, deletes and new folders of the last seconds are gone after the server loses power | Proven on f69035c81d7, and once on Ubuntu 6.8.0-163. Trial fix works. No report found |
 | `fat-rename-empties-file/` | FAT32: a renamed file has 0 bytes after a power cut, the old name is gone. Worst when the program saves the folder, but also without | Proven on f69035c81d7 and Ubuntu 6.8.0-163. Trial fix works. The mechanism was first described, as a hypothesis, in systemd issue 45507 (Dec 18, 2026). No kernel report found |
+| `smb-rename-brings-old-text/` | SMB share: a file is edited and renamed. The other machine opens the new name and gets the old text, or zero bytes for the new lines of a rotated log. `sed -i` there erases the edit | Proven on f69035c81d7 with Samba and ksmbd, and on Ubuntu 6.8.0-163, 6.17.0-42, 7.0.0-56. Trial fix works. Same cause repaired in 2021 for SMB 1 only |
+| `smb-zeros-over-other-machine/` | SMB share: a small write by one machine turns up to 4 KB of the other's new text into zeros | Proven on f69035c81d7 with Samba and ksmbd, and on Ubuntu 6.11, 6.14, 6.17 and 7.0. Never on 6.8. Trial fix works. No report found |
+| `smb-lock-reads-old-file/` | SMB share with file locks: the next holder can read the old file, one change is lost | Proven on f69035c81d7, and on Ubuntu 6.8.0-163 with a slow server. Trial fix works. No report found |
 | `smb-folder-save-is-empty/` | A Linux client of an SMB share is told "saved" for a rename or delete that is only in the server's memory | Proven on f69035c81d7 with Samba and ksmbd, and with Ubuntu 6.8.0-163 as the client of a second machine. Trial fix works. **A Samba developer objected in 2018**, the change went in anyway |
 | `btrfs-ignores-dirsync/` | `-o dirsync`, `-o sync` and `chattr +D` are accepted and do nothing for names | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. Weak point: mount(8) warns that some file systems don't support it |
 | `btrfs-frozen-replace/` | Read-only until mounted again. No data lost | Proven on f69035c81d7 and 6.18.44. Rare |
@@ -68,6 +72,7 @@ The question for each: what would make this sentence a lie?
 | overlayfs documentation, 2026 | "if a copy up is observed after a crash, the observed data is not zeroes" | **False** on btrfs, where the copy is a clone and its save is skipped. `container-empty-file-btrfs/` |
 | `nfs_fsync_dir()`, NFS client | "All directory operations under NFS are synchronous, so fsync() is a dummy operation" | **False** when the server's disk is btrfs or f2fs. `nfs-on-btrfs-nobody-saves/` |
 | `cifs_dir_fsync()`, SMB client | "Directory operations under CIFS/SMB2/SMB3 are synchronous" | **False** with Samba and ksmbd. `smb-folder-save-is-empty/` |
+| commit cee8f4f6fca, SMB client, 2021 | "This only happens for SMB1 (deprecated) and when posix are used" | **False.** It happens with SMB 3.1.1 after a rename. `smb-rename-brings-old-text/` |
 | btrfs manual, attribute `D` | "synchronous directory updates" | **False**, no code reads it. `btrfs-ignores-dirsync/` |
 | jbd2, freed data | freed blocks are not used again before the commit | Read, holds |
 | btrfs quota groups | "no one else can modify tree blocks" | Read, holds |
@@ -143,3 +148,4 @@ On 6.18.44, btrfs with quotas, balance and snapshots stops within seconds: known
 | Dec 31, 05:50 | FAT page: a change from Dec 11 (files without a name) has the same gap, 20 of 20 finished saves lost, 0 of 20 with the trial fix. Today's systemd is safe there. Random tests: renames, links and folder saves on ext4, XFS, btrfs, f2fs, exFAT, NTFS, about 1,100 power cuts, 0 wrong; two NFS clients and the server on the same files, 15,358 calls, 0 wrong |
 | Dec 31, 06:25 | `smb-lock-reads-old-file/` (new, two owners, 1 of 5). Dropped on the way: two NFS clients with the same host name share one lock (documented, my test's mistake); a full NFS disk (the program is told, 6 of 6 ways); programs stuck forever on a Samba lock (they wait 5 to 12 s, then go on). File locks over NFS between two machines and the server: 19,784 calls, 0 wrong |
 | Dec 31, 07:00 | `smb-zeros-over-other-machine/` (new, the best of this round, stale decision). It takes the place of `btrfs-frozen-replace/` among the five of its class. Also seen, real but rare, no page: btrfs, a saved file gets a second name in another folder, the first name is deleted, only the **old** folder is saved, power cut: the file is gone, 4 of 4 (ext4, XFS, f2fs 0 of 4). 6,700 random power cuts on names and folders in all, that was the only loss |
+| Dec 31, 07:36 | `smb-rename-brings-old-text/` (new, no owner). It takes the place of `btrfs-ignores-dirsync/` among the five of its class. `smb-zeros-over-other-machine/`: ksmbd 60 of 60, Ubuntu 6.14 and 6.17 added. Seen, no page: Samba, `mv` within a second after another machine read the file fails with an error (visible, harmless). ext4 with `-O fast_commit`, not the default: after 3 of 18 power cuts the disk does not mount before `fsck`, all three with a file that was made without a name and then linked |

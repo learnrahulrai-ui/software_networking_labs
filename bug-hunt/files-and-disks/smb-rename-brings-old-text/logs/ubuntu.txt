@@ -1,0 +1,18 @@
+RESULT r68 cat, new name                    machine A read: {'OLD TEXT and 14 zero bytes': 3}
+RESULT r68 cat, new name, 30 s later        machine A read: {'OLD TEXT and 14 zero bytes': 2}
+RESULT r68 cat, moved to another folder     machine A read: {'OLD TEXT and 14 zero bytes': 3}
+RESULT r68 sed -i on the new name           the server then has: {'OLD TEXT and 14 zero bytes': 3}
+RESULT r68 cat, log gets 600 lines, rotated machine A read: {'OLD TEXT and 2902 zero bytes': 3}
+RESULT r68 control: same name, no rename    machine A read: {'new': 3}
+RESULT r617 cat, new name                    machine A read: {'OLD TEXT and 14 zero bytes': 3}
+RESULT r617 cat, new name, 30 s later        machine A read: {'OLD TEXT and 14 zero bytes': 2}
+RESULT r617 cat, moved to another folder     machine A read: {'OLD TEXT and 14 zero bytes': 3}
+RESULT r617 sed -i on the new name           the server then has: {'OLD TEXT and 14 zero bytes': 3}
+RESULT r617 cat, log gets 600 lines, rotated machine A read: {'OLD TEXT and 12600 zero bytes': 3}
+RESULT r617 control: same name, no rename    machine A read: {'new': 3}
+RESULT r70 cat, new name                    machine A read: {'OLD TEXT and 14 zero bytes': 3}
+RESULT r70 cat, new name, 30 s later        machine A read: {'OLD TEXT and 14 zero bytes': 2}
+RESULT r70 cat, moved to another folder     machine A read: {'OLD TEXT and 14 zero bytes': 3}
+RESULT r70 sed -i on the new name           the server then has: {'OLD TEXT and 14 zero bytes': 3}
+RESULT r70 cat, log gets 600 lines, rotated machine A read: {'OLD TEXT and 12600 zero bytes': 3}
+RESULT r70 control: same name, no rename    machine A read: {'new': 3}
