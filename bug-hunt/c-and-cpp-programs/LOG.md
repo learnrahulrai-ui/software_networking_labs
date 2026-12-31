@@ -22,13 +22,14 @@ Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026).
 | [Change the artist of an MKV file in VLC, save, and the old artist is still there](taglib-mkv-old-artist/README.md) | d47d28f0f, Aug 2025 (TagLib 2.2 writes MKV tags) | `getTag()` of the same change, which also takes tags without a level | 0 | reproduced with Ubuntu 26.04's own VLC and on the newest TagLib, trial fix works |
 | [GIMP: the screen shows a blurred part, the exported file does not](gimp-effect-moves/README.md) | 88084d0b, Jun 2026 (corrects the mask for the screen) | export, save and duplicate, which read the mask as image positions | 0 | reproduced with Ubuntu 26.04's GIMP 3.2.2 and on the newest code, trial fix works. GIMP takes no AI-made text or code |
 | [LibreOffice Calc: delete a cell inside a sum, and the total stays wrong](libreoffice-stale-sum/README.md) | `shrinkRange()`: "partially overlapping, bail out" | the question "did a number change?", which looks only at the block that moves | 53e899b5638, Jul 2013 against a962f1465a8, Jun 2017: 4 | reproduced on 26.2.7 and 24.2.7, same lines in the newest source, fix written but not built. Reports must be written by a person |
-| [GNOME Calendar: a repeating 3 day trip becomes 1 day, and deleted lessons come back](gnome-calendar-all-events/README.md), 2 bugs | d8e22b56, Sep 2025 (All Events: the end is the start plus 1 day) | the edit window, the views and the file, where an all day event can last many days | 0 | reproduced with mouse and keyboard in Ubuntu 26.04's 50.0 and in the newest source, trial fix works. GNOME Calendar takes nothing written by an AI |
+| [GNOME Calendar: "All Events" cuts a 3 day trip to 1 day, deleted lessons come back, and Friday's yoga is gone](gnome-calendar-all-events/README.md), 3 bugs, the third **probably known** (issue 449) | d8e22b56, Sep 2025 (All Events: the end is the start plus 1 day) | the edit window, the views and the file, where an all day event can last many days | 0 | reproduced with mouse and keyboard in Ubuntu 26.04's 50.0 and in the newest source, trial fix works. GNOME Calendar takes nothing written by an AI |
 
 ## How many people can meet each find
 
 1. LibreOffice Calc: everybody who uses Delete Cells inside a table with totals. Default settings, every time.
 2. GNOME Calendar: everybody who renames "All Events" of a repeating all day event of 2 or more days, and everybody who moves a repeating
-   meeting to a new time after 1 day of it was deleted. Default settings, every time. Birthdays of 1 day are safe.
+   meeting to a new time after 1 day of it was deleted. Default settings, every time. Birthdays of 1 day are safe. The third bug is met by
+   everybody who renames "All Events" of a meeting every 2 weeks, or on 2 weekdays, that came from a phone or a web calendar.
 3. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
 4. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
    or an upgrade. Default settings.
@@ -133,8 +134,17 @@ None of these numbers is known. The order is a judgement.
   ways the 2 copies stay different: the move is forgotten. 2.7.10, same code in the newest. In about 125 rounds no password was lost.
 - **GIMP 3.2.2: effects and masks on vector layers are gone after saving.** Repaired on Aug 12, 2026, still so in Ubuntu 26.04.
 - **FFmpeg, ALAC with 7.1 sound:** the file gets 6.1, 1 channel is mixed away. FFmpeg prints it, and people have written about it since 2015.
+- **LibreOffice Writer 26.2.7, changes recorded, then Reject All.** By script only, not clicked. The old text has to come back. About 570 random rounds, 95 of 100 did.
+  Move the last but one paragraph below the last one (Ctrl+Alt+Down), Reject All: the last paragraph is "Four four.Three three.", the text of the
+  other one is there twice. Do the move 2 times and Reject All: LibreOffice dies. Saved as DOCX, a paragraph that was moved leaves 1 empty paragraph after Reject All.
+  All of it needs the last paragraph or DOCX, so no page. LibreOffice has many old reports about moved paragraphs, and its tracker can't be opened from here.
+- **GNOME Text Editor 50:** a Latin-1 file is opened, a character that Latin-1 does not have is typed: saving fails, with a message. Loud, so no find. The rare character
+  U+2029 (paragraph separator) is saved as a zero byte. Few people have it in a file.
 
 ## Dec 31: held under random commands, no find
+
+- **nano 8.7.1:** open a file, 2 to 15 random edits (cut, paste, justify, indent, comment, replace all), undo everything, redo everything: about 265 sessions,
+  the file was the same each time. 1 session looked wrong because the test pressed undo too few times for a big "replace all".
 
 - **GnuCash 5.14:** about 15,250 random books (accounts, transactions, splits, voiding, reversing), saved as XML, as SQLite and from one to the other,
   then opened again: the same each time. Budgets, scheduled transactions and invoices were not part of it.

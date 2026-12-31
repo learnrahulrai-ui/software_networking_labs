@@ -1,4 +1,4 @@
-# GNOME Calendar: a repeating 3 day trip becomes 1 day, and deleted lessons come back
+# GNOME Calendar: "All Events" cuts a 3 day trip to 1 day, deleted lessons come back, and Friday's yoga is gone
 
 **Program:** GNOME Calendar, the calendar app of the GNOME desktop, written in C.
 **Seen in:** 50.0 as Ubuntu 26.04 LTS ships it, and in the newest source (bb8fde4, Dec 28, 2026).
@@ -49,7 +49,30 @@ In 50.0 **All Events** does the same. The newest version no longer offers All Ev
 Nothing in GNOME Calendar's source reads or changes `EXDATE`. The part below it that splits the series
 (evolution-data-server, `e_cal_util_split_at_instance_ex()`) copies the old times as they are.
 
-## A third thing, perhaps meant this way
+## Bug 3: every Friday is gone (probably known, see below)
+
+![Before and after the rename](yoga-before-and-after.png)
+
+1. The calendar holds a yoga class every Wednesday and Friday, 18:00. It came from another program: a file, a phone, a web calendar.
+2. Open one Wednesday. Change only the title to "Yoga class". Press Save, choose **All Events**.
+3. Every Friday is gone.
+
+In the file, before: `RRULE:FREQ=WEEKLY;BYDAY=WE,FR`. After: `RRULE:FREQ=WEEKLY`.
+The same way, a meeting **every 2 weeks** becomes a meeting **every week**: `FREQ=WEEKLY;INTERVAL=2` becomes `FREQ=WEEKLY`.
+
+| Who | What it believes about the repeat rule |
+|---|---|
+| The calendar file and the views | A rule can say "every 2 weeks" or "Wednesday and Friday" |
+| `GcalRecurrence`, what the edit window keeps | A rule is one of: daily, weekly, Monday to Friday, monthly, yearly. The rest is not kept |
+| `apply_event_properties_to_template_event()` | What the edit window keeps is the whole rule, so it is written back each time, also when nobody touched it |
+
+The Schedule page of the window has a guard against this ("Only apply the new recurrence if it's different from the old one").
+The "All Events" way, added in 502b3819 (Oct 17, 2022), has no guard. With the same guard there, "every 2 weeks" stays, tried here.
+
+**Probably known.** Issue 449 of GNOME Calendar has the title "Modifying an event removes custom repetitions set up by other
+calendaring software". It is older than the 2022 change. Its text could not be opened from here, so read it first. The fault is still there in the newest source.
+
+## One more thing, perhaps meant this way
 
 The lesson of Jan 19 was changed by hand to "Piano EXAM, 16:00, City hall". Now rename the lessons from Jan 12 on, "Subsequent Events".
 The exam is gone. On Jan 19 there is a normal lesson at 10:00. evolution-data-server removes changed later days on purpose
@@ -79,14 +102,17 @@ Bug 2, opened on Jan 12:
 - Bug 1 needs an all day event of 2 days or more that repeats: a weekend shift, a yearly holiday, a monthly visit. Most
   repeating all day events are birthdays, 1 day long, and these are safe. So it is not every user, but it needs no special setting and happens every time.
 - Bug 2 needs a repeating meeting with 1 deleted day and later a new time. That is ordinary for lessons and work meetings.
+- Bug 3 needs a rule that GNOME Calendar itself cannot make, so the event has to come from a phone, a web calendar or a file. Meetings
+  every 2 weeks and lessons on 2 weekdays are ordinary there.
 - How many people use the app: not measured.
 
 ## Checked
 
-- Both bugs by hand with mouse and keyboard in the real 50.0 of Ubuntu 26.04, on a screen without a monitor, and in the newest source built on
+- All 3 bugs by hand with mouse and keyboard in the real 50.0 of Ubuntu 26.04, on a screen without a monitor, and in the newest source built on
   Ubuntu 26.04. Ubuntu's GLib is older than the newest source wants, so 1 small helper function was added to build it. It does not touch this code.
 - The entry in the calendar file was read back each time through evolution-data-server 3.56.2.
-- `trial-fix.diff` repairs both in the newest version here: the trip stays 3 days, Jan 19 stays empty.
+- `trial-fix.diff` repairs bugs 1 and 2 in the newest version here: the trip stays 3 days, Jan 19 stays empty. `trial-fix-rule.diff` repairs
+  "every 2 weeks" of bug 3 in the newest version.
 - The model: `today-length.cfg` finds bug 1, `today-deleted.cfg` finds bug 2, `fixed.cfg` finds nothing in 207 states.
   `knownbug.cfg` finds the older, known fault that the 2025 commit repaired (issue 951, "becomes a 3-days-long time-based event").
 
@@ -95,7 +121,7 @@ Bug 2, opened on Jan 12:
 - Calendars from Google, Nextcloud or Exchange. The first bug sits before that part, so it should be the same. Not tried.
 - The fix with rules such as "every Monday and Thursday", with a new weekday, or with a change of the clocks in between.
 - The older versions 46 to 49.
-- **Earlier reports:** 6 web searches found none. GNOME's own tracker (gitlab.gnome.org) refuses this machine, so it was **not** searched.
+- **Earlier reports:** 6 web searches found none for bugs 1 and 2. 3 more found issue 449 for bug 3. GNOME's own tracker (gitlab.gnome.org) refuses this machine, so it was **not** searched.
   Issue 1223 and issue 282 came up with no title, so they have to be looked at first. Search there for "multi-day recurring" and "deleted occurrence".
 
 ## Rules of the project
@@ -105,7 +131,7 @@ sent. Whoever reports it has to see it with their own eyes, write it in their ow
 
 ## Files
 
-- `scripts/try.sh trip`, `lesson`, `exam`: the 3 cases in the real program, with pictures.
+- `scripts/try.sh trip`, `lesson`, `exam`, `yoga`, `two-weeks`: the cases in the real program, with pictures.
 - `AllEvents.tla` and 4 `.cfg` files: the model.
-- `trial-fix.diff`: only to show that the cause is right.
+- `trial-fix.diff` and `trial-fix-rule.diff`: only to show that the cause is right.
 - `worksheet.md`: the questions without the answers.

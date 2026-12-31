@@ -32,6 +32,16 @@ No answers here. Fill the tables yourself, then read the page.
 | Start | | | | | |
 | Save, Subsequent Events | | | | | |
 
+## Table 3: a yoga class on Wednesday and Friday, renamed with "All Events"
+
+| Step | Rule in the file | What the edit window keeps of it | Rule written back | Fridays shown? |
+|---|---|---|---|---|
+| Start | | | | |
+| Open Wednesday | | | | |
+| New title, Save, All Events | | | | |
+
+Phrases: "every 2 weeks", "a smaller type", "written back". Attacks: list all the values that the smaller type can have. Then look for 2 rules in a file that give the same value.
+
 ## The hard step
 
 In table 1 only the title was changed. Say in 1 sentence why the length was touched at all.

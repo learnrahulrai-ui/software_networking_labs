@@ -1,0 +1,9 @@
+--- a/src/gui/event-editor/gcal-event-editor-dialog.c
++++ b/src/gui/event-editor/gcal-event-editor-dialog.c
+@@ apply_event_properties_to_template_event()
+-  gcal_event_set_recurrence (template_event, gcal_event_get_recurrence (event));
++  /* GcalRecurrence cannot hold "every 2 weeks" or "Wednesday and Friday", so
++   * only write the rule when it was changed in the window.
++   */
++  if (!gcal_recurrence_is_equal (gcal_event_get_recurrence (template_event), gcal_event_get_recurrence (event)))
++    gcal_event_set_recurrence (template_event, gcal_event_get_recurrence (event));
