@@ -56,3 +56,17 @@ Each line below is one idea that was dropped, and the rule that killed it. "Know
 - Subsurface (dive log): compared what it holds with what its two file formats write. Everything a person can set is written.
 - SimpleScreenRecorder: read how picture, sound and pauses are joined. No lost fact found.
 - Xournal++: a hidden layer is visible again after reopening. Exactly the kind I want (file writer, reader and names), but reported in 2020 (2492) and somebody proposed the fix on December 27 (8042).
+- OpenShot: 18 random films of self-timing clips through its newest core: picture and sound are at the right time, also at half, quarter, four times and backwards speed. Effects look different in the small preview than in the export: already reported (2133).
+- RetroArch: films of games that are shown turned are recorded lying on their side. Exactly my kind, but reported in 2017 (4819) and solved. About 180 change requests a month there.
+- CherryTree (notes): compared its three file formats; everything a person can set is kept. Its exports are being swept by helpers with AI right now.
+- fre:ac (music converter): not in Ubuntu's package list, so not run.
+- Xournal++: read copying of pages and layers, printing, the new PDF export, erasing, the dark-screen colours. Only known gaps (hidden layers, 2492) and one-file details.
+- Engrampa (archive manager of the MATE desktop): links inside a folder become copies in zip and 7z. Already reported in several forms (48, 254, 558). The option to unpack into a given folder asks anyway: reported (523).
+- Engrampa: 24 random renames and deletions through its real window: all right, apart from links.
+- Engrampa: open two files of an archive at once, change one, press Update: by reading, the other one is put back and the change is lost. No earlier report found, but one line in one file.
+- Transmission: a download whose files you renamed can no longer be fetched from its web address (the engine keeps only the new name, but the web server knows the old one). Reported in 2023 (5968). Rule: somebody reported it.
+- VirtualBox: a VMware machine that starts by the modern way (EFI) is brought in as an old-style one and doesn't start. By reading: the reader of the exchange file skips VMware's own line about it. People meet and describe it (ticket 14842), and two files do it.
+- aMule (file sharing): its program, service and remote window pass facts by their own protocol, just the shape I look for, and the old bug list is silent. But the project moved to a new home where one person merges about 400 AI-made changes a month. Not run.
+- xrdp (reach a Linux desktop from Windows): 23% of its real fixes touch 3 or more files, the best rate I measured. But its shared drives are being swept by helpers this very week (4028, 4031, 4033).
+- VirtualBox File Manager with random folders: my test machine is too slow for it (its login gives up after 30 seconds), so it stays unrun.
+- Remmina (reach other computers): change a profile while its connection is open, and closing the connection puts the old settings back. Found by reading, but others reported it this very month (3661, 3698, with fixes 2868 and 2869).
