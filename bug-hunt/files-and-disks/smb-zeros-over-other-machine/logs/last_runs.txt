@@ -1,0 +1,55 @@
+RESULT samba A made it, B adds 9000, 0 s pause, A changes 100               {'right': 9, 'WRONG: 5000 x a, 7288 x b, 1212 x ZERO, 100 x c, 400 x ZERO': 1}
+RESULT samba A made it, B adds 9000, 0.01 s pause, A changes 100            {'WRONG: 5000 x a, 7288 x b, 1212 x ZERO, 100 x c, 400 x ZERO': 10}
+RESULT samba A made it, B adds 9000, 0.05 s pause, A changes 100            {'WRONG: 5000 x a, 7288 x b, 1212 x ZERO, 100 x c, 400 x ZERO': 10}
+RESULT samba A made it, B adds 9000, 0.1 s pause, A changes 100             {'WRONG: 5000 x a, 7288 x b, 1212 x ZERO, 100 x c, 400 x ZERO': 10}
+RESULT samba A made it, B adds 9000, 0.2 s pause, A changes 100             {'WRONG: 5000 x a, 7288 x b, 1212 x ZERO, 100 x c, 400 x ZERO': 10}
+RESULT samba A made it, B adds 9000, 0.4 s pause, A changes 100             {'WRONG: 5000 x a, 7288 x b, 1212 x ZERO, 100 x c, 400 x ZERO': 10}
+RESULT samba A made it, B adds 9000, 0.7 s pause, A changes 100             {'WRONG: 5000 x a, 7288 x b, 1212 x ZERO, 100 x c, 400 x ZERO': 10}
+RESULT samba A made it, B adds 9000, 1.1 s pause, A changes 100             {'right': 10}
+RESULT nfs A made it, B adds 9000, 0 s pause, A changes 100               {'right': 10}
+RESULT nfs A made it, B adds 9000, 0.01 s pause, A changes 100            {'right': 10}
+RESULT nfs A made it, B adds 9000, 0.05 s pause, A changes 100            {'right': 10}
+RESULT nfs A made it, B adds 9000, 0.1 s pause, A changes 100             {'right': 10}
+RESULT nfs A made it, B adds 9000, 0.2 s pause, A changes 100             {'right': 10}
+RESULT nfs A made it, B adds 9000, 0.4 s pause, A changes 100             {'right': 10}
+RESULT nfs A made it, B adds 9000, 0.7 s pause, A changes 100             {'right': 10}
+RESULT nfs A made it, B adds 9000, 1.1 s pause, A changes 100             {'right': 10}
+RESULT samba lockend: A and B add 900 bytes in turn, 12 times, 0 s apart    {'WRONG, 1212 of 10800 bytes are zero': 4}
+RESULT samba lockend: A and B add 900 bytes in turn, 12 times, 0.05 s apart {'WRONG, 1212 of 10800 bytes are zero': 4}
+RESULT samba lockend: A and B add 900 bytes in turn, 12 times, 0.5 s apart  {'WRONG, 1212 of 10800 bytes are zero': 1, 'right': 2, 'WRONG, 808 of 10800 bytes are zero': 1}
+RESULT samba lockend: A and B add 900 bytes in turn, 12 times, 1.5 s apart  {'right': 4}
+RESULT samba record: A and B add 900 bytes in turn, 12 times, 0 s apart     {'WRONG, 1212 of 10800 bytes are zero': 4}
+RESULT samba record: A and B add 900 bytes in turn, 12 times, 0.05 s apart  {'WRONG, 1212 of 10800 bytes are zero': 4}
+RESULT samba record: A and B add 900 bytes in turn, 12 times, 0.5 s apart   {'WRONG, 1212 of 10800 bytes are zero': 1, 'WRONG, 808 of 10800 bytes are zero': 1, 'right': 2}
+RESULT samba record: A and B add 900 bytes in turn, 12 times, 1.5 s apart   {'right': 4}
+RESULT samba A made it, B adds 9000, 0 s pause, A changes 100               {'right': 4}
+RESULT samba A made it, B adds 9000, 0.01 s pause, A changes 100            {'right': 4}
+RESULT samba A made it, B adds 9000, 0.05 s pause, A changes 100            {'right': 4}
+RESULT samba A made it, B adds 9000, 0.1 s pause, A changes 100             {'right': 4}
+RESULT samba A made it, B adds 9000, 0.2 s pause, A changes 100             {'right': 4}
+RESULT samba A made it, B adds 9000, 0.4 s pause, A changes 100             {'right': 4}
+RESULT samba A made it, B adds 9000, 0.7 s pause, A changes 100             {'right': 4}
+RESULT samba A made it, B adds 9000, 1.1 s pause, A changes 100             {'right': 4}
+RESULT samba lockend: A and B add 900 bytes in turn, 12 times, 0 s apart    {'right': 4}
+RESULT samba lockend: A and B add 900 bytes in turn, 12 times, 0.05 s apart {'right': 4}
+RESULT samba lockend: A and B add 900 bytes in turn, 12 times, 0.5 s apart  {'right': 4}
+RESULT ksmbd lockend: A and B add 900 bytes in turn, 12 times, 0 s apart    {'right': 4}
+RESULT ksmbd lockend: A and B add 900 bytes in turn, 12 times, 0.05 s apart {'right': 4}
+RESULT ksmbd lockend: A and B add 900 bytes in turn, 12 times, 0.5 s apart  {'right': 4}
+RESULT ksmbd lockend: A and B add 900 bytes in turn, 12 times, 1.5 s apart  {'right': 4}
+RESULT samba lockend: A and B add 900 bytes in turn, 12 times, 0 s apart    {'right': 4}
+RESULT samba lockend: A and B add 900 bytes in turn, 12 times, 0.05 s apart {'right': 4}
+RESULT samba lockend: A and B add 900 bytes in turn, 12 times, 0.5 s apart  {'right': 4}
+RESULT samba lockend: A and B add 900 bytes in turn, 12 times, 1.5 s apart  {'right': 4}
+RESULT ksmbd record: A and B add 900 bytes in turn, 12 times, 0 s apart     {'right': 4}
+RESULT ksmbd record: A and B add 900 bytes in turn, 12 times, 0.05 s apart  {'right': 4}
+RESULT ksmbd record: A and B add 900 bytes in turn, 12 times, 0.5 s apart   {'right': 4}
+RESULT ksmbd record: A and B add 900 bytes in turn, 12 times, 1.5 s apart   {'right': 4}
+RESULT ksmbd end: A and B add 900 bytes in turn, 12 times, 0 s apart        {'right': 4}
+RESULT ksmbd end: A and B add 900 bytes in turn, 12 times, 0.05 s apart     {'right': 4}
+RESULT ksmbd end: A and B add 900 bytes in turn, 12 times, 0.5 s apart      {'right': 4}
+RESULT samba A made it, B adds 9000, A changes 100                          {'right': 10}
+RESULT samba A made and read it, B adds 9000, A changes 100                 {'right': 10}
+RESULT samba A made it, B adds 9000, A reads, A changes 100                 {'right': 10}
+RESULT samba A made it, B adds 9000, 3 s pause, A changes 100               {'right': 5}
+RESULT samba A made it, B adds 9000, A adds 100                             {'right': 10}

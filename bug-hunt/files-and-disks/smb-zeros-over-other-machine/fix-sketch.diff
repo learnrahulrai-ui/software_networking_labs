@@ -1,0 +1,17 @@
+diff --git a/fs/smb/client/inode.c b/fs/smb/client/inode.c
+index 233f245a105..7ef4cf05d74 100644
+--- a/fs/smb/client/inode.c
++++ b/fs/smb/client/inode.c
+@@ -234,6 +234,12 @@ cifs_fattr_to_inode(struct inode *inode, struct cifs_fattr *fattr,
+ 		clear_bit(CIFS_INO_DELETE_PENDING, &cifs_i->flags);
+ 
+ 	netfs_write_remote_i_size(inode, fattr->cf_eof);
++	/*
++	 * Another machine made the file longer. There is data on the server
++	 * above our old zero point, don't write zeros over it.
++	 */
++	if (fattr->cf_eof > netfs_inode(inode)->_zero_point)
++		netfs_write_zero_point(inode, fattr->cf_eof);
+ 	/*
+ 	 * Can't safely change the file size here if the client is writing to
+ 	 * it due to potential races.

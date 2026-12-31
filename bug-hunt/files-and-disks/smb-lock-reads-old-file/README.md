@@ -100,12 +100,16 @@ Two or more Linux machines that change the **same file** on a file server and ta
       Linux client over SMB (default options)
       the program keeps the file open after the unlock, or the other machine comes before the close
       the program does not call fsync before the unlock
-    then, on my test machine: 12 of 150 = 1 in 12 hand-overs wrong at 1 MB, about 1 in 200 for a tiny file in a busy loop
+    then, on my test machine: 12 of 150 = 1 in 12 hand-overs wrong at 1 MB, about 1 in 400 turns
+    for a tiny file in a busy loop, and nearly every one when the server is slow (next section)
 
 - **Safe:** programs that `fsync` before the unlock. SQLite does that with its normal settings.
 - **Safe:** programs that close the file before they give up the lock (a separate lock file), and one machine alone.
-- Some runs of `take_turns.py` ended early, with and without the fix: a program that held the lock got "Permission denied" or "Input/output error". Not explained yet. With the mount option
-  `cache=none` I saw 1 double read in 3,555 turns, not explained either.
+- **A second, smaller hole in the same place.** Some runs of `take_turns.py` ended early, with and without the fix: a program that held the lock got
+  "Permission denied" or "Input/output error". A traced run shows why. A closes and opens the file again while its answer to an older break is still
+  on the way. The new open gets a new permit, A keeps its next lock to itself, and the server is asked to break again. Then the **old** answer arrives,
+  the server takes it for the new one and lets B in. A sends its lock too late and is refused. Both have the lock. About 1 in 2,500 turns, and here one
+  program does get an error. I did not test a fix for it.
 - I don't know how many programs are in the unsafe group. How often it goes wrong depends on the server: the slower a write, the more often.
 
 ## Ubuntu 6.8, and why the server's speed decides

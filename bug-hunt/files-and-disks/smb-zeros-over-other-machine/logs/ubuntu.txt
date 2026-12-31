@@ -1,0 +1,29 @@
+RESULT r68 A writes 5000, B adds 9000, 0 s, A changes 100       {'right': 5}
+RESULT r68 A writes 5000, B adds 9000, 0.1 s, A changes 100     {'right': 5}
+RESULT r68 A writes 5000, B adds 9000, 0.5 s, A changes 100     {'right': 5}
+RESULT r68 A writes 5000, B adds 9000, 1.5 s, A changes 100     {'right': 5}
+RESULT r68 end: 12 records of 900 bytes in turn, 0 s apart      {'right': 3}
+RESULT r68 end: 12 records of 900 bytes in turn, 0.1 s apart    {'right': 3}
+RESULT r68 end: 12 records of 900 bytes in turn, 0.8 s apart    {'right': 3}
+RESULT r68 lockend: 12 records of 900 bytes in turn, 0 s apart  {'right': 3}
+RESULT r68 lockend: 12 records of 900 bytes in turn, 0.1 s apart {'right': 3}
+RESULT r68 lockend: 12 records of 900 bytes in turn, 0.8 s apart {'right': 3}
+RESULT r70 A writes 5000, B adds 9000, 0 s, A changes 100       {'WRONG, 1612 of 14000 bytes are zero': 5}
+RESULT r70 A writes 5000, B adds 9000, 0.1 s, A changes 100     {'WRONG, 1612 of 14000 bytes are zero': 5}
+RESULT r70 A writes 5000, B adds 9000, 0.5 s, A changes 100     {'WRONG, 1612 of 14000 bytes are zero': 5}
+RESULT r70 A writes 5000, B adds 9000, 1.5 s, A changes 100     {'right': 5}
+RESULT r70 end: 12 records of 900 bytes in turn, 0 s apart      {'WRONG, 1212 of 10800 bytes are zero': 3}
+RESULT r70 end: 12 records of 900 bytes in turn, 0.1 s apart    {'WRONG, 1212 of 10800 bytes are zero': 3}
+RESULT r70 end: 12 records of 900 bytes in turn, 0.8 s apart    {'WRONG, 808 of 10800 bytes are zero': 3}
+RESULT r70 lockend: 12 records of 900 bytes in turn, 0 s apart  {'WRONG, 1212 of 10800 bytes are zero': 3}
+RESULT r70 lockend: 12 records of 900 bytes in turn, 0.1 s apart {'WRONG, 1212 of 10800 bytes are zero': 3}
+RESULT r70 lockend: 12 records of 900 bytes in turn, 0.8 s apart {'right': 3}
+RESULT r611 A writes 5000, B adds 9000, 0 s, A changes 100       {'WRONG, 1612 of 14000 bytes are zero': 5}
+RESULT r611 A writes 5000, B adds 9000, 0.1 s, A changes 100     {'WRONG, 1612 of 14000 bytes are zero': 5}
+RESULT r611 A writes 5000, B adds 9000, 0.5 s, A changes 100     {'WRONG, 1612 of 14000 bytes are zero': 5}
+RESULT r611 A writes 5000, B adds 9000, 1.5 s, A changes 100     {'right': 5}
+RESULT r611 end: 12 records of 900 bytes in turn, 0 s apart      {'WRONG, 8412 of 10800 bytes are zero': 3}
+RESULT r611 end: 12 records of 900 bytes in turn, 0.1 s apart    {'WRONG, 8412 of 10800 bytes are zero': 3}
+RESULT r611 end: 12 records of 900 bytes in turn, 0.8 s apart    {'WRONG, 4408 of 10800 bytes are zero': 3}
+RESULT r611 lockend: 12 records of 900 bytes in turn, 0 s apart  {'WRONG, 8412 of 10800 bytes are zero': 3}
+RESULT r611 lockend: 12 records of 900 bytes in turn, 0.1 s apart {'WRONG, 8412 of 10800 bytes are zero': 3}
