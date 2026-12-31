@@ -8,6 +8,11 @@ a find made by a bot.** So this page is for learning. Whoever reports it has to 
 
 ## What you see
 
+![Left the screen, right the exported PNG](screen-and-file.png)
+
+This was done with mouse and keyboard in Ubuntu 26.04's GIMP 3.2.2, all settings as they come: select the card line, Filters, Blur, Pixelize, OK,
+Image, Canvas Size, height 500, Center, Resize, Export As. Left is the screen, right is the PNG file. The number is made up.
+
 1. Open a photo. Select a part, for example a number plate. Filters, Blur, Pixelize.
 2. Image, Canvas Size, make it larger on all sides. Or move the layer.
 3. The screen is right: the plate is hidden. Export as PNG or JPEG. In the file the blur sits beside the plate.
@@ -73,6 +78,7 @@ something, because the screen looks right.
 
 ## Checked
 
+- With mouse and keyboard in 3.2.2: Pixelize on a selection, Canvas Size, Export As PNG. The picture above.
 - `photo.py`: 17 steps, 2 effects, screen against PNG, JPEG and XCF, on 3.2.2, the newest code, and the newest code with the trial fix.
 - The model: today's rule keeps the screen right in 50 states and breaks the file after 1 move. The fixed rule holds in 25 states. The state
   before June 2026 is caught as wrong on the screen.
@@ -82,7 +88,7 @@ something, because the screen looks right.
 ## Not checked
 
 - **GIMP's own list of reports could not be searched from here.** It may be known there.
-- Not done with the mouse. The trial fix was not tested with Undo.
+- The trial fix was not tested with Undo.
 
 ## Run it
 

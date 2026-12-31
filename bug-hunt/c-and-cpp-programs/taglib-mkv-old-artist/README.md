@@ -17,6 +17,10 @@ save 1                                                  (VLC says: saved)
 opened again   artist: OldArtist   genre: OldGenre
 ```
 
+![Left just before saving, right the same file opened again](saved-and-opened-again.png)
+
+The real VLC window of Ubuntu 26.04, used with mouse and keyboard. The new title stays, the new artist does not.
+
 The same steps with an `.mp3` or `.m4a` show the new artist. In the MKV both names are inside now. Programs that take the last
 one, like ffprobe, show the new name. VLC shows the old one. Saving again does not help.
 
@@ -50,6 +54,7 @@ How many people change tags of MKV files in VLC is not known. Nothing else in th
 
 ## Checked
 
+- With mouse and keyboard in Ubuntu 26.04's VLC: new title, new artist, Save Metadata, opened again. The picture above.
 - The model (`MkvTag.tla`): today's rule breaks after 1 save, the fixed rule holds in all 5 states, and a rule that removes nothing is caught.
 - Sound and picture stay the same after a save (checked in about 600 random rounds with 16 kinds of files).
 - With `trial-fix.diff`: VLC shows the new artist, and TagLib's own tests pass.
@@ -59,7 +64,6 @@ How many people change tags of MKV files in VLC is not known. Nothing else in th
 ## Not checked
 
 - VLC's own bug tracker and the TagLib mailing list were not searched directly, only through the 2 web searches.
-- The window of VLC was not clicked. `vlc-save.py` calls the same function that the button calls (`libvlc_media_save_meta`).
 - Which value should win when a file has 2 artists without a level.
 
 ## Run it
