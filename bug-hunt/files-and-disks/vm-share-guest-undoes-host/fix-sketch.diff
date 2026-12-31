@@ -1,0 +1,77 @@
+diff --git a/fs/9p/vfs_file.c b/fs/9p/vfs_file.c
+index a983ef86671..3961c455136 100644
+--- a/fs/9p/vfs_file.c
++++ b/fs/9p/vfs_file.c
+@@ -92,6 +92,12 @@ int v9fs_file_open(struct inode *inode, struct file *file)
+ 				   file->f_mode & FMODE_WRITE);
+ #endif
+ 	v9fs_fid_add_modes(fid, v9ses->flags, v9ses->cache, file->f_flags);
++	/* Trial: open asks the server once, as NFS does. */
++	if (S_ISREG(inode->i_mode) && v9ses->cache &&
++	    !(v9ses->cache & CACHE_LOOSE) && v9fs_proto_dotl(v9ses)) {
++		filemap_write_and_wait(inode->i_mapping);
++		v9fs_refresh_inode_dotl(fid, inode);
++	}
+ 	v9fs_open_fid_add(inode, &fid);
+ 	return 0;
+ }
+diff --git a/fs/9p/vfs_inode_dotl.c b/fs/9p/vfs_inode_dotl.c
+index b224a089317..2dc97666082 100644
+--- a/fs/9p/vfs_inode_dotl.c
++++ b/fs/9p/vfs_inode_dotl.c
+@@ -433,6 +433,29 @@ static struct dentry *v9fs_vfs_mkdir_dotl(const struct mnt_idmap *idmap,
+ 	return err ? ERR_PTR(err) : NULL;
+ }
+ 
++/*
++ * Trial. Somebody else changed the file on the server: what we keep of it is
++ * old. Only cache=loose promises that this does not happen.
++ */
++static void v9fs_drop_old_pages(struct inode *inode, struct p9_stat_dotl *st)
++{
++	struct v9fs_session_info *v9ses = v9fs_inode2v9ses(inode);
++	struct timespec64 mtime = inode_get_mtime(inode);
++
++	if (!v9ses->cache || (v9ses->cache & CACHE_LOOSE) ||
++	    !S_ISREG(inode->i_mode) || !inode->i_mapping->nrpages)
++		return;
++	if (st->st_size == i_size_read(inode) &&
++	    st->st_mtime_sec == mtime.tv_sec && st->st_mtime_nsec == mtime.tv_nsec)
++		return;
++	/* Our own lines are on the server before the pages go. */
++	filemap_invalidate_inode(inode, true, 0, LLONG_MAX);
++	/* Nor is it known any more from where on the server has only zeros. */
++	spin_lock(&inode->i_lock);
++	netfs_write_zero_point(inode, st->st_size);
++	spin_unlock(&inode->i_lock);
++}
++
+ static int
+ v9fs_vfs_getattr_dotl(const struct mnt_idmap *idmap,
+ 		      const struct path *path, struct kstat *stat,
+@@ -451,7 +474,7 @@ v9fs_vfs_getattr_dotl(const struct mnt_idmap *idmap,
+ 		return 0;
+ 	} else if (v9ses->cache) {
+ 		if (S_ISREG(inode->i_mode)) {
+-			int retval = filemap_fdatawrite(inode->i_mapping);
++			int retval = filemap_write_and_wait(inode->i_mapping);
+ 
+ 			if (retval)
+ 				p9_debug(P9_DEBUG_ERROR,
+@@ -471,6 +494,7 @@ v9fs_vfs_getattr_dotl(const struct mnt_idmap *idmap,
+ 	if (IS_ERR(st))
+ 		return PTR_ERR(st);
+ 
++	v9fs_drop_old_pages(d_inode(dentry), st);
+ 	v9fs_stat2inode_dotl(st, d_inode(dentry), 0);
+ 	generic_fillattr(&nop_mnt_idmap, request_mask, d_inode(dentry), stat);
+ 	/* Change block size to what the server returned */
+@@ -969,6 +993,8 @@ int v9fs_refresh_inode_dotl(struct p9_fid *fid, struct inode *inode)
+ 	if (inode_wrong_type(inode, st->st_mode))
+ 		goto out;
+ 
++	v9fs_drop_old_pages(inode, st);
++
+ 	/*
+ 	 * We don't want to refresh inode->i_size,
+ 	 * because we may have cached data
