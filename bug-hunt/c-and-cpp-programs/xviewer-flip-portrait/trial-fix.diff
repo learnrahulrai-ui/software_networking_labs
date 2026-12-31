@@ -1,0 +1,26 @@
+--- a/src/xviewer-image.c
++++ b/src/xviewer-image.c
+@@ -566,8 +566,8 @@
+ 	}
+ 
+ 	if (priv->trans != NULL && priv->trans_autorotate != NULL) {
+-		composition = xviewer_transform_compose (priv->trans,
+-						     priv->trans_autorotate);
++		composition = xviewer_transform_compose (priv->trans_autorotate,
++						     priv->trans);
+ 	} else if (priv->trans != NULL) {
+ 		composition = g_object_ref (priv->trans);
+ 	} else if (priv->trans_autorotate != NULL) {
+--- a/src/xviewer-image-jpeg.c
++++ b/src/xviewer-image-jpeg.c
+@@ -125,8 +125,8 @@
+ 	priv = image->priv;
+ 
+ 	if (priv->trans != NULL && priv->trans_autorotate != NULL) {
+-		composition = xviewer_transform_compose (priv->trans,
+-						     priv->trans_autorotate);
++		composition = xviewer_transform_compose (priv->trans_autorotate,
++						     priv->trans);
+ 	} else if (priv->trans != NULL) {
+ 		composition = g_object_ref (priv->trans);
+ 	} else if (priv->trans_autorotate != NULL) {

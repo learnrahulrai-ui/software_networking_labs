@@ -27,34 +27,37 @@ Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026).
 | [GNOME Text Editor: the warning "File Has Changed on Disk" goes away by itself, and Save wipes out the other program's text](text-editor-lost-warning/README.md), 2 bugs | the draft that is written 3 seconds after typing | the watcher, which forgets a change when the editor is "busy" | same in 42.0 of 2022 | reproduced with real keys in Ubuntu 26.04's 50.1, trial fix works. Same lines in the newest source, not built |
 | [Geany 2.1: Save overwrites a file that another program changed, and asks afterwards or never](geany-late-question/README.md) | the question that waits for a quiet moment, June 2024 | Save, which believes that the question is already on the screen | June 2024, first in 2.1 | reproduced with real keys on 2.1 and the newest source, the commit before it is right, trial fix works |
 | [Nemo (Linux Mint) and Caja (MATE): Undo after a move puts the files into the wrong folder](nemo-undo-search-move/README.md) | the move, which notes for every file where it came from | Undo, which believes that all files came from the folder of the first one | since Undo exists there | reproduced with real keys, also in the newest Nemo, trial fix works. **Known in the parent program Nautilus (issue 828)**, not reported in Nemo or Caja |
+| [xviewer (Linux Mint), eom (MATE), eog: flip an upright phone photo, save, and the file is upside down](xviewer-flip-portrait/README.md) | the screen: first the mark in the photo, then the click | Save: first the click, then the mark | since the fork from eog 3.14 or earlier | reproduced with real keys on the newest xviewer and on eom, a fix of 2 lines works. Not in the trackers of xviewer and eom |
 
 ## How many people can meet each find
 
 1. GNOME Text Editor: everybody who has unsaved text in a file while another program writes the same file, and types on after the warning.
    Ubuntu's own editor, default settings, every time.
-2. poppler: everybody who fills a PDF form on a Linux desktop, when the form repeats a tick box or a Yes/No question on another page and the
+2. xviewer and eom: everybody on Linux Mint or MATE who mirrors a photo from a phone held upright and saves it. Default viewer, default settings, every
+   time. The trackers could be searched: nobody has reported it.
+3. poppler: everybody who fills a PDF form on a Linux desktop, when the form repeats a tick box or a Yes/No question on another page and the
    person changes the answer. Default viewer, default settings, every time. Forms that ask each question once are safe.
-3. LibreOffice Calc: everybody who uses Delete Cells inside a table with totals. Default settings, every time.
-4. GNOME Calendar: everybody who renames "All Events" of a repeating all day event of 2 or more days, and everybody who moves a repeating
+4. LibreOffice Calc: everybody who uses Delete Cells inside a table with totals. Default settings, every time.
+5. GNOME Calendar: everybody who renames "All Events" of a repeating all day event of 2 or more days, and everybody who moves a repeating
    meeting to a new time after 1 day of it was deleted. Default settings, every time. Birthdays of 1 day are safe. The third bug is met by
    everybody who renames "All Events" of a meeting every 2 weeks, or on 2 weekdays, that came from a phone or a web calendar.
-5. Nemo and Caja: everybody on Linux Mint or MATE who moves files out of a search, or merges 2 folders by a move, and then presses Undo. Default
+6. Nemo and Caja: everybody on Linux Mint or MATE who moves files out of a search, or merges 2 folders by a move, and then presses Undo. Default
    settings, every time. The same fault is known in Nautilus.
-6. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
-7. Geany 2.1: everybody who has unsaved text in 2 files, changes the one behind with another program and uses Save All, and everybody who changes the
+7. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
+8. Geany 2.1: everybody who has unsaved text in 2 files, changes the one behind with another program and uses Save All, and everybody who changes the
    open file in Geany's own terminal and then saves. Default settings, every time. Its tracker could be searched: nobody has reported it.
-8. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
+9. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
    or an upgrade. Default settings.
-9. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
+10. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
    or MKA file made by ffmpeg, for example in VLC. Default settings.
-10. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
-11. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
-12. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
+11. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
+12. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
+13. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
    `git gc --prune=now`.
-13. HAProxy minconn: only with minconn and long requests.
-14. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
-15. HAProxy lost place: only with a low maxconn and long requests.
-16. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
+14. HAProxy minconn: only with minconn and long requests.
+15. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
+16. HAProxy lost place: only with a low maxconn and long requests.
+17. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
 
 None of these numbers is known. The order is a judgement.
 
@@ -97,6 +100,10 @@ None of these numbers is known. The order is a judgement.
   default value". An error, not silent, and a rare setup.
 
 ## Dec 31: real, but few people meet them or they are known. No page
+
+- **qimgv 1.0.2 (Ubuntu 26.04): turn a photo and save it, and the date, the place and all other details of the photo are gone.** With real keys. A small
+  viewer, and its own page calls editing basic, so no page here. Not searched for reports.
+- **eog and eom say "The image has been modified by an external application" after their own save.** Known (xviewer 60). No harm.
 
 - **procps, `pgrep` and `pkill --nslist`: only the last name of the list counts.** Ubuntu 26.04 (4.0.4), same code in 4.0.7.
   `conv_ns()` sets `ns_flags = 0` again for every name. `pkill --ns PID --nslist uts,net sleep` should stop only programs that
@@ -164,6 +171,9 @@ None of these numbers is known. The order is a judgement.
   the code says "This silently changes the recurrence" and "TODO: Handle recurrences we cannot represent".
 
 ## Dec 31: held under random commands, no find
+
+- **Turning photos and saving**, all kinds of orientation marks, several turns and saves: gThumb 3.12 and Gwenview 25.12 always saved what was on the
+  screen. eog and eom do so for normal photos.
 
 - **A file changed by another program while it is open with unsaved text**, then Save, with real keys: LibreOffice Writer 26.2.7 (also after Cancel, more
   typing and 75 seconds), Kate, Mousepad, gedit and Pluma all ask before they write. GNOME Text Editor and Geany do not, see the table above.
