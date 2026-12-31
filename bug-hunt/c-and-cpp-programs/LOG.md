@@ -23,26 +23,29 @@ Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026).
 | [GIMP: the screen shows a blurred part, the exported file does not](gimp-effect-moves/README.md) | 88084d0b, Jun 2026 (corrects the mask for the screen) | export, save and duplicate, which read the mask as image positions | 0 | reproduced with Ubuntu 26.04's GIMP 3.2.2 and on the newest code, trial fix works. GIMP takes no AI-made text or code |
 | [LibreOffice Calc: delete a cell inside a sum, and the total stays wrong](libreoffice-stale-sum/README.md) | `shrinkRange()`: "partially overlapping, bail out" | the question "did a number change?", which looks only at the block that moves | 53e899b5638, Jul 2013 against a962f1465a8, Jun 2017: 4 | reproduced on 26.2.7 and 24.2.7, same lines in the newest source, fix written but not built. Reports must be written by a person |
 | [GNOME Calendar: "All Events" cuts a 3 day trip to 1 day, deleted lessons come back, and Friday's yoga is gone](gnome-calendar-all-events/README.md), 3 bugs, the third **probably known** (issue 449) | d8e22b56, Sep 2025 (All Events: the end is the start plus 1 day) | the edit window, the views and the file, where an all day event can last many days | 0 | reproduced with mouse and keyboard in Ubuntu 26.04's 50.0 and in the newest source, trial fix works. GNOME Calendar takes nothing written by an AI |
+| [poppler: you change your answer from Yes to No, and the office's copy of the form still says Yes](poppler-second-tick/README.md) | the loop that turns boxes on, which goes on after the first one | the same loop when it turns boxes off, which leaves early | same loop, in a copy of 2024 already | reproduced with mouse and keyboard in Ubuntu 26.04's Papers and in Okular, and on poppler 26.11 built here. Same lines in 26.12. Trial fix works |
 
 ## How many people can meet each find
 
-1. LibreOffice Calc: everybody who uses Delete Cells inside a table with totals. Default settings, every time.
-2. GNOME Calendar: everybody who renames "All Events" of a repeating all day event of 2 or more days, and everybody who moves a repeating
+1. poppler: everybody who fills a PDF form on a Linux desktop, when the form repeats a tick box or a Yes/No question on another page and the
+   person changes the answer. Default viewer, default settings, every time. Forms that ask each question once are safe.
+2. LibreOffice Calc: everybody who uses Delete Cells inside a table with totals. Default settings, every time.
+3. GNOME Calendar: everybody who renames "All Events" of a repeating all day event of 2 or more days, and everybody who moves a repeating
    meeting to a new time after 1 day of it was deleted. Default settings, every time. Birthdays of 1 day are safe. The third bug is met by
    everybody who renames "All Events" of a meeting every 2 weeks, or on 2 weekdays, that came from a phone or a web calendar.
-3. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
-4. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
+4. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
+5. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
    or an upgrade. Default settings.
-5. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
+6. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
    or MKA file made by ffmpeg, for example in VLC. Default settings.
-6. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
-7. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
-8. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
+7. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
+8. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
+9. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
    `git gc --prune=now`.
-9. HAProxy minconn: only with minconn and long requests.
-10. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
-11. HAProxy lost place: only with a low maxconn and long requests.
-12. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
+10. HAProxy minconn: only with minconn and long requests.
+11. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
+12. HAProxy lost place: only with a low maxconn and long requests.
+13. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
 
 None of these numbers is known. The order is a judgement.
 
@@ -143,6 +146,9 @@ None of these numbers is known. The order is a judgement.
 
 ## Dec 31: held under random commands, no find
 
+- **Printing, cups-filters 2.0.1 with libcupsfilters 2.1.1:** about 5,900 random jobs (copies, both sides, 2 to 9 pages on a sheet, page ranges, odd and even pages,
+  reverse order): every page came out, in the right order. Mirrored pages could not be read by the test.
+- **poppler 26.01, filling forms:** text boxes and lists in about 4,000 random forms were the same after saving and opening again. The tick boxes were not, see the page.
 - **nano 8.7.1:** open a file, 2 to 15 random edits (cut, paste, justify, indent, comment, replace all), undo everything, redo everything: about 265 sessions,
   the file was the same each time. 1 session looked wrong because the test pressed undo too few times for a big "replace all".
 

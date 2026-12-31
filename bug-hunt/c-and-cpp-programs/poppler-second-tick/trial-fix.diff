@@ -1,0 +1,30 @@
+--- a/poppler/Form.cc
++++ b/poppler/Form.cc
+@@ -1520,7 +1520,6 @@
+     }
+ 
+     const char *current = getAppearanceState();
+-    bool currentFound = false, newFound = false;
+ 
+     for (size_t i = 0; i < (terminal ? widgets.size() : children.size()); i++) {
+         FormWidgetButton *widget;
+@@ -1541,19 +1540,10 @@
+         const char *onStr = widget->getOnStr();
+         if (current && strcmp(current, onStr) == 0) {
+             widget->setAppearanceState("Off");
+-            if (!isOn) {
+-                break;
+-            }
+-            currentFound = true;
+         }
+ 
+         if (isOn && strcmp(state, onStr) == 0) {
+             widget->setAppearanceState(state);
+-            newFound = true;
+-        }
+-
+-        if (currentFound && newFound) {
+-            break;
+         }
+     }
+ 
