@@ -18,9 +18,16 @@ Nobody gets an error, the program that writes doesn't either.
 
 **Setup:** Linux server 6.18 or newer, Linux client 6.16 or newer, both with defaults (NFS 4.2). Files that are opened **for writing only**: `>>`, `>`, logs, job output.
 
-**Earlier reports:** none found for this. Checked: 6 web searches, 10 pages, among them the 2025 patches that brought it, one mail of their review and the repairs of 2026
-around them. None that I read says that a saved write leaves the old date. lkml.org refused another mail of that review, lore.kernel.org refuses access. Not sent.
-A cousin is known: `cp -p`, `mv` and `tar x` onto such a server lose the file's old date. See the end.
+**Earlier reports: half of this is known, and a repair is on its way.** Corrected on Dec 31, 09:05 UTC; the first version of this page said "none found".
+
+| Part | Known? |
+|---|---|
+| another client (B) sees the old date after the data was written | **Yes.** Oct 29, 2026, pull request 6 of `pynfs`, the test suite of the NFS developers: test DELEG27 fails for exactly this reason, "server gap or test assumption is open". A repair was posted on Dec 16 to 18, 2026 ("count a timestamp delegation the holder wrote through as modified", in "nfsd: a pile of bugfixes"). Not in this tree, not tried here |
+| programs on the server itself see the old date | The same series brings a test "as a local process sees them". I could not read its text, so I don't know what it calls right |
+| what it does to people: clean-ups delete a log in use, tar leaves it out | not found in 17 searches and about 25 pages |
+| `cp -p`, `mv`, `tar x` lose a file's old date | Yes, reported in July 2026, repairs posted in September and December. See the end |
+
+So don't report this page as a new bug. What it adds is the harm. lore.kernel.org and one mail on lkml.org refused access, bugzilla.proxmox.com (bug 7621) wanted a browser check.
 
 ## The two beliefs
 
@@ -88,11 +95,52 @@ One virtual machine that is server and client, `ubuntu_vm.sh`:
 For which files, newest kernel (`why.sh`): opened for writing only: the date stands still. Opened for reading and writing (databases, virtual machine disks):
 the date moves. The flag sits on one open file inside the server, and those writes go through another one. That is by reading, not traced.
 
+## The same cause, a sign of life
+
+A touches a file every 2 seconds to say "I am alive". B calls A dead when the file is older than 15 seconds. `alive.py`, A lives the whole time:
+
+| A's sign of life | NFS 4.2 (default): B calls A dead | NFS 4.1 | trial fix |
+|---|---|---|---|
+| `touch alive` | **5 of 5**, after 15 s | 0 of 3 | 0 of 5 |
+| `echo alive >> alive` | **5 of 5**, after 15 s | 0 of 3 | 0 of 5 |
+| `date > alive` | 0 of 5 | 0 of 3 | 0 of 5 |
+| `rm alive; touch alive` | 0 of 5 | 0 of 3 | 0 of 5 |
+
+After 150 s of touching the date that B sees is 152 s old. It never catches up while A holds the file.
+
+| Step | What happens | date on the server | date that A keeps | what B is told |
+|---|---|---|---|---|
+| 1 | A: `touch alive`. The server lends A the file with its date | 0 s old | 0 s old | |
+| 2 | 2 s later A: `touch alive`. A holds the date, so it sends **nothing** | 2 s old | 0 s old | |
+| 3 | 16 s: B asks for the date. The server asks A: "did the data change?" "No" | **16 s old** | 0 s old | **16 s old** |
+
+    16 > 15, B takes over, and now two computers do the job
+
+Two Ubuntu machines (A on the server itself, B over the network), a touch every 2 seconds, one run of a minute each:
+
+| Ubuntu kernel | B sees: `touch` | `echo >>` | `date >` |
+|---|---|---|---|
+| 7.0.0-56, NFS 4.2 | **59 s old** | **59 s old** | 1 s |
+| 6.17.0-42, NFS 4.2 | **60 s old** | 1 s | 1 s |
+| 7.0.0-56, NFS 4.1 | server: 0 s | server: 0 s | server: 0 s |
+
+So the `touch` part is older than the log part: Ubuntu 6.17 has it, too. By its description the repair of December counts written **data**. A touch writes none. I did not try the repair.
+
+**Who is safe:** a program that **opens** the file before it looks at the date. The open calls the file back from A, and the date is right.
+Debian's own lock program (`lockfile-create`, `lockfile-touch`) does that. A held 3 locks for 7 minutes and touched them once a minute,
+B asked every 20 seconds: refused every time, on NFS 4.2 and 4.1, and on two Ubuntu machines (6.17, 7.0).
+When B asked for the first time after 5 and a half minutes, the lock's date on the server was that old, too, and more than 5 minutes make a lock invalid:
+still refused, 3 of 3, because the program opens the lock file and then looks again.
+
+**Who is fooled:** scripts with `stat`, `find -mmin +5`, `ls -l`, and monitors that look at a file's age.
+
+    until it is fixed:  date > alive      instead of   touch alive
+
 ## Against this find
 
 - Databases and disks of virtual machines are not hit, see above.
 - `rsync`, `borg` and `restic` also compare the size. A log that grows is noticed.
-- When the program closes the file, the client gives the date back some time later (up to a minute or two), and the server is right again.
+- When the program closes the file, the client gives the date back later, and the server is right again: after 60 s with the server's normal settings (measured once).
 - While A has lines that are not on the server yet, B gets the right date. A normal client sends them within 30 seconds, then B sees the old date again.
 - Computer B I tested only on the newest kernel. On Ubuntu 7.0 I tested only programs on the server.
 - A clean-up normally deletes logs that nobody writes. It needs a program that opens an old log, or keeps one open for longer than the clean-up's limit.
@@ -121,18 +169,28 @@ From 7.1 on also: `echo 0 > /sys/kernel/debug/nfsd/delegated_timestamps` on the 
 | `asis.cfg` | 10 | the backup skips a changed file, 4 states |
 | `fixed.cfg` | 51 | holds |
 
+`model/Alive.tla`: A touches, B looks at the date. A is alive in every state.
+
+| Config | States | Result |
+|---|---|---|
+| `alive-asis.cfg` | 12 | B calls A dead, 10 states |
+| `alive-nfs41.cfg`, the date is never lent | 2 | holds |
+| `alive-fixed.cfg`, the server takes the holder's newer date | 11 | holds |
+
 ## Trial fix
 
 `fix-sketch.diff`: the server does not stop its own dates. When the client hands its date back, the existing check keeps the newer change date.
-With it B is right, too, because "my own disk" is right again. A smaller one for B alone: believe the client's date whenever it is newer.
+With it B is right, too, because "my own disk" is right again. Second half, for `touch`: when B asks, believe the client's date whenever it is newer.
+Programs on the server itself still see the old date of a touched file, because they ask nobody.
 A sketch, not a patch: the client's idea of the date can then differ a little from the server's, which the authors wanted to avoid.
 
 ## The cousin, known
 
 `cp -p old.txt /nfs/`: the client keeps the old date for itself and hands it over later. The server is told to ignore dates that lie in the past, so it writes today's.
 Here: `cp -p`, `cp -a`, `mv` from another disk, `tar x` and `install -p` lose the date every time (2 of 2 each), `rsync -a` and `touch -d` keep it.
-On Ubuntu 6.17 and 7.0 the client even shows the old date while the server has today's. A repair was posted in September 2026
-("accept a backdated timestamp from a delegation holder"), it is not in this tree.
+On Ubuntu 6.17 and 7.0 the client even shows the old date while the server has today's. Reported on linux-nfs on July 20, 2026
+("futimens() returns success without sending SETATTR"). Repairs were posted in September ("accept a backdated timestamp from a delegation holder")
+and December ("stop proxying explicit utimensat times"), they are not in this tree.
 
 ## Run it
 
@@ -143,6 +201,9 @@ that such a pair takes since 6.12 (`localio_enabled`). With it on, everything is
     sudo python3 old_log.py 4.1 5
     sudo python3 two_clients.py nfs 5
     sudo python3 two_clients.py nfs 5 vers=4.1
+    sudo python3 alive.py touch nfs 3 - 45
+    sudo python3 alive.py touch nfs 3 vers=4.1 45
+    sudo python3 alive.py lock nfs 3              needs the package lockfile-progs, 7 minutes
 
 By hand, two machines, `/export` on the server is `/nfs` on the client:
 
