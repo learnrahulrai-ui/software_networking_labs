@@ -1,0 +1,46 @@
+RESULT 7.4.0-22496-gf69035c81d74 NFS 4.2: a log that a client adds to 5 times a second, sizes on the server [2421, 2436, 2421]: ls -l shows a date from last week 5 of 5, incremental tar skips it 5 of 5, find -mtime +7 calls it old 5 of 5
+RESULT 7.4.0-22496-gf69035c81d74 NFS 4.2: find -mtime +7 -delete on the server: the log in use is gone 5 of 5. What the program said: 'nothing'
+RESULT 7.4.0-22496-gf69035c81d74 NFS 4.1: a log that a client adds to 5 times a second, sizes on the server [2421, 2421, 2421]: ls -l shows a date from last week 0 of 5, incremental tar skips it 0 of 5, find -mtime +7 calls it old 0 of 5
+RESULT 7.4.0-22496-gf69035c81d74 NFS 4.1: find -mtime +7 -delete on the server: the log in use is gone 0 of 5. What the program said: 'nothing'
+RESULT 7.4.0-22496-gf69035c81d74 with the trial fix NFS 4.2: a log that a client adds to 5 times a second, sizes on the server [2406, 2421, 2406]: ls -l shows a date from last week 0 of 5, incremental tar skips it 0 of 5, find -mtime +7 calls it old 0 of 5
+RESULT 7.4.0-22496-gf69035c81d74 with the trial fix NFS 4.2: find -mtime +7 -delete on the server: the log in use is gone 0 of 5. What the program said: 'nothing'
+RESULT 6.8.0-163-generic : log in use, size 235, date on the server: 2026-12-31 08:15, called older than 7 days: 0 of 3
+RESULT 6.8.0-163-generic : after the clean-up on the server, logs in use that are gone: 0 of 3
+RESULT 6.17.0-42-generic : log in use, size 316, date on the server: 2026-12-31 08:16, called older than 7 days: 0 of 3
+RESULT 6.17.0-42-generic : after the clean-up on the server, logs in use that are gone: 0 of 3
+RESULT 7.0.0-56-generic : log in use, size 316, date on the server: 2026-12-01 00:00, called older than 7 days: 3 of 3
+RESULT 7.0.0-56-generic : after the clean-up on the server, logs in use that are gone: 3 of 3
+
+why.sh, for which ways of opening
+RESULT existing file, os.O_RDWR, before the first write: date on the server 3613 s old, states deleg:wa 
+RESULT    after writes: date on the server 0 s old, states deleg:wa 
+RESULT    closed: date on the server 2 s old, states deleg:wa 
+RESULT existing file, os.O_WRONLY, before the first write: date on the server 3620 s old, states deleg:wa deleg:wa 
+RESULT    after writes: date on the server 3623 s old, states deleg:wa deleg:wa 
+RESULT    closed: date on the server 3626 s old, states deleg:wa deleg:wa 
+RESULT existing file, os.O_RDWR|os.O_CREAT, before the first write: date on the server 3627 s old, states deleg:wa deleg:wa deleg:wa 
+RESULT    after writes: date on the server 0 s old, states deleg:wa deleg:wa deleg:wa 
+RESULT    closed: date on the server 3 s old, states deleg:wa deleg:wa 
+RESULT existing file, os.O_WRONLY|os.O_APPEND, before the first write: date on the server 3634 s old, states deleg:wa deleg:wa deleg:wa 
+RESULT    after writes: date on the server 3638 s old, states deleg:wa deleg:wa 
+RESULT    closed: date on the server 3641 s old, states deleg:wa deleg:wa 
+RESULT existing file, os.O_RDWR|os.O_TRUNC, before the first write: date on the server 1 s old, states deleg:wa deleg:wa deleg:wa 
+RESULT    after writes: date on the server 0 s old, states deleg:wa deleg:wa 
+RESULT    closed: date on the server 2 s old, states deleg:wa deleg:wa 
+
+two_clients.py
+RESULT 7.4.0-22496-gf69035c81d74 vers=4.2: a log that A adds to once a second. Last week's date is seen by A, which writes: 0 of 5, B, another client: 5 of 5, the server itself: 5 of 5
+RESULT 7.4.0-22496-gf69035c81d74 vers=4.2: clean-up "find -mtime +7 -delete" run on B: logs in use that are gone: 5 of 5
+RESULT 7.4.0-22496-gf69035c81d74 vers=4.1: a log that A adds to once a second. Last week's date is seen by A, which writes: 0 of 5, B, another client: 0 of 5, the server itself: 0 of 5
+RESULT 7.4.0-22496-gf69035c81d74 vers=4.1: clean-up "find -mtime +7 -delete" run on B: logs in use that are gone: 0 of 5
+RESULT 7.4.0-22496-gf69035c81d74 with the trial fix vers=4.2: a log that A adds to once a second. Last week's date is seen by A, which writes: 0 of 5, B, another client: 0 of 5, the server itself: 0 of 5
+RESULT 7.4.0-22496-gf69035c81d74 with the trial fix vers=4.2: clean-up "find -mtime +7 -delete" run on B: logs in use that are gone: 0 of 5
+
+what the server gets from A (printed by an added line)
+[   20.820000] LK getattr: status 0 modified 0 size 350 mtime 1798705275 atime 1798014069 orig mtime 1798014069 change 1931345076536676334 initial 1931345076536676334
+[   20.870000] LK getattr: status 0 modified 0 size 350 mtime 1798705275 atime 1798014069 orig mtime 1798014069 change 1931345076536676334 initial 1931345076536676334
+[   24.510000] LK getattr: status 0 modified 0 size 524 mtime 1798705278 atime 1798014069 orig mtime 1798014069 change 1931345076536676334 initial 1931345076536676334
+[   24.590000] LK getattr: status 0 modified 0 size 553 mtime 1798705278 atime 1798014069 orig mtime 1798014069 change 1931345076536676334 initial 1931345076536676334
+[   28.260000] LK getattr: status 0 modified 0 size 727 mtime 1798705282 atime 1798014069 orig mtime 1798014069 change 1931345076536676334 initial 1931345076536676334
+[   31.930000] LK getattr: status 0 modified 0 size 930 mtime 1798705286 atime 1798014069 orig mtime 1798014069 change 1931345076536676334 initial 1931345076536676334
+[   35.590000] LK getattr: status 0 modified 0 size 1133 mtime 1798705289 atime 1798014069 orig mtime 1798014069 change 1931345076536676334 initial 1931345076536676334

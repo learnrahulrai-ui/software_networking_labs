@@ -1,0 +1,20 @@
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index dc284cacb53..4443b0cfa0e 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -7547,10 +7547,11 @@ nfs4_open_delegation(struct svc_rqst *rqstp, struct nfsd4_open *open,
+ 		dp->dl_atime = stat.atime;
+ 		dp->dl_ctime = stat.ctime;
+ 		dp->dl_mtime = stat.mtime;
+-		spin_lock(&f->f_lock);
+-		if (deleg_ts)
+-			f->f_mode |= FMODE_NOCMTIME;
+-		spin_unlock(&f->f_lock);
++		/*
++		 * Trial: do not stop the server's own dates. Programs on the
++		 * server (backups) go by them while the client holds the file.
++		 */
++		(void)f;
+ 		trace_nfsd_deleg_write(&dp->dl_stid.sc_stateid);
+ 	} else {
+ 		open->op_delegate_type = deleg_ts && nfs4_delegation_stat(dp, currentfh, &stat) ?
