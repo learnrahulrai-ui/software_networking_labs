@@ -1,0 +1,35 @@
+diff --git a/fs/vboxsf/utils.c b/fs/vboxsf/utils.c
+index a254031ea9d..b43b7b51ca0 100644
+--- a/fs/vboxsf/utils.c
++++ b/fs/vboxsf/utils.c
+@@ -197,6 +197,7 @@ int vboxsf_inode_revalidate(struct dentry *dentry)
+ 	struct shfl_fsobjinfo info;
+ 	struct timespec64 mtime, prev_mtime;
+ 	struct inode *inode;
++	loff_t prev_size;
+ 	int err;
+ 
+ 	if (!dentry || !d_really_is_positive(dentry))
+@@ -204,6 +205,7 @@ int vboxsf_inode_revalidate(struct dentry *dentry)
+ 
+ 	inode = d_inode(dentry);
+ 	prev_mtime = inode_get_mtime(inode);
++	prev_size = i_size_read(inode);
+ 	sf_i = VBOXSF_I(inode);
+ 	sbi = VBOXSF_SBI(dentry->d_sb);
+ 	if (!sf_i->force_restat) {
+@@ -225,10 +227,12 @@ int vboxsf_inode_revalidate(struct dentry *dentry)
+ 	/*
+ 	 * If the file was changed on the host side we need to invalidate the
+ 	 * page-cache for it.  Note this also gets triggered by our own writes,
+-	 * this is unavoidable.
++	 * this is unavoidable.  A file that was put back from a backup is
++	 * older than the one it replaces, so any other date counts.
+ 	 */
+ 	mtime = inode_get_mtime(inode);
+-	if (timespec64_compare(&mtime, &prev_mtime) > 0)
++	if (!timespec64_equal(&mtime, &prev_mtime) ||
++	    i_size_read(inode) != prev_size)
+ 		invalidate_inode_pages2(inode->i_mapping);
+ 
+ 	return 0;

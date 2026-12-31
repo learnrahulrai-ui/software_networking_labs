@@ -1,0 +1,45 @@
+== the driver as it is
+7.4.0-22496-gf69035c81d74-dirty host edits the file (date: now)                    {'right': 3}
+7.4.0-22496-gf69035c81d74-dirty cp backup file                                     {'right': 3}. Then the guest changes one setting and saves: on the host 49 of 49 restored lines left
+7.4.0-22496-gf69035c81d74-dirty cp -p backup file (keeps the date), same length    {'THE NEWER TEXT, not the restored one': 3}. Then the guest changes one setting and saves: on the host 0 of 49 restored lines left
+7.4.0-22496-gf69035c81d74-dirty cp -p backup file, the old version is longer       {'a mix: 50 lines of the newer text, 0 of the restored one, 160 zero bytes': 3}. Then the guest changes one setting and saves: on the host 0 of 59 restored lines left
+7.4.0-22496-gf69035c81d74-dirty cp -p backup file, the old version is shorter      {'a mix: 40 lines of the newer text, 0 of the restored one, 0 zero bytes': 3}. Then the guest changes one setting and saves: on the host 0 of 39 restored lines left
+7.4.0-22496-gf69035c81d74-dirty mv backup file                                     {'THE NEWER TEXT, not the restored one': 3}. Then the guest changes one setting and saves: on the host 0 of 49 restored lines left
+7.4.0-22496-gf69035c81d74-dirty rsync -a backup/ folder/                           {'THE NEWER TEXT, not the restored one': 3}. Then the guest changes one setting and saves: on the host 0 of 49 restored lines left
+7.4.0-22496-gf69035c81d74-dirty tar x                                              {'THE NEWER TEXT, not the restored one': 3}. Then the guest changes one setting and saves: on the host 0 of 49 restored lines left
+== trial fix
+7.4.0-22496-gf69035c81d74-dirty host edits the file (date: now)                    {'right': 3}
+7.4.0-22496-gf69035c81d74-dirty cp backup file                                     {'right': 3}. Then the guest changes one setting and saves: on the host 49 of 49 restored lines left
+7.4.0-22496-gf69035c81d74-dirty cp -p backup file (keeps the date), same length    {'right': 3}. Then the guest changes one setting and saves: on the host 49 of 49 restored lines left
+7.4.0-22496-gf69035c81d74-dirty cp -p backup file, the old version is longer       {'right': 3}. Then the guest changes one setting and saves: on the host 59 of 59 restored lines left
+7.4.0-22496-gf69035c81d74-dirty cp -p backup file, the old version is shorter      {'right': 3}. Then the guest changes one setting and saves: on the host 39 of 39 restored lines left
+7.4.0-22496-gf69035c81d74-dirty mv backup file                                     {'right': 3}. Then the guest changes one setting and saves: on the host 49 of 49 restored lines left
+7.4.0-22496-gf69035c81d74-dirty rsync -a backup/ folder/                           {'right': 3}. Then the guest changes one setting and saves: on the host 49 of 49 restored lines left
+7.4.0-22496-gf69035c81d74-dirty tar x                                              {'right': 3}. Then the guest changes one setting and saves: on the host 49 of 49 restored lines left
+== one long run
+2 s after the restore: guest reads THE NEWER TEXT | ls -l in the guest: Dec 30 on the host: Dec 30
+30 s after the restore: guest reads THE NEWER TEXT | ls -l in the guest: Dec 30 on the host: Dec 30
+60 s after the restore: guest reads THE NEWER TEXT | ls -l in the guest: Dec 30 on the host: Dec 30
+120 s after the restore: guest reads THE NEWER TEXT | ls -l in the guest: Dec 30 on the host: Dec 30
+240 s after the restore: guest reads THE NEWER TEXT | ls -l in the guest: Dec 30 on the host: Dec 30
+420 s after the restore: guest reads THE NEWER TEXT | ls -l in the guest: Dec 30 on the host: Dec 30
+after emptying all caches: guest reads the restored text
+== random steps with new dates, driver as it is
+8687 steps, wrong: {}
+8786 steps, wrong: {}
+== random steps, trial fix
+8588 steps, wrong: {}
+8675 steps, wrong: {}
+== controls
+ksmbd  B puts an older version back with cp -p {'right': 3}
+ksmbd  B puts an older version back with mv {'right': 3}
+ksmbd  B puts an older version back with rsync -a {'right': 3}
+nfs  B puts an older version back with cp -p {'right': 3}
+nfs  B puts an older version back with mv {'right': 3}
+nfs  B puts an older version back with rsync -a {'right': 3}
+samba  B puts an older version back with cp -p {'right': 3}
+samba  B puts an older version back with mv {'right': 3}
+samba  B puts an older version back with rsync -a {'right': 3}
+samba  B puts an older version back with cp -p {'right': 3}
+samba  B puts an older version back with mv {'right': 3}
+samba  B puts an older version back with rsync -a {'right': 3}

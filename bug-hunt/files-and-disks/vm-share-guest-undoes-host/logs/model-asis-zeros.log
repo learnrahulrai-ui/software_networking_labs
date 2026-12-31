@@ -3,14 +3,14 @@ TLC2 Version 2026.12.27.014309 (rev: 52a6ba2)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
 Running breadth-first search Model-Checking with fp 109 and seed -1287913635576795805 with 1 worker on 4 cores with 3306MB heap and 64MB offheap memory [pid: 822] (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /home/claude/software_networking_labs/bug-hunt/files-and-disks/vm-share-guest-undoes-host/model/SharedFile.tla
-Parsing file /tmp/tlc-4300472119341661287/Naturals.tla (jar:file:/home/user/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-4300472119341661287/_TLCTrace.tla (jar:file:/home/user/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-4300472119341661287/TLC.tla (jar:file:/home/user/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-4300472119341661287/TLCExt.tla (jar:file:/home/user/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-4300472119341661287/Sequences.tla (jar:file:/home/user/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-4300472119341661287/FiniteSets.tla (jar:file:/home/user/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-4300472119341661287/Integers.tla (jar:file:/home/user/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file SharedFile.tla
+Parsing file /tmp/tlc-4300472119341661287/Naturals.tla (jar:file:Naturals.tla)
+Parsing file /tmp/tlc-4300472119341661287/_TLCTrace.tla (jar:file:_TLCTrace.tla)
+Parsing file /tmp/tlc-4300472119341661287/TLC.tla (jar:file:TLC.tla)
+Parsing file /tmp/tlc-4300472119341661287/TLCExt.tla (jar:file:TLCExt.tla)
+Parsing file /tmp/tlc-4300472119341661287/Sequences.tla (jar:file:Sequences.tla)
+Parsing file /tmp/tlc-4300472119341661287/FiniteSets.tla (jar:file:FiniteSets.tla)
+Parsing file /tmp/tlc-4300472119341661287/Integers.tla (jar:file:Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets

@@ -23,7 +23,7 @@ No error on either side.
 
 **Class:** two owners (3 of 5). The file's size comes from the host, its text from the guest's memory. Nobody compares the two.
 
-**Setup:** guest kernel 6.4 or newer, 9p, `cache=mmap` (reading alone: also `cache=readahead`), a guest program that keeps the file open.
+**Setup:** guest kernel 6.4 or newer (tested from 6.8 on, 6.4 to 6.7 by reading), 9p, `cache=mmap` (reading alone: also `cache=readahead`), a guest program that keeps the file open.
 `cache=none`, the kernel's default, is right.
 
 **Earlier reports:** none found for lost text of the host. 9 searches, 11 pages. What is known:
