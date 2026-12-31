@@ -1,0 +1,92 @@
+--- a/libnemo-private/nemo-file-undo-operations.c
++++ b/libnemo-private/nemo-file-undo-operations.c
+@@ -337,6 +337,10 @@
+ 	GFile *dest_dir;
+ 	GQueue *sources;	     /* Relative to src_dir */
+ 	GQueue *destinations;    /* Relative to dest_dir */
++
++	/* Used while a move is undone or redone, 1 folder at a time */
++	GList *next_from, *next_to;
++	GtkWindow *parent_window;
+ };
+ 
+ static char *
+@@ -505,13 +509,64 @@
+ 				       file_undo_info_transfer_callback, self);
+ }
+ 
++static void ext_move_next_folder (NemoFileUndoInfoExt *self);
++
++static void
++ext_move_folder_done (GHashTable *debuting_uris,
++		      gboolean    success,
++		      gpointer    user_data)
++{
++	NemoFileUndoInfoExt *self = NEMO_FILE_UNDO_INFO_EXT (user_data);
++
++	if (success && self->priv->next_from != NULL) {
++		nemo_file_undo_manager_push_flag ();
++		ext_move_next_folder (self);
++	} else {
++		file_undo_info_transfer_callback (debuting_uris, success, self);
++	}
++}
++
++/* Moves the next files that go into the same folder */
++static void
++ext_move_next_folder (NemoFileUndoInfoExt *self)
++{
++	GFile *folder = g_file_get_parent (self->priv->next_to->data);
++	GList *files = NULL;
++
++	while (self->priv->next_to != NULL &&
++	       g_file_has_parent (self->priv->next_to->data, folder)) {
++		files = g_list_prepend (files, self->priv->next_from->data);
++		self->priv->next_from = self->priv->next_from->next;
++		self->priv->next_to = self->priv->next_to->next;
++	}
++	files = g_list_reverse (files);
++
++	/* A merge has removed the emptied folders */
++	g_file_make_directory_with_parents (folder, NULL, NULL);
++	nemo_file_operations_move (files, NULL, folder, self->priv->parent_window,
++				   ext_move_folder_done, self);
++	g_list_free (files);
++	g_object_unref (folder);
++}
++
++/* Every file goes to the folder that was noted for it */
++static void
++ext_move_pairs (NemoFileUndoInfoExt *self,
++		GQueue              *from,
++		GQueue              *to,
++		GtkWindow           *parent_window)
++{
++	self->priv->next_from = from->head;
++	self->priv->next_to = to->head;
++	self->priv->parent_window = parent_window;
++	ext_move_next_folder (self);
++}
++
+ static void
+ ext_move_restore_redo_func (NemoFileUndoInfoExt *self,
+ 			    GtkWindow *parent_window)
+ {
+-	nemo_file_operations_move (HEAD (self->priv->sources), NULL,
+-				       self->priv->dest_dir, parent_window,
+-				       file_undo_info_transfer_callback, self);
++	ext_move_pairs (self, self->priv->sources, self->priv->destinations, parent_window);
+ }
+ 
+ static void
+@@ -548,9 +603,7 @@
+ ext_move_undo_func (NemoFileUndoInfoExt *self,
+ 		    GtkWindow *parent_window)
+ {
+-	nemo_file_operations_move (HEAD (self->priv->destinations), NULL,
+-				       self->priv->src_dir, parent_window,
+-				       file_undo_info_transfer_callback, self);
++	ext_move_pairs (self, self->priv->destinations, self->priv->sources, parent_window);
+ }
+ 
+ static void

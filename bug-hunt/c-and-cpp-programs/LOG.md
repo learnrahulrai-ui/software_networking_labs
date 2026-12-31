@@ -26,6 +26,7 @@ Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026).
 | [poppler: you change your answer from Yes to No, and the office's copy of the form still says Yes](poppler-second-tick/README.md) | the loop that turns boxes on, which goes on after the first one | the same loop when it turns boxes off, which leaves early | same loop, in a copy of 2024 already | reproduced with mouse and keyboard in Ubuntu 26.04's Papers and in Okular, and on poppler 26.11 built here. Same lines in 26.12. Trial fix works |
 | [GNOME Text Editor: the warning "File Has Changed on Disk" goes away by itself, and Save wipes out the other program's text](text-editor-lost-warning/README.md), 2 bugs | the draft that is written 3 seconds after typing | the watcher, which forgets a change when the editor is "busy" | same in 42.0 of 2022 | reproduced with real keys in Ubuntu 26.04's 50.1, trial fix works. Same lines in the newest source, not built |
 | [Geany 2.1: Save overwrites a file that another program changed, and asks afterwards or never](geany-late-question/README.md) | the question that waits for a quiet moment, June 2024 | Save, which believes that the question is already on the screen | June 2024, first in 2.1 | reproduced with real keys on 2.1 and the newest source, the commit before it is right, trial fix works |
+| [Nemo (Linux Mint) and Caja (MATE): Undo after a move puts the files into the wrong folder](nemo-undo-search-move/README.md) | the move, which notes for every file where it came from | Undo, which believes that all files came from the folder of the first one | since Undo exists there | reproduced with real keys, also in the newest Nemo, trial fix works. **Known in the parent program Nautilus (issue 828)**, not reported in Nemo or Caja |
 
 ## How many people can meet each find
 
@@ -37,21 +38,23 @@ Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026).
 4. GNOME Calendar: everybody who renames "All Events" of a repeating all day event of 2 or more days, and everybody who moves a repeating
    meeting to a new time after 1 day of it was deleted. Default settings, every time. Birthdays of 1 day are safe. The third bug is met by
    everybody who renames "All Events" of a meeting every 2 weeks, or on 2 weekdays, that came from a phone or a web calendar.
-5. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
-6. Geany 2.1: everybody who has unsaved text in 2 files, changes the one behind with another program and uses Save All, and everybody who changes the
+5. Nemo and Caja: everybody on Linux Mint or MATE who moves files out of a search, or merges 2 folders by a move, and then presses Undo. Default
+   settings, every time. The same fault is known in Nautilus.
+6. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
+7. Geany 2.1: everybody who has unsaved text in 2 files, changes the one behind with another program and uses Save All, and everybody who changes the
    open file in Geany's own terminal and then saves. Default settings, every time. Its tracker could be searched: nobody has reported it.
-7. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
+8. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
    or an upgrade. Default settings.
-8. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
+9. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
    or MKA file made by ffmpeg, for example in VLC. Default settings.
-9. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
-10. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
-11. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
+10. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
+11. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
+12. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
    `git gc --prune=now`.
-12. HAProxy minconn: only with minconn and long requests.
-13. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
-14. HAProxy lost place: only with a low maxconn and long requests.
-15. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
+13. HAProxy minconn: only with minconn and long requests.
+14. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
+15. HAProxy lost place: only with a low maxconn and long requests.
+16. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
 
 None of these numbers is known. The order is a judgement.
 
