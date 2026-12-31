@@ -2,11 +2,20 @@
 
 **Status:** reproduced every time on Linux f69035c81d7 (Dec 29, 2026) and Ubuntu's 6.8.0-163. The same code is in 2.6.32 (2009).
 
-**People already meet it.** systemd issue 45507, Dec 18, 2026: after a finished system update and a power cut, the new boot file on the
-FAT boot partition had 0 bytes. The report says the cause is "not yet proven". This page proves it and shows the place in the kernel.
-Several small projects wrote a workaround for themselves this year ("sync the file again after the rename on FAT").
-I found no report to the kernel and no fix in the newest tree. Checked: two web searches, the systemd issue, one of the workarounds.
-lore.kernel.org refused access. Not sent.
+**The idea is not mine first.** systemd issue 45507, Dec 18, 2026: after a finished system update and a power cut, the new boot file on the
+FAT boot partition had 0 bytes. The reporter already describes the mechanism: "the new directory entry is on disk with size 0 and
+cluster 0", and the real values are written "only when the inode is next written back". They call it a hypothesis, not a confirmed
+diagnosis. On Dec 23 another commenter read systemd's code: it does not `fsync` the file again after the rename.
+Several small projects also wrote a workaround for themselves this year ("sync the file again after the rename on FAT").
+
+**What this page adds:** the mechanism shown at work on two kernels, the place in the kernel, the USB stick case without any `fsync`,
+a second hole, a model and a trial fix. It fits that report. It does **not** prove that this caused that failure: their test ran
+on Debian 13 with systemd 257.13, and I did not run systemd.
+
+**Earlier talk on the kernel list:** "Is rename(2) atomic on FAT?", linux-fsdevel, Oct 2019, by people who care about boot partitions.
+I read three of its mails on spinics.net. They ask about the order of the writes and find no answer. None of the three names the empty file.
+I found no kernel report of the empty file and no fix in the newest tree. Checked: three web searches, the systemd issue, one of the workarounds,
+those three mails. lore.kernel.org refused access, so I could not read the rest of the thread. Not sent.
 
 **Harm:** the only copy of a file is destroyed. The old name is gone, the new name is empty. Also when the program did everything right
 and was told "saved".

@@ -23,7 +23,7 @@ Test machines: this container (6.18.44) and a small virtual machine with the new
 | `container-first-save-lost/` | In a container, a confirmed save to a file from the image is gone after a power cut | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. No report found |
 | `container-empty-file-btrfs/` | In a container, a file from the image has 0 bytes after a power cut. A `chmod` is enough. An SQLite database of 520192 bytes went to 0 | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. No report found |
 | `nfs-on-btrfs-nobody-saves/` | Over NFS from a btrfs or f2fs server, confirmed renames, deletes and new folders of the last seconds are gone after the server loses power | Proven on f69035c81d7, and once on Ubuntu 6.8.0-163. Trial fix works. No report found |
-| `fat-rename-empties-file/` | FAT32: a renamed file has 0 bytes after a power cut, the old name is gone. Worst when the program saves the folder, but also without | Proven on f69035c81d7 and Ubuntu 6.8.0-163. Trial fix works. systemd has an open report of a victim (Dec 18, 2026) without a proven cause. No kernel report found |
+| `fat-rename-empties-file/` | FAT32: a renamed file has 0 bytes after a power cut, the old name is gone. Worst when the program saves the folder, but also without | Proven on f69035c81d7 and Ubuntu 6.8.0-163. Trial fix works. The mechanism was first described, as a hypothesis, in systemd issue 45507 (Dec 18, 2026). No kernel report found |
 | `smb-folder-save-is-empty/` | A Linux client of an SMB share is told "saved" for a rename or delete that is only in the server's memory | Proven on f69035c81d7 with Samba and ksmbd, and with Ubuntu 6.8.0-163 as the client of a second machine. Trial fix works. **A Samba developer objected in 2018**, the change went in anyway |
 | `btrfs-ignores-dirsync/` | `-o dirsync`, `-o sync` and `chattr +D` are accepted and do nothing for names | Proven on f69035c81d7, 6.18.44 and Ubuntu 6.8.0-163. Trial fix works. Weak point: mount(8) warns that some file systems don't support it |
 | `btrfs-frozen-replace/` | Read-only until mounted again. No data lost | Proven on f69035c81d7 and 6.18.44. Rare |
@@ -139,3 +139,4 @@ On 6.18.44, btrfs with quotas, balance and snapshots stops within seconds: known
 | 20:00 | `nfs-on-btrfs-nobody-saves/`, end of this hunt. 16:00 to 19:00 were missed: the hunt was paused from 16:02 to 19:54 |
 | Dec 31, 04:56 | Second round, until 11:35. `smb-folder-save-is-empty/`, `btrfs-ignores-dirsync/` |
 | Dec 31, 05:28 | `fat-rename-empties-file/` |
+| Dec 31, 05:40 | Correction of the FAT page: credit to the systemd report, "proves it" taken back, the 2019 mail thread added |
