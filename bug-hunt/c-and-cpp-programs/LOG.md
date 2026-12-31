@@ -1,4 +1,4 @@
-# Hunt log: C, C++ and assembly programs outside the Linux kernel (Dec 30, 2026)
+# Hunt log: C, C++ and assembly programs outside the Linux kernel (Dec 30 and 31, 2026)
 
 Work stopped twice, from 10:49 to 14:51 and from 16:02 to 19:55 UTC. So about 2.5 hours of the 10 were used.
 
@@ -18,6 +18,7 @@ Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026).
 | [git stash --keep-index deletes your changes inside a submodule](git-stash-keep-index/README.md) | 556895d0c8, Oct 2019 (stash stays out of submodules) | b932f6a5e8, Jul 2019 (the inner checkout) | 0.2 | reproduced on 2.43 to the newest Git, trial fix works |
 | [git switch --recurse-submodules overwrites your new files inside a submodule](git-switch-submodule-new-file/README.md) | 6e3c1595c6, Mar 2017 (trial run, then force) | verify_absent() in unpack-trees.c, which looks at files only with `-u` | about 9 | reproduced on 2.43 and the newest Git, trial fix works |
 | [apt history-undo and history-rollback go the wrong way](apt-history-undo/README.md), 2 bugs | a65dca5d5, Oct 2025 (undo, redo, rollback) | 97be52d43, May 2011 (what a "Reinstall" line and an "Upgrade" line mean) | 14 | reproduced on Ubuntu 26.04 LTS and on 3.3.9, trial fix works |
+| [FFmpeg's lossless JPEG-LS turns lossy with -pred plane or median](ffmpeg-jpegls-pred/README.md), low reach | 2862b6378, Nov 2015 (each codec gets its own `pred`) | the encoder, which reads the number as the allowed error | 0 | reproduced on the newest and on 6.1.1, trial fix works |
 
 ## How many people can meet each find
 
@@ -30,6 +31,7 @@ Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026).
 5. HAProxy minconn: only with minconn and long requests.
 6. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
 7. HAProxy lost place: only with a low maxconn and long requests.
+8. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
 
 None of these numbers is known. The order is a judgement.
 
@@ -70,6 +72,44 @@ None of these numbers is known. The order is a judgement.
   under repair there (bug 19773).
 - **PostgreSQL: a dump with an identity column in a child table fails when the parent's column has a default.** The restore says "already has a
   default value". An error, not silent, and a rare setup.
+
+## Dec 31: real, but few people meet them or they are known. No page
+
+- **procps, `pgrep` and `pkill --nslist`: only the last name of the list counts.** Ubuntu 26.04 (4.0.4), same code in 4.0.7.
+  `conv_ns()` sets `ns_flags = 0` again for every name. `pkill --ns PID --nslist uts,net sleep` should stop only programs that
+  share both. It also stops one with another `uts`. Script: `random-tests/dec31/pgrep-nslist.sh`. 1 web search, no report found.
+  Few people type `--nslist`.
+- **shadow, `usermod -l new old`: /etc/subuid and /etc/subgid keep the old name.** 4.17.4, and 4.20.3 by reading. The renamed user
+  loses the numbers that containers without root need. The manual says "Nothing else is changed", so it is written down.
+- **apt modernize-sources:** a list with a `cdrom:[...]` line or `%20` in the address is rewritten into a file that apt can't read.
+  apt says so and stops until the .bak is put back. 982 other random lists came out right.
+- **resize2fs -z and e2undo on an image file:** resize2fs says "this can be undone", then cuts the file (fe07357f, 2005). The undo ends
+  with 0, but the data behind the cut is gone. One has to type `-z`.
+- **tune2fs -U on a file system with `orphan_file` and without `metadata_csum_seed`:** the next check says "Orphan file block is not
+  clean". The default settings have both, so they are not hit.
+- **GNU tar 1.35, `-g`:** a file replaced by a renamed directory of the same name makes the restore stop with an error. About 21 of 1,069
+  rounds, all of this kind. Reports of its brothers since 2004.
+- **MariaDB 11.8.6 dump:** a table with `DEFAULT nextval(...)` can't be restored (known, MDEV-20070). FLOAT loses digits (known, MySQL 43262).
+- **Nautilus:** undo after a move with "Merge" puts files into the wrong folder. Same cause as the known issue 828.
+- **netplan 1.2 with NetworkManager:** about 12,000 random settings. Only rare mixtures lose something, for example `pmf=3` with wpa-psk.
+- **dnf5 5.4.0:** 391 rounds. Undo and rollback bring the packages back. Only the reason ("Dependency") becomes "User".
+- **GnuCash 5.14:** 2,101 random books, XML to SQLite and back. Only a text that is exactly "null" gets lost.
+- **FFmpeg, ALAC with 7.1 sound:** the file gets 6.1, 1 channel is mixed away. FFmpeg prints it, and people have written about it since 2015.
+
+## Dec 31: held under random commands, no find
+
+| Program | Checked | Rounds |
+|---|---|---|
+| e2fsprogs, default features | after mke2fs, resize2fs, tune2fs, e2fsck the files are the same and the check is clean | 517 images, 3,528 commands |
+| nginx 1.31.12-dev, cache, slice, gzip, HTTP/2 to the server | each page is one that the server really had | 22,643 requests |
+| util-linux: hardlink, fallocate -d, sfdisk --move-data | the content stays the same | about 700 |
+| mbsync 1.5.1 with Dovecot 2.4.2 | no mail lost on either side | 793 |
+| shadow: useradd, usermod, groupmod, userdel | the 4 files agree with each other | 971 |
+| jq 1.8.2 | numbers with 19 digits stay as they are | 80 commands |
+| FFmpeg, flac, tta, wavpack, ffv1, utvideo, magicyuv, png, x264 lossless | the decoded picture or sound is the same | about 4,000 |
+
+The testers are in `random-tests/dec31/`. FFmpeg's ffvhuff gave other pictures for a width like 33 or 130 with some colour formats. That is an
+edge case, so it was not followed.
 
 ## Promises in the code
 

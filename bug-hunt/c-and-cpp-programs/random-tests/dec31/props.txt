@@ -1,0 +1,169 @@
+e
+w
+e|connection.autoconnect|no
+e|connection.autoconnect-priority|5
+e|connection.autoconnect-retries|3
+e|connection.metered|yes
+e|connection.zone|home
+e|connection.permissions|user:bob
+e|connection.mdns|yes
+e|connection.llmnr|no
+e|connection.dns-over-tls|yes
+e|connection.lldp|enable
+e|connection.wait-device-timeout|3000
+e|connection.gateway-ping-timeout|5
+e|802-3-ethernet.mtu|9000
+e|802-3-ethernet.cloned-mac-address|00:11:22:33:44:55
+e|802-3-ethernet.cloned-mac-address|random
+e|802-3-ethernet.mac-address|00:11:22:33:44:55
+e|802-3-ethernet.auto-negotiate|yes|802-3-ethernet.speed|100|802-3-ethernet.duplex|full
+e|802-3-ethernet.speed|1000|802-3-ethernet.duplex|full
+e|802-3-ethernet.wake-on-lan|magic
+e|802-3-ethernet.wake-on-lan|ignore
+e|802-3-ethernet.wake-on-lan|phy,unicast
+e|802-3-ethernet.wake-on-lan|none
+e|802-3-ethernet.wake-on-lan|magic|802-3-ethernet.wake-on-lan-password|00:11:22:33:44:55
+e|ipv4.method|manual|ipv4.addresses|192.168.1.5/24
+e|ipv4.method|manual|ipv4.addresses|192.168.1.5/24|ipv4.gateway|192.168.1.1
+e|ipv4.method|manual|ipv4.addresses|192.168.1.5/24,10.0.0.2/8|ipv4.gateway|192.168.1.1|ipv4.dns|8.8.8.8,1.1.1.1
+e|ipv4.method|auto|ipv4.addresses|192.168.1.5/24
+e|ipv4.method|auto|ipv4.addresses|192.168.1.5/24|ipv4.gateway|192.168.1.1
+e|ipv4.method|auto|ipv4.dns|8.8.8.8|ipv4.ignore-auto-dns|yes
+e|ipv4.method|auto|ipv4.dns|8.8.8.8
+e|ipv4.method|auto|ipv4.dns-search|a.example,b.example
+e|ipv4.method|auto|ipv4.dns-options|rotate,timeout:1
+e|ipv4.method|auto|ipv4.dns-priority|10
+e|ipv4.method|auto|ipv4.dns-priority|-5
+e|ipv4.method|auto|ipv4.route-metric|50
+e|ipv4.method|auto|ipv4.route-metric|0
+e|ipv4.method|auto|ipv4.route-table|100
+e|ipv4.method|auto|ipv4.never-default|yes
+e|ipv4.method|auto|ipv4.may-fail|no
+e|ipv4.method|auto|ipv4.ignore-auto-routes|yes
+e|ipv4.method|auto|ipv4.dhcp-client-id|mac
+e|ipv4.method|auto|ipv4.dhcp-timeout|20
+e|ipv4.method|auto|ipv4.dhcp-send-hostname|no
+e|ipv4.method|auto|ipv4.dhcp-hostname|pc1
+e|ipv4.method|auto|ipv4.dhcp-fqdn|pc1.example.org
+e|ipv4.method|auto|ipv4.dhcp-vendor-class-identifier|abc
+e|ipv4.method|auto|ipv4.dhcp-reject-servers|192.168.1.9
+e|ipv4.method|auto|ipv4.link-local|enabled
+e|ipv4.method|auto|ipv4.dad-timeout|300
+e|ipv4.method|auto|ipv4.required-timeout|5000
+e|ipv4.method|disabled
+e|ipv4.method|link-local
+e|ipv4.method|shared
+e|ipv4.method|shared|ipv4.addresses|10.42.7.1/24
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 192.168.1.7
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 192.168.1.7 50
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 192.168.1.7 50, 10.2.0.0/16 192.168.1.8 60
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16
+e|ipv4.method|auto|ipv4.routes|0.0.0.0/0 192.168.1.7 50
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 192.168.1.7 50 mtu=1400
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 192.168.1.7 onlink=true
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 192.168.1.7 table=5
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 192.168.1.7 src=192.168.1.5
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 192.168.1.7 cwnd=14
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 192.168.1.7 initcwnd=14
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 192.168.1.7 advmss=1400
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 192.168.1.7 scope=253
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 192.168.1.7 lock-mtu=true mtu=1400
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 type=blackhole
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 type=unreachable
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 192.168.1.7 tos=0x10
+e|ipv4.method|auto|ipv4.routes|10.1.0.0/16 192.168.1.7 weight=5
+e|ipv4.method|auto|ipv4.routing-rules|priority 5 from 192.168.7.5/32 table 6
+e|ipv6.method|disabled
+e|ipv6.method|ignore
+e|ipv6.method|link-local
+e|ipv6.method|dhcp
+e|ipv6.method|shared
+e|ipv6.method|auto|ipv6.addr-gen-mode|eui64
+e|ipv6.method|auto|ipv6.addr-gen-mode|stable-privacy
+e|ipv6.method|auto|ipv6.addr-gen-mode|default
+e|ipv6.method|auto|ipv6.ip6-privacy|0
+e|ipv6.method|auto|ipv6.ip6-privacy|1
+e|ipv6.method|auto|ipv6.ip6-privacy|2
+e|ipv6.method|auto|ipv6.token|::1:2:3
+e|ipv6.method|auto|ipv6.token|::1:2:3|ipv6.addr-gen-mode|eui64
+e|ipv6.method|auto|ipv6.mtu|1400
+e|ipv6.method|auto|ipv6.never-default|yes
+e|ipv6.method|auto|ipv6.ignore-auto-dns|yes|ipv6.dns|2001:db8::1
+e|ipv6.method|auto|ipv6.route-metric|7
+e|ipv6.method|auto|ipv6.ra-timeout|20
+e|ipv6.method|auto|ipv6.dhcp-duid|ll
+e|ipv6.method|manual|ipv6.addresses|2001:db8::5/64|ipv6.gateway|2001:db8::1
+e|ipv6.method|manual|ipv6.addresses|2001:db8::5/64,2001:db8::6/64|ipv6.dns|2001:db8::1
+e|ipv6.method|auto|ipv6.routes|2001:db8:1::/48 2001:db8::9 5
+e|ipv4.method|manual|ipv4.addresses|192.168.1.5/24|ipv4.gateway|192.168.1.1|ipv6.method|disabled
+e|ipv4.method|disabled|ipv6.method|auto
+e|connection.secondaries|11111111-2222-3333-4444-555555555556
+w|802-11-wireless-security.key-mgmt|wpa-psk|802-11-wireless-security.psk|secret123
+w|802-11-wireless-security.key-mgmt|sae|802-11-wireless-security.psk|secret123
+w|802-11-wireless-security.key-mgmt|wpa-psk|802-11-wireless-security.psk|sec;ret#1 2"3'
+w|802-11-wireless-security.key-mgmt|wpa-psk|802-11-wireless-security.psk| lead and trail 
+w|802-11-wireless-security.key-mgmt|wpa-psk|802-11-wireless-security.psk|back\slash1
+w|802-11-wireless-security.key-mgmt|wpa-psk|802-11-wireless-security.psk-flags|1
+w|802-11-wireless-security.key-mgmt|wpa-psk|802-11-wireless-security.psk|secret123|802-11-wireless-security.pmf|3
+w|802-11-wireless-security.key-mgmt|wpa-psk|802-11-wireless-security.psk|secret123|802-11-wireless-security.pmf|1
+w|802-11-wireless-security.key-mgmt|wpa-psk|802-11-wireless-security.psk|secret123|802-11-wireless-security.proto|rsn
+w|802-11-wireless-security.key-mgmt|none|802-11-wireless-security.wep-key0|abcde
+w|802-11-wireless-security.key-mgmt|owe
+w|802-11-wireless.hidden|yes
+w|802-11-wireless.band|a
+w|802-11-wireless.band|bg|802-11-wireless.channel|6
+w|802-11-wireless.bssid|00:11:22:33:44:55
+w|802-11-wireless.powersave|2
+w|802-11-wireless.powersave|3
+w|802-11-wireless.mtu|1400
+w|802-11-wireless.cloned-mac-address|random
+w|802-11-wireless.cloned-mac-address|stable
+w|802-11-wireless.mac-address-randomization|always
+w|802-11-wireless.mode|ap|ipv4.method|shared
+w|802-11-wireless.mode|ap|ipv4.method|shared|802-11-wireless-security.key-mgmt|wpa-psk|802-11-wireless-security.psk|secret123
+w|802-11-wireless.mode|adhoc
+w|802-11-wireless.ap-isolation|yes
+w|802-11-wireless.wake-on-wlan|magic
+w|802-11-wireless-security.key-mgmt|wpa-eap|802-1x.eap|peap|802-1x.identity|bob|802-1x.password|pw|802-1x.phase2-auth|mschapv2
+w|802-11-wireless-security.key-mgmt|wpa-eap|802-1x.eap|ttls|802-1x.identity|bob|802-1x.password|pw|802-1x.phase2-auth|pap|802-1x.anonymous-identity|anon
+w|802-11-wireless-security.key-mgmt|wpa-eap|802-1x.eap|peap|802-1x.identity|bob|802-1x.password|pw|802-1x.phase2-auth|mschapv2|802-1x.domain-suffix-match|example.org|802-1x.system-ca-certs|yes
+w|802-11-wireless-security.key-mgmt|wpa-eap|802-1x.eap|peap|802-1x.identity|bob|802-1x.password-flags|1|802-1x.phase2-auth|mschapv2
+w|802-11-wireless-security.key-mgmt|wpa-eap|802-1x.eap|peap|802-1x.identity|bob|802-1x.password-flags|2|802-1x.phase2-auth|mschapv2|802-1x.phase1-peapver|0
+w|802-11-wireless-security.key-mgmt|wpa-eap|802-1x.eap|ttls|802-1x.identity|bob|802-1x.password|pw|802-1x.phase2-autheap|mschapv2
+w|802-11-wireless-security.key-mgmt|wpa-eap|802-1x.eap|pwd|802-1x.identity|bob|802-1x.password|pw
+w|802-11-wireless-security.key-mgmt|wpa-eap-suite-b-192|802-1x.eap|peap|802-1x.identity|bob|802-1x.password|pw|802-1x.phase2-auth|mschapv2
+e|802-1x.eap|peap|802-1x.identity|bob|802-1x.password|pw|802-1x.phase2-auth|mschapv2
+e|802-1x.eap|md5|802-1x.identity|bob|802-1x.password|pw
+e|802-1x.eap|peap|802-1x.identity|bob|802-1x.password|pw|802-1x.phase2-auth|mschapv2|802-1x.optional|yes
+type bridge ifname br0
+type bridge ifname br0|bridge.stp|no
+type bridge ifname br0|bridge.priority|100|bridge.forward-delay|4|bridge.hello-time|3
+type bridge ifname br0|bridge.vlan-filtering|yes
+type bridge ifname br0|bridge.mac-address|00:11:22:33:44:55
+type bond ifname bond0
+type bond ifname bond0|bond.options|mode=802.3ad,miimon=100,lacp_rate=fast
+type bond ifname bond0|bond.options|mode=active-backup,primary=eth0,fail_over_mac=active
+type bond ifname bond0|bond.options|mode=balance-rr,arp_interval=100,arp_ip_target=192.168.1.1
+type vlan ifname v5 dev eth0 id 5
+type vlan ifname v5 dev eth0 id 5|vlan.flags|1
+type vlan ifname v5 dev eth0 id 5|vlan.protocol|802.1ad
+type vlan ifname v5 dev eth0 id 5|vlan.egress-priority-map|1:2
+type ethernet ifname eth0 slave-type bridge master br0
+type ethernet ifname eth0 slave-type bond master bond0
+type wireguard ifname wg0
+type gsm ifname cdc0 apn internet
+type gsm ifname cdc0 apn internet|gsm.username|u|gsm.password|p|gsm.pin|1234
+type gsm ifname cdc0 apn internet|gsm.home-only|yes|gsm.network-id|26201
+type gsm ifname cdc0|gsm.auto-config|yes
+type ip-tunnel ifname tun1 mode ipip remote 192.168.1.9 local 192.168.1.5
+type ip-tunnel ifname tun1 mode gre remote 192.168.1.9|ip-tunnel.ttl|64|ip-tunnel.input-key|5
+type vxlan ifname vx1 id 5 remote 192.168.1.9
+type dummy ifname d0
+type tun ifname tap0 mode tap
+type macvlan ifname m0 dev eth0 mode bridge
+type pppoe ifname ppp0 username bob
+type ethernet ifname *
+type ethernet
+type wifi ssid café
+type wifi ssid 0x00ff
+type wifi ssid a;b

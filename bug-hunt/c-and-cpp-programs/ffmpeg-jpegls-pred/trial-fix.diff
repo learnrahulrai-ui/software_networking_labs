@@ -1,0 +1,42 @@
+diff --git a/libavcodec/jpeglsenc.c b/libavcodec/jpeglsenc.c
+index 64440de24..d0dd6028f 100644
+--- a/libavcodec/jpeglsenc.c
++++ b/libavcodec/jpeglsenc.c
+@@ -42,7 +42,8 @@
+ typedef struct JPEGLSContext {
+     AVClass *class;
+ 
+-    int pred;
++    int pred;               // no effect, JPEG-LS has one fixed predictor
++    int near;               // allowed error for each sample, 0 is lossless
+     int comps;
+ 
+     size_t size;
+@@ -292,7 +293,7 @@ static int encode_picture_ls(AVCodecContext *avctx, AVPacket *pkt,
+ 
+     comps = ctx->comps;
+     /* initialize JPEG-LS state from JPEG parameters */
+-    state.near = ctx->pred;
++    state.near = ctx->near;
+     state.bpp  = (avctx->pix_fmt == AV_PIX_FMT_GRAY16) ? 16 : 8;
+     ff_jpegls_reset_coding_parameters(&state, 0);
+     ff_jpegls_init_state(&state);
+@@ -392,7 +393,7 @@ static int encode_picture_ls(AVCodecContext *avctx, AVPacket *pkt,
+         bytestream2_put_byteu(&pb, i);   // component ID
+         bytestream2_put_byteu(&pb, 0);   // mapping index: none
+     }
+-    bytestream2_put_byteu(&pb, ctx->pred);
++    bytestream2_put_byteu(&pb, ctx->near);
+     bytestream2_put_byteu(&pb, (comps > 1) ? 1 : 0);  // interleaving: 0 - plane, 1 - line
+     bytestream2_put_byteu(&pb, 0);  // point transform: none
+ 
+@@ -457,7 +458,8 @@ static av_cold int encode_jpegls_close(AVCodecContext *avctx)
+ #define OFFSET(x) offsetof(JPEGLSContext, x)
+ #define VE AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_ENCODING_PARAM
+ static const AVOption options[] = {
+-{ "pred", "Prediction method", OFFSET(pred), AV_OPT_TYPE_INT, { .i64 = 0 }, 0, 2, VE, .unit = "pred" },
++{ "near", "Allowed error for each sample, 0 is lossless", OFFSET(near), AV_OPT_TYPE_INT, { .i64 = 0 }, 0, 2, VE },
++{ "pred", "Prediction method, has no effect", OFFSET(pred), AV_OPT_TYPE_INT, { .i64 = 0 }, 0, 2, VE, .unit = "pred" },
+     { "left",   NULL, 0, AV_OPT_TYPE_CONST, { .i64 = 0 }, INT_MIN, INT_MAX, VE, .unit = "pred" },
+     { "plane",  NULL, 0, AV_OPT_TYPE_CONST, { .i64 = 1 }, INT_MIN, INT_MAX, VE, .unit = "pred" },
+     { "median", NULL, 0, AV_OPT_TYPE_CONST, { .i64 = 2 }, INT_MIN, INT_MAX, VE, .unit = "pred" },
