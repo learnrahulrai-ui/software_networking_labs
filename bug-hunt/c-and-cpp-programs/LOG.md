@@ -102,7 +102,7 @@ None of these numbers is known. The order is a judgement.
 ## Dec 31: real, but few people meet them or they are known. No page
 
 - **qimgv 1.0.2 (Ubuntu 26.04): turn a photo and save it, and the date, the place and all other details of the photo are gone.** With real keys. A small
-  viewer, and its own page calls editing basic, so no page here. Not searched for reports.
+  viewer, so no page here. Not searched for reports.
 - **eog and eom say "The image has been modified by an external application" after their own save.** Known (xviewer 60). No harm.
 
 - **procps, `pgrep` and `pkill --nslist`: only the last name of the list counts.** Ubuntu 26.04 (4.0.4), same code in 4.0.7.
