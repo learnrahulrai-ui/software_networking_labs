@@ -1,0 +1,77 @@
+--- a/src/editor-document.c
++++ b/src/editor-document.c
+@@ -70,6 +70,8 @@
+   guint                         needs_autosave : 1;
+   guint                         was_restored : 1;
+   guint                         externally_modified : 1;
++  guint                         saving_draft : 1;
++  guint                         monitor_paused : 1;
+   guint                         suggest_admin : 1;
+   guint                         load_failed : 1;
+   guint                         did_shutdown : 1;
+@@ -1146,7 +1148,9 @@
+   draft_dir = g_file_get_parent (draft_file);
+   g_file_make_directory_with_parents (draft_dir, cancellable, NULL);
+ 
++  self->saving_draft = TRUE;
+   _editor_document_mark_busy (self);
++  self->saving_draft = FALSE;
+ 
+   /* Ignore progress when saving the draft as it could confuse the
+    * user about what is going on in the background.
+@@ -1453,7 +1457,15 @@
+       self->busy_progress = 0;
+       g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_BUSY]);
+       g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_BUSY_PROGRESS]);
+-      editor_buffer_monitor_pause (self->monitor);
++
++      /* Pausing forgets an outside change that was already seen. That is
++       * right while we write the file ourselves, but a draft is another file.
++       */
++      if (!self->saving_draft)
++        {
++          editor_buffer_monitor_pause (self->monitor);
++          self->monitor_paused = TRUE;
++        }
+     }
+ }
+ 
+@@ -1469,8 +1481,9 @@
+     {
+       g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_BUSY]);
+ 
+-      if (self->monitor != NULL)
++      if (self->monitor != NULL && self->monitor_paused)
+         editor_buffer_monitor_unpause (self->monitor);
++      self->monitor_paused = FALSE;
+ 
+       /* Now that we are not busy, emit cursor-moved so that anything that
+        * wants to watch the cursor position can safely ignore changes while
+@@ -1665,6 +1678,12 @@
+ 
+   _editor_document_unmark_busy (self);
+ 
++  /* Somebody wrote the file after the draft was kept. Tell the user, or
++   * the next save takes that work away.
++   */
++  if (load->has_draft && load->has_file && load->modified_at > load->draft_modified_at)
++    _editor_document_set_externally_modified (self, TRUE);
++
+   g_task_return_boolean (task, TRUE);
+ }
+ 
+@@ -1818,12 +1837,9 @@
+ 
+   if ((info = g_file_query_info_finish (file, result, &error)))
+     {
+-      const char *etag = g_file_info_get_etag (info);
+-
+-      load->modified_at = g_file_info_get_attribute_uint64 (info, G_FILE_ATTRIBUTE_TIME_MODIFIED);
++      /* The time and the etag of the draft say nothing about the file */
++      load->draft_modified_at = g_file_info_get_attribute_uint64 (info, G_FILE_ATTRIBUTE_TIME_MODIFIED);
+       load->has_draft = TRUE;
+-
+-      editor_buffer_monitor_set_etag (self->monitor, etag);
+     }
+ 
+   load->n_active--;

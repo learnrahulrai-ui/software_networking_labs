@@ -24,28 +24,31 @@ Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026).
 | [LibreOffice Calc: delete a cell inside a sum, and the total stays wrong](libreoffice-stale-sum/README.md) | `shrinkRange()`: "partially overlapping, bail out" | the question "did a number change?", which looks only at the block that moves | 53e899b5638, Jul 2013 against a962f1465a8, Jun 2017: 4 | reproduced on 26.2.7 and 24.2.7, same lines in the newest source, fix written but not built. Reports must be written by a person |
 | [GNOME Calendar: "All Events" cuts a 3 day trip to 1 day, deleted lessons come back, and Friday's yoga is gone](gnome-calendar-all-events/README.md), 3 bugs, the third **probably known** (issue 449) | d8e22b56, Sep 2025 (All Events: the end is the start plus 1 day) | the edit window, the views and the file, where an all day event can last many days | 0 | reproduced with mouse and keyboard in Ubuntu 26.04's 50.0 and in the newest source, trial fix works. GNOME Calendar takes nothing written by an AI |
 | [poppler: you change your answer from Yes to No, and the office's copy of the form still says Yes](poppler-second-tick/README.md) | the loop that turns boxes on, which goes on after the first one | the same loop when it turns boxes off, which leaves early | same loop, in a copy of 2024 already | reproduced with mouse and keyboard in Ubuntu 26.04's Papers and in Okular, and on poppler 26.11 built here. Same lines in 26.12. Trial fix works |
+| [GNOME Text Editor: the warning "File Has Changed on Disk" goes away by itself, and Save wipes out the other program's text](text-editor-lost-warning/README.md), 2 bugs | the draft that is written 3 seconds after typing | the watcher, which forgets a change when the editor is "busy" | same in 42.0 of 2022 | reproduced with real keys in Ubuntu 26.04's 50.1, trial fix works. Same lines in the newest source, not built |
 
 ## How many people can meet each find
 
-1. poppler: everybody who fills a PDF form on a Linux desktop, when the form repeats a tick box or a Yes/No question on another page and the
+1. GNOME Text Editor: everybody who has unsaved text in a file while another program writes the same file, and types on after the warning.
+   Ubuntu's own editor, default settings, every time.
+2. poppler: everybody who fills a PDF form on a Linux desktop, when the form repeats a tick box or a Yes/No question on another page and the
    person changes the answer. Default viewer, default settings, every time. Forms that ask each question once are safe.
-2. LibreOffice Calc: everybody who uses Delete Cells inside a table with totals. Default settings, every time.
-3. GNOME Calendar: everybody who renames "All Events" of a repeating all day event of 2 or more days, and everybody who moves a repeating
+3. LibreOffice Calc: everybody who uses Delete Cells inside a table with totals. Default settings, every time.
+4. GNOME Calendar: everybody who renames "All Events" of a repeating all day event of 2 or more days, and everybody who moves a repeating
    meeting to a new time after 1 day of it was deleted. Default settings, every time. Birthdays of 1 day are safe. The third bug is met by
    everybody who renames "All Events" of a meeting every 2 weeks, or on 2 weekdays, that came from a phone or a web calendar.
-4. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
-5. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
+5. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
+6. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
    or an upgrade. Default settings.
-6. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
+7. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
    or MKA file made by ffmpeg, for example in VLC. Default settings.
-7. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
-8. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
-9. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
+8. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
+9. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
+10. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
    `git gc --prune=now`.
-10. HAProxy minconn: only with minconn and long requests.
-11. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
-12. HAProxy lost place: only with a low maxconn and long requests.
-13. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
+11. HAProxy minconn: only with minconn and long requests.
+12. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
+13. HAProxy lost place: only with a low maxconn and long requests.
+14. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
 
 None of these numbers is known. The order is a judgement.
 
@@ -151,8 +154,12 @@ None of these numbers is known. The order is a judgement.
   `pdfunite cover.pdf form.pdf out.pdf` writes a list of form fields that points to wrong objects, but poppler and MuPDF still show the text.
 - **PostgreSQL 20devel, pg_dump:** a table with 2 parents, and `ALTER TABLE ONLY parent ... SET STORAGE` on 1 of them: the restore stops with "storage parameter conflict". Loud and rare.
 - **Archive manager (file-roller 44.8), code read only:** deleting or renaming one of 2 hard-linked files in a tar file leaves the other one pointing to a name that is gone. Few people have hard links in an archive. Not tried.
+- **KOrganizer (newest source read, not run):** a rule such as "the 1st and 3rd Monday" keeps only its first day when the event is changed. The authors know:
+  the code says "This silently changes the recurrence" and "TODO: Handle recurrences we cannot represent".
 
 ## Dec 31: held under random commands, no find
+
+- **ImageMagick 7.1.2:** about 900 random pictures from PNG to TIFF, WebP, BMP, TGA, QOI, JPEG XL, JPEG 2000, PCX, SGI, PAM, GIF and back without loss: the same picture.
 
 - **PostgreSQL 20devel, pg_dump and restore:** about 1,600 random databases (partitions, inheritance, NOT NULL with names, virtual columns, constraints that are not enforced):
   the copy had the same content, apart from the case above and names of constraints.
