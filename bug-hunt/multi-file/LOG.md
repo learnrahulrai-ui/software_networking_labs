@@ -41,3 +41,18 @@ Each line below is one idea that was dropped, and the rule that killed it. "Know
 - VirtualBox, about 90 machine options set at random, its service restarted: nothing forgotten. Two richly configured machines opened in the settings window and closed with OK: their files stayed the same to the letter. No bug.
 - Fritzing: a random editor in its three linked views, 28 sessions with about 550 edits, each undone, redone, saved and opened again: the three views always agree. Undoing a deletion or a swap forgets that a part was locked, and a capacitor's voltage; an undone trace can come back tied to the other side of the same pad. Each is one file.
 - Fritzing: undo doesn't cover every property of a part. Admitted in the source as something still to do.
+- Multipass: ticking "bridged" on an existing machine, or cloning one, makes the machine think it is brand new at its next start, so the setup script given at launch runs a second time and files it wrote are put back to their first version. Real, no earlier report found, but it can be fixed in one file (the one that writes the setup disc).
+- Multipass: a mount that failed for a missing helper can't be tried again ("already mounted"). One file, error path.
+- Multipass: aliases stay behind after a machine is deleted from the window. Already reported (4403).
+- Multipass: a machine doesn't start when its natively mounted folder is gone. Already reported (4957).
+- Multipass: do bridged clones get the same address from the home router? No, the address is asked for by card number.
+- VirtualBox shared folders: random file jobs in a Linux guest end with files of another size or date than in a normal folder. This driver is part of the Linux kernel, whose reports can't be searched, and others already work on VirtualBox's own one (393, 860, 895).
+- VirtualBox's screen recorder: films are darker than the screen (white comes out grey). Real, but a number slip in one place. The recorder is being rewritten right now anyway.
+- Multipass: quotes around words like "yes" or "1.10" in the setup file given at launch are lost on the way, so they arrive as something else. Two files, and single cases of it were already repaired by others.
+- OpenShot: films with non-square dots (DVD, HDV) come out too narrow. Reported in 2018 (1774) and still so.
+- Hydrogen: 45 random songs of short tones: every note sounds at the right time, pitch, loudness and side. Early and late notes stop at 45 thousandths of a second at slow tempos: one number in one file.
+- SMPlayer: a film has its own subtitle file next to it (loaded by itself) and the person loads another one; after the next restart or reopening the wrong one of the two is shown, because it remembers the number and the numbers swap. By reading. No earlier report found, but one file (core.cpp) can repair it.
+- SMPlayer: a phone film that is turned by its own mark, then mirrored by the person, comes back upside down when reopened, because the two steps swap places. By reading. One file.
+- Subsurface (dive log): compared what it holds with what its two file formats write. Everything a person can set is written.
+- SimpleScreenRecorder: read how picture, sound and pauses are joined. No lost fact found.
+- Xournal++: a hidden layer is visible again after reopening. Exactly the kind I want (file writer, reader and names), but reported in 2020 (2492) and somebody proposed the fix on December 27 (8042).
