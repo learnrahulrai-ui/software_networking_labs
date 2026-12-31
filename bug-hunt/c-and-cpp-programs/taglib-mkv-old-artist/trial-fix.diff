@@ -1,0 +1,24 @@
+diff --git a/taglib/matroska/matroskatag.cpp b/taglib/matroska/matroskatag.cpp
+index 2f5595f6..e9062eed 100644
+--- a/taglib/matroska/matroskatag.cpp
++++ b/taglib/matroska/matroskatag.cpp
+@@ -463,12 +463,17 @@ bool Matroska::Tag::TagPrivate::setTag(const String &key, const String &value)
+   // Workaround Clang issue - no lambda capture of structured bindings
+   const String &name = std::get<0>(tpl);
+   auto targetTypeValue = std::get<1>(tpl);
++  bool strict = std::get<2>(tpl);
+   if(name.isEmpty())
+     return false;
++  // Also remove the simple tags without a target type which getTag() would return
+   removeSimpleTags(
+-    [&name, targetTypeValue] (const auto &t) {
++    [&name, targetTypeValue, strict] (const auto &t) {
+       return t.name() == name
+-             && t.targetTypeValue() == targetTypeValue;
++             && (t.targetTypeValue() == targetTypeValue ||
++                 (t.targetTypeValue() == SimpleTag::TargetTypeValue::None && !strict &&
++                  t.trackUid() == 0 && t.editionUid() == 0 && t.chapterUid() == 0 &&
++                  t.attachmentUid() == 0));
+     }
+   );
+   if(!value.isEmpty()) {

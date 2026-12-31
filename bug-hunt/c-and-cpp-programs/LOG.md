@@ -19,19 +19,22 @@ Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026).
 | [git switch --recurse-submodules overwrites your new files inside a submodule](git-switch-submodule-new-file/README.md) | 6e3c1595c6, Mar 2017 (trial run, then force) | verify_absent() in unpack-trees.c, which looks at files only with `-u` | about 9 | reproduced on 2.43 and the newest Git, trial fix works |
 | [apt history-undo and history-rollback go the wrong way](apt-history-undo/README.md), 2 bugs | a65dca5d5, Oct 2025 (undo, redo, rollback) | 97be52d43, May 2011 (what a "Reinstall" line and an "Upgrade" line mean) | 14 | reproduced on Ubuntu 26.04 LTS and on 3.3.9, trial fix works |
 | [FFmpeg's lossless JPEG-LS turns lossy with -pred plane or median](ffmpeg-jpegls-pred/README.md), low reach | 2862b6378, Nov 2015 (each codec gets its own `pred`) | the encoder, which reads the number as the allowed error | 0 | reproduced on the newest and on 6.1.1, trial fix works |
+| [Change the artist of an MKV file in VLC, save, and the old artist is still there](taglib-mkv-old-artist/README.md) | d47d28f0f, Aug 2025 (TagLib 2.2 writes MKV tags) | `getTag()` of the same change, which also takes tags without a level | 0 | reproduced with Ubuntu 26.04's own VLC and on the newest TagLib, trial fix works |
 
 ## How many people can meet each find
 
 1. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
    or an upgrade. Default settings. The largest group here.
-2. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
-3. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
-4. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
+2. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
+   or MKA file made by ffmpeg, for example in VLC. Default settings.
+3. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
+4. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
+5. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
    `git gc --prune=now`.
-5. HAProxy minconn: only with minconn and long requests.
-6. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
-7. HAProxy lost place: only with a low maxconn and long requests.
-8. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
+6. HAProxy minconn: only with minconn and long requests.
+7. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
+8. HAProxy lost place: only with a low maxconn and long requests.
+9. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
 
 None of these numbers is known. The order is a judgement.
 
