@@ -1,0 +1,14 @@
+diff --git a/sc/source/core/tool/token.cxx b/sc/source/core/tool/token.cxx
+index 169589c6c14..cb05c0c003d 100644
+--- a/sc/source/core/tool/token.cxx
++++ b/sc/source/core/tool/token.cxx
+@@ -3295,6 +3295,9 @@ sc::RefUpdateResult ScTokenArray::AdjustReferenceOnShift( const sc::RefUpdateCon
+                                     // updating the reference.
+                                     break;
+                                 }
++                                // The reference range stays the same, but some of its cells
++                                // are deleted. The shifted range may lie beside it.
++                                aRes.mbValueChanged = true;
+                             }
+                         }
+ 

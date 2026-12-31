@@ -21,22 +21,24 @@ Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026).
 | [FFmpeg's lossless JPEG-LS turns lossy with -pred plane or median](ffmpeg-jpegls-pred/README.md), low reach | 2862b6378, Nov 2015 (each codec gets its own `pred`) | the encoder, which reads the number as the allowed error | 0 | reproduced on the newest and on 6.1.1, trial fix works |
 | [Change the artist of an MKV file in VLC, save, and the old artist is still there](taglib-mkv-old-artist/README.md) | d47d28f0f, Aug 2025 (TagLib 2.2 writes MKV tags) | `getTag()` of the same change, which also takes tags without a level | 0 | reproduced with Ubuntu 26.04's own VLC and on the newest TagLib, trial fix works |
 | [GIMP: the screen shows a blurred part, the exported file does not](gimp-effect-moves/README.md) | 88084d0b, Jun 2026 (corrects the mask for the screen) | export, save and duplicate, which read the mask as image positions | 0 | reproduced with Ubuntu 26.04's GIMP 3.2.2 and on the newest code, trial fix works. GIMP takes no AI-made text or code |
+| [LibreOffice Calc: delete a cell inside a sum, and the total stays wrong](libreoffice-stale-sum/README.md) | `shrinkRange()`: "partially overlapping, bail out" | the question "did a number change?", which looks only at the block that moves | not known | reproduced on 26.2.7 and 24.2.7, same lines in the newest source, fix written but not built. Reports must be written by a person |
 
 ## How many people can meet each find
 
-1. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
-2. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
-   or an upgrade. Default settings. The largest group here.
-3. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
+1. LibreOffice Calc: everybody who uses Delete Cells inside a table with totals. Default settings, every time.
+2. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
+3. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
+   or an upgrade. Default settings.
+4. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
    or MKA file made by ffmpeg, for example in VLC. Default settings.
-4. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
-5. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
-6. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
+5. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
+6. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
+7. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
    `git gc --prune=now`.
-7. HAProxy minconn: only with minconn and long requests.
-8. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
-9. HAProxy lost place: only with a low maxconn and long requests.
-10. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
+8. HAProxy minconn: only with minconn and long requests.
+9. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
+10. HAProxy lost place: only with a low maxconn and long requests.
+11. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
 
 None of these numbers is known. The order is a judgement.
 
