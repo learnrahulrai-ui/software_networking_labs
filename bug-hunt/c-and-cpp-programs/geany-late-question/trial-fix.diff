@@ -1,0 +1,129 @@
+--- a/src/documentprivate.h
++++ b/src/documentprivate.h
+@@ -71,6 +71,8 @@
+ };
+ 
+ /* Private GeanyDocument fields */
++struct GeanyDocument;
++
+ typedef struct GeanyDocumentPrivate
+ {
+ 	/* GtkLabel shown in the notebook header. */
+@@ -108,6 +110,8 @@
+ 	/* Whether it's temporarily protected (read-only and saving needs confirmation). Does
+ 	 * not imply doc->readonly as writable files can be protected */
+ 	gint			 protected;
++	/* Shows the "changed on disk" or "missing on disk" info bar that was put off, or NULL */
++	void			(*show_disk_status)(struct GeanyDocument *doc);
+ 	/* Save pointer to info bars allowing to cancel them programmatically (to avoid multiple ones) */
+ 	GtkWidget		*info_bars[NUM_MSG_TYPES];
+ 	/* Keyed Data List to attach arbitrary data to the document */
+--- a/src/document.c
++++ b/src/document.c
+@@ -108,6 +108,7 @@
+ 
+ 
+ static void document_undo_clear_stack(GSList **stack);
++static void show_disk_status(GeanyDocument *doc);
+ static void document_undo_clear(GeanyDocument *doc);
+ static void document_undo_add_internal(GeanyDocument *doc, guint type, gpointer data);
+ static void document_redo_add(GeanyDocument *doc, guint type, gpointer data);
+@@ -2075,6 +2076,8 @@
+ 		return FALSE;
+ 	}
+ 	document_check_disk_status(doc, TRUE);
++	/* ask now, not on idle: the file is written below */
++	show_disk_status(doc);
+ 	if (doc->priv->protected)
+ 		return save_file_handle_infobars(doc, force);
+ 
+@@ -3557,17 +3560,12 @@
+ }
+ 
+ 
+-static gboolean monitor_reload_file_idle(gpointer data)
++static void monitor_reload_file(GeanyDocument *doc)
+ {
+-	GeanyDocument *doc = data;
+-
+-	if (doc != document_get_current())
+-		return G_SOURCE_REMOVE;
+-
+ 	if (! doc->changed && file_prefs.reload_clean_doc_on_file_change)
+ 	{
+ 		document_reload_force(doc, doc->encoding);
+-		return G_SOURCE_REMOVE;
++		return;
+ 	}
+ 
+ 	/* show this message only once */
+@@ -3589,8 +3587,6 @@
+ 		enable_key_intercept(doc, bar);
+ 		g_free(base_name);
+ 	}
+-
+-	return G_SOURCE_REMOVE;
+ }
+ 
+ 
+@@ -3618,13 +3614,8 @@
+ }
+ 
+ 
+-static gboolean monitor_resave_missing_file_idle(gpointer data)
++static void monitor_resave_missing_file(GeanyDocument *doc)
+ {
+-	GeanyDocument *doc = data;
+-
+-	if (doc != document_get_current())
+-		return G_SOURCE_REMOVE;
+-
+ 	if (doc->priv->info_bars[MSG_TYPE_RESAVE] == NULL)
+ 	{
+ 		GtkWidget *bar = doc->priv->info_bars[MSG_TYPE_RELOAD];
+@@ -3648,6 +3639,25 @@
+ 		doc->priv->info_bars[MSG_TYPE_RESAVE] = bar;
+ 		enable_key_intercept(doc, bar);
+ 	}
++}
++
++
++static void show_disk_status(GeanyDocument *doc)
++{
++	void (*show)(GeanyDocument *) = doc->priv->show_disk_status;
++
++	doc->priv->show_disk_status = NULL;
++	if (show)
++		show(doc);
++}
++
++
++static gboolean show_disk_status_idle(gpointer data)
++{
++	GeanyDocument *doc = data;
++
++	if (doc == document_get_current())
++		show_disk_status(doc);
+ 
+ 	return G_SOURCE_REMOVE;
+ }
+@@ -3695,7 +3705,8 @@
+ 		 * inside Scintilla by which Geany gains focus and showing the info bar
+ 		 * during the mouse click leads to text selection as Scintilla scrolls
+ 		 * because the infobar makes the Scintilla widget smaller. */
+-		g_idle_add(monitor_resave_missing_file_idle, doc);
++		doc->priv->show_disk_status = monitor_resave_missing_file;
++		g_idle_add(show_disk_status_idle, doc);
+ 		/* doc may be closed now */
+ 		ret = TRUE;
+ 	}
+@@ -3704,7 +3715,8 @@
+ 		/* make sure the user is not prompted again after he cancelled the "reload file?" message */
+ 		doc->priv->mtime = mtime;
+ 		/* see above for the idle call explanation */
+-		g_idle_add(monitor_reload_file_idle, doc);
++		doc->priv->show_disk_status = monitor_reload_file;
++		g_idle_add(show_disk_status_idle, doc);
+ 		/* doc may be closed now */
+ 		ret = TRUE;
+ 	}

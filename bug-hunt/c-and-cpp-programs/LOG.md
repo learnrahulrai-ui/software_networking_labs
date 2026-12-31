@@ -25,6 +25,7 @@ Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026).
 | [GNOME Calendar: "All Events" cuts a 3 day trip to 1 day, deleted lessons come back, and Friday's yoga is gone](gnome-calendar-all-events/README.md), 3 bugs, the third **probably known** (issue 449) | d8e22b56, Sep 2025 (All Events: the end is the start plus 1 day) | the edit window, the views and the file, where an all day event can last many days | 0 | reproduced with mouse and keyboard in Ubuntu 26.04's 50.0 and in the newest source, trial fix works. GNOME Calendar takes nothing written by an AI |
 | [poppler: you change your answer from Yes to No, and the office's copy of the form still says Yes](poppler-second-tick/README.md) | the loop that turns boxes on, which goes on after the first one | the same loop when it turns boxes off, which leaves early | same loop, in a copy of 2024 already | reproduced with mouse and keyboard in Ubuntu 26.04's Papers and in Okular, and on poppler 26.11 built here. Same lines in 26.12. Trial fix works |
 | [GNOME Text Editor: the warning "File Has Changed on Disk" goes away by itself, and Save wipes out the other program's text](text-editor-lost-warning/README.md), 2 bugs | the draft that is written 3 seconds after typing | the watcher, which forgets a change when the editor is "busy" | same in 42.0 of 2022 | reproduced with real keys in Ubuntu 26.04's 50.1, trial fix works. Same lines in the newest source, not built |
+| [Geany 2.1: Save overwrites a file that another program changed, and asks afterwards or never](geany-late-question/README.md) | the question that waits for a quiet moment, June 2024 | Save, which believes that the question is already on the screen | June 2024, first in 2.1 | reproduced with real keys on 2.1 and the newest source, the commit before it is right, trial fix works |
 
 ## How many people can meet each find
 
@@ -37,18 +38,20 @@ Valkey (Dec 30, 2026), apt 3.3.9 (Dec 4, 2026), DuckDB 2.1.0.dev (Dec 11, 2026).
    meeting to a new time after 1 day of it was deleted. Default settings, every time. Birthdays of 1 day are safe. The third bug is met by
    everybody who renames "All Events" of a meeting every 2 weeks, or on 2 weekdays, that came from a phone or a web calendar.
 5. GIMP, effect on a selected part: everybody with GIMP 3.2.2 or newer who enlarges the canvas or moves the layer after it. Default settings.
-6. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
+6. Geany 2.1: everybody who has unsaved text in 2 files, changes the one behind with another program and uses Save All, and everybody who changes the
+   open file in Geany's own terminal and then saves. Default settings, every time. Its tracker could be searched: nobody has reported it.
+7. apt history-undo, history-redo, history-rollback: everybody on Ubuntu 25.10, 26.04 LTS or newer who types them for a reinstall
    or an upgrade. Default settings.
-7. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
+8. TagLib, MKV tags: everybody on Ubuntu 26.04 or a system with TagLib 2.2 or newer who changes the artist, genre or comment of an MKV, WebM
    or MKA file made by ffmpeg, for example in VLC. Default settings.
-8. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
-9. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
-10. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
+9. git switch with sparse checkout: everybody who uses that feature, with plain commands. Probably already reported.
+10. git stash -k and git switch with submodules: people with submodules who turned `submodule.recurse` on. Plain commands.
+11. git --autostash: everybody who uses it, but the rebase or merge has to stay open for 2 weeks, or somebody types
    `git gc --prune=now`.
-11. HAProxy minconn: only with minconn and long requests.
-12. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
-13. HAProxy lost place: only with a low maxconn and long requests.
-14. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
+12. HAProxy minconn: only with minconn and long requests.
+13. git unpack-objects -r: only when somebody saves a broken pack, and only with Git 2.98.
+14. HAProxy lost place: only with a low maxconn and long requests.
+15. FFmpeg JPEG-LS: only with `-c:v jpegls -pred plane` or `median`.
 
 None of these numbers is known. The order is a judgement.
 
@@ -158,6 +161,9 @@ None of these numbers is known. The order is a judgement.
   the code says "This silently changes the recurrence" and "TODO: Handle recurrences we cannot represent".
 
 ## Dec 31: held under random commands, no find
+
+- **A file changed by another program while it is open with unsaved text**, then Save, with real keys: LibreOffice Writer 26.2.7 (also after Cancel, more
+  typing and 75 seconds), Kate, Mousepad, gedit and Pluma all ask before they write. GNOME Text Editor and Geany do not, see the table above.
 
 - **ImageMagick 7.1.2:** about 900 random pictures from PNG to TIFF, WebP, BMP, TGA, QOI, JPEG XL, JPEG 2000, PCX, SGI, PAM, GIF and back without loss: the same picture.
 
