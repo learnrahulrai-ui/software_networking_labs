@@ -1,0 +1,9 @@
+RESULT samba seed 31 x1: STUCK, turns {'c2.1': 1180, 'c1.1': 364} = 1544, number in the file 00001544, waiting locks refused with an error: 0
+RESULT samba seed 32 x1: STUCK, turns {'c2.1': 797, 'c1.1': 7} = 804, number in the file 00000804, waiting locks refused with an error: 0
+RESULT samba seed 33 x1: finished, turns {'c1.1': 307, 'c2.1': 302} = 609, number in the file 00000609, waiting locks refused with an error: 0
+RESULT samba seed 22 x1: finished, turns {'c1.1': 199, 'c2.1': 183} = 382, number in the file 00000382, waiting locks refused with an error: 0
+
+RESULT samba 1048576 bytes pause=2: B read {'new version': 36, 'OLD VERSION': 2, 'MIXED, part old and part new': 2}
+RESULT samba 1048576 bytes close: B read {'new version': 150}
+RESULT nfs 1048576 bytes : B read {'new version': 150}
+RESULT samba 16777216 bytes : B read {'new version': 25}

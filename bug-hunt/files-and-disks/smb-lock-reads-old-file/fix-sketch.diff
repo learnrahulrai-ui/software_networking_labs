@@ -1,0 +1,24 @@
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 15183235154..11f5e283ed8 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -4104,11 +4104,17 @@ void cifs_oplock_break(struct work_struct *work)
+ 		else
+ 			break_lease(inode, O_WRONLY);
+ 		rc = filemap_fdatawrite(inode->i_mapping);
+-		if (!cache_read || purge_cache) {
++		/*
++		 * The answer to the break lets another machine read the file.
++		 * So it must not go out before our data has arrived, also when
++		 * we may keep the data for our own reading.
++		 */
++		if (!cache_write || purge_cache) {
+ 			rc = filemap_fdatawait(inode->i_mapping);
+ 			mapping_set_error(inode->i_mapping, rc);
+-			cifs_zap_mapping(inode);
+ 		}
++		if (!cache_read || purge_cache)
++			cifs_zap_mapping(inode);
+ 		cifs_dbg(FYI, "Oplock flush inode %p rc %d\n", inode, rc);
+ 		if (cache_write)
+ 			goto oplock_break_ack;
