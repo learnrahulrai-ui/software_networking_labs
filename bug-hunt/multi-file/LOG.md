@@ -165,3 +165,24 @@ Fourth pass: gaps between programs, deep bugs only (January 1, 2027, by reading)
 - PackageKit, prepared updates that no longer match at the restart: reported (1041, 1046, 1057) and being reworked by its maintainer.
 - Home Assistant's supervisor: its list gets daily reports with the exact cause worked out.
 - PrismLauncher: refuses anything made with the help of AI, reports included. Not opened further.
+
+## Sixth pass: less swept programs that steer other programs (read only)
+
+- Rest of the files, memory and container limits area: read. One more mismatch, when a disk image file (loop device) is in between: the container pays for the cached file, a kernel worker writes it out, so nobody slows the writer. Few ordinary people have that.
+- NetworkManager-l2tp: two such VPNs at once and the second ends the first. Plain, and rare.
+- linux-wifi-hotspot: switching the hotspot off also switches forwarding off for machines started in between. Real, one line fixes it.
+- An app from Flathub that gets a new name no longer finds its saved passwords (four projects). Real and deep, but one app's maker wrote the same loss down in November 2026.
+- quickemu, Waydroid, sddm, WinApps, qemus/qemu: nothing deep. distrobox is Go now.
+- dockur/windows: an install that never ended nicely is deleted at the next start. Real, reported in September 2026 (omarchy 11603, winboat 880).
+- A copied Windows 11 machine without its security chip's memory: asked about in 2021 and 2024.
+- Multipass and the computer's own network profile for a bridge: reported in 2022 (2537, 2543).
+- virtio-win's shared folders: Explorer's read-only mark on a folder becomes "nobody may write" on the Linux side. Real, one condition fixes it.
+- Shared folders of VirtualBox in the Linux kernel: a file replaced by an older one may go on showing the old content. Real by reading, one character fixes it.
+- Pi-hole: groups of a device that got another device's address: reported (FTL 2912).
+- VirtualBox on top of KVM: swept in November 2026 (1012, 1016 to 1019).
+- DKMS, firewalld, ZeroTier, sane-airscan, input-remapper: nothing deep. firewalld and NetworkManager leave a VPN's card out when the firewall reloads: real, few people give a VPN its own zone.
+- cups-browsed: about 45 repairs in December 2026 alone. Not opened further.
+- OBS: rename a microphone and the ducking that listens to it is silently off after the next start. Real by reading, easy to fix.
+- EasyEffects files a preset under the translated name of a socket. Real, rare, one word. Its makers and users sweep that function.
+- AppImageLauncher: an updated app loses its place in the dock: reported in 2020 and 2021.
+- "White lies" between programs (make it think, pretend, trick): about 1,450 places in 150 programs and in the kernel parts ordinary people use. Nothing like the one in Multipass.
