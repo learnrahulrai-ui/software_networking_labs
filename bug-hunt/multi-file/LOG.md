@@ -118,3 +118,21 @@ Linux kernel 7.4, second pass for things you see on a laptop (January 1, 2027, b
 - Game controller rumble set up earlier, caps lock lights, bridge address table, network file times with memory writes: read, all handled.
 - A USB stick pulled out during a copy: only the FAT driver doesn't tell programs. One driver, a missing feature.
 - A virtual machine is not told that the host's cable was pulled: known since 2012.
+
+Linux kernel 7.4, third pass: where two teams' beliefs meet (January 1, 2027, by reading):
+- A network folder (NFS) hangs after a laptop moves from cable to Wi-Fi. Real, reported since 2007.
+- A Bluetooth keyboard can repeat a letter after its link drops, because the Bluetooth program keeps the keyboard alive. Reported in 2016 (Launchpad 1550050).
+- OpenVPN's program and its kernel part each leave it to the other to keep packets small enough, so full packets are cut in two. Real, but written about in 2026 (osso.nl, vyos 5515).
+- OpenVPN's kernel part ignores "bind to this card" (--bind-dev). Reported (issue 683).
+- Sandboxes kept USB drives busy after they ended. Found, taken back and redone by the authors themselves (7.3, 7.4).
+- 7.4 closes a program's "close on start" files before the new program is in place: only a split-second gap.
+- Fewer wake-ups on pipes, delete notices, idle time with a busy host, kernel threads without a root folder: all handled by their authors.
+- Spare graphics memory is not counted as available memory: one line fixes it, and others describe it.
+- The kernel's crypto service is now restricted by default: the Wi-Fi and Bluetooth programs that need it are on the list.
+- The new layout of the interrupt table: irqbalance reads it right.
+- Kernel parts that act on the "root group" although every desktop program now has its own group: read, no wrong result found.
+- Wi-Fi 7 with several links at once: old status files stay empty on purpose.
+- Windows shares: folder lists kept on the client are refreshed after its own changes. Right.
+- One computer with two differently set mounts of the same NFS export: its own change through one mount is not told to the other. Real by reading, but the manual warns about separate caches.
+- Tunnel packets sent from a guest through the host's address translation: the outer checksum may come out wrong when only the inner one is left to the card. By reading, server set-ups only.
+- Giada's lost settings (see above): a TODO in its own code names both, so they are admitted.
