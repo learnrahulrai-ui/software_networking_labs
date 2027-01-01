@@ -106,3 +106,15 @@ Linux kernel 7.4 (January 1, 2027, by reading only, nothing run):
 - Old-style filtering on container bridges is off inside unprivileged containers since 7.4, which breaks some Kubernetes set-ups. Done on purpose and documented.
 - File closing at program end, network "send buffer is full" marks, big pages, coming and going of network devices: read, all handled by their authors.
 - A host that switches programs the new quiet way often skips the note that tells a guest "this processor is paused". Real by reading, but it only costs speed.
+
+Linux kernel 7.4, second pass for things you see on a laptop (January 1, 2027, by reading only):
+- Graphics memory that could be given back is not counted as available memory. Real, but others describe it since November 2026 (earlyoom 407 and more).
+- Network TV over Wi-Fi: after a laptop moves to another access point, IPv4 streams can stop for about two minutes, because only IPv6 announces its groups again. Real by reading, but clock-sync users met the same gap in 2022.
+- Merged broadband (PPPoE) packets, new in 7.2: a machine that only passes them on may send them out uncut. Real by reading, but it needs a rare set-up.
+- New order of IPv6 addresses on a network card: could keep a dead address in use after the provider changes it. Fixed: taken back in 7.1.
+- A virtual machine's network queue now waits when it is full instead of dropping: taken back in July 2026, now only on request.
+- New fair sharing of the graphics card: waiting time is not billed by mistake, and it is no longer the default.
+- "sync" reaching file system programs: only those that ask for it.
+- Game controller rumble set up earlier, caps lock lights, bridge address table, network file times with memory writes: read, all handled.
+- A USB stick pulled out during a copy: only the FAT driver doesn't tell programs. One driver, a missing feature.
+- A virtual machine is not told that the host's cable was pulled: known since 2012.
