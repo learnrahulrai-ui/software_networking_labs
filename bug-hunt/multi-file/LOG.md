@@ -136,3 +136,11 @@ Linux kernel 7.4, third pass: where two teams' beliefs meet (January 1, 2027, by
 - One computer with two differently set mounts of the same NFS export: its own change through one mount is not told to the other. Real by reading, but the manual warns about separate caches.
 - Tunnel packets sent from a guest through the host's address translation: the outer checksum may come out wrong when only the inner one is left to the card. By reading, server set-ups only.
 - Giada's lost settings (see above): a TODO in its own code names both, so they are admitted.
+
+Fourth pass: gaps between programs, deep bugs only (January 1, 2027, by reading):
+- Nextcloud's desktop program: 377 change requests in December alone, most of them with AI. Not opened further.
+- New driver for Windows disks in Linux 7.1 and the program that mounts USB drives: the options fit.
+- systemd 263 cuts programs in other network rooms off from virtual machines (vsock). On purpose, and spelled out in its release notes.
+- systemd 263 sorts desktop programs into folders by name: programs that read only one level may lose them. Shallow.
+- New way to watch for mounted drives (fanotify in util-linux): no desktop program uses it yet.
+- A laptop that shares its VPN by hotspot throws the answers away (NetworkManager since autumn 2025 switches forwarding on card by card and skips tunnels made by other programs). Real by reading, but its makers fixed the same gap for mobile modems in July 2026.
