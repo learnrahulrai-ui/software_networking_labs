@@ -93,4 +93,4 @@ Each line below is one idea that was dropped, and the rule that killed it. "Know
 - KiCad 10: a sheet that is left out by default but fitted in one design variant stays left out for that variant on the board. Known: reported on March 9, 2026 (23377).
 - KiCad 10: the board editor's own parts list ignores the chosen variant. One file, and a report from December covers the board editor's outputs in general (26197).
 - KiCad 10: what you change in a variant on the board never travels back to the drawing. By reading. Two files (the part between them already carries it).
-- KiCad 10, design variants in general: 109 reports mention them, 90 of them from 2026, and the makers repair them every week, so new ideas there are mostly taken.
+- KiCad 10, design variants in general: 109 reports mention them, 98 of them from 2026, and the makers repair them every week, so new ideas there are mostly taken.
