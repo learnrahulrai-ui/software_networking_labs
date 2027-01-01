@@ -144,3 +144,13 @@ Fourth pass: gaps between programs, deep bugs only (January 1, 2027, by reading)
 - systemd 263 sorts desktop programs into folders by name: programs that read only one level may lose them. Shallow.
 - New way to watch for mounted drives (fanotify in util-linux): no desktop program uses it yet.
 - A laptop that shares its VPN by hotspot throws the answers away (NetworkManager since autumn 2025 switches forwarding on card by card and skips tunnels made by other programs). Real by reading, but its makers fixed the same gap for mobile modems in July 2026.
+
+## Fifth pass: where files, memory and container limits meet, and the neighbours (read only)
+
+- Container that writes a big file to a network drive is killed while its memory is only that file: real, named by others in Oct and Dec 2026 (eve 6756, kubevirt 20240). Dropped.
+- Raspberry Pi OS, first setup against the desktop's own Wi-Fi profiles: same kind of mix-up, already found by its users and makers (trixie-feedback 40, 77, 99). Dropped.
+- Flatpak document portal and device numbers that change at each start: solved on both sides.
+- QEMU volume remembered by program name: needs two machines and a rate change. Dropped.
+- NetworkManager hands packet forwarding back after a hotspot: reads the live default, sound.
+- virt-manager leaves the base disk after deleting a machine with snapshots: reported (810). Dropped.
+- Names made by hashing other facts in 20 system programs: nothing new.
