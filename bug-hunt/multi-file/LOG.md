@@ -154,3 +154,14 @@ Fourth pass: gaps between programs, deep bugs only (January 1, 2027, by reading)
 - NetworkManager hands packet forwarding back after a hotspot: reads the live default, sound.
 - virt-manager leaves the base disk after deleting a machine with snapshots: reported (810). Dropped.
 - Names made by hashing other facts in 20 system programs: nothing new.
+- Linux Mint's own 36 programs: eight months of changes by title, two programs in full. Nothing deep.
+- Windows' Linux (WSL 3.1.0): the old part is well swept by its users, the new container part is careful.
+- Pi-hole's engine: a device has several names, and the makers already check again when one changes.
+- Ubuntu's own changes to other people's programs: about 45 of the 260 bigger ones read. Nothing deep.
+- libvirt names a machine's firmware file after the machine; a rename leaves it behind. Real, but virt-manager already works round it in its own rename.
+- VirtualBox: the firmware file of a copied, moved, renamed or deleted machine is handled by hand, and right.
+- The daily cleaner of the shared temporary folder and a running desktop's X lock: real, reported in 2024 (systemd 35182), and the newest code keeps the locks.
+- virt-manager: saved and running settings are kept apart on purpose.
+- PackageKit, prepared updates that no longer match at the restart: reported (1041, 1046, 1057) and being reworked by its maintainer.
+- Home Assistant's supervisor: its list gets daily reports with the exact cause worked out.
+- PrismLauncher: refuses anything made with the help of AI, reports included. Not opened further.
