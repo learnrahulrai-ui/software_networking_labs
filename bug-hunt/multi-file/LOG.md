@@ -94,3 +94,15 @@ Each line below is one idea that was dropped, and the rule that killed it. "Know
 - KiCad 10: the board editor's own parts list ignores the chosen variant. One file, and a report from December covers the board editor's outputs in general (26197).
 - KiCad 10: what you change in a variant on the board never travels back to the drawing. By reading. Two files (the part between them already carries it).
 - KiCad 10, design variants in general: 109 reports mention them, 98 of them from 2026, and the makers repair them every week, so new ideas there are mostly taken.
+
+Linux kernel 7.4 (January 1, 2027, by reading only, nothing run):
+- Went through the titles of all 3,737 core changes of 7.4 and of 8,528 from the year before, and read those that change what an old fact means. One idea holds so far and waits for its test.
+- A virtual machine that gets more memory while it runs keeps the limits it had at start. Real, but described by others in September and October 2026.
+- A file in a shared folder, copied while another program is still writing it, can come out as zeros (the kernel asks the file server where the data is before handing over the newest data). Real, but described on November 20, 2026 (fuse-backend-rs 361).
+- Windows disks (both drivers) and exFAT drives: the same question is answered right.
+- New order of waking up sleeping programs: a reader can swallow a wake-up meant for a neighbour. Only in the unreleased 7.5, so out.
+- Big memory requests now give up sooner: a few USB sound and TV devices have no second try. Few users, goes away on retry, one line.
+- Pipes wake fewer waiters since 7.3: one way of sharing a pipe between workers loses a wake-up, but no common program shares pipes that way.
+- Old-style filtering on container bridges is off inside unprivileged containers since 7.4, which breaks some Kubernetes set-ups. Done on purpose and documented.
+- File closing at program end, network "send buffer is full" marks, big pages, coming and going of network devices: read, all handled by their authors.
+- A host that switches programs the new quiet way often skips the note that tells a guest "this processor is paused". Real by reading, but it only costs speed.
