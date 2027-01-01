@@ -4,6 +4,8 @@ What this hunt wants: a bug in an everyday C or C++ program, virtual machines fi
 
 Each line below is one idea that was dropped, and the rule that killed it. "Known" means that somebody had already reported or discussed it. "One file" or "two files" means that a repair that small is enough.
 
+**Where it ended (Jan 1, 2027):** the hunt stopped at 20:58 UTC on Dec 31, before its planned end at 02:45 UTC. No idea passed every rule. Seven were exactly the multi-file kind, and all seven had already been reported or repaired by somebody: hidden layers in Xournal++, turned recordings in RetroArch, renamed downloads and "Open Folder" in Transmission, edited profiles in Remmina, renamed parts of a type in Tiled, ignored people in Quassel. The new ones I did find need only one or two files. Most of those were found by reading and not run, and the lines below say which.
+
 - VirtualBox NAT network: change the address range, guests still get old addresses. KNOWN (realtechtalk article), one file.
 - VirtualBox NAT network rename leaves machines on the old name: loud error, small harm.
 - VirtualBox recording: a copied, renamed or exported machine keeps the old machine's file path. Only when the path was set by hand, one file.
@@ -88,7 +90,7 @@ Each line below is one idea that was dropped, and the rule that killed it. "Know
 - mpc-qt (video player): switch shuffle on and off and your own order of the playlist is gone. New by its complete bug list, but one file fixes it (read, not run).
 - Quassel (group chat with a core that stays online): messages of ignored people light up a chat again after a restart. Exactly my kind (database, core and windows), but reported in 2018 and repaired in 0.14. Everything else you see live is stored whole (read).
 - KiCad 10, circuit board part: about 1,000 settings set one by one through its own Python, saved, opened again, compared. Lost: the lock on a point, on an alignment target and on a footprint's text. New small bugs, writer and reader only (2 files).
-- KiCad 10: a sheet that is left out by default but fitted in one design variant stays left out for that variant on the board. New by reading, one line in one file.
-- KiCad 10: the board editor's own parts list ignores the chosen variant. One file.
-- KiCad 10: what you change in a variant on the board never travels back to the drawing. Two files (the part between them already carries it).
-- KiCad 10, design variants in general: every gap I found (rule areas, "exclude from board", changes that never travel back from the board) already has a report from this year; about 90 reports on this one feature.
+- KiCad 10: a sheet that is left out by default but fitted in one design variant stays left out for that variant on the board. Known: reported on March 9, 2026 (23377).
+- KiCad 10: the board editor's own parts list ignores the chosen variant. One file, and a report from December covers the board editor's outputs in general (26197).
+- KiCad 10: what you change in a variant on the board never travels back to the drawing. By reading. Two files (the part between them already carries it).
+- KiCad 10, design variants in general: 109 reports mention them, 90 of them from 2026, and the makers repair them every week, so new ideas there are mostly taken.
