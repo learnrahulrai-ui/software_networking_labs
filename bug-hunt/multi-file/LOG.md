@@ -186,3 +186,35 @@ Fourth pass: gaps between programs, deep bugs only (January 1, 2027, by reading)
 - EasyEffects files a preset under the translated name of a socket. Real, rare, one word. Its makers and users sweep that function.
 - AppImageLauncher: an updated app loses its place in the dock: reported in 2020 and 2021.
 - "White lies" between programs (make it think, pretend, trick): about 1,450 places in 150 programs and in the kernel parts ordinary people use. Nothing like the one in Multipass.
+
+## Seventh pass: translators, "already done" marks and distributions' own glue (read only)
+
+- A virtual machine's start program (EDK2 with QEMU's order): starting once from a rescue CD can drop the entry of the installed system. Real, talked about by its makers in 2016.
+- Every Flathub app gets the same file date (1970), so programs that go by dates keep something old after an update: real in Wine and Qt, others wrote about both.
+- Fedora 45 on a network without old-style addresses: a VPN goes silent after "connected". Real, told to OpenVPN on November 27, 2026.
+- The same made-up address on every such laptop: it is not handed to others, the translator swallows those messages.
+- Time zone names Kolkata and Calcutta: programs that send the name the other side doesn't know are hours off. Met by many web servers in autumn 2026.
+- KDE's settings steps never run on Fedora's image systems (all files have one date): real and wide, the same cause was written down by somebody else on December 6, 2026.
+- "Recent files" of a Flathub app on a USB stick or network drive: reported in May 2024.
+- "Open with" goes on with an old default: reported in July 2026.
+- Linux Mint 27 clears out old kernels: its window says so, and somebody is repairing that spot.
+- Two backup plans on one store in Vorta: asked about in January 2023.
+- Firefox's moved folder: only in rare cases. Ubuntu's settings mover: running a step twice does almost no harm.
+- TuneD, Pop!_OS, Proton VPN, PIA, RetroDECK, dnf5, Raspberry Pi desktop, Mint's file manager: nothing deep.
+- Swept by others, not read further: Qubes, xrdp, OpenWrt, RetroArch, Pi-hole, Bottles, KDE's newest system programs, VirtualBox since December 24, 2026.
+- No AI help wanted there, so not read: SDL, Proton, LXQt; LibreOffice asks for permission first.
+- 1,681 comments about what another program does or never does: none is wrong with a real effect.
+
+## Eighth pass: the kernel and QEMU where a newcomer gets a fast answer (read only, January 2, 2027)
+
+- One machine inside another, both hand out number 3 for the direct line (vsock): refused since 2019.
+- Scheduler's single queue (7.3) and the timer rework (7.1): show only as faster or slower.
+- VLANs that follow their card a moment later (7.2), neighbour tables per container, the bridge's memory of VLANs, kernel threads without a file tree, covers over unmounted folders, the remembered payer in container groups: every case is handled.
+- Changes that needed repairs far away from themselves since September 2025: only four, nothing left over.
+- KVM, vhost, tun, tap, Bluetooth core, TCP/IP send and receive, sched_ext, overlayfs, Windows file sharing client: several people with AI go through them every week.
+- Changes that newly say no, January to December 2026 (about 1,260 titles, 17 in full): messages to a paused virtual machine were thrown away since 7.2, and its makers repaired that in September 2026. The others are on purpose.
+- Linux 7.4 changes that remember, reuse or skip something (564 titles): nothing for ordinary people.
+- Old and new music messages: knobs with certain controller numbers never reach programs that open the device the new way. Real, one program's maker wrote the cause down. PipeWire has the new way off.
+- Big DSL packets since 7.2: only a machine that bridges them on could send one a card can't split.
+- New NTFS driver and a hibernated Windows: goes read-only, as it should.
+- QEMU's network padding, tap, input, sound, clock, console: nothing for ordinary people.
